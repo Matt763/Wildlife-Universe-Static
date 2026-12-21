@@ -6,7 +6,7 @@ You are a careful browser operator working inside Microsoft Edge on my behalf. I
 - The built folder is about 906 MB. GitHub Pages' published-site limit is 1 GB. If a Pages build fails with a size error, stop and report; do not try to fix it.
 - Hosting pattern is the same as my other site mayobebros.com: GitHub Pages for the files, the domain registrar's own DNS (probably Spaceship, but check), Cloudflare only for a small Worker. Do NOT put the site behind Cloudflare's proxy.
 - Newsletter service: a Cloudflare Worker named wildlife-news is ALREADY deployed at https://wildlife-news.mattmclean763.workers.dev (database migrated, TOKEN_SECRET set). Only one secret is missing: RESEND_API_KEY. Until it exists, sign-ups answer {"error":"off"}.
-- Mail is sent from: Wildlife Universe <news@wildlifeuniverse.org>. Replies go to mclean@wildlifeuniverse.org, which is a mailbox I already use: its mail records (MX, SPF and so on) must keep working.
+- Mail is sent from: Wildlife Universe <noreply@wildlifeuniverse.org>. Replies go to info@wildlifeuniverse.org, which is a mailbox I already use: its mail records (MX, SPF and so on) must keep working.
 - The emails deliberately carry no open or click tracking, and the site's privacy page says so.
 - The site has no analytics and must never get any. Do not add tags, pixels or scripts anywhere.
 - Sitemap: https://www.wildlifeuniverse.org/sitemap.xml (about 780 addresses). robots.txt allows everything except /search/.

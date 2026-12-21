@@ -12,8 +12,8 @@
     // "true": a comment that passes the automatic screen is published at once. "false": every comment waits for you.
     "AUTO_APPROVE": "true",
     // Optional: a plain-text e-mail to you when a comment is held. It needs the secret RESEND_API_KEY as well; without it nothing is sent.
-    "OWNER_EMAIL": "mclean@wildlifeuniverse.org",
-    "MAIL_FROM": "Wildlife Universe <news@wildlifeuniverse.org>"
+    "OWNER_EMAIL": "admin@wildlifeuniverse.org",
+    "MAIL_FROM": "Wildlife Universe <noreply@wildlifeuniverse.org>"
   },
   // Once a day: delete the expired rate-limit counters. One expression = one of the Free plan's 5 Cron Triggers (the newsletter Worker uses one).
   "triggers": { "crons": ["17 3 * * *"] },

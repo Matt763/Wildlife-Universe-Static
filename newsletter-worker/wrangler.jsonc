@@ -9,8 +9,8 @@
   "vars": {
     "ALLOWED_ORIGINS": "https://www.wildlifeuniverse.org,https://wildlifeuniverse.org,https://matt763.github.io",
     "SITE_ORIGIN": "https://www.wildlifeuniverse.org",
-    "MAIL_FROM": "Wildlife Universe <news@wildlifeuniverse.org>",
-    "REPLY_TO": "mclean@wildlifeuniverse.org",
+    "MAIL_FROM": "Wildlife Universe <noreply@wildlifeuniverse.org>",
+    "REPLY_TO": "info@wildlifeuniverse.org",
     "API_ORIGIN": "https://wildlife-news.mattmclean763.workers.dev",
     // Article emails go out only when this is exactly "true". Sign-ups, confirmations and the first-run seeding work either way.
     "NEWSLETTER_SEND": "false",
