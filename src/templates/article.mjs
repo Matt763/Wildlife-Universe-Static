@@ -150,7 +150,7 @@ export function articlePage(p) {
     html: page({
       title: p.metaTitle ? p.metaTitle.replace(/\s*\|\s*Wildlife Universe$/i, '') : p.title,
       description: p.description || p.excerpt, path: p.url, image: c.og || (c.local || /wikimedia/.test(c.src(1280)) ? c.src(1280) : '/img/og-default.jpg'), imageAlt: alt, imageRatio: c.og ? 0 : c.ratio, ogType: 'article', published: isoDate(p.published), modified: isoDate(p.updated || p.published), section: cat.name, tags: p.tags, current: p.category,
-      hero: hero({ slides: [slide], variant: 'article' }), main, after: raw('<script src="__RJS__" defer></script>'), jsonld: ld, preloadBird: isBird ? (cut || true) : '', preloadExtra: extraPreload, preloadImg: usedCut || isPlant ? null : c.local && p.category === 'posts' ? { srcset: c.avifSrcset([960, 1920, 2560, 3840]), type: 'image/avif' } : photo.avif ? { srcset: photo.avif, type: 'image/avif' } : { srcset: photo.srcset }, preconnect: c.local ? [] : [new URL(c.src(1280)).origin],
+      hero: hero({ slides: [slide], variant: 'article' }), main, after: raw(`<script src="__RJS__" defer></script>${site.engage && site.engage.endpoint ? '<script src="__EJS__" defer></script>' : ''}`), jsonld: ld, preloadBird: isBird ? (cut || true) : '', preloadExtra: extraPreload, preloadImg: usedCut || isPlant ? null : c.local && p.category === 'posts' ? { srcset: c.avifSrcset([960, 1920, 2560, 3840]), type: 'image/avif' } : photo.avif ? { srcset: photo.avif, type: 'image/avif' } : { srcset: photo.srcset }, preconnect: c.local ? [] : [new URL(c.src(1280)).origin],
     }),
   };
 }

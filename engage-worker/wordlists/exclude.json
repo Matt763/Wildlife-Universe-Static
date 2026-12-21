@@ -1,0 +1,4 @@
+{
+ "_note": "Entries dropped from every list after a false alarm: a wildlife site's readers use these words for animals (cock-of-the-rock, great tits and blue tits, a wild jackass or onager). Add more here, then run node engage-worker/build-wordlist.mjs.",
+ "drop": ["cock", "tit", "tits", "jackass", "pecker"]
+}

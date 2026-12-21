@@ -1,0 +1,27 @@
+{
+  // Wildlife Universe comments and reactions (Cloudflare Worker + D1). Deploy steps are in README.md.
+  "name": "wildlife-engage",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://www.wildlifeuniverse.org,https://wildlifeuniverse.org,https://matt763.github.io",
+    "SITE_ORIGIN": "https://www.wildlifeuniverse.org",
+    // "true": a comment that passes the automatic screen is published at once. "false": every comment waits for you.
+    "AUTO_APPROVE": "true",
+    // Optional: a plain-text e-mail to you when a comment is held. It needs the secret RESEND_API_KEY as well; without it nothing is sent.
+    "OWNER_EMAIL": "mclean@wildlifeuniverse.org",
+    "MAIL_FROM": "Wildlife Universe <news@wildlifeuniverse.org>"
+  },
+  // Once a day: delete the expired rate-limit counters. One expression = one of the Free plan's 5 Cron Triggers (the newsletter Worker uses one).
+  "triggers": { "crons": ["17 3 * * *"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "wildlife-engage", "database_id": "REPLACE-WITH-THE-ID-FROM-wrangler-d1-create", "migrations_dir": "migrations" }
+  ]
+  // Secrets (set with `wrangler secret put`, never in this file):
+  //   ADMIN_TOKEN     16+ random characters: lets tools/comments.mjs approve, hide, delete and reply
+  //   HASH_SALT       a long random string: salts the daily hash of a visitor's network (rate limits only)
+  //   RESEND_API_KEY  optional, the same kind of key the newsletter uses: only for the "comment held" e-mail to you
+}

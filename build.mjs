@@ -53,13 +53,17 @@ write(jsName, js);
 const rjs = minJs(readFileSync(join(ROOT, 'src', 'js', 'reader.js'), 'utf8'));
 const rjsName = `assets/reader.${hash(rjs)}.js`;
 write(rjsName, rjs);
+// reactions and comments under an article (only articles load it, and only when site.json has an engage endpoint)
+const ejs = minJs(readFileSync(join(ROOT, 'src', 'js', 'engage.js'), 'utf8'));
+const ejsName = `assets/engage.${hash(ejs)}.js`;
+write(ejsName, ejs);
 
 // ---- pages ----
 const minHtml = (s) => s
   .replace(/<!--[\s\S]*?-->/g, '')
   .split('\n').map((l) => l.trim()).filter(Boolean).join('\n')
   .replace(/href="http:\/\/(creativecommons\.org|commons\.wikimedia\.org|www\.flickr\.com|www\.inaturalist\.org)/g, 'href="https://$1')
-  .replace('__CSS__', '/' + cssName).replace('__JS__', '/' + jsName).replace('__RJS__', '/' + rjsName);
+  .replace('__CSS__', '/' + cssName).replace('__JS__', '/' + jsName).replace('__RJS__', '/' + rjsName).replace('__EJS__', '/' + ejsName);
 
 const pages = [];
 const add = (p) => pages.push(p);
@@ -140,6 +144,8 @@ const shell = ['/offline.html', '/img/favicon-48.png', '/assets/icons.svg', '/' 
 write('sw.js', readFileSync(join(ROOT, 'src', 'js', 'sw.js'), 'utf8').replace('__SHELL__', JSON.stringify(shell)));
 write('offline.html', `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png"><meta name="description" content="This page is shown when the network is unavailable."><title>Offline | ${esc(site.name)}</title><style>:root{color-scheme:light dark}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b120d;color:#f4f7f1}main{max-width:34rem}h1{font:600 1.75rem/1.2 system-ui,sans-serif;margin:0 0 12px}p{margin:0 0 16px;color:#b8c2b3}a{color:#8fdc7a}@media (prefers-color-scheme:light){body{background:#f5f5f3;color:#111827}p{color:#4b5563}a{color:#006400}}</style></head><body><main><h1>You are offline</h1><p>${esc(site.name)} could not reach the network. Pages you have already opened are still available.</p><p><a href="/">Back to the home page</a></p></main></body></html>\n`);
 
+// every article's slug: the comments Worker only accepts comments and reactions for articles that are listed here
+write('data/slugs.json', JSON.stringify(posts.map((p) => p.slug)));
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /search/\n\nSitemap: ${site.url}/sitemap.xml\n`);
 write('manifest.webmanifest', JSON.stringify({
   name: site.name, short_name: 'Wildlife', description: site.description, start_url: '/', display: 'standalone',

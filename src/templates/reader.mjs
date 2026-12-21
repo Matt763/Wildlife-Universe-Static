@@ -62,6 +62,38 @@ function pnCard(x, dir, label, cat) {
   </a>`;
 }
 
+// ---------- reactions and comments (src/js/engage.js talks to engage-worker/; with no endpoint in site.json nothing is shown) ----------
+const REACTIONS = [['like', 'thumb', 'Like'], ['amazed', 'wow', 'Amazed'], ['sad', 'sad', 'Sad'], ['angry', 'angry', 'Angry']];
+const engageEndpoint = () => (site.engage && site.engage.endpoint) || '';
+function reactionsBlock(p) {
+  if (!engageEndpoint()) return '';
+  return html`<section class="eng-react" data-engage="react" data-slug="${p.slug}" data-endpoint="${engageEndpoint()}" aria-labelledby="eng-react-h" hidden>
+    <div class="eng-react__head"><h2 id="eng-react-h">What did you think?</h2><p class="eng-react__total" data-total aria-live="polite"></p></div>
+    <div class="eng-react__row" role="group" aria-label="Reactions">
+      ${REACTIONS.map(([k, ic, label]) => html`<button class="eng-react__btn" type="button" data-r="${k}" aria-pressed="false"><span class="eng-react__ico">${icon(ic)}</span><span class="eng-react__lbl">${label}</span><b class="eng-react__n" data-n>0</b></button>`)}
+    </div>
+    <p class="eng-react__note" data-note role="status"></p>
+  </section>`;
+}
+function commentsBlock(p) {
+  if (!engageEndpoint()) return '';
+  return html`<section class="eng-comments" id="comments" data-engage="comments" data-slug="${p.slug}" data-endpoint="${engageEndpoint()}" aria-labelledby="eng-h" hidden>
+    <h2 id="eng-h" tabindex="-1">Comments <span class="eng-comments__count" data-count>(0)</span></h2>
+    <p class="eng-comments__intro">Share what you saw, ask a question or point out a mistake. Please be kind, and leave out links.</p>
+    <form class="eng-form" novalidate>
+      <div class="eng-field"><label for="eng-name">Name</label><input id="eng-name" name="name" type="text" maxlength="50" autocomplete="nickname" required></div>
+      <div class="eng-field"><label for="eng-body">Your comment</label><textarea id="eng-body" name="body" rows="4" maxlength="1500" required></textarea><span class="eng-field__count" data-chars aria-hidden="true">0 / 1500</span></div>
+      <input class="eng-form__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="parent" value="">
+      <p class="eng-form__fine">Your name and comment are shown to everyone. We do not ask for your email address. A screening tool checks every comment, and some wait for a person to read them. <a href="/legal/privacy/#comments">How we handle comments</a>.</p>
+      <div class="eng-form__actions"><button class="eng-form__send" type="submit">${icon('send')}<span>Post comment</span></button><button class="eng-form__cancel" type="button" data-cancel hidden>Cancel reply</button></div>
+      <p class="eng-form__status" role="status" aria-live="polite" data-status></p>
+    </form>
+    <div class="eng-list" data-list></div>
+    <button class="eng-comments__more" type="button" data-more hidden>Show more comments</button>
+  </section>`;
+}
+
 // ---------- the whole area ----------
 export function readerArea({ p, body, toc, cat, label, url, status, updated, trail }) {
   const theme = readerTheme(p);
@@ -95,6 +127,7 @@ export function readerArea({ p, body, toc, cat, label, url, status, updated, tra
           ${p.faq.length ? html`<section class="faq prose" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2>${p.faq.map((f) => html`<details><summary>${f.q}</summary><p>${raw(f.a)}</p></details>`)}</section>` : ''}
         </article>
         <div class="reader__end">
+          ${reactionsBlock(p)}
           ${topics.length ? html`<div class="rtags"><span>${icon('tag')} Tags</span>${topics.map((t) => html`<a href="/search/?q=${encodeURIComponent(t)}">${t}</a>`)}</div>` : ''}
           ${shareBar(url, p.title, { label: 'Found this useful? Share it', end: true })}
           <div class="rauthor">
@@ -107,6 +140,7 @@ export function readerArea({ p, body, toc, cat, label, url, status, updated, tra
           </div>
           <p class="rnote">Spotted a mistake? <a href="mailto:${site.email}?subject=${encodeURIComponent('Correction: ' + p.title)}">Email us a correction</a> and we will fix it. See our <a href="/legal/eeat/">editorial policy</a>.${updated ? html` Last updated ${fmtDate(new Date(p.updated))}.` : ''}</p>
           ${older || newer ? html`<nav class="rpns${older && newer ? '' : ' rpns--one'}" aria-label="Previous and next articles">${pnCard(older, 'prev', label, cat)}${pnCard(newer, 'next', label, cat)}</nav>` : ''}
+          ${commentsBlock(p)}
         </div>
       </div>
       ${railArea({ p, body, items, cat, label, status, updated, pool, url })}
