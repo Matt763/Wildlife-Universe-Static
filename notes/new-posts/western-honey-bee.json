@@ -1,0 +1,51 @@
+{
+  "slug": "western-honey-bee",
+  "title": "Western Honey Bee (Apis mellifera)",
+  "scientific": "Apis mellifera",
+  "label": "Hymenoptera",
+  "iucn": "NE",
+  "commonNames": [
+    "Western honey bee",
+    "European honey bee",
+    "Honey bee"
+  ],
+  "metaTitle": "Western Honey Bee (Apis mellifera): Dance, Honey, Decline",
+  "keywords": "Western honey bee, Apis mellifera, honey bee facts, waggle dance, bee colony, queen bee, how bees make honey, pollination, Varroa mite, bee conservation, IUCN honey bee",
+  "tags": [
+    "Insects",
+    "Bees",
+    "Hymenoptera",
+    "Pollinators",
+    "Honey",
+    "Waggle dance",
+    "Social insects",
+    "Beekeeping",
+    "Varroa mite",
+    "Europe",
+    "Africa",
+    "Conservation"
+  ],
+  "coverQuery": "Apis mellifera honey bee flower closeup",
+  "faq": [
+    {
+      "q": "How does a honey bee tell others where flowers are?",
+      "a": "A forager that finds food dances on the upright comb inside the dark hive. The angle of her waggle run, measured against straight up, shows the direction compared with the sun. A longer run means a longer flight. A livelier dance tells the others the food is good. Karl von Frisch worked this out and shared a Nobel Prize in 1973."
+    },
+    {
+      "q": "How much honey does one honey bee make?",
+      "a": "One worker makes only about one twelfth of a teaspoon of honey in her whole life. It takes roughly two million flower visits to make 500 grams of honey. The colony keeps the honey in wax cells as winter food, because winter can last for months and few flowers bloom."
+    },
+    {
+      "q": "How long does a honey bee live?",
+      "a": "It depends on the kind of bee. A summer worker lives about six weeks, while workers raised in autumn can live several months. A queen lives for several years, and some reach five. Drones live a few weeks, and they die off before winter."
+    },
+    {
+      "q": "Is the Western honey bee endangered?",
+      "a": "No assessment covers the whole range, so it is listed here as not evaluated worldwide. The IUCN Red List counts only wild animals. In October 2025, wild colonies in the European Union were rated Endangered, while the wider region of Europe stays Data Deficient. Mites, viruses, pesticides and loss of flowers all add pressure."
+    },
+    {
+      "q": "Do honey bees die after they sting?",
+      "a": "A worker's stinger has barbs. When she stings a mammal, the stinger usually stays in the skin, and she dies soon after. Only females have a stinger, because it is a changed form of the egg-laying tube. Drones have no stinger, so they cannot sting at all."
+    }
+  ]
+}

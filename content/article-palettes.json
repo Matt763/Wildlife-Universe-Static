@@ -1,0 +1,2367 @@
+{
+"acropora-coral": {
+"a": "#88865d",
+"d": "#535a45",
+"g": 0
+},
+"addax": {
+"a": "#85694e",
+"d": "#705f50",
+"g": 0
+},
+"african-baobab": {
+"a": "#87a3d3",
+"d": "#706e61",
+"g": 0
+},
+"african-clawed-frog": {
+"a": "#6e4f27",
+"d": "#8c775c",
+"g": 0
+},
+"african-forest-elephant": {
+"a": "#81785c",
+"d": "#0d1510",
+"g": 0
+},
+"african-fungus-growing-termite": {
+"a": "#8a5f3b",
+"d": "#503824",
+"g": 0
+},
+"african-spurred-tortoise": {
+"a": "#528e32",
+"d": "#425f2e",
+"g": 0
+},
+"alder-buckthorn": {
+"a": "#6a7f36",
+"d": "#1b270d",
+"g": 0
+},
+"alligator-snapping-turtle": {
+"a": "#738539",
+"d": "#363c3a",
+"g": 0
+},
+"almond": {
+"a": "#b37030",
+"d": "#626b65",
+"g": 0
+},
+"aloe-vera": {
+"a": "#8c7c36",
+"d": "#2d322b",
+"g": 0
+},
+"american-alligator": {
+"a": "#8c816b",
+"d": "#2e362f",
+"g": 0
+},
+"american-arborvitae": {
+"a": "#5b8126",
+"d": "#223919",
+"g": 0
+},
+"american-beech-2": {
+"a": "#7a6830",
+"d": "#4e4120",
+"g": 0
+},
+"american-bullfrog": {
+"a": "#5f842a",
+"d": "#485622",
+"g": 0
+},
+"american-cranberry-viburnum": {
+"a": "#5c8f4c",
+"d": "#586a46",
+"g": 0
+},
+"american-crocodile": {
+"a": "#807d76",
+"d": "#1f1f13",
+"g": 1
+},
+"american-elm": {
+"a": "#766a3b",
+"d": "#58563b",
+"g": 0
+},
+"american-holly": {
+"a": "#49672a",
+"d": "#121c0f",
+"g": 0
+},
+"american-sycamore": {
+"a": "#655744",
+"d": "#5c5243",
+"g": 0
+},
+"amur-leopard": {
+"a": "#525c39",
+"d": "#353c2b",
+"g": 0
+},
+"apple": {
+"a": "#cbae47",
+"d": "#dba977",
+"g": 0
+},
+"armadillo-girdled-lizard-2": {
+"a": "#8e806c",
+"d": "#5c554f",
+"g": 0
+},
+"asian-elephant": {
+"a": "#768531",
+"d": "#4c502b",
+"g": 0
+},
+"asp-viper": {
+"a": "#7d5e41",
+"d": "#5f4936",
+"g": 0
+},
+"atlantic-bluefin-tuna-2": {
+"a": "#465569",
+"d": "#b4b5b4",
+"g": 0
+},
+"atlantic-cedar": {
+"a": "#567c88",
+"d": "#2c352b",
+"g": 0
+},
+"atlantic-goliath-grouper": {
+"a": "#0e8bb1",
+"d": "#242f22",
+"g": 0
+},
+"atlantic-salmon": {
+"a": "#576a32",
+"d": "#4c5932",
+"g": 0
+},
+"avocado": {
+"a": "#79813e",
+"d": "#4f502a",
+"g": 0
+},
+"axolotl": {
+"a": "#45592c",
+"d": "#111c06",
+"g": 0
+},
+"azure-vase-sponge": {
+"a": "#a96087",
+"d": "#020202",
+"g": 0
+},
+"bactrian-camel": {
+"a": "#858384",
+"d": "#494747",
+"g": 1
+},
+"bald-cypress": {
+"a": "#3b5737",
+"d": "#292e25",
+"g": 0
+},
+"ball-sponge-2": {
+"a": "#aa6521",
+"d": "#41322a",
+"g": 0
+},
+"balsam-fir": {
+"a": "#585b37",
+"d": "#343427",
+"g": 0
+},
+"banded-sea-krait-2": {
+"a": "#46617c",
+"d": "#455158",
+"g": 0
+},
+"barley": {
+"a": "#aeaa5d",
+"d": "#8a914b",
+"g": 0
+},
+"barrel-sponge": {
+"a": "#0b4192",
+"d": "#1b406a",
+"g": 0
+},
+"basil-2": {
+"a": "#88a445",
+"d": "#395020",
+"g": 0
+},
+"bayberry": {
+"a": "#6e7727",
+"d": "#464927",
+"g": 0
+},
+"bearberry": {
+"a": "#5f7229",
+"d": "#333520",
+"g": 0
+},
+"bearded-dragon": {
+"a": "#8c7b62",
+"d": "#5e523f",
+"g": 0
+},
+"beautyberry": {
+"a": "#538038",
+"d": "#25321c",
+"g": 0
+},
+"bell-heather": {
+"a": "#be33b5",
+"d": "#706146",
+"g": 0
+},
+"beluga-sturgeon": {
+"a": "#214562",
+"d": "#102238",
+"g": 0
+},
+"black-cherry": {
+"a": "#3d6a2d",
+"d": "#222a20",
+"g": 0
+},
+"black-currant": {
+"a": "#497c25",
+"d": "#355424",
+"g": 0
+},
+"black-footed-ferret": {
+"a": "#686661",
+"d": "#4a4844",
+"g": 1
+},
+"black-locust-2": {
+"a": "#5a833e",
+"d": "#2f3b2b",
+"g": 0
+},
+"black-mamba": {
+"a": "#5e767b",
+"d": "#2c312e",
+"g": 0
+},
+"black-mangrove": {
+"a": "#647449",
+"d": "#444738",
+"g": 0
+},
+"black-mulberry": {
+"a": "#729322",
+"d": "#698223",
+"g": 0
+},
+"black-necked-spitting-cobra": {
+"a": "#8c6549",
+"d": "#2a2a28",
+"g": 0
+},
+"black-rhinoceros": {
+"a": "#7b6866",
+"d": "#554b47",
+"g": 0
+},
+"black-sponge-2": {
+"a": "#905c33",
+"d": "#3a322e",
+"g": 0
+},
+"black-tupelo": {
+"a": "#376817",
+"d": "#051205",
+"g": 0
+},
+"black-walnut": {
+"a": "#607e37",
+"d": "#435c28",
+"g": 0
+},
+"blackberry": {
+"a": "#a0a39d",
+"d": "#3d3d3b",
+"g": 1
+},
+"bloody-red-sponge-2": {
+"a": "#9a7127",
+"d": "#4e3922",
+"g": 0
+},
+"blue-poison-dart-frog": {
+"a": "#71563d",
+"d": "#372f2b",
+"g": 0
+},
+"blue-spruce": {
+"a": "#616e40",
+"d": "#444936",
+"g": 0
+},
+"blue-tongued-skink": {
+"a": "#77943f",
+"d": "#5c573e",
+"g": 0
+},
+"blue-whale": {
+"a": "#29393f",
+"d": "#0f1f26",
+"g": 0
+},
+"bluebeard": {
+"a": "#5f8141",
+"d": "#343e26",
+"g": 0
+},
+"boa-constrictor": {
+"a": "#7d633c",
+"d": "#53482e",
+"g": 0
+},
+"bonobo": {
+"a": "#5d7235",
+"d": "#292d23",
+"g": 0
+},
+"boot-sponge": {
+"a": "#915134",
+"d": "#2e211a",
+"g": 0
+},
+"borage": {
+"a": "#536327",
+"d": "#454926",
+"g": 0
+},
+"boring-sponge": {
+"a": "#477c85",
+"d": "#3f5954",
+"g": 0
+},
+"boxwood": {
+"a": "#4b703d",
+"d": "#3a5530",
+"g": 0
+},
+"brain-coral": {
+"a": "#937e2d",
+"d": "#777442",
+"g": 0
+},
+"branching-vase-sponge": {
+"a": "#a13624",
+"d": "#3a2220",
+"g": 0
+},
+"breadfruit": {
+"a": "#596b1d",
+"d": "#121d06",
+"g": 0
+},
+"bristlecone-pine": {
+"a": "#1e3f93",
+"d": "#3a382f",
+"g": 0
+},
+"brown-sponge-2": {
+"a": "#000000",
+"d": "#000000",
+"g": 1
+},
+"buckbrush": {
+"a": "#47551e",
+"d": "#282e11",
+"g": 0
+},
+"buckthorn": {
+"a": "#6c891c",
+"d": "#80983c",
+"g": 0
+},
+"bur-oak-2": {
+"a": "#55789b",
+"d": "#2b4136",
+"g": 0
+},
+"burmese-python": {
+"a": "#71593c",
+"d": "#443b2e",
+"g": 0
+},
+"burning-bush": {
+"a": "#a73f3c",
+"d": "#2e2e20",
+"g": 0
+},
+"bushmaster": {
+"a": "#8f7143",
+"d": "#504728",
+"g": 0
+},
+"butterfly-bush": {
+"a": "#5c6c37",
+"d": "#3b4329",
+"g": 0
+},
+"cabbage-palm": {
+"a": "#558ec7",
+"d": "#5c5e45",
+"g": 0
+},
+"cacao": {
+"a": "#51800e",
+"d": "#162b08",
+"g": 0
+},
+"calendula": {
+"a": "#397028",
+"d": "#2a541e",
+"g": 0
+},
+"california-lilac": {
+"a": "#8c8b7f",
+"d": "#1f2116",
+"g": 1
+},
+"california-red-legged-frog": {
+"a": "#5d423f",
+"d": "#4d3938",
+"g": 0
+},
+"canary-island-date-palm": {
+"a": "#95895f",
+"d": "#706649",
+"g": 0
+},
+"caraway": {
+"a": "#93a85c",
+"d": "#b5bf90",
+"g": 0
+},
+"cardamom": {
+"a": "#1e9613",
+"d": "#277f15",
+"g": 0
+},
+"carolina-allspice": {
+"a": "#4e6c2c",
+"d": "#253212",
+"g": 0
+},
+"central-american-boa": {
+"a": "#806249",
+"d": "#222411",
+"g": 0
+},
+"chicken-liver-sponge": {
+"a": "#776340",
+"d": "#5a5542",
+"g": 0
+},
+"chimpanzee-2": {
+"a": "#74893f",
+"d": "#393a2c",
+"g": 0
+},
+"chinese-alligator": {
+"a": "#505d64",
+"d": "#353d3c",
+"g": 0
+},
+"chinese-chestnut": {
+"a": "#56807e",
+"d": "#1a2724",
+"g": 0
+},
+"chinese-giant-salamander": {
+"a": "#466a75",
+"d": "#29383b",
+"g": 0
+},
+"chinese-holly": {
+"a": "#4f5b2c",
+"d": "#192010",
+"g": 0
+},
+"chinese-privet": {
+"a": "#618422",
+"d": "#5a8f4f",
+"g": 0
+},
+"chinese-witch-hazel": {
+"a": "#9da19e",
+"d": "#75756b",
+"g": 1
+},
+"chokeberry": {
+"a": "#4d8327",
+"d": "#274422",
+"g": 0
+},
+"chokecherry": {
+"a": "#69842b",
+"d": "#4a6322",
+"g": 0
+},
+"chuckwalla": {
+"a": "#7b6c5f",
+"d": "#585143",
+"g": 0
+},
+"cilantro": {
+"a": "#7e9a55",
+"d": "#bac09c",
+"g": 0
+},
+"coast-redwood": {
+"a": "#6f6c3e",
+"d": "#343826",
+"g": 0
+},
+"coconut-palm": {
+"a": "#866527",
+"d": "#6c7835",
+"g": 0
+},
+"coelacanth-2": {
+"a": "#466a78",
+"d": "#0e2520",
+"g": 0
+},
+"colonial-sponge": {
+"a": "#766252",
+"d": "#2a2120",
+"g": 0
+},
+"comfrey": {
+"a": "#628a40",
+"d": "#44532c",
+"g": 0
+},
+"common-basilisk": {
+"a": "#7e6a46",
+"d": "#4e4a1d",
+"g": 0
+},
+"common-bath-sponge-2": {
+"a": "#225b65",
+"d": "#2a3c3e",
+"g": 0
+},
+"common-bath-sponge-3": {
+"a": "#94765b",
+"d": "#484234",
+"g": 0
+},
+"common-bottlenose-dolphin": {
+"a": "#36556a",
+"d": "#314143",
+"g": 0
+},
+"common-encrusting-sponge": {
+"a": "#a17b6a",
+"d": "#656754",
+"g": 0
+},
+"common-garter-snake": {
+"a": "#8e7349",
+"d": "#654d2f",
+"g": 0
+},
+"common-holly": {
+"a": "#60722a",
+"d": "#252f12",
+"g": 0
+},
+"common-mudpuppy": {
+"a": "#694b22",
+"d": "#33281e",
+"g": 0
+},
+"common-sage": {
+"a": "#577a3e",
+"d": "#4d5d49",
+"g": 0
+},
+"common-yew": {
+"a": "#89a660",
+"d": "#0b0c09",
+"g": 0
+},
+"copperhead": {
+"a": "#9b5638",
+"d": "#6e3e2c",
+"g": 0
+},
+"corn": {
+"a": "#5f872a",
+"d": "#787c3c",
+"g": 0
+},
+"corn-snake": {
+"a": "#6a3a24",
+"d": "#816659",
+"g": 0
+},
+"cornflower": {
+"a": "#7d8646",
+"d": "#6d7442",
+"g": 0
+},
+"corroboree-frog": {
+"a": "#72563f",
+"d": "#54402d",
+"g": 0
+},
+"costa-rica-sustainable-eco-lodge-retreats": {
+"a": "#507aac",
+"d": "#5a5d65",
+"g": 0
+},
+"cotton-lavender": {
+"a": "#af8e23",
+"d": "#393b30",
+"g": 0
+},
+"coyote-brush": {
+"a": "#867258",
+"d": "#5a573d",
+"g": 0
+},
+"crape-myrtle": {
+"a": "#4d5224",
+"d": "#3e3c22",
+"g": 0
+},
+"creosote-bush": {
+"a": "#897d26",
+"d": "#3b432b",
+"g": 0
+},
+"crested-gecko": {
+"a": "#585f14",
+"d": "#111203",
+"g": 0
+},
+"cross-river-gorilla": {
+"a": "#588237",
+"d": "#171a14",
+"g": 0
+},
+"crumb-of-bread-sponge": {
+"a": "#697844",
+"d": "#070807",
+"g": 0
+},
+"cup-sponge": {
+"a": "#a23f27",
+"d": "#612d20",
+"g": 0
+},
+"daffodil": {
+"a": "#a29122",
+"d": "#444d26",
+"g": 0
+},
+"date-palm": {
+"a": "#73341f",
+"d": "#653b21",
+"g": 0
+},
+"davids-viburnum": {
+"a": "#677e49",
+"d": "#4a5940",
+"g": 0
+},
+"dawn-redwood": {
+"a": "#416cb0",
+"d": "#4d5730",
+"g": 0
+},
+"deodar-cedar-2": {
+"a": "#4a6d3b",
+"d": "#2a3825",
+"g": 0
+},
+"desert-horned-lizard": {
+"a": "#8b6f56",
+"d": "#4f3a2e",
+"g": 0
+},
+"desert-iguana": {
+"a": "#988568",
+"d": "#4a4845",
+"g": 0
+},
+"desert-locust": {
+"a": "#7e5b37",
+"d": "#66482f",
+"g": 0
+},
+"desert-willow": {
+"a": "#597929",
+"d": "#4a5b26",
+"g": 0
+},
+"deutzia": {
+"a": "#658b17",
+"d": "#486316",
+"g": 0
+},
+"douglas-fir": {
+"a": "#695a44",
+"d": "#4f4a3b",
+"g": 0
+},
+"downy-serviceberry": {
+"a": "#7d9326",
+"d": "#252b1c",
+"g": 0
+},
+"dyeing-poison-dart-frog": {
+"a": "#5a6a1b",
+"d": "#2b2919",
+"g": 0
+},
+"eastern-box-turtle": {
+"a": "#715b3d",
+"d": "#7d7567",
+"g": 0
+},
+"eastern-hemlock-2": {
+"a": "#777853",
+"d": "#595b49",
+"g": 0
+},
+"eastern-kingsnake": {
+"a": "#9f9083",
+"d": "#4d453e",
+"g": 0
+},
+"eastern-ninebark": {
+"a": "#36581e",
+"d": "#16320a",
+"g": 0
+},
+"eastern-red-cedar": {
+"a": "#626b30",
+"d": "#353b21",
+"g": 0
+},
+"eastern-redbud": {
+"a": "#747e28",
+"d": "#3e4221",
+"g": 0
+},
+"eastern-white-pine": {
+"a": "#857e33",
+"d": "#474332",
+"g": 0
+},
+"echinacea": {
+"a": "#627821",
+"d": "#4b5919",
+"g": 0
+},
+"egyptian-cobra": {
+"a": "#8c827d",
+"d": "#746965",
+"g": 1
+},
+"electric-eel-2": {
+"a": "#3c6a1e",
+"d": "#29421f",
+"g": 0
+},
+"elephant-sanctuaries-thailand-southeast-asia": {
+"a": "#768531",
+"d": "#4c502b",
+"g": 0
+},
+"emerald-tree-boa": {
+"a": "#656d25",
+"d": "#4c503b",
+"g": 0
+},
+"emperor-dragonfly": {
+"a": "#4f6481",
+"d": "#364129",
+"g": 0
+},
+"encrusting-purple-sponge-2": {
+"a": "#909236",
+"d": "#616f39",
+"g": 0
+},
+"english-elm": {
+"a": "#837140",
+"d": "#635638",
+"g": 0
+},
+"english-oak": {
+"a": "#525f24",
+"d": "#424b1d",
+"g": 0
+},
+"english-walnut": {
+"a": "#707f3c",
+"d": "#5b6938",
+"g": 0
+},
+"escallonia": {
+"a": "#657831",
+"d": "#40412d",
+"g": 0
+},
+"eurasian-badger": {
+"a": "#7e8b58",
+"d": "#363a39",
+"g": 0
+},
+"european-ash-2": {
+"a": "#76944e",
+"d": "#55733e",
+"g": 0
+},
+"european-beech": {
+"a": "#5b7a56",
+"d": "#3d463b",
+"g": 0
+},
+"european-common-frog": {
+"a": "#8b6c40",
+"d": "#5f5538",
+"g": 0
+},
+"european-eel-2": {
+"a": "#6f7541",
+"d": "#495a34",
+"g": 0
+},
+"european-elderberry": {
+"a": "#606a1f",
+"d": "#404916",
+"g": 0
+},
+"european-fire-bellied-toad": {
+"a": "#8f9455",
+"d": "#363631",
+"g": 0
+},
+"european-larch": {
+"a": "#6794d2",
+"d": "#63746a",
+"g": 0
+},
+"eyelash-viper": {
+"a": "#a38a62",
+"d": "#9f987c",
+"g": 0
+},
+"feverfew": {
+"a": "#646f1e",
+"d": "#434f15",
+"g": 0
+},
+"fig": {
+"a": "#697e4e",
+"d": "#616b4c",
+"g": 0
+},
+"fire-salamander": {
+"a": "#beb6ad",
+"d": "#877e76",
+"g": 1
+},
+"fire-sponge": {
+"a": "#a42d15",
+"d": "#504737",
+"g": 0
+},
+"fishtail-palm-2": {
+"a": "#3d4830",
+"d": "#303727",
+"g": 0
+},
+"flower-pot-coral": {
+"a": "#867c61",
+"d": "#4d4c42",
+"g": 0
+},
+"flowering-almond": {
+"a": "#a84260",
+"d": "#3f2e28",
+"g": 0
+},
+"flowering-currant": {
+"a": "#95305c",
+"d": "#1e2615",
+"g": 0
+},
+"flowering-dogwood": {
+"a": "#637134",
+"d": "#373a31",
+"g": 0
+},
+"flying-snake": {
+"a": "#62682a",
+"d": "#0e0f09",
+"g": 0
+},
+"forsythia": {
+"a": "#7d621c",
+"d": "#393a20",
+"g": 0
+},
+"fragrant-sumac": {
+"a": "#a6564b",
+"d": "#835645",
+"g": 0
+},
+"frill-sponge": {
+"a": "#5f3d26",
+"d": "#2f1e18",
+"g": 0
+},
+"frilled-lizard": {
+"a": "#846449",
+"d": "#604b3b",
+"g": 0
+},
+"fringetree": {
+"a": "#5a6731",
+"d": "#272c19",
+"g": 0
+},
+"fuchsia": {
+"a": "#495e1c",
+"d": "#736e4d",
+"g": 0
+},
+"gaboon-viper": {
+"a": "#834f33",
+"d": "#633f2b",
+"g": 0
+},
+"galapagos-giant-tortoise": {
+"a": "#a0917e",
+"d": "#514b43",
+"g": 0
+},
+"galapagos-islands-2": {
+"a": "#3285ad",
+"d": "#474f57",
+"g": 0
+},
+"gemmifera-acropora": {
+"a": "#0694c3",
+"d": "#5e5039",
+"g": 0
+},
+"gharial": {
+"a": "#83889f",
+"d": "#706a70",
+"g": 0
+},
+"giant-barrel-sponge": {
+"a": "#9e4942",
+"d": "#393b3d",
+"g": 0
+},
+"giant-freshwater-stingray": {
+"a": "#705d37",
+"d": "#473e2f",
+"g": 0
+},
+"giant-glass-sponge": {
+"a": "#2989a8",
+"d": "#345f59",
+"g": 0
+},
+"giant-oarfish": {
+"a": "#56472b",
+"d": "#312817",
+"g": 0
+},
+"giant-otter": {
+"a": "#66625b",
+"d": "#34312b",
+"g": 1
+},
+"giant-panda": {
+"a": "#787c5a",
+"d": "#293029",
+"g": 0
+},
+"giant-sequoia": {
+"a": "#67733f",
+"d": "#283320",
+"g": 0
+},
+"gila-monster": {
+"a": "#86684f",
+"d": "#543b2e",
+"g": 0
+},
+"ginger": {
+"a": "#536a0d",
+"d": "#686f2b",
+"g": 0
+},
+"ginkgo": {
+"a": "#4c6939",
+"d": "#344425",
+"g": 0
+},
+"globe-sponge": {
+"a": "#ae5e19",
+"d": "#38322b",
+"g": 0
+},
+"glossy-privet": {
+"a": "#65764e",
+"d": "#363b32",
+"g": 0
+},
+"glove-sponge": {
+"a": "#789183",
+"d": "#242721",
+"g": 0
+},
+"golden-mantella": {
+"a": "#8b811a",
+"d": "#1e1d13",
+"g": 0
+},
+"golden-poison-frog": {
+"a": "#9a7d14",
+"d": "#0c0b08",
+"g": 0
+},
+"goldenrain-tree": {
+"a": "#998e30",
+"d": "#212d20",
+"g": 0
+},
+"goliath-beetle": {
+"a": "#9f9d9a",
+"d": "#726f6b",
+"g": 1
+},
+"goliath-frog": {
+"a": "#3c5368",
+"d": "#2c353f",
+"g": 0
+},
+"gooseberry": {
+"a": "#687548",
+"d": "#252a18",
+"g": 0
+},
+"gray-tree-frog": {
+"a": "#6c912e",
+"d": "#555c30",
+"g": 0
+},
+"great-white-shark": {
+"a": "#156bb4",
+"d": "#216a9d",
+"g": 0
+},
+"green-and-golden-bell-frog": {
+"a": "#746b21",
+"d": "#0b0b01",
+"g": 0
+},
+"green-anole": {
+"a": "#708538",
+"d": "#4a5b3c",
+"g": 0
+},
+"green-ash": {
+"a": "#71882b",
+"d": "#435b25",
+"g": 0
+},
+"green-mamba": {
+"a": "#896d50",
+"d": "#624c38",
+"g": 0
+},
+"green-poison-dart-frog": {
+"a": "#5a6a1b",
+"d": "#2b2919",
+"g": 0
+},
+"green-sea-anemone": {
+"a": "#60bd3c",
+"d": "#45341b",
+"g": 0
+},
+"green-sea-turtle": {
+"a": "#4997bc",
+"d": "#487180",
+"g": 0
+},
+"green-tree-python": {
+"a": "#6eb63d",
+"d": "#364434",
+"g": 0
+},
+"grey-mangrove": {
+"a": "#6f5a44",
+"d": "#473e2f",
+"g": 0
+},
+"guelder-rose": {
+"a": "#5b8620",
+"d": "#3a5718",
+"g": 0
+},
+"hawksbill-turtle": {
+"a": "#69a4b9",
+"d": "#1a1c1e",
+"g": 0
+},
+"hawthorn": {
+"a": "#618055",
+"d": "#4c5541",
+"g": 0
+},
+"hazel": {
+"a": "#43501a",
+"d": "#343f13",
+"g": 0
+},
+"hellbender": {
+"a": "#8c6334",
+"d": "#ccbdac",
+"g": 0
+},
+"hermanns-tortoise": {
+"a": "#8f7f53",
+"d": "#30312a",
+"g": 0
+},
+"hermit-crab-sponge": {
+"a": "#ae6f5c",
+"d": "#2c2f28",
+"g": 0
+},
+"highbush-blueberry": {
+"a": "#5276a2",
+"d": "#4d675c",
+"g": 0
+},
+"hinoki-cypress-2": {
+"a": "#526222",
+"d": "#383e27",
+"g": 0
+},
+"honduran-white-bat": {
+"a": "#445c1c",
+"d": "#263112",
+"g": 0
+},
+"honeycomb-glass-sponge": {
+"a": "#9d8c1e",
+"d": "#0c0f09",
+"g": 0
+},
+"horse-chestnut": {
+"a": "#7a931e",
+"d": "#828c33",
+"g": 0
+},
+"indian-cobra": {
+"a": "#9e856e",
+"d": "#967c6a",
+"g": 0
+},
+"inland-taipan": {
+"a": "#b38f75",
+"d": "#786561",
+"g": 0
+},
+"italian-stone-pine": {
+"a": "#504e1d",
+"d": "#1e1d12",
+"g": 0
+},
+"jacaranda": {
+"a": "#5c6a40",
+"d": "#3e433b",
+"g": 0
+},
+"jaguar": {
+"a": "#835534",
+"d": "#2f2012",
+"g": 0
+},
+"japanese-azalea": {
+"a": "#3c6222",
+"d": "#1e2813",
+"g": 0
+},
+"japanese-beautyberry": {
+"a": "#719b76",
+"d": "#212723",
+"g": 0
+},
+"japanese-cedar-2": {
+"a": "#b3b2aa",
+"d": "#a19f97",
+"g": 1
+},
+"japanese-cherry": {
+"a": "#996974",
+"d": "#6e5b53",
+"g": 0
+},
+"japanese-giant-salamander": {
+"a": "#6b513b",
+"d": "#1e1611",
+"g": 0
+},
+"japanese-holly": {
+"a": "#3c5c26",
+"d": "#46582f",
+"g": 0
+},
+"japanese-maple-2": {
+"a": "#5c8640",
+"d": "#4c6e34",
+"g": 0
+},
+"japanese-pieris": {
+"a": "#8f6a4e",
+"d": "#29371a",
+"g": 0
+},
+"japanese-pittosporum": {
+"a": "#496e2a",
+"d": "#2a3b1b",
+"g": 0
+},
+"japanese-snowbell": {
+"a": "#5a6f39",
+"d": "#445232",
+"g": 0
+},
+"javan-rhinoceros": {
+"a": "#8c8c90",
+"d": "#1a1a1d",
+"g": 1
+},
+"jojoba": {
+"a": "#817a61",
+"d": "#6b6654",
+"g": 0
+},
+"juniper": {
+"a": "#63674b",
+"d": "#575644",
+"g": 0
+},
+"kakapo": {
+"a": "#657b46",
+"d": "#525948",
+"g": 0
+},
+"kihansi-spray-toad": {
+"a": "#6d964e",
+"d": "#4a5936",
+"g": 0
+},
+"king-cobra": {
+"a": "#a47b5b",
+"d": "#3b332d",
+"g": 0
+},
+"koala": {
+"a": "#5e4b45",
+"d": "#3a2f2f",
+"g": 0
+},
+"komodo-dragon": {
+"a": "#8e8071",
+"d": "#6c6257",
+"g": 0
+},
+"korean-spice-viburnum": {
+"a": "#1a4607",
+"d": "#0e1d03",
+"g": 0
+},
+"lace-monitor": {
+"a": "#927c6a",
+"d": "#756452",
+"g": 0
+},
+"lake-oku-clawed-frog": {
+"a": "#866138",
+"d": "#4e3b24",
+"g": 0
+},
+"lake-titicaca-frog": {
+"a": "#73928c",
+"d": "#5f7268",
+"g": 0
+},
+"laurustinus": {
+"a": "#547a20",
+"d": "#2d3c1b",
+"g": 0
+},
+"lavender": {
+"a": "#7b8752",
+"d": "#989a83",
+"g": 0
+},
+"leatherback-sea-turtle": {
+"a": "#b6ac91",
+"d": "#5b625d",
+"g": 0
+},
+"leathery-sponge-2": {
+"a": "#a1783a",
+"d": "#382f23",
+"g": 0
+},
+"lebanon-cedar": {
+"a": "#77723d",
+"d": "#474836",
+"g": 0
+},
+"lemon-balm": {
+"a": "#749426",
+"d": "#243c11",
+"g": 0
+},
+"lemongrass": {
+"a": "#698443",
+"d": "#474d2f",
+"g": 0
+},
+"leopard-gecko": {
+"a": "#9d7d73",
+"d": "#cbc2ba",
+"g": 0
+},
+"leucothoe": {
+"a": "#5c7a49",
+"d": "#1d1a15",
+"g": 0
+},
+"leyland-cypress": {
+"a": "#576536",
+"d": "#6c6f50",
+"g": 0
+},
+"linden-tree": {
+"a": "#366a1e",
+"d": "#152f0d",
+"g": 0
+},
+"lions-mane-jellyfish": {
+"a": "#0b3849",
+"d": "#032830",
+"g": 0
+},
+"loggerhead-sponge": {
+"a": "#2989a8",
+"d": "#345f59",
+"g": 0
+},
+"london-plane-tree": {
+"a": "#597845",
+"d": "#46553a",
+"g": 0
+},
+"longleaf-pine": {
+"a": "#4f5d26",
+"d": "#3a412d",
+"g": 0
+},
+"lord-howe-island-stick-insect": {
+"a": "#8c6c67",
+"d": "#37312f",
+"g": 0
+},
+"lovage": {
+"a": "#5f943e",
+"d": "#515f2d",
+"g": 0
+},
+"lychee-2": {
+"a": "#6a8127",
+"d": "#40491d",
+"g": 0
+},
+"mahogany": {
+"a": "#66891e",
+"d": "#3b390e",
+"g": 0
+},
+"mandarinfish-2": {
+"a": "#7b5e35",
+"d": "#3a3322",
+"g": 0
+},
+"mandrill": {
+"a": "#798648",
+"d": "#40423d",
+"g": 0
+},
+"mango": {
+"a": "#657a2e",
+"d": "#434f1f",
+"g": 0
+},
+"mangrove-snake": {
+"a": "#898435",
+"d": "#3d3e37",
+"g": 0
+},
+"manzanita": {
+"a": "#747243",
+"d": "#4e4d34",
+"g": 0
+},
+"marigold": {
+"a": "#68853a",
+"d": "#4b5f31",
+"g": 0
+},
+"marine-iguana": {
+"a": "#5984b8",
+"d": "#535454",
+"g": 0
+},
+"mediterranean-cypress-3": {
+"a": "#4c591d",
+"d": "#393c22",
+"g": 0
+},
+"mediterranean-heather": {
+"a": "#6488b1",
+"d": "#454431",
+"g": 0
+},
+"mediterranean-jellyfish": {
+"a": "#a9815e",
+"d": "#1c271e",
+"g": 0
+},
+"mediterranean-sponge": {
+"a": "#27788a",
+"d": "#1e2e2e",
+"g": 0
+},
+"mexican-orange-blossom": {
+"a": "#46611e",
+"d": "#22330e",
+"g": 0
+},
+"mezereon": {
+"a": "#427c2f",
+"d": "#2f4d1d",
+"g": 0
+},
+"midwife-toad": {
+"a": "#a3805f",
+"d": "#8d6a4d",
+"g": 0
+},
+"milk-thistle": {
+"a": "#608129",
+"d": "#4d6d20",
+"g": 0
+},
+"milos-viper": {
+"a": "#6b5444",
+"d": "#18140e",
+"g": 0
+},
+"mock-orange": {
+"a": "#586f3d",
+"d": "#111d0b",
+"g": 0
+},
+"monarch-butterfly": {
+"a": "#b44e38",
+"d": "#55692a",
+"g": 0
+},
+"monkey-puzzle": {
+"a": "#2289ce",
+"d": "#4d4a28",
+"g": 0
+},
+"monocled-cobra": {
+"a": "#638613",
+"d": "#403820",
+"g": 0
+},
+"monterey-cypress": {
+"a": "#827661",
+"d": "#4a483a",
+"g": 0
+},
+"moose-2": {
+"a": "#84623e",
+"d": "#543f29",
+"g": 0
+},
+"moose-5": {
+"a": "#84623e",
+"d": "#543f29",
+"g": 0
+},
+"mountain-gorilla": {
+"a": "#899d5c",
+"d": "#4b4b4a",
+"g": 0
+},
+"mountain-gorilla-3": {
+"a": "#899d5c",
+"d": "#4b4b4a",
+"g": 0
+},
+"mountain-laurel": {
+"a": "#173f09",
+"d": "#374124",
+"g": 0
+},
+"mulberry": {
+"a": "#748639",
+"d": "#5e6d33",
+"g": 0
+},
+"mushroom-jellyfish": {
+"a": "#203c6a",
+"d": "#23375c",
+"g": 0
+},
+"nandina": {
+"a": "#99524b",
+"d": "#634531",
+"g": 0
+},
+"neem": {
+"a": "#76733a",
+"d": "#76734e",
+"g": 0
+},
+"nettle": {
+"a": "#689229",
+"d": "#547327",
+"g": 0
+},
+"new-jersey-tea": {
+"a": "#5b6a30",
+"d": "#333820",
+"g": 0
+},
+"nile-crocodile-2": {
+"a": "#9d958e",
+"d": "#686157",
+"g": 1
+},
+"nile-monitor": {
+"a": "#9f8a6b",
+"d": "#726649",
+"g": 0
+},
+"northern-catalpa": {
+"a": "#698c3f",
+"d": "#3f5c2e",
+"g": 0
+},
+"northern-leopard-frog": {
+"a": "#9d8c47",
+"d": "#a59979",
+"g": 0
+},
+"norway-maple": {
+"a": "#41741c",
+"d": "#0f2706",
+"g": 0
+},
+"norway-spruce": {
+"a": "#4b4822",
+"d": "#313222",
+"g": 0
+},
+"ocean-sunfish": {
+"a": "#02528e",
+"d": "#012759",
+"g": 0
+},
+"olive-2": {
+"a": "#7b6d43",
+"d": "#232a14",
+"g": 0
+},
+"olm": {
+"a": "#917442",
+"d": "#7b694c",
+"g": 0
+},
+"orange-ball-sponge": {
+"a": "#ae5e19",
+"d": "#38322b",
+"g": 0
+},
+"orchid-mantis": {
+"a": "#5a1232",
+"d": "#020102",
+"g": 0
+},
+"oregon-grape": {
+"a": "#72a22f",
+"d": "#354a27",
+"g": 0
+},
+"oregon-spotted-frog": {
+"a": "#969e51",
+"d": "#2e3234",
+"g": 0
+},
+"oriental-plane": {
+"a": "#4f692f",
+"d": "#29391a",
+"g": 0
+},
+"pagoda-dogwood": {
+"a": "#8e9c47",
+"d": "#abaf73",
+"g": 0
+},
+"painted-reed-frog": {
+"a": "#2e5daf",
+"d": "#435888",
+"g": 0
+},
+"painted-turtle": {
+"a": "#8c6547",
+"d": "#5f472b",
+"g": 0
+},
+"palo-verde": {
+"a": "#a69f44",
+"d": "#49574e",
+"g": 0
+},
+"paper-birch": {
+"a": "#8c703c",
+"d": "#534b32",
+"g": 0
+},
+"paperbark-maple": {
+"a": "#687b45",
+"d": "#454f32",
+"g": 0
+},
+"parsley": {
+"a": "#7f614a",
+"d": "#60533c",
+"g": 0
+},
+"pawpaw": {
+"a": "#81bc3a",
+"d": "#303d34",
+"g": 0
+},
+"pear-2": {
+"a": "#466926",
+"d": "#1d351b",
+"g": 0
+},
+"perentie": {
+"a": "#5d4939",
+"d": "#271e16",
+"g": 0
+},
+"periodical-cicada": {
+"a": "#85471a",
+"d": "#010101",
+"g": 0
+},
+"peru-poison-frog": {
+"a": "#8c5532",
+"d": "#43291d",
+"g": 0
+},
+"philippine-eagle": {
+"a": "#4f551e",
+"d": "#303412",
+"g": 0
+},
+"photinia": {
+"a": "#7b7961",
+"d": "#424343",
+"g": 0
+},
+"pin-oak-2": {
+"a": "#59773d",
+"d": "#273c21",
+"g": 0
+},
+"pink-vase-sponge-2": {
+"a": "#2989a8",
+"d": "#345f59",
+"g": 0
+},
+"pipe-organ-coral": {
+"a": "#645541",
+"d": "#10100d",
+"g": 0
+},
+"plains-zebra": {
+"a": "#4d6ca4",
+"d": "#3b3e33",
+"g": 0
+},
+"plating-montipora": {
+"a": "#8d8132",
+"d": "#1a1a15",
+"g": 0
+},
+"platypus": {
+"a": "#6c725b",
+"d": "#666959",
+"g": 0
+},
+"ploughshare-tortoise": {
+"a": "#896a4d",
+"d": "#483e2a",
+"g": 0
+},
+"polar-bear": {
+"a": "#bfbfc3",
+"d": "#b4b2b0",
+"g": 1
+},
+"pomegranate-2": {
+"a": "#9a2c26",
+"d": "#a75d4e",
+"g": 0
+},
+"possumhaw": {
+"a": "#8a3630",
+"d": "#4b4535",
+"g": 0
+},
+"puff-adder": {
+"a": "#845837",
+"d": "#5e412b",
+"g": 0
+},
+"purple-frog": {
+"a": "#967b58",
+"d": "#6d5c4f",
+"g": 0
+},
+"purple-sponge-2": {
+"a": "#022b59",
+"d": "#1d3241",
+"g": 0
+},
+"purple-tube-sponge": {
+"a": "#06497d",
+"d": "#1a353c",
+"g": 0
+},
+"pygmy-date-palm": {
+"a": "#6a793a",
+"d": "#3f4829",
+"g": 0
+},
+"quaking-aspen": {
+"a": "#8b6724",
+"d": "#503b20",
+"g": 0
+},
+"queen-palm": {
+"a": "#a6bddd",
+"d": "#515445",
+"g": 0
+},
+"quince": {
+"a": "#a88b34",
+"d": "#8a9269",
+"g": 0
+},
+"radiated-tortoise": {
+"a": "#947d62",
+"d": "#5a4d3e",
+"g": 0
+},
+"ramose-glass-sponge": {
+"a": "#8b6a3f",
+"d": "#e1dcd4",
+"g": 0
+},
+"raspberry-sponge": {
+"a": "#a1724f",
+"d": "#6d5b4a",
+"g": 0
+},
+"red-boring-sponge": {
+"a": "#6b8b40",
+"d": "#051c0e",
+"g": 0
+},
+"red-eared-slider": {
+"a": "#5e5125",
+"d": "#352a0f",
+"g": 0
+},
+"red-eyed-tree-frog": {
+"a": "#62a61e",
+"d": "#000000",
+"g": 0
+},
+"red-mangrove-2": {
+"a": "#938c34",
+"d": "#7d7345",
+"g": 0
+},
+"red-oak-2": {
+"a": "#84483f",
+"d": "#3a3429",
+"g": 0
+},
+"red-raspberry": {
+"a": "#8b1e17",
+"d": "#192b0a",
+"g": 0
+},
+"red-sea-sponge": {
+"a": "#6b6641",
+"d": "#0f120a",
+"g": 0
+},
+"red-sponge-2": {
+"a": "#073b74",
+"d": "#231b13",
+"g": 0
+},
+"red-sponge-3": {
+"a": "#073b74",
+"d": "#231b13",
+"g": 0
+},
+"red-volcano-sponge": {
+"a": "#a17c25",
+"d": "#746e53",
+"g": 0
+},
+"reef-sponge": {
+"a": "#884e56",
+"d": "#3d322c",
+"g": 0
+},
+"reindeer": {
+"a": "#718e53",
+"d": "#3b4238",
+"g": 0
+},
+"reticulated-python": {
+"a": "#695b36",
+"d": "#24241e",
+"g": 0
+},
+"rice": {
+"a": "#a18b44",
+"d": "#4f5a1c",
+"g": 0
+},
+"rinkhals": {
+"a": "#7e664d",
+"d": "#3a3025",
+"g": 0
+},
+"rose-of-sharon": {
+"a": "#446b20",
+"d": "#1b2e0f",
+"g": 0
+},
+"rowan": {
+"a": "#695335",
+"d": "#464230",
+"g": 0
+},
+"royal-palm": {
+"a": "#607933",
+"d": "#374927",
+"g": 0
+},
+"rubber-tree": {
+"a": "#59a029",
+"d": "#61933b",
+"g": 0
+},
+"saffron": {
+"a": "#8b82cb",
+"d": "#3f4b3b",
+"g": 0
+},
+"sagalla-caecilian": {
+"a": "#826851",
+"d": "#5c4a3a",
+"g": 0
+},
+"saltwater-crocodile": {
+"a": "#877c61",
+"d": "#7f745c",
+"g": 0
+},
+"saola": {
+"a": "#255061",
+"d": "#1b2843",
+"g": 0
+},
+"sasanqua-camellia": {
+"a": "#c03261",
+"d": "#1f230c",
+"g": 0
+},
+"scarlet-oak": {
+"a": "#5c82c7",
+"d": "#5b413d",
+"g": 0
+},
+"scots-pine": {
+"a": "#436093",
+"d": "#2a2c19",
+"g": 0
+},
+"sea-buckthorn": {
+"a": "#67714a",
+"d": "#515639",
+"g": 0
+},
+"sea-nettle": {
+"a": "#2a3452",
+"d": "#15192a",
+"g": 0
+},
+"sheet-sponge": {
+"a": "#766252",
+"d": "#2a2120",
+"g": 0
+},
+"shrubby-cinquefoil": {
+"a": "#bf9f18",
+"d": "#2c2c25",
+"g": 0
+},
+"siamang": {
+"a": "#86a064",
+"d": "#454b44",
+"g": 0
+},
+"sidewinder": {
+"a": "#7d685d",
+"d": "#403938",
+"g": 0
+},
+"silver-birch": {
+"a": "#617c37",
+"d": "#4e6431",
+"g": 0
+},
+"simple-glass-sponge": {
+"a": "#a33a32",
+"d": "#120b0d",
+"g": 0
+},
+"sitka-spruce": {
+"a": "#545929",
+"d": "#3e3f1f",
+"g": 0
+},
+"slowworm": {
+"a": "#887152",
+"d": "#413d36",
+"g": 0
+},
+"smoke-tree": {
+"a": "#9b785d",
+"d": "#726a45",
+"g": 0
+},
+"smooth-hydrangea": {
+"a": "#3d7417",
+"d": "#17380d",
+"g": 0
+},
+"smooth-sumac": {
+"a": "#8d9844",
+"d": "#101d03",
+"g": 0
+},
+"sorrel": {
+"a": "#7a912a",
+"d": "#3b4931",
+"g": 0
+},
+"sour-cherry": {
+"a": "#78a33e",
+"d": "#acb686",
+"g": 0
+},
+"southern-magnolia": {
+"a": "#a79f60",
+"d": "#36411d",
+"g": 0
+},
+"spearmint": {
+"a": "#629128",
+"d": "#50741f",
+"g": 0
+},
+"spectacled-caiman": {
+"a": "#7f694b",
+"d": "#2b2419",
+"g": 0
+},
+"spicebush": {
+"a": "#686c1b",
+"d": "#2e2d12",
+"g": 0
+},
+"spider-tortoise": {
+"a": "#795e45",
+"d": "#2d231b",
+"g": 0
+},
+"spreading-cotoneaster": {
+"a": "#4e7c30",
+"d": "#395227",
+"g": 0
+},
+"spring-peeper": {
+"a": "#845d2f",
+"d": "#725e3b",
+"g": 0
+},
+"strawberry-poison-dart-frog": {
+"a": "#74551c",
+"d": "#261d07",
+"g": 0
+},
+"strawberry-sponge-2": {
+"a": "#9a7a5a",
+"d": "#3a312b",
+"g": 0
+},
+"strawberry-tree": {
+"a": "#6d982d",
+"d": "#64692f",
+"g": 0
+},
+"sugar-maple": {
+"a": "#41ae21",
+"d": "#0b1207",
+"g": 0
+},
+"sumatran-orangutan": {
+"a": "#8daf66",
+"d": "#536453",
+"g": 0
+},
+"summersweet": {
+"a": "#5e5331",
+"d": "#141f03",
+"g": 0
+},
+"surinam-toad": {
+"a": "#517634",
+"d": "#4f6430",
+"g": 0
+},
+"sweet-chestnut": {
+"a": "#677a3c",
+"d": "#4d572f",
+"g": 0
+},
+"sweetbay-magnolia": {
+"a": "#465f20",
+"d": "#314128",
+"g": 0
+},
+"sweetgum": {
+"a": "#965845",
+"d": "#7a5442",
+"g": 0
+},
+"sweetspire": {
+"a": "#61432e",
+"d": "#221f0f",
+"g": 0
+},
+"sycamore": {
+"a": "#6a7c31",
+"d": "#384723",
+"g": 0
+},
+"sycon-sponge": {
+"a": "#84826a",
+"d": "#4d4d3a",
+"g": 0
+},
+"tamarack": {
+"a": "#8a763e",
+"d": "#554939",
+"g": 0
+},
+"tamarind": {
+"a": "#5e7246",
+"d": "#3e462e",
+"g": 0
+},
+"tasmanian-devil": {
+"a": "#829e5a",
+"d": "#464b3a",
+"g": 0
+},
+"tatarian-honeysuckle": {
+"a": "#4b602f",
+"d": "#3b4a29",
+"g": 0
+},
+"tea-tree": {
+"a": "#57633b",
+"d": "#333524",
+"g": 0
+},
+"teak": {
+"a": "#696535",
+"d": "#202214",
+"g": 0
+},
+"thorny-devil": {
+"a": "#c3683e",
+"d": "#9c5838",
+"g": 0
+},
+"thornyleaf-elaeagnus": {
+"a": "#75865c",
+"d": "#202b22",
+"g": 0
+},
+"three-toed-sloth": {
+"a": "#727a1f",
+"d": "#5e5b3f",
+"g": 0
+},
+"tiger": {
+"a": "#797c53",
+"d": "#4c4f39",
+"g": 0
+},
+"tomato-frog": {
+"a": "#b93720",
+"d": "#5b4e25",
+"g": 0
+},
+"touch-me-not-sponge": {
+"a": "#125c97",
+"d": "#31324a",
+"g": 0
+},
+"toyon": {
+"a": "#5d842d",
+"d": "#415526",
+"g": 0
+},
+"tuatara": {
+"a": "#6e6341",
+"d": "#282719",
+"g": 0
+},
+"tulip-tree": {
+"a": "#5b6530",
+"d": "#3c4522",
+"g": 0
+},
+"turmeric": {
+"a": "#848b3c",
+"d": "#333812",
+"g": 0
+},
+"vaquita": {
+"a": "#000000",
+"d": "#000000",
+"g": 1
+},
+"venus-flower-basket": {
+"a": "#8091ab",
+"d": "#1a212d",
+"g": 0
+},
+"virginia-witch-hazel": {
+"a": "#798137",
+"d": "#45542b",
+"g": 0
+},
+"warty-sea-sponge": {
+"a": "#7e5547",
+"d": "#414a41",
+"g": 0
+},
+"water-moccasin": {
+"a": "#6b3b2d",
+"d": "#39201f",
+"g": 0
+},
+"wax-myrtle": {
+"a": "#5b6d44",
+"d": "#465240",
+"g": 0
+},
+"weeping-willow": {
+"a": "#6a8130",
+"d": "#556a28",
+"g": 0
+},
+"west-indian-sea-sponge": {
+"a": "#2ab092",
+"d": "#1d9f84",
+"g": 0
+},
+"western-diamondback-rattlesnake": {
+"a": "#99753f",
+"d": "#2b2412",
+"g": 0
+},
+"western-hemlock": {
+"a": "#8eaec8",
+"d": "#1f2518",
+"g": 0
+},
+"western-honey-bee": {
+"a": "#878426",
+"d": "#2f3615",
+"g": 0
+},
+"western-lowland-gorilla": {
+"a": "#678643",
+"d": "#19211d",
+"g": 0
+},
+"western-red-cedar-2": {
+"a": "#7f8240",
+"d": "#74805c",
+"g": 0
+},
+"whale-shark": {
+"a": "#076b93",
+"d": "#03496d",
+"g": 0
+},
+"wheat": {
+"a": "#696f26",
+"d": "#3e4519",
+"g": 0
+},
+"white-ash": {
+"a": "#898e31",
+"d": "#6f7531",
+"g": 0
+},
+"white-fir": {
+"a": "#656f52",
+"d": "#282d27",
+"g": 0
+},
+"white-lipped-pit-viper": {
+"a": "#5f832b",
+"d": "#0f1509",
+"g": 0
+},
+"white-mangrove": {
+"a": "#566b19",
+"d": "#3d4613",
+"g": 0
+},
+"white-oak": {
+"a": "#607331",
+"d": "#3f4e26",
+"g": 0
+},
+"white-spruce": {
+"a": "#636b47",
+"d": "#404436",
+"g": 0
+},
+"whites-tree-frog": {
+"a": "#558034",
+"d": "#48592f",
+"g": 0
+},
+"why-elephants-do-wallowing": {
+"a": "#a28665",
+"d": "#817469",
+"g": 0
+},
+"wildlife-through-the-lens-greatest-national-parks-for-wildlife-photography": {
+"a": "#5592cf",
+"d": "#647a79",
+"g": 0
+},
+"willow-oak": {
+"a": "#83874d",
+"d": "#343c2b",
+"g": 0
+},
+"windmill-palm": {
+"a": "#607541",
+"d": "#4b5436",
+"g": 0
+},
+"winter-jasmine": {
+"a": "#7b6a1c",
+"d": "#3b371a",
+"g": 0
+},
+"wood-sponge-2": {
+"a": "#7b4036",
+"d": "#272023",
+"g": 0
+},
+"yarrow": {
+"a": "#55622d",
+"d": "#000000",
+"g": 0
+},
+"yellow-anaconda": {
+"a": "#a47e2d",
+"d": "#745624",
+"g": 0
+},
+"yellow-fever-mosquito": {
+"a": "#7b6659",
+"d": "#000000",
+"g": 0
+},
+"yellow-sponge-2": {
+"a": "#117794",
+"d": "#162430",
+"g": 0
+}
+}

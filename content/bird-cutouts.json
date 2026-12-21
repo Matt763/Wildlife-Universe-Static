@@ -1,0 +1,1050 @@
+{
+ "cuban-whistling-duck": {
+  "ok": true,
+  "ratio": 1.111,
+  "heights": [
+   1148,
+   712
+  ],
+  "widths": [
+   1275,
+   791
+  ],
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5825c"
+ },
+ "wandering-whistling-duck": {
+  "ok": true,
+  "ratio": 0.574,
+  "heights": [
+   986,
+   611
+  ],
+  "widths": [
+   566,
+   351
+  ],
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f59c5c"
+ },
+ "whooper-swan": {
+  "ok": true,
+  "ratio": 0.879,
+  "heights": [
+   1153,
+   715
+  ],
+  "widths": [
+   1013,
+   628
+  ],
+  "ground": "#102432",
+  "deep": "#0b1822",
+  "glow": "#1e4e71",
+  "accent": "#f59c5c"
+ },
+ "black-bellied-whistling-duck": {
+  "ok": true,
+  "ratio": 1.428,
+  "heights": [
+   814,
+   505
+  ],
+  "widths": [
+   1162,
+   721
+  ],
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f59c5c"
+ },
+ "fulvous-whistling-duck": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#102432",
+  "deep": "#0b1822",
+  "glow": "#1e4e71",
+  "accent": "#f59c5c"
+ },
+ "trumpeter-swan": {
+  "ok": true,
+  "ratio": 1.531,
+  "heights": [
+   557
+  ],
+  "widths": [
+   853
+  ],
+  "ground": "#101e32",
+  "deep": "#0b1522",
+  "glow": "#1e4071",
+  "accent": "#f5aa5c"
+ },
+ "greater-white-fronted-goose": {
+  "ok": true,
+  "ratio": 1.281,
+  "heights": [
+   1141,
+   707
+  ],
+  "widths": [
+   1462,
+   906
+  ],
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f59c5c"
+ },
+ "greylag-goose": {
+  "ok": true,
+  "ratio": 1.065,
+  "heights": [
+   1208,
+   749
+  ],
+  "widths": [
+   1286,
+   797
+  ],
+  "ground": "#162246",
+  "deep": "#0f172f",
+  "glow": "#233c85",
+  "accent": "#f5aa5c"
+ },
+ "rosss-goose": {
+  "ok": true,
+  "ratio": 1.362,
+  "heights": [
+   676
+  ],
+  "widths": [
+   921
+  ],
+  "ground": "#16242c",
+  "deep": "#0f191e",
+  "glow": "#2b4f64",
+  "accent": "#f5b35c"
+ },
+ "snow-goose": {
+  "ok": true,
+  "ratio": 0.871,
+  "heights": [
+   845,
+   524
+  ],
+  "widths": [
+   736,
+   456
+  ],
+  "ground": "#16242c",
+  "deep": "#0f191e",
+  "glow": "#2b4f64",
+  "accent": "#f5b35c"
+ },
+ "cackling-goose": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#16242c",
+  "deep": "#0f191e",
+  "glow": "#2b4f64",
+  "accent": "#f5b35c"
+ },
+ "smew": {
+  "ok": false,
+  "reason": "several subjects",
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5aa5c"
+ },
+ "surf-scoter": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#162246",
+  "deep": "#0f172f",
+  "glow": "#233c85",
+  "accent": "#f5aa5c"
+ },
+ "stellers-eider": {
+  "ok": true,
+  "ratio": 2.433,
+  "heights": [
+   605
+  ],
+  "widths": [
+   1472
+  ],
+  "ground": "#101e32",
+  "deep": "#0b1522",
+  "glow": "#1e4071",
+  "accent": "#f5b55c"
+ },
+ "king-eider": {
+  "ok": true,
+  "ratio": 2.244,
+  "heights": [
+   825,
+   512
+  ],
+  "widths": [
+   1851,
+   1149
+  ],
+  "ground": "#16242c",
+  "deep": "#0f191e",
+  "glow": "#2b4f64",
+  "accent": "#f5b35c"
+ },
+ "common-goldeneye": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5aa5c"
+ },
+ "harlequin-duck": {
+  "ok": true,
+  "ratio": 1.158,
+  "heights": [
+   701
+  ],
+  "widths": [
+   812
+  ],
+  "ground": "#163a46",
+  "deep": "#0f272f",
+  "glow": "#236d85",
+  "accent": "#f68d6a"
+ },
+ "greater-scaup": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#162246",
+  "deep": "#0f172f",
+  "glow": "#233c85",
+  "accent": "#f5aa5c"
+ },
+ "bufflehead": {
+  "ok": true,
+  "ratio": 1.681,
+  "heights": [
+   1095,
+   679
+  ],
+  "widths": [
+   1841,
+   1142
+  ],
+  "ground": "#16242c",
+  "deep": "#0f191e",
+  "glow": "#2b4f64",
+  "accent": "#f5b35c"
+ },
+ "tufted-duck": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#101e32",
+  "deep": "#0b1522",
+  "glow": "#1e4071",
+  "accent": "#f5e85c"
+ },
+ "lesser-scaup": {
+  "ok": true,
+  "ratio": 2.522,
+  "heights": [
+   719
+  ],
+  "widths": [
+   1813
+  ],
+  "ground": "#1e323e",
+  "deep": "#15222a",
+  "glow": "#325e76",
+  "accent": "#f5b35c"
+ },
+ "american-wigeon": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5ce5c"
+ },
+ "gadwall": {
+  "ok": true,
+  "ratio": 1.395,
+  "heights": [
+   622
+  ],
+  "widths": [
+   868
+  ],
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "redhead": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5825c"
+ },
+ "northern-shoveler": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#101e32",
+  "deep": "#0b1522",
+  "glow": "#1e4071",
+  "accent": "#f5aa5c"
+ },
+ "northern-pintail": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f59c5c"
+ },
+ "blue-winged-teal": {
+  "ok": true,
+  "ratio": 1.113,
+  "heights": [
+   758
+  ],
+  "widths": [
+   844
+  ],
+  "ground": "#161a46",
+  "deep": "#0f122f",
+  "glow": "#232b85",
+  "accent": "#f59c5c"
+ },
+ "green-winged-teal": {
+  "ok": true,
+  "ratio": 1.825,
+  "heights": [
+   1009,
+   626
+  ],
+  "widths": [
+   1841,
+   1142
+  ],
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "wood-duck": {
+  "ok": true,
+  "ratio": 2.237,
+  "heights": [
+   465
+  ],
+  "widths": [
+   1040
+  ],
+  "ground": "#163a46",
+  "deep": "#0f272f",
+  "glow": "#236d85",
+  "accent": "#f68d6a"
+ },
+ "mallard": {
+  "ok": false,
+  "reason": "several subjects",
+  "ground": "#102432",
+  "deep": "#0b1822",
+  "glow": "#1e4e71",
+  "accent": "#f59c5c"
+ },
+ "piping-guan": {
+  "ok": true,
+  "ratio": 1.239,
+  "heights": [
+   477
+  ],
+  "widths": [
+   591
+  ],
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f5aa5c"
+ },
+ "crested-guan": {
+  "ok": false,
+  "reason": "several subjects",
+  "ground": "#101532",
+  "deep": "#0b0f22",
+  "glow": "#1e2b71",
+  "accent": "#f5e85c"
+ },
+ "maleo": {
+  "ok": true,
+  "ratio": 0.688,
+  "heights": [
+   1149,
+   712
+  ],
+  "widths": [
+   791,
+   490
+  ],
+  "ground": "#284352",
+  "deep": "#1b2e38",
+  "glow": "#3c6f8b",
+  "accent": "#f5b35c"
+ },
+ "horned-guan": {
+  "ok": true,
+  "ratio": 0.535,
+  "heights": [
+   1147,
+   711
+  ],
+  "widths": [
+   614,
+   381
+  ],
+  "ground": "#1e323e",
+  "deep": "#15222a",
+  "glow": "#325e76",
+  "accent": "#f5b35c"
+ },
+ "great-curassow": {
+  "ok": true,
+  "ratio": 1.297,
+  "heights": [
+   1148,
+   712
+  ],
+  "widths": [
+   1489,
+   923
+  ],
+  "ground": "#162246",
+  "deep": "#0f172f",
+  "glow": "#233c85",
+  "accent": "#f5aa5c"
+ },
+ "greater-sage-grouse": {
+  "ok": true,
+  "ratio": 0.987,
+  "heights": [
+   1118,
+   693
+  ],
+  "widths": [
+   1104,
+   684
+  ],
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f59c5c"
+ },
+ "spruce-grouse": {
+  "ok": true,
+  "ratio": 0.698,
+  "heights": [
+   1167,
+   724
+  ],
+  "widths": [
+   815,
+   506
+  ],
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f59c5c"
+ },
+ "capercaillie": {
+  "ok": true,
+  "ratio": 1.104,
+  "heights": [
+   699
+  ],
+  "widths": [
+   772
+  ],
+  "ground": "#1d235d",
+  "deep": "#14183f",
+  "glow": "#2a339d",
+  "accent": "#f5aa5c"
+ },
+ "ocellated-turkey": {
+  "ok": true,
+  "ratio": 0.924,
+  "heights": [
+   938,
+   582
+  ],
+  "widths": [
+   867,
+   538
+  ],
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "okarito-kiwi": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "common-quail": {
+  "ok": true,
+  "ratio": 0.725,
+  "heights": [
+   826,
+   512
+  ],
+  "widths": [
+   599,
+   371
+  ],
+  "ground": "#102432",
+  "deep": "#0b1822",
+  "glow": "#1e4e71",
+  "accent": "#f59c5c"
+ },
+ "lady-amhersts-pheasant-2": {
+  "ok": true,
+  "ratio": 1.521,
+  "heights": [
+   1145,
+   710
+  ],
+  "widths": [
+   1742,
+   1080
+  ],
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f5825c"
+ },
+ "northern-bobwhite-2": {
+  "ok": true,
+  "ratio": 0.801,
+  "heights": [
+   1163,
+   721
+  ],
+  "widths": [
+   932,
+   578
+  ],
+  "ground": "#163a46",
+  "deep": "#0f272f",
+  "glow": "#236d85",
+  "accent": "#f68d6a"
+ },
+ "yellow-legged-tinamou-2": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f59c5c"
+ },
+ "northern-cassowary": {
+  "ok": true,
+  "ratio": 0.646,
+  "heights": [
+   1085,
+   673
+  ],
+  "widths": [
+   701,
+   435
+  ],
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "malleefowl": {
+  "ok": true,
+  "ratio": 1.084,
+  "heights": [
+   620
+  ],
+  "widths": [
+   672
+  ],
+  "ground": "#102432",
+  "deep": "#0b1822",
+  "glow": "#1e4e71",
+  "accent": "#f59c5c"
+ },
+ "dwarf-cassowary": {
+  "ok": false,
+  "reason": "cut by the frame",
+  "ground": "#162246",
+  "deep": "#0f172f",
+  "glow": "#233c85",
+  "accent": "#f5aa5c"
+ },
+ "brown-kiwi-2": {
+  "ok": true,
+  "ratio": 1.289,
+  "heights": [
+   1046,
+   649
+  ],
+  "widths": [
+   1348,
+   836
+  ],
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f59c5c"
+ },
+ "ostrich-3": {
+  "ok": true,
+  "ratio": 1.438,
+  "heights": [
+   1036,
+   642
+  ],
+  "widths": [
+   1490,
+   923
+  ],
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f59c5c"
+ },
+ "black-grouse": {
+  "ok": true,
+  "ratio": 0.614,
+  "heights": [
+   1150,
+   713
+  ],
+  "widths": [
+   706,
+   438
+  ],
+  "ground": "#162246",
+  "deep": "#0f172f",
+  "glow": "#233c85",
+  "accent": "#f5aa5c"
+ },
+ "greater-prairie-chicken": {
+  "ok": true,
+  "ratio": 1.709,
+  "heights": [
+   1083,
+   671
+  ],
+  "widths": [
+   1851,
+   1147
+  ],
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f59c5c"
+ },
+ "ruffed-grouse": {
+  "ok": true,
+  "ratio": 1.26,
+  "heights": [
+   1207,
+   748
+  ],
+  "widths": [
+   1521,
+   943
+  ],
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f59c5c"
+ },
+ "variegated-tinamou": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#102432",
+  "deep": "#0b1822",
+  "glow": "#1e4e71",
+  "accent": "#f59c5c"
+ },
+ "tataupa-tinamou": {
+  "ok": true,
+  "ratio": 1.184,
+  "heights": [
+   961,
+   596
+  ],
+  "widths": [
+   1138,
+   706
+  ],
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f5aa5c"
+ },
+ "cinereous-tinamou": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#224616",
+  "deep": "#172f0f",
+  "glow": "#35751f",
+  "accent": "#f5aa5c"
+ },
+ "spotted-tinamou": {
+  "ok": true,
+  "ratio": 1.298,
+  "heights": [
+   1149,
+   712
+  ],
+  "widths": [
+   1491,
+   924
+  ],
+  "ground": "#1d435d",
+  "deep": "#142d3f",
+  "glow": "#2a6d9d",
+  "accent": "#f59c5c"
+ },
+ "rufescent-tinamou": {
+  "ok": true,
+  "ratio": 0.714,
+  "heights": [
+   1150,
+   713
+  ],
+  "widths": [
+   821,
+   509
+  ],
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f59c5c"
+ },
+ "thicket-tinamou": {
+  "ok": true,
+  "ratio": 0.968,
+  "heights": [
+   631
+  ],
+  "widths": [
+   611
+  ],
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f59c5c"
+ },
+ "japanese-quail": {
+  "ok": false,
+  "reason": "cut by the frame",
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f59c5c"
+ },
+ "highland-tinamou": {
+  "ok": true,
+  "ratio": 0.54,
+  "heights": [
+   1223,
+   758
+  ],
+  "widths": [
+   660,
+   409
+  ],
+  "ground": "#1d385d",
+  "deep": "#14263f",
+  "glow": "#2a5a9d",
+  "accent": "#f5b55c"
+ },
+ "white-throated-tinamou": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "elegant-crested-tinamou": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#162246",
+  "deep": "#0f172f",
+  "glow": "#233c85",
+  "accent": "#f5ce5c"
+ },
+ "gambels-quail": {
+  "ok": true,
+  "ratio": 1.052,
+  "heights": [
+   1144,
+   709
+  ],
+  "widths": [
+   1203,
+   746
+  ],
+  "ground": "#102432",
+  "deep": "#0b1822",
+  "glow": "#1e4e71",
+  "accent": "#f59c5c"
+ },
+ "california-quail": {
+  "ok": true,
+  "ratio": 0.998,
+  "heights": [
+   628
+  ],
+  "widths": [
+   627
+  ],
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "congo-peafowl": {
+  "ok": false,
+  "reason": "two birds",
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "reevess-pheasant": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "golden-pheasant": {
+  "ok": false,
+  "reason": "cut by the frame",
+  "ground": "#161e46",
+  "deep": "#0f142f",
+  "glow": "#233385",
+  "accent": "#f5e85c"
+ },
+ "red-junglefowl": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#102432",
+  "deep": "#0b1822",
+  "glow": "#1e4e71",
+  "accent": "#f59c5c"
+ },
+ "green-peafowl": {
+  "ok": false,
+  "reason": "cut by the frame",
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "indian-peafowl-2": {
+  "ok": true,
+  "ratio": 0.615,
+  "heights": [
+   1099,
+   681
+  ],
+  "widths": [
+   676,
+   419
+  ],
+  "ground": "#3a4616",
+  "deep": "#272f0f",
+  "glow": "#5a6e1d",
+  "accent": "#f5aa5c"
+ },
+ "common-pheasant": {
+  "ok": true,
+  "ratio": 1.303,
+  "heights": [
+   595
+  ],
+  "widths": [
+   775
+  ],
+  "ground": "#163246",
+  "deep": "#0f222f",
+  "glow": "#235c85",
+  "accent": "#f59c5c"
+ },
+ "great-tinamou": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "hoatzin": {
+  "ok": true,
+  "ratio": 0.549,
+  "heights": [
+   1144,
+   709
+  ],
+  "widths": [
+   628,
+   389
+  ],
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "andean-tinamou": {
+  "ok": true,
+  "ratio": 0.935,
+  "heights": [
+   1131,
+   701
+  ],
+  "widths": [
+   1058,
+   656
+  ],
+  "ground": "#1d385d",
+  "deep": "#14263f",
+  "glow": "#2a5a9d",
+  "accent": "#f5b55c"
+ },
+ "little-tinamou": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "rowi": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "little-spotted-kiwi": {
+  "ok": true,
+  "ratio": 1.352,
+  "heights": [
+   566
+  ],
+  "widths": [
+   765
+  ],
+  "ground": "#1e323e",
+  "deep": "#15222a",
+  "glow": "#325e76",
+  "accent": "#f5b35c"
+ },
+ "great-spotted-kiwi": {
+  "ok": true,
+  "ratio": 0.969,
+  "heights": [
+   1148,
+   712
+  ],
+  "widths": [
+   1112,
+   690
+  ],
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "emu": {
+  "ok": true,
+  "ratio": 0.922,
+  "heights": [
+   845,
+   524
+  ],
+  "widths": [
+   779,
+   483
+  ],
+  "ground": "#162a46",
+  "deep": "#0f1d2f",
+  "glow": "#234c85",
+  "accent": "#f5b55c"
+ },
+ "lesser-rhea": {
+  "ok": true,
+  "ratio": 0.916,
+  "heights": [
+   642
+  ],
+  "widths": [
+   588
+  ],
+  "ground": "#102a32",
+  "deep": "#0b1c22",
+  "glow": "#1e5c71",
+  "accent": "#f5825c"
+ },
+ "southern-cassowary": {
+  "ok": true,
+  "ratio": 1.197,
+  "heights": [
+   1137,
+   705
+  ],
+  "widths": [
+   1361,
+   844
+  ],
+  "ground": "#161a46",
+  "deep": "#0f122f",
+  "glow": "#232b85",
+  "accent": "#f5aa5c"
+ },
+ "superb-starling": {
+  "ok": true,
+  "ratio": 1.047,
+  "heights": [
+   1194,
+   740
+  ],
+  "widths": [
+   1250,
+   775
+  ],
+  "ground": "#163a46",
+  "deep": "#0f272f",
+  "glow": "#236d85",
+  "accent": "#f5b55c"
+ }
+}

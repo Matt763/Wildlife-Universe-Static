@@ -1,0 +1,51 @@
+{
+  "slug": "monarch-butterfly",
+  "title": "Monarch Butterfly (Danaus plexippus)",
+  "scientific": "Danaus plexippus",
+  "label": "Lepidoptera",
+  "iucn": "LC",
+  "commonNames": [
+    "Monarch Butterfly",
+    "Monarch"
+  ],
+  "metaTitle": "Monarch Butterfly (Danaus plexippus): Migration and Status",
+  "keywords": "monarch butterfly, Danaus plexippus, migratory monarch, Danaus plexippus plexippus, monarch migration, milkweed, monarch Red List status, overwintering in Mexico, western monarch, monarch life cycle, Lepidoptera, sun compass",
+  "tags": [
+    "monarch butterfly",
+    "Danaus plexippus",
+    "migration",
+    "milkweed",
+    "Lepidoptera",
+    "Nymphalidae",
+    "butterflies",
+    "insects",
+    "Least Concern",
+    "Vulnerable",
+    "migratory subspecies",
+    "overwintering",
+    "pollinators"
+  ],
+  "coverQuery": "Danaus plexippus adult monarch butterfly",
+  "faq": [
+    {
+      "q": "Are monarch butterflies endangered?",
+      "a": "It depends on which monarchs you mean. The monarch species as a whole, Danaus plexippus, is Least Concern on the IUCN Red List. The migratory monarch of North America, the subspecies Danaus plexippus plexippus, was listed as Endangered in 2022 and moved to Vulnerable in 2023. Its population is still listed as decreasing, and the western group is far below its level of the 1980s."
+    },
+    {
+      "q": "How far do monarch butterflies migrate?",
+      "a": "Eastern monarchs can fly up to about 4,000 kilometres from Canada and the United States to the mountain forests of central Mexico, and some sources give an even longer distance. They cover roughly 80 kilometres a day. The butterflies that fly south in autumn have never been to the forests before, because their parents and grandparents lived and died farther north."
+    },
+    {
+      "q": "How long do monarch butterflies live?",
+      "a": "Monarchs born in spring and summer live for about two to five weeks. The last generation of the year, called the super generation, flies south and lives up to eight months, about eight times as long as its parents and grandparents. It does not breed in autumn. It waits for spring in the overwintering sites and breeds then."
+    },
+    {
+      "q": "What do monarch caterpillars eat?",
+      "a": "Monarch caterpillars eat only milkweed. The plant holds poisons called cardenolides, and the caterpillar stores them in its body. The adult butterfly still carries them, which is why many predators learn that monarchs taste bad. Too much poison harms the caterpillars, so females often lay eggs on plants with moderate levels, such as common milkweed."
+    },
+    {
+      "q": "How can I help monarch butterflies?",
+      "a": "Plant milkweed that is native to your area, and add flowers that bloom through the season so adults can find nectar. Avoid insecticides, which kill adults and caterpillars. You can also join a counting project such as Journey North, Monarch Watch or the Xerces Society count, and support groups that protect the winter forests in Mexico and the groves in California."
+    }
+  ]
+}

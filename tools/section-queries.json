@@ -1,0 +1,266 @@
+{
+  "_note": "key -> { queries: [Commons search words], must: regex the file title/description/categories must contain }. Keys are category/label slugs; each gets one dedicated hero + card photograph (tools/section-covers.py).",
+  "animals/mammals": {
+    "queries": [
+      "giraffe savanna sunset",
+      "gray wolf snow forest",
+      "snow leopard rocks",
+      "cheetah savanna",
+      "brown bear river"
+    ],
+    "must": "giraffe|wolf|leopard|cheetah|bear|zebra|deer|antelope|fox|moose|bison|tiger|hyena|gorilla"
+  },
+  "animals/reptiles": {
+    "queries": [
+      "panther chameleon portrait",
+      "green tree python coiled",
+      "sea turtle underwater",
+      "crested gecko",
+      "veiled chameleon"
+    ],
+    "must": "chameleon|python|turtle|gecko|lizard|iguana|snake|crocodile|tortoise"
+  },
+  "animals/amphibians": {
+    "queries": [
+      "blue poison dart frog",
+      "fire salamander",
+      "axolotl",
+      "golden poison frog",
+      "frog on leaf macro"
+    ],
+    "must": "frog|salamander|axolotl|toad|newt|amphibian"
+  },
+  "animals/fish": {
+    "queries": [
+      "manta ray underwater",
+      "whale shark underwater",
+      "school of fish coral reef",
+      "clownfish anemone",
+      "sailfish sardine run"
+    ],
+    "must": "fish|shark|ray|manta|barracuda|tuna|sailfish|reef|wrasse|anthias"
+  },
+  "animals/iucn-redlist": {
+    "queries": [
+      "Bornean orangutan portrait",
+      "Sumatran tiger",
+      "mountain gorilla portrait",
+      "kakapo",
+      "African wild dog"
+    ],
+    "must": "orangutan|orang-utan|tiger|gorilla|kakapo|wild dog|rhino|panda|pangolin|lemur|snow leopard"
+  },
+  "plants/trees": {
+    "queries": [
+      "redwood forest fog",
+      "giant sequoia grove",
+      "ancient oak tree meadow",
+      "forest sunbeams trees mist",
+      "baobab tree"
+    ],
+    "must": "redwood|sequoia|oak|beech|forest|tree|baobab|pine|cedar"
+  },
+  "plants/shrubs": {
+    "queries": [
+      "rhododendron flowering shrub",
+      "protea flower",
+      "heather moorland bloom",
+      "flowering shrub spring bloom",
+      "azalea garden bloom"
+    ],
+    "must": "rhododendron|protea|heather|shrub|azalea|bush|bloom|camellia|lavender"
+  },
+  "plants/herbs": {
+    "queries": [
+      "bluebell wood carpet",
+      "lavender field Provence",
+      "poppy field sunset",
+      "Texas bluebonnet field",
+      "alpine meadow flowers mountains",
+      "wildflower meadow Dolomites",
+      "foxglove flowers",
+      "edelweiss alpine flowers"
+    ],
+    "must": "bluebell|lavender|poppy|bluebonnet|lupine|meadow|wildflower|foxglove|edelweiss|gentian|alpine"
+  },
+  "birds/basal": {
+    "queries": [
+      "greater sage-grouse male strutting display",
+      "greater sage-grouse",
+      "black grouse displaying",
+      "western capercaillie",
+      "ruffed grouse",
+      "rock ptarmigan snow",
+      "wild turkey tom strutting",
+      "great curassow male"
+    ],
+    "must": "grouse|capercaillie|ptarmigan|turkey|curassow|guan|megapode|maleo"
+  },
+  "birds/waterfowl": {
+    "queries": [
+      "snow geese flock sunrise",
+      "whooper swans flight",
+      "mandarin duck",
+      "barnacle geese flying",
+      "swans misty lake"
+    ],
+    "must": "geese|goose|swan|duck|waterfowl|teal|mallard|pintail|eider"
+  },
+  "birds/song": {
+    "queries": [
+      "European robin perched",
+      "blue tit branch",
+      "northern cardinal snow",
+      "songbird singing branch",
+      "bluebird perched"
+    ],
+    "must": "robin|tit|cardinal|songbird|bluebird|finch|warbler|thrush|sparrow|wren|starling"
+  },
+  "invertebrates/porifera": {
+    "queries": [
+      "giant barrel sponge reef",
+      "tube sponge Caribbean reef",
+      "colorful sponges coral reef",
+      "yellow tube sponges",
+      "sponge reef underwater"
+    ],
+    "must": "sponge|porifera|reef|barrel"
+  },
+  "invertebrates/cnidaria": {
+    "queries": [
+      "jellyfish blue water",
+      "moon jellyfish bloom",
+      "coral reef anemone",
+      "sea nettle jellyfish",
+      "branching coral reef"
+    ],
+    "must": "jellyfish|jelly|coral|anemone|cnidaria|medusa|chrysaora|aurelia"
+  },
+  "site/search": {
+    "queries": [
+      "Suricata suricatta",
+      "meerkat Kalahari",
+      "meerkat",
+      "Suricata suricatta standing"
+    ],
+    "must": "meerkat|suricat"
+  },
+  "site/latest": {
+    "queries": [
+      "sea turtle hatchling ocean",
+      "baby turtle beach",
+      "turtle hatchlings sea"
+    ],
+    "must": "turtle|hatchling|chelonia|caretta"
+  },
+  "insects/coleoptera": {
+    "queries": [
+      "beetle macro",
+      "stag beetle",
+      "rhinoceros beetle",
+      "jewel beetle",
+      "ladybird beetle on leaf"
+    ],
+    "must": "beetle|coleoptera|ladybird|lucanus|scarab|cetonia|chrysina|buprest|weevil|coccinell|dynastes|goliath"
+  },
+  "insects/lepidoptera": {
+    "queries": [
+      "swallowtail butterfly",
+      "butterflies on flower",
+      "moth macro",
+      "blue morpho butterfly",
+      "monarch butterfly"
+    ],
+    "must": "butterfl|moth|lepidoptera|papilio|danaus|morpho|saturn|vanessa|monarch"
+  },
+  "insects/hymenoptera": {
+    "queries": [
+      "Apis mellifera",
+      "Bombus terrestris",
+      "Vespa crabro",
+      "Formica rufa ants",
+      "Xylocopa carpenter bee"
+    ],
+    "must": "bee|ant|wasp|bumble|apis|hymenoptera|hornet|bombus|atta"
+  },
+  "insects/diptera": {
+    "queries": [
+      "hoverfly macro",
+      "fly macro eyes",
+      "robber fly",
+      "crane fly",
+      "mosquito macro"
+    ],
+    "must": "fly|mosquito|diptera|hoverfly|syrph|midge|aedes|asilid"
+  },
+  "insects/hemiptera": {
+    "queries": [
+      "cicada",
+      "shield bug",
+      "stink bug",
+      "aphids on stem",
+      "leafhopper"
+    ],
+    "must": "cicada|bug|hemiptera|aphid|leafhopper|shield|stink|cercopid|magicicada"
+  },
+  "insects/odonata": {
+    "queries": [
+      "dragonfly macro",
+      "damselfly",
+      "dragonfly on reed",
+      "emperor dragonfly",
+      "dragonfly wings"
+    ],
+    "must": "dragonfl|damselfl|odonata|anax|libellul|sympetrum"
+  },
+  "insects/orthoptera": {
+    "queries": [
+      "grasshopper macro",
+      "locust swarm",
+      "bush cricket katydid",
+      "grasshopper on leaf",
+      "cricket insect"
+    ],
+    "must": "grasshopper|locust|cricket|katydid|orthoptera|tettigon|acrid|schistocerca"
+  },
+  "insects/mantodea": {
+    "queries": [
+      "Mantis religiosa",
+      "Hierodula mantis",
+      "Stagmomantis",
+      "Sphodromantis",
+      "mantis eyes close"
+    ],
+    "must": "mantis|mantid|mantodea|hymenopus"
+  },
+  "insects/blattodea": {
+    "queries": [
+      "termite mound",
+      "termites",
+      "cockroach macro",
+      "termite soldier",
+      "termite nest"
+    ],
+    "must": "termite|cockroach|blattodea|macrotermes|mound"
+  },
+  "insects/phasmatodea": {
+    "queries": [
+      "stick insect",
+      "leaf insect",
+      "phasmid",
+      "walking stick insect",
+      "giant stick insect"
+    ],
+    "must": "stick insect|leaf insect|phasm|walking stick|extatosoma|phyllium"
+  },
+  "invertebrates/octopus": {
+    "queries": [
+      "octopus reef",
+      "octopus underwater",
+      "nudibranch",
+      "sea star coral reef",
+      "cuttlefish"
+    ],
+    "must": "octopus|nudibranch|sea star|starfish|cuttlefish|squid|urchin|sea slug"
+  }
+}

@@ -1,0 +1,276 @@
+/* Header, menu, footer, dialogs, buttons */
+.site-header { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--header); color: #fff; transition: background-color 0.3s, backdrop-filter 0.3s, box-shadow 0.3s; }
+.site-header::before { content: ""; position: absolute; inset: 0 0 -28px 0; background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent); pointer-events: none; transition: opacity 0.3s; }
+.site-header.is-solid { background: rgba(8, 14, 10, 0.86); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08); }
+.site-header.is-solid::before { opacity: 0; }
+.site-header__bar { position: relative; display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center; height: 100%; padding-inline: var(--hg); gap: 16px; }
+.site-header__left, .site-header__right { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.site-header__right { justify-content: flex-end; }
+.logo { display: block; line-height: 0; }
+.logo img { width: 150px; height: auto; aspect-ratio: 300 / 79; }
+.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; transition: background-color 0.2s; }
+.icon-btn:hover { background: rgba(255, 255, 255, 0.16); }
+.primary-nav { display: none; gap: 2px; margin-left: 6px; }
+.primary-nav a, .text-link { font: 500 0.875rem/1 var(--display); letter-spacing: 0.01em; padding: 14px 10px; position: relative; white-space: nowrap; }
+.primary-nav a::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 8px; height: 2px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
+.primary-nav a:hover::after, .primary-nav a[aria-current]::after { transform: scaleX(1); }
+.social-list { display: none; align-items: center; }
+.social-list a { display: grid; place-items: center; width: 36px; height: 44px; opacity: 0.88; transition: opacity 0.2s, color 0.2s; }
+.social-list a:hover { opacity: 1; color: var(--gold-soft); }
+.social-list .icon { width: 17px; height: 17px; }
+/* large screens: About / Advertise / RSS feed links; pages with the side rail (home, categories) hide the menu button (owner's request, 2026-12-08) */
+@media (min-width: 1080px) { .primary-nav { display: flex; margin-left: -10px; } .menu-btn--rail { display: none; } }
+@media (min-width: 1280px) { .social-list { display: flex; margin-left: 6px; } }
+@media (max-width: 640px) { :root { --header: 60px; } .logo img { width: 124px; } }
+@media (max-width: 400px) { .site-header__bar { gap: 8px; } }
+@media (max-width: 300px) { .logo img { width: 100px; } .site-header__bar .icon-btn { width: 40px; height: 40px; } }
+
+.theme-btn .i-sun { display: none; }
+.theme-btn[data-mode="dark"] .i-sun { display: block; }
+.theme-btn[data-mode="dark"] .i-moon { display: none; }
+
+/* side rail (home and category heroes) and the ☰ menu: one floating pill, glass on the hero, dark in the menu (owner's reference, 2026-12-08).
+   Sizes are fluid (viewport width and height), motion runs on springs. site.js adds the liquid highlight (.pill__blob, .is-fluid). */
+:root {
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-soft: cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    /* sampled from a damped spring (stiffness 170, damping 15): one overshoot, then rest */
+    --spring: linear(0, 0.013 0.6%, 0.05 1.2%, 0.2 2.7%, 0.448 4.6%, 0.707 6.6%, 0.877 8.3%, 1.011 10.2%, 1.09 12%, 1.125 13.7%, 1.127 15.3%, 1.103 17.6%, 1.066 20%, 1.008 24.6%, 0.983 28.3%, 0.979 31.4%, 0.987 36.6%, 1.002 45.2%, 1.005 52.6%, 1 72%, 1);
+    --spring-soft: linear(0, 0.024 1.3%, 0.09 2.8%, 0.326 6.3%, 0.598 10.6%, 0.785 14.7%, 0.906 18.8%, 0.976 23.1%, 1.011 27.6%, 1.024 32.5%, 1.019 39.8%, 1.005 51.4%, 1 70%, 1);
+  }
+}
+.pill { --pi: 48px; --pg: 10px; position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: var(--pg); margin: 0; padding: 8px; list-style: none; border-radius: 999px; }
+.pill li { display: block; }
+.pill__item { position: relative; display: grid; place-items: center; width: var(--pi); height: var(--pi); border-radius: 50%; color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: color 0.3s; }
+.pill__item .icon, .pill__mark { transition: transform 0.55s var(--spring), color 0.3s, fill 0.3s; }
+.pill__item .icon { width: calc(var(--pi) * 0.44); height: calc(var(--pi) * 0.44); }
+.pill__item[aria-current] .icon { fill: currentColor; }
+.pill__mark { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.pill__item--mark { padding: 3px; }
+.pill__item:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+@media (hover: hover) { .pill__item:hover .icon, .pill__item:hover .pill__mark { transform: translateY(-1.5px) scale(1.12); } }
+.pill__item:active .icon, .pill__item:active .pill__mark { transform: scale(0.86); transition-duration: 0.12s; }
+
+/* the liquid drop (site.js moves it on springs; only its size and position change) */
+.pill__blob { position: absolute; z-index: -1; left: 0; top: 0; width: var(--pi); height: var(--pi); border-radius: 999px; pointer-events: none; transform-origin: 50% 50%; will-change: transform, height; opacity: 0; }
+.pill.is-fluid .pill__item[aria-current] { background: none !important; box-shadow: none !important; }
+.pill.is-fluid .pill__item[aria-current]::before { display: none; }
+
+.pill--glass { color: rgba(255, 255, 255, 0.92); background: linear-gradient(170deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08)); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 18px 50px rgba(0, 0, 0, 0.28); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); }
+.pill--glass .pill__item[aria-current] { background: rgba(255, 255, 255, 0.22); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 14px rgba(0, 0, 0, 0.18); }
+.pill--glass .pill__blob { background: radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.16) 70%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.12), 0 6px 18px rgba(0, 0, 0, 0.2); }
+.pill__tip { position: absolute; left: calc(100% + 16px); top: 50%; translate: -10px -50%; scale: 0.88; transform-origin: 0 50%; padding: 8px 13px; border-radius: 999px; background: rgba(8, 14, 10, 0.84); color: #fff; font: 500 0.8125rem/1 var(--display); letter-spacing: 0.01em; white-space: nowrap; opacity: 0; filter: blur(3px); pointer-events: none; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: opacity 0.2s, translate 0.25s var(--ease), scale 0.25s var(--ease), filter 0.2s; }
+.pill__item:focus-visible .pill__tip { opacity: 1; translate: 0 -50%; scale: 1; filter: none; transition: opacity 0.22s, translate 0.6s var(--spring), scale 0.6s var(--spring), filter 0.22s; }
+@media (hover: hover) { .pill__item:hover .pill__tip { opacity: 1; translate: 0 -50%; scale: 1; filter: none; transition: opacity 0.22s, translate 0.6s var(--spring), scale 0.6s var(--spring), filter 0.22s; } }
+
+/* the rail over the hero: from 1080px, sized by the screen (smaller on short screens, larger on big ones) */
+.rail-host { position: relative; }
+.rail-nav { display: none; }
+@media (min-width: 1080px) {
+  .rail-host {
+    --rail-pi: clamp(38px, calc(3.4vh + 1.6vw), 60px);
+    --rail-x: clamp(12px, 1.25vw, 30px);
+    /* the hero's text moves right so it never sits under the rail */
+    --hg-rail: max(calc(var(--hg) + 40px), calc(var(--rail-x) + var(--rail-pi) + 46px));
+  }
+  .rail-nav { display: block; position: fixed; z-index: 40; left: var(--rail-x); top: 50%; translate: 0 -50%; } /* fixed: it stays on the left while the page scrolls past the hero */
+  .rail-nav .pill { --pi: var(--rail-pi); --pg: clamp(2px, 1vh, 12px); padding: calc(var(--rail-pi) * 0.16); }
+  .rail-host .hero { --hg: var(--hg-rail); }
+  /* the rail stays on the left while the page scrolls, so it needs a darker glass to read over light sections too, and the page text keeps clear of it */
+  .rail-nav .pill--glass { background: linear-gradient(170deg, rgba(22, 28, 24, 0.8), rgba(10, 14, 11, 0.68)); }
+  .rail-host ~ main { --rail-room: max(0px, calc(108px - max(var(--gutter), (100vw - var(--wrap)) / 2))); }
+  .rail-host ~ main .wrap:not(.wrap--circles) { padding-inline-start: var(--rail-room); }
+  .rail-host .bird__side { display: none; }
+  /* entrance: the pill, then each item, spring in once */
+  .rail-nav .pill { animation: rail-in 0.9s var(--spring-soft) 0.15s both; }
+  .rail-nav .pill > li:not(.pill__blob) { animation: rail-item 0.8s var(--spring) both; animation-delay: calc(0.3s + var(--i, 0) * 55ms); }
+}
+@media (min-width: 1080px) and (max-height: 600px) { .rail-nav .pill { --pg: 2px; } }
+@keyframes rail-in { from { opacity: 0; transform: translateX(-18px) scale(0.92); } }
+@keyframes rail-item { from { opacity: 0; transform: translateX(-10px) scale(0.6); } }
+
+/* the ☰ menu: a full-screen modal holding the dark pill, names beside it */
+.menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: 0; background: transparent; color: #fff; overflow-y: auto; overscroll-behavior: contain; opacity: 0; transition: opacity 0.28s, overlay 0.32s allow-discrete, display 0.32s allow-discrete; }
+.menu[open] { opacity: 1; transition: opacity 0.2s, overlay 0.32s allow-discrete, display 0.32s allow-discrete; }
+@starting-style { .menu[open] { opacity: 0; } }
+.menu::backdrop { background: rgba(4, 8, 6, 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); transition: background-color 0.4s var(--ease), backdrop-filter 0.4s var(--ease), overlay 0.4s allow-discrete, display 0.4s allow-discrete; }
+.menu[open]::backdrop { background: rgba(4, 8, 6, 0.62); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+@starting-style { .menu[open]::backdrop { background: rgba(4, 8, 6, 0); -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0); } }
+.menu__inner { box-sizing: border-box; min-height: 100%; display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 2.6svh, 26px); padding: max(14px, env(safe-area-inset-top)) var(--hg) max(24px, env(safe-area-inset-bottom)) max(clamp(12px, 3vw, 28px), env(safe-area-inset-left)); pointer-events: none; }
+.menu__inner > * { pointer-events: auto; width: fit-content; }
+.pill--dark { --pi: clamp(44px, 6.4svh, 58px); --pg: clamp(2px, 1.1svh, 10px); align-items: flex-start; padding: calc(var(--pi) * 0.18); color: rgba(255, 255, 255, 0.72); }
+/* the pill itself is only as wide as the icons; the names sit beside it on the dimmed page. It springs open from the ☰ corner. */
+.pill--dark::before { content: ""; position: absolute; z-index: -2; left: 0; top: 0; bottom: 0; width: calc(var(--pi) * 1.36 + 2px); border-radius: 999px; background: linear-gradient(180deg, #2a2c2d 0%, #111413 55%, #24140f 100%); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08); transform-origin: 50% 0; transform: scaleY(0.55); opacity: 0; transition: transform 0.3s var(--ease), opacity 0.2s; }
+.menu[open] .pill--dark::before { transform: none; opacity: 1; transition: transform 0.75s var(--spring-soft), opacity 0.2s; }
+@starting-style { .menu[open] .pill--dark::before { transform: scaleY(0.55); opacity: 0; } }
+.pill--dark > li:not(.pill__blob), .menu__extra { opacity: 0; transform: translateX(-14px); transition: opacity 0.16s, transform 0.25s var(--ease); }
+.menu[open] .pill--dark > li:not(.pill__blob), .menu[open] .menu__extra { opacity: 1; transform: none; transition: opacity 0.3s, transform 0.7s var(--spring); transition-delay: calc(0.04s + var(--i, 0) * 38ms); }
+@starting-style { .menu[open] .pill--dark > li:not(.pill__blob), .menu[open] .menu__extra { opacity: 0; transform: translateX(-14px); } }
+.menu[open] .menu__extra { transition-delay: 0.32s; }
+.pill--dark .pill__item { width: auto; min-width: var(--pi); grid-template-columns: var(--pi) auto; justify-items: start; border-radius: 999px; padding-right: 12px; }
+.pill--dark .pill__item > .icon, .pill--dark .pill__item > .pill__mark { justify-self: center; }
+.pill--dark .pill__item--mark { padding: 0 12px 0 0; }
+.pill--dark .pill__item--mark .pill__mark { width: calc(var(--pi) * 0.8); height: calc(var(--pi) * 0.8); }
+.pill__label { font: 600 clamp(1rem, 0.9rem + 0.5vw, 1.1875rem)/1 var(--display); letter-spacing: 0.01em; color: #fff; padding-left: calc(var(--pi) * 0.42); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5); transition: transform 0.55s var(--spring), opacity 0.3s; opacity: 0.86; }
+@media (hover: hover) { .pill--dark .pill__item:hover .pill__label { transform: translateX(5px); opacity: 1; } }
+.pill--dark .pill__item:focus-visible .pill__label, .pill--dark .pill__item[aria-current] .pill__label { opacity: 1; }
+.pill--dark .pill__item:hover { color: #fff; }
+.pill--dark .pill__blob { background: #f4f6f2; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 -2px 0 rgba(0, 0, 0, 0.06); }
+.pill--dark .pill__item.is-under > .icon { color: #101312; }
+/* without the script: a plain circle under the current item */
+.pill--dark:not(.is-fluid) .pill__item[aria-current] { isolation: isolate; }
+.pill--dark:not(.is-fluid) .pill__item[aria-current]::before { content: ""; position: absolute; left: 0; top: 0; width: var(--pi); height: var(--pi); border-radius: 50%; background: #f4f6f2; z-index: -1; }
+.pill--dark:not(.is-fluid) .pill__item[aria-current] > .icon { color: #101312; }
+.pill--dark .pill__item--mark[aria-current] .pill__mark, .pill--dark .pill__item--mark.is-under .pill__mark { box-shadow: 0 0 0 3px #f4f6f2; }
+.pill--dark .pill__item--mark::before { display: none; }
+.pill__close-row { align-self: flex-start; }
+.pill__close { width: var(--pi); padding: 0 !important; justify-items: center !important; grid-template-columns: 1fr !important; background: rgba(255, 255, 255, 0.08); color: #fff; }
+.pill__close .icon { transition: transform 0.5s var(--spring); }
+@media (hover: hover) { .pill__close:hover .icon { transform: rotate(90deg) scale(1.05); } }
+.menu__extra { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding-left: 14px; }
+.menu__extra a { display: inline-flex; align-items: center; min-height: 44px; font: 500 0.9375rem/1 var(--display); color: rgba(255, 255, 255, 0.82); transition: color 0.2s; }
+.menu__extra a:hover { color: #fff; }
+/* short landscape phones: the links move beside the pill, so everything fits without scrolling */
+@media (max-height: 500px) and (orientation: landscape) {
+  .menu__inner { flex-direction: row; justify-content: flex-start; align-items: center; gap: clamp(24px, 6vw, 64px); }
+  .pill--dark { --pi: clamp(38px, 10.5svh, 46px); --pg: 1px; }
+  .menu__extra { flex-direction: column; gap: 0; padding-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill__item .icon, .pill__mark, .pill__label, .pill__tip, .pill--dark::before, .pill--dark > li, .menu__extra { transition-duration: 0.01s !important; transition-delay: 0s !important; transform: none !important; scale: none !important; filter: none !important; }
+  .pill--dark > li, .menu__extra { translate: none !important; }
+  .rail-nav .pill, .rail-nav .pill > li { animation: none !important; }
+  .pill__tip { translate: 0 -50% !important; }
+}
+/* moving between the pages that carry the rail (home, categories): the page cross-fades and the rail stays where it is.
+   Both pages opt in (an inline rule in layout.mjs on rail pages only), so no other navigation changes. */
+.rail-host .rail-nav { view-transition-name: wu-rail; }
+.site-header { view-transition-name: wu-header; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+::view-transition-group(wu-rail) { animation-duration: 0.5s; animation-timing-function: var(--spring-soft); }
+.vt-in .rail-nav .pill, .vt-in .rail-nav .pill > li { animation: none; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; text-align: center; overflow-wrap: anywhere; gap: 10px; min-height: 48px; padding: 0 24px; font: 600 0.875rem/1 var(--display); letter-spacing: 0.01em; border: 1.5px solid currentColor; border-radius: 8px; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+.btn--light { color: #fff; }
+.btn--light:hover { background: #fff; color: #0b120d; border-color: #fff; }
+.btn--solid { background: var(--green); border-color: var(--green); color: #fff; }
+.btn--solid:hover { background: var(--green-deep); border-color: var(--green-deep); }
+.btn--ghost { color: var(--fg); border-color: var(--line); }
+.btn--ghost:hover { border-color: var(--fg); }
+.btn .icon { width: 1.1em; height: 1.1em; }
+
+/* video dialog */
+.player { width: min(960px, 96vw, calc((100svh - 128px) * 16 / 9)); max-width: none; max-height: 96vh; max-height: 96svh; padding: 0; border: 0; background: #000; color: #fff; border-radius: 12px; overflow: visible; }
+.player::backdrop { background: rgba(0, 0, 0, 0.82); }
+.player--tall { width: min(380px, 94vw, calc((100svh - 128px) * 9 / 16)); }
+.player--tall:has(.player__follow:not([hidden])) { width: min(380px, 94vw, calc((100svh - 196px) * 9 / 16)); }
+.player__frame > video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
+/* under a short: who made it and a Follow button, which opens TikTok (no site can follow for the visitor) */
+.player__follow { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 4px 4px; }
+.player__follow[hidden] { display: none; }
+.player__who { display: flex; align-items: center; gap: 10px; min-width: 0; margin: 0; }
+.player__who .icon { width: 20px; height: 20px; flex: none; }
+.player__who span { min-width: 0; }
+.player__who b { display: block; font: 600 0.9375rem/1.25 var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.player__who small { display: block; font-size: 0.8125rem; line-height: 1.3; color: rgba(255, 255, 255, 0.7); }
+.player__follow .btn { flex: none; min-height: 44px; padding: 0 20px; }
+/* the end of a short: follow, or watch it again */
+.short-end { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; background: rgba(5, 8, 6, 0.8); color: #fff; }
+.short-end p { margin: 0 0 4px; font: 600 1.0625rem/1.3 var(--font); }
+.short-end .btn { min-width: 200px; }
+.short-end .btn .icon { width: 1.1em; height: 1.1em; }
+.player__frame { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; overflow: hidden; }
+.player--tall .player__frame { aspect-ratio: 9 / 16; }
+.player__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Plyr (site.js loads /vendor/plyr/ on the first press on play): the site's green, the site's type, filling its box */
+.plyr { --plyr-color-main: var(--green); --plyr-video-background: #000; font-family: var(--font); }
+.player__frame .plyr, .dflow__player .plyr { position: absolute; inset: 0; width: 100%; height: 100%; }
+.player__frame .plyr__video-wrapper, .dflow__player .plyr__video-wrapper { height: 100%; }
+.player__frame .plyr iframe, .dflow__player .plyr iframe { position: absolute; inset: 0; }
+/* Loading and play motion, after the owner's other site (my-site): transform and opacity only, all of it off under reduced motion.
+   While a film is fetched its picture stays, dimmed a little; the play disc folds its triangle away, shrinks to a dot and waves
+   spread out from it; at the first moving frame the dot flares and the picture fades into the film. */
+:root { --play-size: 72px; }
+@media (max-width: 767px) { :root { --play-size: 56px; } }
+.vload { position: absolute; inset: 0; z-index: 4; overflow: hidden; background: #000; pointer-events: none; transition: opacity 0.5s ease; }
+.vload.is-done { opacity: 0; }
+.vload__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.68); opacity: 0; transition: opacity 0.4s ease; }
+.vload__still.is-in { opacity: 1; }
+.vload__waves { position: absolute; left: 50%; top: 50%; width: var(--play-size); height: var(--play-size); transform: translate(-50%, -50%); }
+.vload__waves i { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.9); background: rgba(255, 255, 255, 0.12); box-shadow: 0 0 8px rgba(0, 0, 0, 0.4); opacity: 0; animation: vid-wave 2.1s cubic-bezier(0.2, 0.6, 0.3, 1) 0.5s infinite; }
+.vload__waves i:nth-child(2) { animation-delay: 1.2s; }
+.vload__waves i:nth-child(3) { animation-delay: 1.9s; }
+.vload__waves b { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--green); box-shadow: 0 0 0 calc(var(--play-size) * 0.1) rgba(255, 255, 255, 0.28), 0 6px 20px rgba(0, 0, 0, 0.4); animation: vid-dot 0.55s cubic-bezier(0.6, 0, 0.2, 1) 0.1s forwards, vid-pulse 0.7s ease-in-out 0.65s infinite; }
+.vload__waves b::before { content: ""; width: calc(var(--play-size) * 0.34); height: calc(var(--play-size) * 0.38); margin-left: calc(var(--play-size) * 0.06); background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); animation: vid-fold 0.4s cubic-bezier(0.55, 0, 0.7, 0.2) forwards; }
+.vload.is-done .vload__waves { animation: vid-burst 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+@keyframes vid-wave { 0% { transform: scale(0.26); opacity: 0; } 10% { opacity: 0.85; } 100% { transform: scale(2.1); opacity: 0; } }
+@keyframes vid-fold { to { transform: scale(0) rotate(90deg); opacity: 0; } }
+@keyframes vid-dot { to { transform: scale(0.26); } }
+@keyframes vid-pulse { 0%, 100% { scale: 1; } 50% { scale: 1.18; } }
+@keyframes vid-burst { 40% { transform: translate(-50%, -50%) scale(1.4); opacity: 1; } to { transform: translate(-50%, -50%) scale(1.8); opacity: 0; } }
+@keyframes vid-pop { from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+/* Plyr's big play button: the same white disc; it springs in when the film pauses and swells away when it plays */
+.plyr.plyr--video .plyr__control.plyr__control--overlaid { width: var(--play-size); height: var(--play-size); padding: 0; display: grid; place-items: center; background: #fff; color: var(--green); opacity: 1; transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 0 calc(var(--play-size) * 0.1) rgba(255, 255, 255, 0.28), 0 6px 20px rgba(0, 0, 0, 0.4); transition: opacity 0.28s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0s, scale 0.25s var(--ease), box-shadow 0.25s; }
+.plyr.plyr--video .plyr__control.plyr__control--overlaid svg { width: calc(var(--play-size) * 0.36); height: calc(var(--play-size) * 0.36); left: 3px; }
+.plyr.plyr--video .plyr__control.plyr__control--overlaid:hover, .plyr.plyr--video .plyr__control.plyr__control--overlaid:focus-visible { background: #fff; color: var(--green); scale: 1.07; box-shadow: 0 0 0 calc(var(--play-size) * 0.14) rgba(255, 255, 255, 0.34), 0 8px 26px rgba(0, 0, 0, 0.45); }
+.plyr.plyr--video .plyr__control.plyr__control--overlaid:active { scale: 0.92; }
+.plyr.plyr--video.plyr--paused .plyr__control.plyr__control--overlaid { animation: vid-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+.plyr.plyr--video.plyr--playing .plyr__control.plyr__control--overlaid { opacity: 0; visibility: hidden; transform: translate(-50%, -50%) scale(1.5); transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.45s; }
+.is-starting .plyr.plyr--video .plyr__control.plyr__control--overlaid { opacity: 0; visibility: hidden; animation: none; }
+.player__frame:has(.short-end) .plyr.plyr--video .plyr__control.plyr__control--overlaid { display: none; } /* the end card has its own buttons */
+/* a paused film is softly dimmed at the edges and brightens as it plays */
+.plyr--video .plyr__video-wrapper::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.08) 30%, rgba(0, 0, 0, 0.5) 100%); opacity: 0; transition: opacity 0.5s ease; }
+.plyr--video.plyr--paused .plyr__video-wrapper::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .vload, .vload__waves, .vload__waves b, .vload__waves b::before, .plyr.plyr--video .plyr__control.plyr__control--overlaid, .plyr--video .plyr__video-wrapper::after { transition: none !important; animation: none !important; }
+  .vload__waves i { display: none; }
+  .vload__still { transition: none; }
+  .vload__waves b { transform: scale(0.26); }
+  .vload__waves b::before { opacity: 0; }
+}
+/* YouTube refused the film or never answered */
+.video-note { position: absolute; inset: auto 0 0; z-index: 10; margin: 0; padding: 14px 16px; background: rgba(0, 0, 0, 0.8); color: #fff; font-size: 0.95rem; text-align: center; }
+.video-note a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.player__close { position: absolute; right: 0; top: -52px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, 0.14); color: #fff; }
+.player__close:hover { background: rgba(255, 255, 255, 0.28); }
+.player--tall .player__close { right: -4px; }
+/* short screens (phones on their side): the frame takes the height, the close button sits on the picture */
+@media (max-height: 520px) {
+  .player { width: min(96vw, calc((100svh - 24px) * 16 / 9)); }
+  .player--tall { width: min(94vw, calc((100svh - 24px) * 9 / 16)); }
+  /* a short on a phone held sideways: the follow bar moves beside the picture, so the picture keeps the full height */
+  .player--tall:has(.player__follow:not([hidden])) { width: fit-content; max-width: 96vw; background: transparent; }
+  .player--tall[open]:has(.player__follow:not([hidden])) { display: flex; align-items: flex-end; gap: 16px; }
+  .player--tall:has(.player__follow:not([hidden])) .player__frame { flex: none; width: calc((100svh - 24px) * 9 / 16); }
+  .player--tall .player__follow { flex-direction: column; align-items: flex-start; width: 200px; padding: 0 0 4px; }
+  .player__close, .player--tall .player__close { top: 8px; right: 8px; background: rgba(0, 0, 0, 0.6); }
+}
+/* the page behind an open dialog stays put (iOS and the backdrop strip next to the menu would otherwise scroll it); the gutter keeps the layout from shifting */
+html:has(dialog[open]:modal) { overflow: hidden; scrollbar-gutter: stable; }
+/* the ☰ menu blurs the whole page, so its scrollbar space can close (a kept gutter showed as a light strip beside the backdrop) */
+html:has(#menu[open]) { scrollbar-gutter: auto; }
+
+/* footer */
+.site-footer { background: #0d1210; color: rgba(244, 247, 241, 0.72); margin-top: clamp(56px, 8vw, 110px); }
+.site-footer a { transition: color 0.2s; }
+.site-footer a:hover { color: #fff; }
+.footer__grid { display: grid; gap: 40px 32px; padding-block: clamp(44px, 6vw, 72px); grid-template-columns: repeat(2, 1fr); }
+.footer__brand { grid-column: 1 / -1; max-width: 460px; }
+.footer__brand img { width: 170px; height: auto; margin-bottom: 18px; }
+.footer__brand p { font-size: 0.95rem; }
+.footer__group h2 { font: 500 0.8125rem/1 var(--display); letter-spacing: 0.02em; color: var(--gold); margin-bottom: 16px; }
+.footer__group li a { display: inline-block; padding: 5px 0; font-size: 0.94rem; }
+.footer__bar { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-block: 22px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 0.84rem; color: rgba(244, 247, 241, 0.55); }
+.footer__bar a { text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding-block: 0.4rem; margin-block: -0.4rem; }
+@media (pointer: coarse) { .footer__group li a { padding-block: 11px; } }   /* 44px rows for a thumb */
+.footer__social { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.footer__social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 50%; }
+@media (min-width: 760px) { .footer__grid { grid-template-columns: 1.6fr repeat(3, 1fr); } .footer__brand { grid-column: auto; } }
+
+.to-top { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--green); color: #fff; box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.3s, transform 0.3s var(--ease); }
+.to-top.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; z-index: 60; background: var(--gold); transform: scaleX(0); transform-origin: left; pointer-events: none; }

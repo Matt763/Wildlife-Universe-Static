@@ -1,0 +1,115 @@
+/* Wild hero (mammals): the animal in front of a photograph of its own habitat, its name in tall letters behind it.
+   Layers, back to front: habitat plate, shade, headline, shadow, cut-out, copy. Colours of the headline come from
+   the animal's fur (--w-lo, --w-hi); --r is the cut-out's width/height ratio, --n the longest headline line. */
+.slide--wild {
+  --H: clamp(min(560px, 100svh), 100svh, 1180px);   /* never taller than the screen: a phone on its side is 375px high */
+  --w-lo: #d9772a; --w-hi: #ffc15a; --w-ink: #f5f2ea; --r: 1.4;
+  /* the animal: as tall as 90% of the hero, never wider than 60% of the screen */
+  --bh: min(calc(var(--H) * 0.9), calc(60vw / var(--r)));
+  --pw: calc(var(--bh) * var(--r));
+  --pl: calc(var(--bleed, 0px) * -1 + 1.2vw);                 /* left edge of the animal */
+  --tl: max(calc(var(--pl) + var(--pw) - 4vw), 34vw);          /* headline starts a little inside the animal's right edge */
+  background: #0a0f0c; color: var(--w-ink); isolation: isolate;
+}
+
+.wild__plate { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.wild__plate img { position: absolute; inset: -2%; width: 104%; height: 104%; max-width: none; object-fit: cover; object-position: var(--pf, 50%) 50%; transform: translate3d(calc(var(--px, 0) * 8px), calc(var(--py, 0) * 5px), 0); transition: transform 0.9s var(--ease); will-change: transform; }
+.wild__shade {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(4, 7, 5, 0.6) 0, rgba(4, 7, 5, 0) 30%),
+    linear-gradient(0deg, rgba(4, 7, 5, 0.82) 0, rgba(4, 7, 5, 0.3) 22%, rgba(4, 7, 5, 0) 46%),
+    linear-gradient(90deg, rgba(4, 7, 5, 0.38) 0, rgba(4, 7, 5, 0) 36%, rgba(4, 7, 5, 0) 52%, rgba(4, 7, 5, 0.62) 100%),
+    radial-gradient(130% 100% at 50% 46%, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+/* headline: tall condensed letters filled with the animal's own colours; the animal stands in front of the first letters */
+.wild__title {
+  position: absolute; z-index: 2; left: var(--tl); top: calc(var(--header) + 1.2svh); margin: 0; max-width: calc(100vw - var(--tl) - var(--hg));
+  font: 400 min(12.5vw, 22svh, calc((100vw - var(--tl) - var(--hg)) / (var(--n, 6) * 0.43))) / 0.95 var(--condensed);
+  text-transform: lowercase; letter-spacing: 0.004em; text-wrap: balance;
+  background: linear-gradient(90deg, var(--w-lo) 0%, var(--w-hi) 78%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 6px 26px rgba(0, 0, 0, 0.45));
+}
+.wild__title .line { display: block; }
+.wild__title .nb { white-space: nowrap; }
+@media (forced-colors: active) { .wild__title { background: none; color: CanvasText; filter: none; } }
+
+/* the animal, with a soft contact shadow under its feet */
+.wild__pic { position: absolute; z-index: 3; left: var(--pl); bottom: var(--bottom, 3.2svh); height: var(--bh); pointer-events: none; }
+.wild__img { height: 100%; width: auto; max-width: none; transform: translate3d(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -8px), 0); transition: transform 0.7s var(--ease); will-change: transform; }
+.wild__shadow { position: absolute; z-index: 2; left: calc(var(--pl) + var(--pw) * 0.08); bottom: calc(var(--bottom, 3.2svh) - 1.6svh); width: calc(var(--pw) * 0.84); height: 5.4svh; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0)); filter: blur(5px); pointer-events: none; }
+.slide--wild-float .wild__shadow { display: none; }
+
+/* copy: a rule, the scientific name, status, a few lines of the profile; right aligned like the reference */
+.wild__copy {
+  position: absolute; z-index: 5; right: var(--hg); bottom: clamp(74px, 13svh, 150px); width: min(31vw, 440px);
+  display: flex; flex-direction: column; align-items: flex-end; text-align: right;
+  transform: translate3d(calc(var(--px, 0) * 5px), calc(var(--py, 0) * 3px), 0); transition: transform 0.9s var(--ease);
+}
+.wild__rule { display: block; width: 100%; height: 2px; margin-bottom: clamp(14px, 2.6svh, 26px); background: linear-gradient(270deg, var(--w-hi), color-mix(in srgb, var(--w-lo) 40%, transparent) 70%, transparent); }
+.wild__sub { margin: 0; font: italic 700 clamp(1.5rem, min(2.5vw, 4.6svh), 2.6rem) / 1.1 var(--display); letter-spacing: -0.01em; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5); }
+.wild__sub span { display: block; }
+.wild__chips { margin: clamp(10px, 1.8svh, 16px) 0 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; font: 500 0.8125rem / 1 var(--display); letter-spacing: 0.02em; }
+.wild__chips span, .wild__chips a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.34); background: rgba(6, 10, 8, 0.4); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.wild__chips i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, #fff); }
+.wild__text { margin: clamp(12px, 2.4svh, 22px) 0 0; font-size: clamp(0.84rem, 0.98vw, 1rem); line-height: 1.66; color: rgba(245, 242, 234, 0.9); text-wrap: pretty; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.7); }
+.wild__go { margin-top: clamp(16px, 3svh, 28px); display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 16px; min-height: 56px; font: 500 0.875rem / 1 var(--display); letter-spacing: 0.02em; }
+.wild__ring { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 1.5px solid var(--w-hi); color: var(--w-hi); background: rgba(6, 10, 8, 0.35); transition: background-color 0.25s, color 0.25s, transform 0.4s var(--ease); }
+.wild__ring .icon { width: 20px; height: 20px; transform: rotate(90deg); }
+.wild__go:hover .wild__ring, .wild__go:focus-visible .wild__ring { background: var(--w-hi); color: #0a0f0c; transform: translateY(5px); }
+.wild__go:focus-visible { outline-offset: 6px; border-radius: 40px; }
+
+/* furniture */
+.wild__side { position: absolute; z-index: 4; left: calc(var(--hg) * 0.5); top: 50%; translate: 0 -50%; transform: rotate(180deg); writing-mode: vertical-rl; font: 600 0.8125rem / 1 var(--display); letter-spacing: 0.02em; white-space: nowrap; color: rgba(245, 242, 234, 0.72); }
+.wild__corner { position: absolute; z-index: 4; left: var(--hg); bottom: clamp(46px, 7svh, 70px); width: 44px; height: 44px; border-left: 1.5px solid rgba(255, 255, 255, 0.85); border-bottom: 1.5px solid rgba(255, 255, 255, 0.85); pointer-events: none; }
+.slide--wild .hero__credit { left: var(--hg); right: auto; bottom: clamp(12px, 2.2vh, 22px); width: fit-content; max-width: min(78ch, 62vw); padding: 5px 10px; border-radius: 7px; text-align: left; color: rgba(245, 242, 234, 0.82); background: rgba(4, 7, 5, 0.58); }
+
+/* no clean cut-out: the photograph itself fills the hero and the same type sits on it */
+.slide--wild-photo .wild__plate img { object-position: 50% 42%; }
+.slide--wild-photo .wild__shade { background:
+    linear-gradient(180deg, rgba(4, 7, 5, 0.66) 0, rgba(4, 7, 5, 0) 34%),
+    linear-gradient(0deg, rgba(4, 7, 5, 0.85) 0, rgba(4, 7, 5, 0.3) 24%, rgba(4, 7, 5, 0) 48%),
+    linear-gradient(270deg, rgba(4, 7, 5, 0.72) 0, rgba(4, 7, 5, 0.3) 34%, rgba(4, 7, 5, 0) 62%); }
+.slide--wild-photo { --tl: clamp(260px, 38vw, 760px); }
+
+/* entrance: transform and opacity only */
+@keyframes wild-in { from { opacity: 0; transform: translate3d(-5%, 4%, 0); } to { opacity: 1; transform: none; } }
+@keyframes wild-title { from { opacity: 0; transform: translate3d(0, -22px, 0); } to { opacity: 1; transform: none; } }
+@keyframes wild-up { from { opacity: 0; transform: translate3d(0, 20px, 0); } to { opacity: 1; transform: none; } }
+@keyframes wild-fade { from { opacity: 0; } to { opacity: 1; } }
+.slide--wild .wild__pic { animation: wild-in 1.1s var(--ease) 0.1s both; }
+.slide--wild .wild__shadow { animation: wild-fade 1.4s var(--ease) 0.3s both; }
+.slide--wild .wild__title { animation: wild-title 1s var(--ease) 0.05s both; }
+.slide--wild .wild__copy { animation: wild-up 1s var(--ease) 0.3s both; }
+.slide--wild .wild__plate img { animation: wild-fade 0.9s var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { .slide--wild :is(.wild__pic, .wild__shadow, .wild__title, .wild__copy, .wild__plate img) { animation: none; } }
+
+/* stacked composition: tablets, phones, anything taller than wide */
+@media (max-width: 899px), (max-aspect-ratio: 5/4) {
+  .slide--wild { --bh: min(calc(var(--H) * 0.56), calc(112vw / var(--r))); --pl: 50%; --tl: var(--hg); }
+  .wild__pic { left: 50%; translate: -50% 0; bottom: clamp(96px, 15svh, 150px); }
+  .wild__shadow { left: 50%; translate: -50% 0; width: calc(var(--pw) * 0.8); bottom: calc(clamp(96px, 15svh, 150px) - 1.6svh); }
+  .wild__title { left: var(--hg); right: var(--hg); max-width: none; top: calc(var(--header) + clamp(6px, 2.4svh, 26px)); font-size: min(27vw, 17svh, calc((100vw - var(--hg) * 2) / (var(--n, 6) * 0.45))); }
+  .wild__copy { left: var(--hg); right: var(--hg); width: auto; bottom: clamp(40px, 6.4svh, 62px); align-items: flex-start; text-align: left; flex-direction: column; }
+  .wild__rule, .wild__text, .wild__chips { display: none; }
+  .wild__sub { font-size: clamp(1.15rem, 5.4vw, 1.7rem); }
+  .wild__sub span { display: inline; }
+  .wild__go { flex-direction: row; margin-top: 10px; min-height: 44px; }
+  .wild__ring { width: 44px; height: 44px; }
+  .wild__side, .wild__corner { display: none; }
+  .slide--wild .hero__credit { right: var(--hg); width: auto; bottom: 8px; padding: 5px 9px; border-radius: 6px; background: rgba(4, 7, 5, 0.62); }
+  .slide--wild-photo .wild__shade { background: linear-gradient(180deg, rgba(4, 7, 5, 0.62) 0, rgba(4, 7, 5, 0) 38%), linear-gradient(0deg, rgba(4, 7, 5, 0.86) 0, rgba(4, 7, 5, 0.2) 40%, rgba(4, 7, 5, 0) 62%); }
+}
+/* landscape phones: keep the animal left and the copy right, scale the type to the height */
+@media (max-height: 560px) and (min-aspect-ratio: 8/5) {
+  .slide--wild { --bh: min(calc(var(--H) * 0.84), calc(52vw / var(--r))); --pl: calc(var(--bleed, 0px) * -1 + 1.2vw); --tl: max(calc(var(--pl) + var(--pw) - 4vw), 34vw); }
+  .wild__pic { left: var(--pl); translate: none; bottom: 3svh; }
+  .wild__shadow { left: calc(var(--pl) + var(--pw) * 0.08); translate: none; bottom: calc(3svh - 1.6svh); width: calc(var(--pw) * 0.84); }
+  .wild__title { left: var(--tl); right: auto; max-width: calc(100vw - var(--tl) - var(--hg)); top: calc(var(--header) + 2px); font-size: min(12.5vw, 24svh, calc((100vw - var(--tl) - var(--hg)) / (var(--n, 6) * 0.43))); }
+  .wild__copy { left: auto; right: var(--hg); width: min(31vw, 380px); align-items: flex-end; text-align: right; bottom: 40px; }
+  .wild__sub { font-size: clamp(1rem, 3.4vw, 1.5rem); }
+  .wild__go { flex-direction: row-reverse; min-height: 40px; margin-top: 6px; }
+  .wild__ring { width: 40px; height: 40px; }
+  .slide--wild .hero__credit { right: auto; width: min(76ch, 62vw); bottom: 6px; padding: 0; background: none; }
+}

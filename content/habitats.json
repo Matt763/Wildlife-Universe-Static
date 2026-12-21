@@ -1,0 +1,817 @@
+{
+ "savanna": {
+  "name": "African savanna",
+  "plates": [
+   {
+    "id": "savanna-22",
+    "w": 3840,
+    "h": 2160,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Kandukuru Nagarjun from Bangalore, India",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Acacia_tree_on_a_cloudy_morning_(40820413283).jpg",
+    "title": "Acacia tree on a cloudy morning (40820413283).jpg",
+    "ambient": "#a99e8d",
+    "haze": 0.064,
+    "accentLo": "#b39b75",
+    "accentHi": "#e1d5c1"
+   },
+   {
+    "id": "savanna-5",
+    "w": 3840,
+    "h": 2563,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Daniel Case",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:View_across_Tanzanian_border_into_Serengeti_National_Park_from_Maasai_Mara,_Kenya.jpg",
+    "title": "View across Tanzanian border into Serengeti National Park from Maasai Mara, Kenya.jpg",
+    "ambient": "#7e6f49",
+    "haze": 0.05,
+    "accentLo": "#c0a768",
+    "accentHi": "#e6dabc"
+   },
+   {
+    "id": "savanna-11",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Maximilian Staub",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Serengeti_Landscape_with_dust_and_tees.jpg",
+    "title": "Serengeti Landscape with dust and tees.jpg",
+    "ambient": "#77623d",
+    "haze": 0.078,
+    "accentLo": "#c6a062",
+    "accentHi": "#e9d7b9"
+   }
+  ]
+ },
+ "bamboo-forest": {
+  "name": "Bamboo forest",
+  "plates": [
+   {
+    "id": "bamboo-forest-3",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "dconvertini",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Arashiyama_-_Bamboo_Forest,_Kyoto,_Japan2.jpg",
+    "title": "Arashiyama - Bamboo Forest, Kyoto, Japan2.jpg",
+    "ambient": "#4e5142",
+    "haze": 0.048,
+    "accentLo": "#a2af79",
+    "accentHi": "#d8dfc3"
+   },
+   {
+    "id": "bamboo-forest-1",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Basile Morin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bamboo_Forest,_Arashiyama,_Kyoto,_Japan.jpg",
+    "title": "Bamboo Forest, Arashiyama, Kyoto, Japan.jpg",
+    "ambient": "#5d615b",
+    "haze": 0.07,
+    "accentLo": "#8ba781",
+    "accentHi": "#ccdcc7"
+   }
+  ]
+ },
+ "cloud-forest": {
+  "name": "Mountain cloud forest",
+  "plates": [
+   {
+    "id": "cloud-forest-1",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:063_Mist_rising_from_the_Bwindi_Impenetrable_Forest_National_Park_Photo_by_Giles_Laurent.jpg",
+    "title": "063 Mist rising from the Bwindi Impenetrable Forest National Park Photo by Giles Laurent.jpg",
+    "ambient": "#4b5a5a",
+    "haze": 0.074,
+    "accentLo": "#7aaead",
+    "accentHi": "#c4dfde"
+   }
+  ]
+ },
+ "arctic-ice": {
+  "name": "Arctic ice and tundra",
+  "plates": [
+   {
+    "id": "arctic-ice-19",
+    "w": 3840,
+    "h": 2160,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "AWeith",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Evening_sun_in_Fair_Haven,_Svalbard.jpg",
+    "title": "Evening sun in Fair Haven, Svalbard.jpg",
+    "ambient": "#5e686a",
+    "haze": 0.053,
+    "accentLo": "#7da2ab",
+    "accentHi": "#c5d9dd"
+   },
+   {
+    "id": "arctic-ice-3",
+    "w": 3840,
+    "h": 2561,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "USFWSAlaska",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Sea_ice_(51357529098).jpg",
+    "title": "Sea ice (51357529098).jpg",
+    "ambient": "#b4adaa",
+    "haze": 0.067,
+    "accentLo": "#ab897d",
+    "accentHi": "#ddcbc5"
+   }
+  ]
+ },
+ "coast": {
+  "name": "Rocky coast",
+  "plates": [
+   {
+    "id": "coast-3",
+    "w": 3840,
+    "h": 2880,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Wolfmann",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:MOUTMARKA_F%C3%A6rder_nasjonalpark_T%C3%B8nsbergfjorden_2023-10-11_(Tj%C3%B8me_Oslofjorden_Norway)_Svaberg_Fj%C3%A6re_Hav_Vind_B%C3%B8lger_Sj%C3%B8spr%C3%B8yt_Mot_s%C3%B8r_Kveldssol_Sk%C3%A5etangen_Oskj%C3%A6r_(Rocky_coastline_Archipelago_Wind_Waves_Turbulent_Sea_spray_spla.jpg",
+    "title": "MOUTMARKA Færder nasjonalpark Tønsbergfjorden 2023-10-11 (Tjøme Oslofjorden Norway) Svaberg Fjære Hav Vind Bølger Sjøsprøyt Mot sør Kveldssol Skåetangen Oskjær (Rocky coastline Archipelago Wind Waves Turbulent Sea spray spla.jpg",
+    "ambient": "#565251",
+    "haze": 0.067,
+    "accentLo": "#a78c81",
+    "accentHi": "#dbcdc7"
+   },
+   {
+    "id": "coast-12",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "TXGemGem",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rock_Formations_and_Tidal_Ridges_at_Sunset,_Llanddwyn_Island_%E2%80%93_July_2025.jpg",
+    "title": "Rock Formations and Tidal Ridges at Sunset, Llanddwyn Island – July 2025.jpg",
+    "ambient": "#636d6e",
+    "haze": 0.063,
+    "accentLo": "#7ea8a9",
+    "accentHi": "#c6dcdd"
+   }
+  ]
+ },
+ "desert-dunes": {
+  "name": "Desert",
+  "plates": [
+   {
+    "id": "desert-dunes-6",
+    "w": 3840,
+    "h": 2555,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "P. Hughes",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Namibia_-_Sand_dunes,_Namib_Desert.jpg",
+    "title": "Namibia - Sand dunes, Namib Desert.jpg",
+    "ambient": "#b1a186",
+    "haze": 0.084,
+    "accentLo": "#bb9d6d",
+    "accentHi": "#e4d6be"
+   },
+   {
+    "id": "desert-dunes-7",
+    "w": 3840,
+    "h": 2563,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Gilmour82",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sahara_tunisino.jpg",
+    "title": "Sahara tunisino.jpg",
+    "ambient": "#c27841",
+    "haze": 0.086,
+    "accentLo": "#d48b54",
+    "accentHi": "#f1ccb1"
+   },
+   {
+    "id": "desert-dunes-12",
+    "w": 3840,
+    "h": 2880,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Vicartb",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Sossusvlei_Dunes_Namib.jpg",
+    "title": "Sossusvlei Dunes Namib.jpg",
+    "ambient": "#795e49",
+    "haze": 0.07,
+    "accentLo": "#bf8f69",
+    "accentHi": "#e6cfbc"
+   }
+  ]
+ },
+ "prairie-steppe": {
+  "name": "Prairie and steppe",
+  "plates": [
+   {
+    "id": "prairie-steppe-3",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "blm_mtdks",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Bitter_Creek_WSA_(52344230755).jpg",
+    "title": "Bitter Creek WSA (52344230755).jpg",
+    "ambient": "#7b6634",
+    "haze": 0.078,
+    "accentLo": "#cfac59",
+    "accentHi": "#eddcb5"
+   },
+   {
+    "id": "prairie-steppe-9",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "John Fowler",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Dakota_Grasslands.jpg",
+    "title": "Dakota Grasslands.jpg",
+    "ambient": "#6f5834",
+    "haze": 0.051,
+    "accentLo": "#cba15c",
+    "accentHi": "#ebd7b7"
+   },
+   {
+    "id": "prairie-steppe-7",
+    "w": 3840,
+    "h": 2562,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Ludovic Hirlimann from Grisolles, France",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:La_Steppe_-_Flickr_-_lhirlimann.jpg",
+    "title": "La Steppe - Flickr - lhirlimann.jpg",
+    "ambient": "#535a3f",
+    "haze": 0.065,
+    "accentLo": "#a5b770",
+    "accentHi": "#d9e3c0"
+   }
+  ]
+ },
+ "alpine-mountain": {
+  "name": "High mountains",
+  "plates": [
+   {
+    "id": "alpine-mountain-1",
+    "w": 3840,
+    "h": 2563,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Chris Hunkeler from Carlsbad, California, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:First_Signs_of_Civilization_(49045647816).jpg",
+    "title": "First Signs of Civilization (49045647816).jpg",
+    "ambient": "#626459",
+    "haze": 0.066,
+    "accentLo": "#a3aa7e",
+    "accentHi": "#d9ddc5"
+   },
+   {
+    "id": "alpine-mountain-8",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "TXGemGem",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mountain_View_over_the_Central_Fells,_Lake_District_%E2%80%93_June_2023.jpg",
+    "title": "Mountain View over the Central Fells, Lake District – June 2023.jpg",
+    "ambient": "#375f5f",
+    "haze": 0.083,
+    "accentLo": "#68bfc0",
+    "accentHi": "#bce6e6"
+   },
+   {
+    "id": "alpine-mountain-9",
+    "w": 3840,
+    "h": 2880,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Pedro Szekely from Los Angeles, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cuernos_del_Paine_in_Torres_del_Paine_National_Park.jpg",
+    "title": "Cuernos del Paine in Torres del Paine National Park.jpg",
+    "ambient": "#7d5249",
+    "haze": 0.055,
+    "accentLo": "#c07668",
+    "accentHi": "#e6c3bc"
+   }
+  ]
+ },
+ "rainforest": {
+  "name": "Tropical rainforest",
+  "plates": [
+   {
+    "id": "rainforest-8",
+    "w": 3840,
+    "h": 2563,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Ganjarmustika1904",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hutan_Gunung_Leuser_Aceh.jpg",
+    "title": "Hutan Gunung Leuser Aceh.jpg",
+    "ambient": "#2f2d14",
+    "haze": 0.063,
+    "accentLo": "#d0c558",
+    "accentHi": "#ede8b5"
+   },
+   {
+    "id": "rainforest-1",
+    "w": 3840,
+    "h": 2891,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Pradyumnakp",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Mystic_Layers_of_Agumbe.jpg",
+    "title": "Mystic Layers of Agumbe.jpg",
+    "ambient": "#565452",
+    "haze": 0.053,
+    "accentLo": "#a69481",
+    "accentHi": "#dbd1c7"
+   },
+   {
+    "id": "rainforest-44",
+    "w": 3840,
+    "h": 2160,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Pigment-Ink",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Camino_de_Costa_Rica_Ave_Sol_River_Sanctuary_Volc%C3%A1n_Turrialba_River_Pacuare.jpg",
+    "title": "Camino de Costa Rica Ave Sol River Sanctuary Volcán Turrialba River Pacuare.jpg",
+    "ambient": "#52685d",
+    "haze": 0.071,
+    "accentLo": "#77b194",
+    "accentHi": "#c2e0d1"
+   }
+  ]
+ },
+ "boreal-forest": {
+  "name": "Northern forest",
+  "plates": [
+   {
+    "id": "boreal-forest-6",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ergaki,_Siberian_pine_forest,_Spruce_forest,_Taiga,_Sayan_Mountains,_Siberia,_Russia.jpg",
+    "title": "Ergaki, Siberian pine forest, Spruce forest, Taiga, Sayan Mountains, Siberia, Russia.jpg",
+    "ambient": "#575d2d",
+    "haze": 0.058,
+    "accentLo": "#bbc95f",
+    "accentHi": "#e4eab8"
+   },
+   {
+    "id": "boreal-forest-7",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ergaki,_Siberian_pine_forest,_Spruce_forest,_Taiga_wilderness,_Sayan_Mountains,_Siberia,_Russia.jpg",
+    "title": "Ergaki, Siberian pine forest, Spruce forest, Taiga wilderness, Sayan Mountains, Siberia, Russia.jpg",
+    "ambient": "#424923",
+    "haze": 0.07,
+    "accentLo": "#b5ca5e",
+    "accentHi": "#e1ebb8"
+   },
+   {
+    "id": "boreal-forest-10",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Diane Renkin",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "page": "https://commons.wikimedia.org/wiki/File:Yellow_aspens_in_Custer_Gallatin_National_Forest_adjacent_to_Yellowstone_(149cee7d-36fa-4097-bcb1-06955065e9ef).jpg",
+    "title": "Yellow aspens in Custer Gallatin National Forest adjacent to Yellowstone (149cee7d-36fa-4097-bcb1-06955065e9ef).jpg",
+    "ambient": "#896c29",
+    "haze": 0.065,
+    "accentLo": "#d4ac54",
+    "accentHi": "#f1ddb1"
+   }
+  ]
+ },
+ "temperate-woodland": {
+  "name": "Temperate woodland",
+  "plates": [
+   {
+    "id": "temperate-woodland-4",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_Rorup,_NSG_Roruper_Holz_--_2021_--_8130.jpg",
+    "title": "Dülmen, Rorup, NSG Roruper Holz -- 2021 -- 8130.jpg",
+    "ambient": "#585f4c",
+    "haze": 0.035,
+    "accentLo": "#9ab078",
+    "accentHi": "#d4e0c3"
+   },
+   {
+    "id": "temperate-woodland-9",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Andrew Curtis",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Oak_woodland,_Taynish_National_Nature_Reserve_-_geograph.org.uk_-_8414732.jpg",
+    "title": "Oak woodland, Taynish National Nature Reserve - geograph.org.uk - 8414732.jpg",
+    "ambient": "#4e5c46",
+    "haze": 0.036,
+    "accentLo": "#8bb375",
+    "accentHi": "#cde1c1"
+   },
+   {
+    "id": "temperate-woodland-12",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "AS Photography from Poland",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Small_mountain_stream_(54895234037).jpg",
+    "title": "Small mountain stream (54895234037).jpg",
+    "ambient": "#61604a",
+    "haze": 0.046,
+    "accentLo": "#b2b076",
+    "accentHi": "#e0dfc2"
+   }
+  ]
+ },
+ "wetland-river": {
+  "name": "River and wetland",
+  "plates": [
+   {
+    "id": "wetland-river-5",
+    "w": 3840,
+    "h": 2563,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Bernd Thaller from Graz, Austria",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Kamp_River_Bend_-_Flickr_-_Bernd_Thaller.jpg",
+    "title": "Kamp River Bend - Flickr - Bernd Thaller.jpg",
+    "ambient": "#595b56",
+    "haze": 0.037,
+    "accentLo": "#97a781",
+    "accentHi": "#d3dbc7"
+   },
+   {
+    "id": "wetland-river-11",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "dany13",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Brazil_Mato_Grosso_Do_Sul_Pantanal_Rivi%C3%A8re_Salobra_Salobra_River_Miranda_Municipe_(12833028785).jpg",
+    "title": "Brazil Mato Grosso Do Sul Pantanal Rivière Salobra Salobra River Miranda Municipe (12833028785).jpg",
+    "ambient": "#7e7355",
+    "haze": 0.049,
+    "accentLo": "#b9a46f",
+    "accentHi": "#e3d9bf"
+   },
+   {
+    "id": "wetland-river-9",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "MarinelsonAlmeidaSilva",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Rio_Pixaim_Pantanal_Matogrossense.jpg",
+    "title": "Rio Pixaim Pantanal Matogrossense.jpg",
+    "ambient": "#475151",
+    "haze": 0.069,
+    "accentLo": "#7ca8ab",
+    "accentHi": "#c5dbdd"
+   }
+  ]
+ },
+ "eucalyptus-forest": {
+  "name": "Eucalyptus forest",
+  "plates": [
+   {
+    "id": "eucalyptus-forest-4",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Beech_Forest_(AU),_Great_Otway_National_Park,_Beauchamp_Falls_--_2019_--_1271.jpg",
+    "title": "Beech Forest (AU), Great Otway National Park, Beauchamp Falls -- 2019 -- 1271.jpg",
+    "ambient": "#555540",
+    "haze": 0.046,
+    "accentLo": "#b3b175",
+    "accentHi": "#e1e0c1"
+   },
+   {
+    "id": "eucalyptus-forest-6",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Dhx1",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Chisholm_Forest_Reserve,_Tasmania_05.jpg",
+    "title": "Lake Chisholm Forest Reserve, Tasmania 05.jpg",
+    "ambient": "#2c2f1d",
+    "haze": 0.062,
+    "accentLo": "#b1bd6b",
+    "accentHi": "#dfe5bd"
+   },
+   {
+    "id": "eucalyptus-forest-7",
+    "w": 3840,
+    "h": 2560,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Dhx1",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:Lake_Chisholm_Forest_Reserve,_Tasmania_04.jpg",
+    "title": "Lake Chisholm Forest Reserve, Tasmania 04.jpg",
+    "ambient": "#252b1a",
+    "haze": 0.067,
+    "accentLo": "#9dbf69",
+    "accentHi": "#d6e6bc"
+   }
+  ]
+ },
+ "outback": {
+  "name": "Australian outback",
+  "plates": [
+   {
+    "id": "outback-1",
+    "w": 3840,
+    "h": 2513,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "FOLIEN FISCHER",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1990_Outback_ich_liebe_es_-_panoramio.jpg",
+    "title": "1990 Outback ich liebe es - panoramio.jpg",
+    "ambient": "#654d4c",
+    "haze": 0.068,
+    "accentLo": "#b37675",
+    "accentHi": "#e1c2c2"
+   },
+   {
+    "id": "outback-10",
+    "w": 3840,
+    "h": 2284,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "Ben Cordia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Endless_Stations_24_-_Into_The_Outback_or_Crows_in_the_Scrub.jpg",
+    "title": "Endless Stations 24 - Into The Outback or Crows in the Scrub.jpg",
+    "ambient": "#bbaf9b",
+    "haze": 0.066,
+    "accentLo": "#b89c70",
+    "accentHi": "#e3d5bf"
+   }
+  ]
+ },
+ "underwater-blue": {
+  "name": "Open ocean",
+  "plates": [
+   {
+    "id": "underwater-blue-16",
+    "w": 3840,
+    "h": 2880,
+    "widths": [
+     1280,
+     1920,
+     2560
+    ],
+    "focus": "50%",
+    "artist": "E.3",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:%E1%80%87%E1%80%94%E1%80%BA%E1%80%87%E1%80%AE%E1%80%98%E1%80%AC_blue_water.jpg",
+    "title": "ဇန်ဇီဘာ blue water.jpg",
+    "ambient": "#2db9c2",
+    "haze": 0.091,
+    "accentLo": "#54ccd4",
+    "accentHi": "#b1edf1"
+   }
+  ]
+ }
+}

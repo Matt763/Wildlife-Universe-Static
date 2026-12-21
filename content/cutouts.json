@@ -1,0 +1,40 @@
+{
+ "kingfisher": {
+  "ratio": 1.338,
+  "widths": [
+   1070,
+   1606,
+   2141
+  ],
+  "heights": [
+   800,
+   1200,
+   1600
+  ],
+  "alt": "A common kingfisher perched on a bare twig, its blue-green back and orange breast turned to the left",
+  "bleedS": "8vw",
+  "theme": {
+   "ground": "#0f3b40",
+   "deep": "#0a2d32",
+   "glow": "#1f6a71",
+   "accent": "#f2a23f"
+  }
+ },
+ "animals-lion": {
+  "ratio": 1.55,
+  "widths": [
+   967
+  ],
+  "heights": [
+   624
+  ],
+  "alt": "A male lion lying down with its head turned to the left, cut out of its background",
+  "bleedS": "0vw",
+  "theme": {
+   "ground": "#163246",
+   "deep": "#0f222f",
+   "glow": "#235c85",
+   "accent": "#f59c5c"
+  }
+ }
+}

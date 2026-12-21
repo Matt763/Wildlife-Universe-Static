@@ -1,0 +1,70 @@
+{
+ "gentian": {
+  "ok": false,
+  "reason": "cut by the frame",
+  "ground": "#111d0c",
+  "deep": "#0a1208",
+  "glow": "#233f18",
+  "accent": "#caf471"
+ },
+ "teasel": {
+  "ok": false,
+  "reason": "several subjects",
+  "ground": "#101d0c",
+  "deep": "#0a1208",
+  "glow": "#203f18",
+  "accent": "#caf471"
+ },
+ "evening-primrose": {
+  "ok": true,
+  "ratio": 1.139,
+  "heights": [
+   671
+  ],
+  "widths": [
+   764
+  ],
+  "ground": "#0d1d0c",
+  "deep": "#081208",
+  "glow": "#193f18",
+  "accent": "#f4e971"
+ },
+ "blue-cohosh": {
+  "ok": true,
+  "ratio": 0.763,
+  "heights": [
+   730
+  ],
+  "widths": [
+   557
+  ],
+  "ground": "#121d0c",
+  "deep": "#0b1208",
+  "glow": "#253f18",
+  "accent": "#caf471"
+ },
+ "bergamot": {
+  "ok": false,
+  "reason": "cut by the frame",
+  "ground": "#0e1d0c",
+  "deep": "#091208",
+  "glow": "#1c3f18",
+  "accent": "#caf471"
+ },
+ "hepatica": {
+  "ok": false,
+  "reason": "several subjects",
+  "ground": "#0d1d0c",
+  "deep": "#081208",
+  "glow": "#193f18",
+  "accent": "#f4bd71"
+ },
+ "tarragon": {
+  "ok": false,
+  "reason": "too small",
+  "ground": "#101d0c",
+  "deep": "#0a1208",
+  "glow": "#203f18",
+  "accent": "#caf471"
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "series": "Beat Wildlife Behaviours",
+ "author": "Mclean Denis Mbaga",
+ "tagline": "Reading the wild animals of East Africa",
+ "price": 39.99,
+ "currency": "USD",
+ "books": [
+  {
+   "key": "mammals",
+   "volume": "I",
+   "name": "Mammals",
+   "strap": "The great and the dangerous, the hunters, the herds, the primates and the rest",
+   "species": 133,
+   "glow": "#6b6254",
+   "buyUrl": "",
+   "photo": {
+    "artist": "Timothy Akolamazima",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Cape_buffalo_front_view_portrait.jpg"
+   }
+  },
+  {
+   "key": "snakes",
+   "volume": "II",
+   "name": "Snakes",
+   "strap": "The ones that kill, the cobras and mambas, the vipers and the harmless majority",
+   "species": 68,
+   "glow": "#8a6a3a",
+   "buyUrl": "",
+   "photo": {
+    "artist": "Bernard DUPONT from FRANCE",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Puff_Adder_(Bitis_arietans)_close-up_..._(51857721056).jpg"
+   }
+  },
+  {
+   "key": "reptiles",
+   "volume": "III",
+   "name": "Reptiles",
+   "strap": "Crocodile, monitor, chameleon, gecko and tortoise",
+   "species": 99,
+   "glow": "#5f6d63",
+   "buyUrl": "",
+   "photo": {
+    "artist": "Leigh Bedford",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Nile_crocodile_head.jpg"
+   }
+  },
+  {
+   "key": "amphibians",
+   "volume": "IV",
+   "name": "Amphibians",
+   "strap": "Frogs, toads and caecilians, and how to know them by ear",
+   "species": 80,
+   "glow": "#1f7a3a",
+   "buyUrl": "",
+   "photo": {
+    "artist": "Nhobgood Nick Hobgood",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Tree_frog_congo.jpg"
+   }
+  },
+  {
+   "key": "birds",
+   "volume": "V",
+   "name": "Birds",
+   "strap": "The eyes of the bush, and how a guide learns to borrow them",
+   "species": 167,
+   "glow": "#c9852a",
+   "buyUrl": "",
+   "photo": {
+    "artist": "Chitrapa",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Front_View_of_a_Grey_Crowned_Crane.jpg"
+   }
+  },
+  {
+   "key": "fish",
+   "volume": "VI",
+   "name": "Fish",
+   "strap": "The Rift lakes, the rivers and the reef",
+   "species": 85,
+   "glow": "#c9a800",
+   "buyUrl": "",
+   "photo": {
+    "artist": "Ged 02 (English Wikipedia)",
+    "licence": "CC BY-SA 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "page": "https://commons.wikimedia.org/wiki/File:Labidochromis_caeruleus_from_Lake_Malawi.jpg"
+   }
+  },
+  {
+   "key": "plants",
+   "volume": "VII",
+   "name": "Plants",
+   "strap": "The trees, the poisoners, and what every animal is really eating",
+   "species": 54,
+   "glow": "#3a78b8",
+   "buyUrl": ""
+  },
+  {
+   "key": "arthropods",
+   "volume": "VIII",
+   "name": "Arthropods",
+   "strap": "Scorpions, spiders and the small hazards of the bush",
+   "species": 77,
+   "glow": "#4c6b2a",
+   "buyUrl": "",
+   "photo": {
+    "artist": "Martin Tlustos",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/"
+   }
+  },
+  {
+   "key": "insects",
+   "volume": "IX",
+   "name": "Insects",
+   "strap": "The bees, the ants, the vectors and the recyclers",
+   "species": 94,
+   "glow": "#b8741a",
+   "buyUrl": "",
+   "photo": {
+    "artist": "Scott Bauer, USDA Agricultural Research Service",
+    "licence": "Public domain",
+    "licenceUrl": null,
+    "page": "https://commons.wikimedia.org/"
+   }
+  },
+  {
+   "key": "invertebrates",
+   "volume": "X",
+   "name": "Invertebrates",
+   "strap": "Snails, worms, corals, and the close of the series",
+   "species": 79,
+   "glow": "#5b8a2a",
+   "buyUrl": "",
+   "photo": {
+    "artist": "Charles J. Sharp",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/"
+   }
+  }
+ ]
+}

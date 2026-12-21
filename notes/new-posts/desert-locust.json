@@ -1,0 +1,50 @@
+{
+  "slug": "desert-locust",
+  "title": "Desert Locust (Schistocerca gregaria)",
+  "scientific": "Schistocerca gregaria",
+  "label": "Orthoptera",
+  "iucn": "LC",
+  "commonNames": [
+    "Desert Locust"
+  ],
+  "metaTitle": "Desert Locust (Schistocerca gregaria): Swarms and Phases",
+  "keywords": "desert locust, Schistocerca gregaria, locust swarm, solitary and gregarious phases, locust plague, 2019 to 2021 locust upsurge, East Africa locusts, FAO locust watch, locust life cycle, hopper bands, locust control, serotonin locust",
+  "tags": [
+    "desert locust",
+    "Schistocerca gregaria",
+    "locust swarm",
+    "Orthoptera",
+    "Acrididae",
+    "insects",
+    "locust plague",
+    "East Africa",
+    "FAO",
+    "phase change",
+    "crop pests",
+    "early warning",
+    "Least Concern"
+  ],
+  "coverQuery": "Schistocerca gregaria adult desert locust",
+  "faq": [
+    {
+      "q": "What is the difference between a locust and a grasshopper?",
+      "a": "A locust is a short-horned grasshopper that can change its behaviour and gather in large groups. The desert locust belongs to the grasshopper family Acrididae. When it lives alone, it acts like an ordinary grasshopper. When it becomes crowded, it forms hopper bands and flying swarms. Many grasshoppers never make this change."
+    },
+    {
+      "q": "How big is a desert locust swarm?",
+      "a": "FAO says swarms range from less than one square kilometre to several hundred square kilometres. Each square kilometre holds at least 40 million adults and sometimes 80 million. One square kilometre of swarm eats about as much food in a day as 35,000 people. A swarm can fly 100 kilometres or more in a day with the wind."
+    },
+    {
+      "q": "What turns a lone desert locust into part of a swarm?",
+      "a": "Crowding does. A 2009 study in the journal Science found that crowding raises the level of serotonin in the locust's body. Touching a locust's hind legs for about two hours made many become gregarious, and injecting serotonin did the same even with no other locust nearby. Colour and body shape change more slowly, over several moults and generations."
+    },
+    {
+      "q": "What happened in the 2019 to 2021 locust upsurge in East Africa?",
+      "a": "Heavy rains from 2018 let locusts breed unchecked, and swarms spread to East Africa. FAO and USAID said it was the worst outbreak in 25 years for Ethiopia and Somalia, and in 70 years for Kenya. From January 2020 to December 2021, teams treated nearly 2.3 million hectares. FAO says the work protected food for more than 40 million people."
+    },
+    {
+      "q": "Is the desert locust endangered?",
+      "a": "No. The IUCN Red List lists the desert locust as Least Concern. Its range is huge, and its numbers can be very high. The work around it aims to protect crops and grazing land. Spraying can harm other insects and animals, so FAO publishes safety guidelines. FAO also describes using a fungus, Metarhizium acridum, to treat small groups of hoppers early."
+    }
+  ]
+}

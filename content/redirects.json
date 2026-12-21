@@ -1,0 +1,290 @@
+[
+{
+"from": "/insects/cnidaria/gemmifera-acropora/",
+"to": "/invertebrates/cnidaria/gemmifera-acropora/"
+},
+{
+"from": "/insects/cnidaria/sea-nettle/",
+"to": "/invertebrates/cnidaria/sea-nettle/"
+},
+{
+"from": "/insects/cnidaria/mushroom-jellyfish/",
+"to": "/invertebrates/cnidaria/mushroom-jellyfish/"
+},
+{
+"from": "/insects/cnidaria/mediterranean-jellyfish/",
+"to": "/invertebrates/cnidaria/mediterranean-jellyfish/"
+},
+{
+"from": "/insects/cnidaria/lions-mane-jellyfish/",
+"to": "/invertebrates/cnidaria/lions-mane-jellyfish/"
+},
+{
+"from": "/insects/cnidaria/pipe-organ-coral/",
+"to": "/invertebrates/cnidaria/pipe-organ-coral/"
+},
+{
+"from": "/insects/cnidaria/acropora-coral/",
+"to": "/invertebrates/cnidaria/acropora-coral/"
+},
+{
+"from": "/insects/cnidaria/flower-pot-coral/",
+"to": "/invertebrates/cnidaria/flower-pot-coral/"
+},
+{
+"from": "/insects/cnidaria/brain-coral/",
+"to": "/invertebrates/cnidaria/brain-coral/"
+},
+{
+"from": "/insects/cnidaria/plating-montipora/",
+"to": "/invertebrates/cnidaria/plating-montipora/"
+},
+{
+"from": "/insects/cnidaria/green-sea-anemone/",
+"to": "/invertebrates/cnidaria/green-sea-anemone/"
+},
+{
+"from": "/insects/porifera/sycon-sponge/",
+"to": "/invertebrates/porifera/sycon-sponge/"
+},
+{
+"from": "/insects/porifera/colonial-sponge/",
+"to": "/invertebrates/porifera/colonial-sponge/"
+},
+{
+"from": "/insects/porifera/sheet-sponge/",
+"to": "/invertebrates/porifera/sheet-sponge/"
+},
+{
+"from": "/insects/porifera/frill-sponge/",
+"to": "/invertebrates/porifera/frill-sponge/"
+},
+{
+"from": "/insects/porifera/red-sponge-3/",
+"to": "/invertebrates/porifera/red-sponge-3/"
+},
+{
+"from": "/insects/porifera/globe-sponge/",
+"to": "/invertebrates/porifera/globe-sponge/"
+},
+{
+"from": "/insects/porifera/orange-ball-sponge/",
+"to": "/invertebrates/porifera/orange-ball-sponge/"
+},
+{
+"from": "/insects/porifera/raspberry-sponge/",
+"to": "/invertebrates/porifera/raspberry-sponge/"
+},
+{
+"from": "/insects/porifera/hermit-crab-sponge/",
+"to": "/invertebrates/porifera/hermit-crab-sponge/"
+},
+{
+"from": "/insects/porifera/common-bath-sponge-3/",
+"to": "/invertebrates/porifera/common-bath-sponge-3/"
+},
+{
+"from": "/insects/porifera/leathery-sponge-2/",
+"to": "/invertebrates/porifera/leathery-sponge-2/"
+},
+{
+"from": "/insects/porifera/red-sponge-2/",
+"to": "/invertebrates/porifera/red-sponge-2/"
+},
+{
+"from": "/insects/porifera/wood-sponge-2/",
+"to": "/invertebrates/porifera/wood-sponge-2/"
+},
+{
+"from": "/insects/porifera/bloody-red-sponge-2/",
+"to": "/invertebrates/porifera/bloody-red-sponge-2/"
+},
+{
+"from": "/insects/porifera/purple-sponge-2/",
+"to": "/invertebrates/porifera/purple-sponge-2/"
+},
+{
+"from": "/insects/porifera/black-sponge-2/",
+"to": "/invertebrates/porifera/black-sponge-2/"
+},
+{
+"from": "/insects/porifera/yellow-sponge-2/",
+"to": "/invertebrates/porifera/yellow-sponge-2/"
+},
+{
+"from": "/insects/porifera/ball-sponge-2/",
+"to": "/invertebrates/porifera/ball-sponge-2/"
+},
+{
+"from": "/insects/porifera/brown-sponge-2/",
+"to": "/invertebrates/porifera/brown-sponge-2/"
+},
+{
+"from": "/insects/porifera/encrusting-purple-sponge-2/",
+"to": "/invertebrates/porifera/encrusting-purple-sponge-2/"
+},
+{
+"from": "/insects/porifera/red-boring-sponge/",
+"to": "/invertebrates/porifera/red-boring-sponge/"
+},
+{
+"from": "/insects/porifera/pink-vase-sponge-2/",
+"to": "/invertebrates/porifera/pink-vase-sponge-2/"
+},
+{
+"from": "/insects/porifera/common-bath-sponge-2/",
+"to": "/invertebrates/porifera/common-bath-sponge-2/"
+},
+{
+"from": "/insects/porifera/loggerhead-sponge/",
+"to": "/invertebrates/porifera/loggerhead-sponge/"
+},
+{
+"from": "/insects/porifera/red-volcano-sponge/",
+"to": "/invertebrates/porifera/red-volcano-sponge/"
+},
+{
+"from": "/insects/porifera/chicken-liver-sponge/",
+"to": "/invertebrates/porifera/chicken-liver-sponge/"
+},
+{
+"from": "/insects/porifera/simple-glass-sponge/",
+"to": "/invertebrates/porifera/simple-glass-sponge/"
+},
+{
+"from": "/insects/porifera/honeycomb-glass-sponge/",
+"to": "/invertebrates/porifera/honeycomb-glass-sponge/"
+},
+{
+"from": "/insects/porifera/boring-sponge/",
+"to": "/invertebrates/porifera/boring-sponge/"
+},
+{
+"from": "/insects/porifera/purple-tube-sponge/",
+"to": "/invertebrates/porifera/purple-tube-sponge/"
+},
+{
+"from": "/insects/porifera/giant-barrel-sponge/",
+"to": "/invertebrates/porifera/giant-barrel-sponge/"
+},
+{
+"from": "/insects/porifera/barrel-sponge/",
+"to": "/invertebrates/porifera/barrel-sponge/"
+},
+{
+"from": "/insects/porifera/strawberry-sponge-2/",
+"to": "/invertebrates/porifera/strawberry-sponge-2/"
+},
+{
+"from": "/insects/porifera/boot-sponge/",
+"to": "/invertebrates/porifera/boot-sponge/"
+},
+{
+"from": "/insects/porifera/red-sea-sponge/",
+"to": "/invertebrates/porifera/red-sea-sponge/"
+},
+{
+"from": "/insects/porifera/crumb-of-bread-sponge/",
+"to": "/invertebrates/porifera/crumb-of-bread-sponge/"
+},
+{
+"from": "/insects/porifera/warty-sea-sponge/",
+"to": "/invertebrates/porifera/warty-sea-sponge/"
+},
+{
+"from": "/insects/porifera/venus-flower-basket/",
+"to": "/invertebrates/porifera/venus-flower-basket/"
+},
+{
+"from": "/insects/porifera/common-encrusting-sponge/",
+"to": "/invertebrates/porifera/common-encrusting-sponge/"
+},
+{
+"from": "/insects/porifera/west-indian-sea-sponge/",
+"to": "/invertebrates/porifera/west-indian-sea-sponge/"
+},
+{
+"from": "/insects/porifera/cup-sponge/",
+"to": "/invertebrates/porifera/cup-sponge/"
+},
+{
+"from": "/insects/porifera/giant-glass-sponge/",
+"to": "/invertebrates/porifera/giant-glass-sponge/"
+},
+{
+"from": "/insects/porifera/mediterranean-sponge/",
+"to": "/invertebrates/porifera/mediterranean-sponge/"
+},
+{
+"from": "/insects/porifera/branching-vase-sponge/",
+"to": "/invertebrates/porifera/branching-vase-sponge/"
+},
+{
+"from": "/insects/porifera/reef-sponge/",
+"to": "/invertebrates/porifera/reef-sponge/"
+},
+{
+"from": "/insects/porifera/glove-sponge/",
+"to": "/invertebrates/porifera/glove-sponge/"
+},
+{
+"from": "/insects/porifera/fire-sponge/",
+"to": "/invertebrates/porifera/fire-sponge/"
+},
+{
+"from": "/insects/porifera/ramose-glass-sponge/",
+"to": "/invertebrates/porifera/ramose-glass-sponge/"
+},
+{
+"from": "/insects/porifera/touch-me-not-sponge/",
+"to": "/invertebrates/porifera/touch-me-not-sponge/"
+},
+{
+"from": "/insects/porifera/azure-vase-sponge/",
+"to": "/invertebrates/porifera/azure-vase-sponge/"
+},
+{
+"from": "/insects/cnidaria/",
+"to": "/invertebrates/cnidaria/"
+},
+{
+"from": "/insects/cnidaria/page/2/",
+"to": "/invertebrates/cnidaria/"
+},
+{
+"from": "/insects/cnidaria/page/3/",
+"to": "/invertebrates/cnidaria/"
+},
+{
+"from": "/insects/cnidaria/page/4/",
+"to": "/invertebrates/cnidaria/"
+},
+{
+"from": "/insects/porifera/",
+"to": "/invertebrates/porifera/"
+},
+{
+"from": "/insects/porifera/page/2/",
+"to": "/invertebrates/porifera/"
+},
+{
+"from": "/insects/porifera/page/3/",
+"to": "/invertebrates/porifera/"
+},
+{
+"from": "/insects/porifera/page/4/",
+"to": "/invertebrates/porifera/"
+},
+{
+"from": "/insects/page/2/",
+"to": "/invertebrates/"
+},
+{
+"from": "/insects/page/3/",
+"to": "/invertebrates/"
+},
+{
+"from": "/insects/page/4/",
+"to": "/invertebrates/"
+}
+]

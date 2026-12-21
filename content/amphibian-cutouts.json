@@ -1,0 +1,612 @@
+{
+ "midwife-toad": {
+  "ok": true,
+  "master": [
+   1071,
+   840
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.275,
+  "heights": [
+   840,
+   521
+  ],
+  "widths": [
+   1071,
+   664
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "painted-reed-frog": {
+  "ok": true,
+  "master": [
+   1468,
+   791
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.856,
+  "heights": [
+   791,
+   490
+  ],
+  "widths": [
+   1468,
+   909
+  ],
+  "habitat": "wetland-river"
+ },
+ "gray-tree-frog": {
+  "ok": true,
+  "master": [
+   1871,
+   969
+  ],
+  "lo": "#dfce11",
+  "hi": "#fcef5f",
+  "source": {
+   "artist": "User:Rstanton13",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Hyla_versicolor_(Stanton_2).jpg",
+   "title": "Hyla versicolor (Stanton 2).jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.931,
+  "heights": [
+   969,
+   601
+  ],
+  "widths": [
+   1871,
+   1160
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "european-common-frog": {
+  "ok": true,
+  "master": [
+   1055,
+   750
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.407,
+  "heights": [
+   750
+  ],
+  "widths": [
+   1055
+  ],
+  "habitat": "wetland-river"
+ },
+ "northern-leopard-frog": {
+  "ok": true,
+  "master": [
+   1065,
+   657
+  ],
+  "lo": "#dfab11",
+  "hi": "#fcd55f",
+  "ratio": 1.621,
+  "heights": [
+   657
+  ],
+  "widths": [
+   1065
+  ],
+  "habitat": "wetland-river"
+ },
+ "whites-tree-frog": {
+  "ok": true,
+  "master": [
+   1658,
+   1001
+  ],
+  "lo": "#67df11",
+  "hi": "#a0fc5f",
+  "ratio": 1.656,
+  "heights": [
+   1001,
+   621
+  ],
+  "widths": [
+   1658,
+   1029
+  ],
+  "habitat": "eucalyptus-forest"
+ },
+ "spring-peeper": {
+  "ok": true,
+  "master": [
+   356,
+   483
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 0.737,
+  "heights": [
+   483
+  ],
+  "widths": [
+   356
+  ],
+  "habitat": "wetland-river"
+ },
+ "golden-mantella": {
+  "ok": true,
+  "master": [
+   448,
+   394
+  ],
+  "lo": "#dfce11",
+  "hi": "#fcef5f",
+  "ratio": 1.137,
+  "heights": [
+   394
+  ],
+  "widths": [
+   448
+  ],
+  "habitat": "rainforest"
+ },
+ "lake-oku-clawed-frog": {
+  "ok": true,
+  "master": [
+   616,
+   441
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.397,
+  "heights": [
+   441
+  ],
+  "widths": [
+   616
+  ],
+  "habitat": "wetland-river"
+ },
+ "lake-titicaca-frog": {
+  "ok": true,
+  "master": [
+   1236,
+   418
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 2.957,
+  "heights": [
+   418
+  ],
+  "widths": [
+   1236
+  ],
+  "habitat": "alpine-mountain"
+ },
+ "california-red-legged-frog": {
+  "ok": false,
+  "reason": "too small",
+  "lo": "#cedf11",
+  "hi": "#effc5f"
+ },
+ "oregon-spotted-frog": {
+  "ok": true,
+  "master": [
+   940,
+   642
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "source": {
+   "artist": "cricketsblog",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Oregon_spotted_frog.jpg",
+   "title": "Oregon spotted frog.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.464,
+  "heights": [
+   642
+  ],
+  "widths": [
+   940
+  ],
+  "habitat": "wetland-river"
+ },
+ "green-and-golden-bell-frog": {
+  "ok": true,
+  "master": [
+   1256,
+   628
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 2.0,
+  "heights": [
+   628
+  ],
+  "widths": [
+   1256
+  ],
+  "habitat": "wetland-river"
+ },
+ "kihansi-spray-toad": {
+  "ok": true,
+  "master": [
+   1007,
+   848
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.188,
+  "heights": [
+   848,
+   526
+  ],
+  "widths": [
+   1007,
+   625
+  ],
+  "habitat": "cloud-forest"
+ },
+ "blue-poison-dart-frog": {
+  "ok": true,
+  "master": [
+   741,
+   560
+  ],
+  "ratio": 1.323,
+  "heights": [
+   560
+  ],
+  "widths": [
+   741
+  ],
+  "habitat": "rainforest"
+ },
+ "peru-poison-frog": {
+  "ok": true,
+  "master": [
+   1430,
+   1156
+  ],
+  "lo": "#df4411",
+  "hi": "#fc865f",
+  "ratio": 1.237,
+  "heights": [
+   1156,
+   717
+  ],
+  "widths": [
+   1430,
+   887
+  ],
+  "habitat": "cloud-forest"
+ },
+ "green-poison-dart-frog": {
+  "ok": true,
+  "master": [
+   819,
+   540
+  ],
+  "ratio": 1.517,
+  "heights": [
+   540
+  ],
+  "widths": [
+   819
+  ],
+  "habitat": "rainforest"
+ },
+ "olm": {
+  "ok": false,
+  "reason": "too small",
+  "lo": "#df8911",
+  "hi": "#fcba5f"
+ },
+ "corroboree-frog": {
+  "ok": true,
+  "master": [
+   724,
+   872
+  ],
+  "lo": "#cedf11",
+  "hi": "#effc5f",
+  "source": {
+   "artist": "Pelagic",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Southern_corroboree_frog_breeding_facility_01_Taronga_2020-03-13.jpg",
+   "title": "Southern corroboree frog breeding facility 01 Taronga 2020-03-13.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 0.83,
+  "heights": [
+   872,
+   541
+  ],
+  "widths": [
+   724,
+   449
+  ],
+  "habitat": "alpine-mountain"
+ },
+ "sagalla-caecilian": {
+  "ok": false,
+  "reason": "too small",
+  "lo": "#df6711",
+  "hi": "#fca05f"
+ },
+ "purple-frog": {
+  "ok": true,
+  "master": [
+   1299,
+   1032
+  ],
+  "ratio": 1.259,
+  "heights": [
+   1032,
+   640
+  ],
+  "widths": [
+   1299,
+   806
+  ],
+  "habitat": "rainforest"
+ },
+ "tomato-frog": {
+  "ok": true,
+  "master": [
+   466,
+   429
+  ],
+  "lo": "#df2211",
+  "hi": "#fc6c5f",
+  "ratio": 1.086,
+  "heights": [
+   429
+  ],
+  "widths": [
+   466
+  ],
+  "habitat": "rainforest"
+ },
+ "european-fire-bellied-toad": {
+  "ok": false,
+  "reason": "no usable alternative photograph (checked species and condition)"
+ },
+ "hellbender": {
+  "ok": false,
+  "reason": "cut by the frame"
+ },
+ "surinam-toad": {
+  "ok": true,
+  "master": [
+   556,
+   570
+  ],
+  "lo": "#df2211",
+  "hi": "#fc6c5f",
+  "ratio": 0.975,
+  "heights": [
+   570
+  ],
+  "widths": [
+   556
+  ],
+  "habitat": "wetland-river"
+ },
+ "common-mudpuppy": {
+  "ok": true,
+  "master": [
+   1133,
+   545
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 2.079,
+  "heights": [
+   545
+  ],
+  "widths": [
+   1133
+  ],
+  "habitat": "wetland-river"
+ },
+ "strawberry-poison-dart-frog": {
+  "ok": true,
+  "master": [
+   1639,
+   1121
+  ],
+  "lo": "#df4411",
+  "hi": "#fc865f",
+  "ratio": 1.462,
+  "heights": [
+   1121,
+   695
+  ],
+  "widths": [
+   1639,
+   1016
+  ],
+  "habitat": "rainforest"
+ },
+ "japanese-giant-salamander": {
+  "ok": true,
+  "master": [
+   1112,
+   469
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 2.371,
+  "heights": [
+   469
+  ],
+  "widths": [
+   1112
+  ],
+  "habitat": "wetland-river"
+ },
+ "goliath-frog": {
+  "ok": true,
+  "master": [
+   984,
+   926
+  ],
+  "ratio": 1.063,
+  "heights": [
+   926,
+   574
+  ],
+  "widths": [
+   984,
+   610
+  ],
+  "habitat": "wetland-river"
+ },
+ "golden-poison-frog": {
+  "ok": true,
+  "master": [
+   550,
+   534
+  ],
+  "lo": "#dfab11",
+  "hi": "#fcd55f",
+  "ratio": 1.03,
+  "heights": [
+   534
+  ],
+  "widths": [
+   550
+  ],
+  "habitat": "rainforest"
+ },
+ "african-clawed-frog": {
+  "ok": true,
+  "master": [
+   1717,
+   1142
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.504,
+  "heights": [
+   1142,
+   708
+  ],
+  "widths": [
+   1717,
+   1064
+  ],
+  "habitat": "wetland-river"
+ },
+ "chinese-giant-salamander": {
+  "ok": true,
+  "master": [
+   918,
+   660
+  ],
+  "ratio": 1.391,
+  "heights": [
+   660
+  ],
+  "widths": [
+   918
+  ],
+  "habitat": "wetland-river"
+ },
+ "fire-salamander": {
+  "ok": true,
+  "master": [
+   935,
+   446
+  ],
+  "lo": "#dfab11",
+  "hi": "#fcd55f",
+  "ratio": 2.096,
+  "heights": [
+   446
+  ],
+  "widths": [
+   935
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "american-bullfrog": {
+  "ok": true,
+  "master": [
+   1923,
+   1079
+  ],
+  "lo": "#dfab11",
+  "hi": "#fcd55f",
+  "ratio": 1.782,
+  "heights": [
+   1079,
+   669
+  ],
+  "widths": [
+   1923,
+   1192
+  ],
+  "habitat": "wetland-river"
+ },
+ "axolotl": {
+  "ok": true,
+  "master": [
+   1882,
+   863
+  ],
+  "lo": "#abdf11",
+  "hi": "#d5fc5f",
+  "ratio": 2.181,
+  "heights": [
+   863,
+   535
+  ],
+  "widths": [
+   1882,
+   1167
+  ],
+  "habitat": "wetland-river"
+ },
+ "red-eyed-tree-frog": {
+  "ok": true,
+  "master": [
+   823,
+   1214
+  ],
+  "lo": "#67df11",
+  "hi": "#a0fc5f",
+  "ratio": 0.678,
+  "heights": [
+   1214,
+   753
+  ],
+  "widths": [
+   823,
+   510
+  ],
+  "habitat": "rainforest"
+ },
+ "dyeing-poison-dart-frog": {
+  "ok": true,
+  "master": [
+   819,
+   540
+  ],
+  "ratio": 1.517,
+  "heights": [
+   540
+  ],
+  "widths": [
+   819
+  ],
+  "habitat": "rainforest"
+ }
+}

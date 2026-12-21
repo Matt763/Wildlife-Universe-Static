@@ -1,0 +1,1254 @@
+{
+ "gelada": {
+  "ok": true,
+  "master": [
+   1214,
+   1164
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.043,
+  "heights": [
+   1164,
+   722
+  ],
+  "widths": [
+   1214,
+   753
+  ],
+  "habitat": "alpine-mountain"
+ },
+ "groundhog": {
+  "ok": true,
+  "master": [
+   1033,
+   761
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.357,
+  "heights": [
+   761,
+   472
+  ],
+  "widths": [
+   1033,
+   641
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "guinea-pig": {
+  "ok": true,
+  "master": [
+   893,
+   1125
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "source": {
+   "artist": "Gzen92",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cochon_d%27Inde_(Cavia_porcellus)_(2).jpg",
+   "title": "Cochon d'Inde (Cavia porcellus) (2).jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 0.794,
+  "heights": [
+   1125,
+   698
+  ],
+  "widths": [
+   893,
+   554
+  ],
+  "habitat": "prairie-steppe"
+ },
+ "black-tailed-prairie-dog": {
+  "ok": true,
+  "master": [
+   1267,
+   1216
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "source": {
+   "artist": "Musicaline",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Chien_de_prairie_DSCF7807.jpg",
+   "title": "Chien de prairie DSCF7807.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.042,
+  "heights": [
+   1216,
+   754
+  ],
+  "widths": [
+   1267,
+   786
+  ],
+  "habitat": "prairie-steppe"
+ },
+ "japanese-macaque": {
+  "ok": true,
+  "master": [
+   892,
+   1245
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 0.716,
+  "heights": [
+   1245,
+   772
+  ],
+  "widths": [
+   892,
+   553
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "siamang": {
+  "ok": true,
+  "master": [
+   874,
+   1151
+  ],
+  "ratio": 0.759,
+  "heights": [
+   1151,
+   714
+  ],
+  "widths": [
+   874,
+   542
+  ],
+  "habitat": "rainforest"
+ },
+ "striped-hyena": {
+  "ok": true,
+  "master": [
+   1348,
+   1205
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.119,
+  "heights": [
+   1205,
+   747
+  ],
+  "widths": [
+   1348,
+   836
+  ],
+  "habitat": "savanna"
+ },
+ "sea-otter": {
+  "ok": false,
+  "reason": "cut by the frame",
+  "lo": "#df8911",
+  "hi": "#fcba5f"
+ },
+ "maned-wolf": {
+  "ok": true,
+  "master": [
+   1084,
+   1182
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 0.917,
+  "heights": [
+   1182,
+   733
+  ],
+  "widths": [
+   1084,
+   672
+  ],
+  "habitat": "savanna"
+ },
+ "giant-otter": {
+  "ok": false,
+  "reason": "cut by the frame"
+ },
+ "three-toed-sloth": {
+  "ok": false,
+  "reason": "poor cut-out"
+ },
+ "bonobo": {
+  "ok": true,
+  "master": [
+   759,
+   1078
+  ],
+  "ratio": 0.704,
+  "heights": [
+   1078,
+   668
+  ],
+  "widths": [
+   759,
+   470
+  ],
+  "habitat": "rainforest"
+ },
+ "meerkat-2": {
+  "ok": true,
+  "master": [
+   1157,
+   1165
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 0.993,
+  "heights": [
+   1165,
+   722
+  ],
+  "widths": [
+   1157,
+   717
+  ],
+  "habitat": "desert-dunes"
+ },
+ "crab-eating-macaque": {
+  "ok": true,
+  "master": [
+   1397,
+   1099
+  ],
+  "lo": "#df4411",
+  "hi": "#fc865f",
+  "source": {
+   "artist": "Eka343",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Crab-eating_macaque_(Macaca_fascicularis),_Monkey_Forest_Ubud4_Ubuan_Bali.jpg",
+   "title": "Crab-eating macaque (Macaca fascicularis), Monkey Forest Ubud4 Ubuan Bali.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.271,
+  "heights": [
+   1099,
+   681
+  ],
+  "widths": [
+   1397,
+   866
+  ],
+  "habitat": "wetland-river"
+ },
+ "common-wombat": {
+  "ok": true,
+  "master": [
+   1213,
+   821
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.477,
+  "heights": [
+   821,
+   509
+  ],
+  "widths": [
+   1213,
+   752
+  ],
+  "habitat": "eucalyptus-forest"
+ },
+ "caracal": {
+  "ok": false,
+  "reason": "cut by the frame",
+  "lo": "#df6711",
+  "hi": "#fca05f"
+ },
+ "moose-2": {
+  "ok": false,
+  "reason": "cut by the frame (print only, no usable photograph yet)"
+ },
+ "dhole": {
+  "ok": true,
+  "master": [
+   1417,
+   1141
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.242,
+  "heights": [
+   1141,
+   707
+  ],
+  "widths": [
+   1417,
+   878
+  ],
+  "habitat": "rainforest"
+ },
+ "eurasian-badger": {
+  "ok": true,
+  "master": [
+   871,
+   588
+  ],
+  "ratio": 1.885,
+  "heights": [
+   462
+  ],
+  "widths": [
+   871
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "walrus": {
+  "ok": true,
+  "master": [
+   863,
+   464
+  ],
+  "lo": "#df4411",
+  "hi": "#fc865f",
+  "ratio": 1.86,
+  "heights": [
+   464
+  ],
+  "widths": [
+   863
+  ],
+  "habitat": "arctic-ice"
+ },
+ "african-wild-dog-2": {
+  "ok": true,
+  "master": [
+   1498,
+   809
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.852,
+  "heights": [
+   809,
+   502
+  ],
+  "widths": [
+   1498,
+   930
+  ],
+  "habitat": "savanna"
+ },
+ "hamadryas-baboon": {
+  "ok": true,
+  "master": [
+   1106,
+   1165
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 0.949,
+  "heights": [
+   1165,
+   722
+  ],
+  "widths": [
+   1106,
+   685
+  ],
+  "habitat": "desert-dunes"
+ },
+ "puma": {
+  "ok": true,
+  "master": [
+   793,
+   932
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 0.851,
+  "heights": [
+   932,
+   578
+  ],
+  "widths": [
+   793,
+   492
+  ],
+  "habitat": "alpine-mountain"
+ },
+ "mandrill": {
+  "ok": true,
+  "master": [
+   883,
+   1155
+  ],
+  "ratio": 0.765,
+  "heights": [
+   1155,
+   716
+  ],
+  "widths": [
+   883,
+   547
+  ],
+  "habitat": "rainforest"
+ },
+ "fennec-fox": {
+  "ok": true,
+  "master": [
+   1847,
+   1147
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.61,
+  "heights": [
+   1147,
+   711
+  ],
+  "widths": [
+   1847,
+   1145
+  ],
+  "habitat": "desert-dunes"
+ },
+ "red-fox": {
+  "ok": true,
+  "master": [
+   1903,
+   1144
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.663,
+  "heights": [
+   1144,
+   709
+  ],
+  "widths": [
+   1903,
+   1179
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "coyote": {
+  "ok": true,
+  "master": [
+   746,
+   1080
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "source": {
+   "artist": "nature80020",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Mother_Coyote_Sitting,_Watching_Over_Den,_Photo_1_of_2_(47924154788).jpg",
+   "title": "Mother Coyote Sitting, Watching Over Den, Photo 1 of 2 (47924154788).jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 0.691,
+  "heights": [
+   1080,
+   670
+  ],
+  "widths": [
+   746,
+   463
+  ],
+  "habitat": "prairie-steppe"
+ },
+ "eurasian-otter": {
+  "ok": true,
+  "master": [
+   1224,
+   678
+  ],
+  "lo": "#df4411",
+  "hi": "#fc865f",
+  "source": {
+   "artist": "Erik Christensen",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Eurasian_otter.2.JPG",
+   "title": "Eurasian otter.2.JPG",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.805,
+  "heights": [
+   678
+  ],
+  "widths": [
+   1224
+  ],
+  "habitat": "wetland-river"
+ },
+ "capybara": {
+  "ok": true,
+  "master": [
+   1806,
+   1155
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "source": {
+   "artist": "Wilfredo Rodríguez (Wilfredor)",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Hydrochoerus_hydrochaeris_in_Petr%C3%B3polis,_Rio_de_Janeiro,_Brazil_09.jpg",
+   "title": "Hydrochoerus hydrochaeris in Petrópolis, Rio de Janeiro, Brazil 09.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.564,
+  "heights": [
+   1155,
+   716
+  ],
+  "widths": [
+   1806,
+   1120
+  ],
+  "habitat": "wetland-river"
+ },
+ "north-american-beaver": {
+  "ok": true,
+  "master": [
+   1855,
+   1074
+  ],
+  "source": {
+   "artist": "U.S. Fish and Wildlife Service - Midwest Region",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:North_American_beaver_(54500949156).jpg",
+   "title": "North American beaver (54500949156).jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.727,
+  "heights": [
+   1074,
+   666
+  ],
+  "widths": [
+   1855,
+   1150
+  ],
+  "habitat": "wetland-river"
+ },
+ "harbor-seal": {
+  "ok": true,
+  "master": [
+   899,
+   1087
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "source": {
+   "artist": "Mrkoww",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Harbor_Seal_(Phoca_Vitulina)_in_Puget_Sound_Washington.jpg",
+   "title": "Harbor Seal (Phoca Vitulina) in Puget Sound Washington.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 0.827,
+  "heights": [
+   1087,
+   674
+  ],
+  "widths": [
+   899,
+   557
+  ],
+  "habitat": "coast"
+ },
+ "plains-zebra": {
+  "ok": true,
+  "master": [
+   823,
+   663
+  ],
+  "ratio": 1.241,
+  "heights": [
+   663
+  ],
+  "widths": [
+   823
+  ],
+  "habitat": "savanna"
+ },
+ "white-handed-gibbon": {
+  "ok": true,
+  "master": [
+   1357,
+   1210
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.121,
+  "heights": [
+   1210,
+   750
+  ],
+  "widths": [
+   1357,
+   841
+  ],
+  "habitat": "rainforest"
+ },
+ "common-bottlenose-dolphin": {
+  "ok": true,
+  "master": [
+   1096,
+   787
+  ],
+  "ratio": 1.393,
+  "heights": [
+   787,
+   488
+  ],
+  "widths": [
+   1096,
+   680
+  ],
+  "habitat": "underwater-blue"
+ },
+ "chimpanzee-2": {
+  "ok": true,
+  "master": [
+   725,
+   1153
+  ],
+  "ratio": 0.629,
+  "heights": [
+   1153,
+   715
+  ],
+  "widths": [
+   725,
+   450
+  ],
+  "habitat": "rainforest"
+ },
+ "western-lowland-gorilla": {
+  "ok": true,
+  "master": [
+   1017,
+   1271
+  ],
+  "ratio": 0.8,
+  "heights": [
+   1271,
+   788
+  ],
+  "widths": [
+   1017,
+   631
+  ],
+  "habitat": "rainforest"
+ },
+ "platypus": {
+  "ok": false,
+  "reason": "too small"
+ },
+ "red-kangaroo": {
+  "ok": true,
+  "master": [
+   1186,
+   982
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.208,
+  "heights": [
+   982,
+   609
+  ],
+  "widths": [
+   1186,
+   736
+  ],
+  "habitat": "outback"
+ },
+ "dromedary": {
+  "ok": true,
+  "master": [
+   872,
+   732
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.191,
+  "heights": [
+   732
+  ],
+  "widths": [
+   872
+  ],
+  "habitat": "desert-dunes"
+ },
+ "guanaco": {
+  "ok": true,
+  "master": [
+   726,
+   1012
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 0.717,
+  "heights": [
+   1012,
+   627
+  ],
+  "widths": [
+   726,
+   450
+  ],
+  "habitat": "alpine-mountain"
+ },
+ "bactrian-camel": {
+  "ok": true,
+  "master": [
+   806,
+   793
+  ],
+  "ratio": 1.016,
+  "heights": [
+   793,
+   492
+  ],
+  "widths": [
+   806,
+   500
+  ],
+  "habitat": "desert-dunes"
+ },
+ "reindeer": {
+  "ok": true,
+  "master": [
+   1309,
+   1154
+  ],
+  "ratio": 1.134,
+  "heights": [
+   1154,
+   715
+  ],
+  "widths": [
+   1309,
+   811
+  ],
+  "habitat": "boreal-forest"
+ },
+ "grizzly-bear": {
+  "ok": true,
+  "master": [
+   1373,
+   1146
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.198,
+  "heights": [
+   1146,
+   711
+  ],
+  "widths": [
+   1373,
+   852
+  ],
+  "habitat": "boreal-forest"
+ },
+ "american-bison": {
+  "ok": true,
+  "master": [
+   1144,
+   1200
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 0.953,
+  "heights": [
+   1200,
+   744
+  ],
+  "widths": [
+   1144,
+   709
+  ],
+  "habitat": "prairie-steppe"
+ },
+ "white-rhinoceros": {
+  "ok": true,
+  "master": [
+   1851,
+   899
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "source": {
+   "artist": "Giles Laurent",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:166_White_rhinoceros_in_Otjozondjupa_Region_Photo_by_Giles_Laurent.jpg",
+   "title": "166 White rhinoceros in Otjozondjupa Region Photo by Giles Laurent.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 2.059,
+  "heights": [
+   899,
+   557
+  ],
+  "widths": [
+   1851,
+   1147
+  ],
+  "habitat": "savanna"
+ },
+ "leopard": {
+  "ok": true,
+  "master": [
+   898,
+   1096
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 0.819,
+  "heights": [
+   1096,
+   680
+  ],
+  "widths": [
+   898,
+   557
+  ],
+  "habitat": "savanna"
+ },
+ "jaguar": {
+  "ok": true,
+  "master": [
+   1882,
+   1093
+  ],
+  "source": {
+   "artist": "Giles Laurent",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:131_Jaguar_crossing_the_river_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent.jpg",
+   "title": "131 Jaguar crossing the river in Encontro das Águas State Park Photo by Giles Laurent.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.722,
+  "heights": [
+   1093,
+   678
+  ],
+  "widths": [
+   1882,
+   1167
+  ],
+  "habitat": "rainforest"
+ },
+ "hippopotamus": {
+  "ok": true,
+  "master": [
+   1125,
+   493
+  ],
+  "lo": "#df4411",
+  "hi": "#fc865f",
+  "ratio": 2.282,
+  "heights": [
+   493
+  ],
+  "widths": [
+   1125
+  ],
+  "habitat": "wetland-river"
+ },
+ "lion": {
+  "ok": true,
+  "master": [
+   967,
+   624
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.55,
+  "heights": [
+   624
+  ],
+  "widths": [
+   967
+  ],
+  "habitat": "savanna"
+ },
+ "asian-elephant": {
+  "ok": true,
+  "master": [
+   923,
+   1157
+  ],
+  "ratio": 0.798,
+  "heights": [
+   1157,
+   717
+  ],
+  "widths": [
+   923,
+   572
+  ],
+  "habitat": "rainforest"
+ },
+ "black-footed-ferret": {
+  "ok": true,
+  "master": [
+   1590,
+   1206
+  ],
+  "source": {
+   "artist": "USFWS Mountain-Prairie",
+   "license": "Public domain",
+   "licenseUrl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Endangered_Black-Footed_Ferrets_-_26003376186.jpg",
+   "title": "Endangered Black-Footed Ferrets - 26003376186.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.318,
+  "heights": [
+   1206,
+   748
+  ],
+  "widths": [
+   1590,
+   986
+  ],
+  "habitat": "prairie-steppe"
+ },
+ "honduran-white-bat": {
+  "ok": true,
+  "master": [
+   752,
+   1138
+  ],
+  "ratio": 0.661,
+  "heights": [
+   1138,
+   706
+  ],
+  "widths": [
+   752,
+   467
+  ],
+  "habitat": "rainforest"
+ },
+ "fossa": {
+  "ok": true,
+  "master": [
+   1498,
+   1044
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.435,
+  "heights": [
+   1044,
+   647
+  ],
+  "widths": [
+   1498,
+   928
+  ],
+  "habitat": "rainforest"
+ },
+ "tasmanian-devil": {
+  "ok": true,
+  "master": [
+   1683,
+   840
+  ],
+  "ratio": 2.004,
+  "heights": [
+   840,
+   521
+  ],
+  "widths": [
+   1683,
+   1044
+  ],
+  "habitat": "eucalyptus-forest"
+ },
+ "vaquita": {
+  "ok": false,
+  "reason": "cut by the frame"
+ },
+ "iberian-lynx": {
+  "ok": true,
+  "master": [
+   851,
+   1154
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 0.737,
+  "heights": [
+   1154,
+   715
+  ],
+  "widths": [
+   851,
+   527
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "narwhal": {
+  "ok": false,
+  "reason": "too small",
+  "lo": "#1189df",
+  "hi": "#5fbafc"
+ },
+ "black-rhinoceros": {
+  "ok": true,
+  "master": [
+   926,
+   601
+  ],
+  "ratio": 1.541,
+  "heights": [
+   601
+  ],
+  "widths": [
+   926
+  ],
+  "habitat": "savanna"
+ },
+ "koala": {
+  "ok": true,
+  "master": [
+   924,
+   1031
+  ],
+  "ratio": 0.896,
+  "heights": [
+   1031,
+   639
+  ],
+  "widths": [
+   924,
+   573
+  ],
+  "habitat": "eucalyptus-forest"
+ },
+ "orangutan": {
+  "ok": true,
+  "master": [
+   1264,
+   1211
+  ],
+  "lo": "#df2211",
+  "hi": "#fc6c5f",
+  "source": {
+   "artist": "Sabar Minsyah",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Orangutan_Pongo_pygmeus_pygmeus.jpg",
+   "title": "Orangutan Pongo pygmeus pygmeus.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.044,
+  "heights": [
+   1211,
+   751
+  ],
+  "widths": [
+   1264,
+   784
+  ],
+  "habitat": "rainforest"
+ },
+ "blue-whale": {
+  "ok": false,
+  "reason": "several subjects"
+ },
+ "red-panda": {
+  "ok": true,
+  "master": [
+   1815,
+   1152
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "source": {
+   "artist": "Sunuwargr",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Red_Panda,_Gentle_Tree-Dweller_of_the_Himalayas.jpg",
+   "title": "Red Panda, Gentle Tree-Dweller of the Himalayas.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.576,
+  "heights": [
+   1152,
+   714
+  ],
+  "widths": [
+   1815,
+   1125
+  ],
+  "habitat": "bamboo-forest"
+ },
+ "cheetah": {
+  "ok": true,
+  "master": [
+   813,
+   734
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.108,
+  "heights": [
+   734
+  ],
+  "widths": [
+   813
+  ],
+  "habitat": "savanna"
+ },
+ "gray-wolf": {
+  "ok": true,
+  "master": [
+   1056,
+   1193
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 0.885,
+  "heights": [
+   1193,
+   740
+  ],
+  "widths": [
+   1056,
+   655
+  ],
+  "habitat": "boreal-forest"
+ },
+ "mountain-gorilla": {
+  "ok": false,
+  "reason": "poor cut-out"
+ },
+ "snow-leopard": {
+  "ok": true,
+  "master": [
+   1111,
+   1139
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 0.975,
+  "heights": [
+   1139,
+   706
+  ],
+  "widths": [
+   1111,
+   689
+  ],
+  "habitat": "alpine-mountain"
+ },
+ "polar-bear": {
+  "ok": true,
+  "master": [
+   1569,
+   1151
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "source": {
+   "artist": "Christopher Michel",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Polar_Bear_with_its_tongue_sticking_out.jpg",
+   "title": "Polar Bear with its tongue sticking out.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.363,
+  "heights": [
+   1151,
+   714
+  ],
+  "widths": [
+   1569,
+   973
+  ],
+  "habitat": "arctic-ice"
+ },
+ "giant-panda": {
+  "ok": true,
+  "master": [
+   1262,
+   1218
+  ],
+  "source": {
+   "artist": "Gzen92",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Panda_g%C3%A9ant_(Ailuropoda_melanoleuca)_(1).jpg",
+   "title": "Panda géant (Ailuropoda melanoleuca) (1).jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.036,
+  "heights": [
+   1218,
+   755
+  ],
+  "widths": [
+   1262,
+   782
+  ],
+  "habitat": "bamboo-forest"
+ },
+ "bengal-tiger": {
+  "ok": true,
+  "master": [
+   990,
+   470
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 2.106,
+  "heights": [
+   470
+  ],
+  "widths": [
+   990
+  ],
+  "habitat": "rainforest"
+ },
+ "african-bush-elephant": {
+  "ok": true,
+  "master": [
+   1016,
+   665
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.528,
+  "heights": [
+   665
+  ],
+  "widths": [
+   1016
+  ],
+  "habitat": "savanna"
+ },
+ "sunda-pangolin": {
+  "ok": false,
+  "reason": "too small",
+  "lo": "#df6711",
+  "hi": "#fca05f"
+ }
+}

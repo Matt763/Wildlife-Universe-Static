@@ -1,0 +1,8151 @@
+{
+ "aloe-vera": {
+  "w": 2850,
+  "h": 4338,
+  "ratio": 0.657,
+  "widths": [
+   330,
+   500,
+   960,
+   1280,
+   1920
+  ],
+  "credit": {
+   "by": "H. Zell",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "href": "https://commons.wikimedia.org/wiki/File:Aloe_vera_Lanzarote.jpg",
+   "source": "Wikimedia Commons"
+  },
+  "avif": true,
+  "ogq7": true
+ },
+ "gemmifera-acropora": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "gentian": {
+  "w": 960,
+  "h": 1280,
+  "ratio": 0.75,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "teasel": {
+  "w": 1280,
+  "h": 1784,
+  "ratio": 0.7175,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mushroom-jellyfish": {
+  "w": 1920,
+  "h": 1285,
+  "ratio": 1.4942,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mediterranean-jellyfish": {
+  "w": 960,
+  "h": 960,
+  "ratio": 1,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lions-mane-jellyfish": {
+  "w": 1920,
+  "h": 1232,
+  "ratio": 1.5584,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "evening-primrose": {
+  "w": 1280,
+  "h": 854,
+  "ratio": 1.4988,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "blue-cohosh": {
+  "w": 1280,
+  "h": 1920,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "pipe-organ-coral": {
+  "w": 500,
+  "h": 395,
+  "ratio": 1.2658,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bergamot": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "hepatica": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "tarragon": {
+  "w": 346,
+  "h": 274,
+  "ratio": 1.2628,
+  "widths": [
+   346
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "acropora-coral": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "basil-2": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "brain-coral": {
+  "w": 500,
+  "h": 532,
+  "ratio": 0.9398,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "plating-montipora": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lemon-balm": {
+  "w": 1280,
+  "h": 1523,
+  "ratio": 0.8404,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "green-sea-anemone": {
+  "w": 1280,
+  "h": 1086,
+  "ratio": 1.1786,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "spearmint": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "comfrey": {
+  "w": 960,
+  "h": 1280,
+  "ratio": 0.75,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sycon-sponge": {
+  "w": 960,
+  "h": 743,
+  "ratio": 1.2921,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "turmeric": {
+  "w": 1280,
+  "h": 1923,
+  "ratio": 0.6656,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "cardamom": {
+  "w": 459,
+  "h": 594,
+  "ratio": 0.7727,
+  "widths": [
+   459
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "milk-thistle": {
+  "w": 1280,
+  "h": 854,
+  "ratio": 1.4988,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "colonial-sponge": {
+  "w": 1920,
+  "h": 1277,
+  "ratio": 1.5035,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sheet-sponge": {
+  "w": 1920,
+  "h": 1277,
+  "ratio": 1.5035,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "red-sponge-3": {
+  "w": 1280,
+  "h": 1704,
+  "ratio": 0.7512,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "globe-sponge": {
+  "w": 1280,
+  "h": 1026,
+  "ratio": 1.2476,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "marigold": {
+  "w": 480,
+  "h": 640,
+  "ratio": 0.75,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "orange-ball-sponge": {
+  "w": 1280,
+  "h": 1026,
+  "ratio": 1.2476,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "caraway": {
+  "w": 495,
+  "h": 590,
+  "ratio": 0.839,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "saffron": {
+  "w": 500,
+  "h": 580,
+  "ratio": 0.8621,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "nettle": {
+  "w": 500,
+  "h": 525,
+  "ratio": 0.9524,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "hermit-crab-sponge": {
+  "w": 300,
+  "h": 200,
+  "ratio": 1.5,
+  "widths": [
+   300
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "leathery-sponge-2": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "red-sponge-2": {
+  "w": 1280,
+  "h": 1704,
+  "ratio": 0.7512,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "wheat": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "feverfew": {
+  "w": 500,
+  "h": 375,
+  "ratio": 1.3333,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bloody-red-sponge-2": {
+  "w": 1280,
+  "h": 959,
+  "ratio": 1.3347,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "purple-sponge-2": {
+  "w": 500,
+  "h": 667,
+  "ratio": 0.7496,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "yellow-sponge-2": {
+  "w": 1280,
+  "h": 1711,
+  "ratio": 0.7481,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sorrel": {
+  "w": 1280,
+  "h": 721,
+  "ratio": 1.7753,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "ball-sponge-2": {
+  "w": 960,
+  "h": 640,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "daffodil": {
+  "w": 960,
+  "h": 815,
+  "ratio": 1.1779,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "brown-sponge-2": {
+  "w": 330,
+  "h": 240,
+  "ratio": 1.375,
+  "widths": [
+   330
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "barley": {
+  "w": 1280,
+  "h": 854,
+  "ratio": 1.4988,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "pink-vase-sponge-2": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "common-bath-sponge-2": {
+  "w": 300,
+  "h": 200,
+  "ratio": 1.5,
+  "widths": [
+   300
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "loggerhead-sponge": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "red-volcano-sponge": {
+  "w": 500,
+  "h": 375,
+  "ratio": 1.3333,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lovage": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "echinacea": {
+  "w": 1280,
+  "h": 1600,
+  "ratio": 0.8,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "borage": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "chicken-liver-sponge": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sea-nettle": {
+  "w": 1920,
+  "h": 2868,
+  "ratio": 0.6695,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "ginger": {
+  "w": 1280,
+  "h": 1667,
+  "ratio": 0.7678,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "simple-glass-sponge": {
+  "w": 1920,
+  "h": 1152,
+  "ratio": 1.6667,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lemongrass": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "honeycomb-glass-sponge": {
+  "w": 500,
+  "h": 374,
+  "ratio": 1.3369,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "purple-tube-sponge": {
+  "w": 500,
+  "h": 667,
+  "ratio": 0.7496,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "giant-barrel-sponge": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "barrel-sponge": {
+  "w": 1920,
+  "h": 1591,
+  "ratio": 1.2068,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "cornflower": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "calendula": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "parsley": {
+  "w": 1280,
+  "h": 1790,
+  "ratio": 0.7151,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "rice": {
+  "w": 1280,
+  "h": 848,
+  "ratio": 1.5094,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "corn": {
+  "w": 436,
+  "h": 594,
+  "ratio": 0.734,
+  "widths": [
+   436
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "yarrow": {
+  "w": 1280,
+  "h": 1920,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "crumb-of-bread-sponge": {
+  "w": 1920,
+  "h": 1274,
+  "ratio": 1.5071,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "cilantro": {
+  "w": 470,
+  "h": 592,
+  "ratio": 0.7939,
+  "widths": [
+   470
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "cotton-lavender": {
+  "w": 960,
+  "h": 770,
+  "ratio": 1.2468,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "chinese-holly": {
+  "w": 1280,
+  "h": 1920,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "venus-flower-basket": {
+  "w": 1920,
+  "h": 1080,
+  "ratio": 1.7778,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "strawberry-tree": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "thornyleaf-elaeagnus": {
+  "w": 1280,
+  "h": 1919,
+  "ratio": 0.667,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "common-encrusting-sponge": {
+  "w": 960,
+  "h": 765,
+  "ratio": 1.2549,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "japanese-pittosporum": {
+  "w": 1280,
+  "h": 852,
+  "ratio": 1.5023,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mexican-orange-blossom": {
+  "w": 1280,
+  "h": 857,
+  "ratio": 1.4936,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "west-indian-sea-sponge": {
+  "w": 500,
+  "h": 423,
+  "ratio": 1.182,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "escallonia": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mediterranean-heather": {
+  "w": 1280,
+  "h": 762,
+  "ratio": 1.6798,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "cup-sponge": {
+  "w": 1280,
+  "h": 865,
+  "ratio": 1.4798,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "giant-glass-sponge": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "branching-vase-sponge": {
+  "w": 960,
+  "h": 640,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "buckbrush": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "glove-sponge": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "reef-sponge": {
+  "w": 300,
+  "h": 200,
+  "ratio": 1.5,
+  "widths": [
+   300
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "japanese-holly": {
+  "w": 960,
+  "h": 1214,
+  "ratio": 0.7908,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "california-lilac": {
+  "w": 1280,
+  "h": 855,
+  "ratio": 1.4971,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lavender": {
+  "w": 438,
+  "h": 597,
+  "ratio": 0.7337,
+  "widths": [
+   438
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "ramose-glass-sponge": {
+  "w": 1280,
+  "h": 1038,
+  "ratio": 1.2331,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "chokecherry": {
+  "w": 1280,
+  "h": 1480,
+  "ratio": 0.8649,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "creosote-bush": {
+  "w": 1280,
+  "h": 850,
+  "ratio": 1.5059,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "azure-vase-sponge": {
+  "w": 1920,
+  "h": 2556,
+  "ratio": 0.7512,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "jojoba": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "coyote-brush": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "manzanita": {
+  "w": 1280,
+  "h": 959,
+  "ratio": 1.3347,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "toyon": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "flowering-currant": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "palo-verde": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "deutzia": {
+  "w": 1280,
+  "h": 1327,
+  "ratio": 0.9646,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "tatarian-honeysuckle": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "american-cranberry-viburnum": {
+  "w": 421,
+  "h": 317,
+  "ratio": 1.3281,
+  "widths": [
+   421
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "winter-jasmine": {
+  "w": 500,
+  "h": 334,
+  "ratio": 1.497,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "pagoda-dogwood": {
+  "w": 444,
+  "h": 511,
+  "ratio": 0.8689,
+  "widths": [
+   444
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "flowering-almond": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bluebeard": {
+  "w": 1280,
+  "h": 956,
+  "ratio": 1.3389,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "beautyberry": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "desert-willow": {
+  "w": 1280,
+  "h": 1045,
+  "ratio": 1.2249,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "fringetree": {
+  "w": 1280,
+  "h": 720,
+  "ratio": 1.7778,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sweetbay-magnolia": {
+  "w": 1280,
+  "h": 1121,
+  "ratio": 1.1418,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "wax-myrtle": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bayberry": {
+  "w": 1280,
+  "h": 996,
+  "ratio": 1.2851,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "possumhaw": {
+  "w": 1280,
+  "h": 720,
+  "ratio": 1.7778,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "fragrant-sumac": {
+  "w": 1280,
+  "h": 1282,
+  "ratio": 0.9984,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "spicebush": {
+  "w": 500,
+  "h": 750,
+  "ratio": 0.6667,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "leucothoe": {
+  "w": 500,
+  "h": 664,
+  "ratio": 0.753,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "smooth-sumac": {
+  "w": 1280,
+  "h": 1280,
+  "ratio": 1,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "virginia-witch-hazel": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "japanese-beautyberry": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "summersweet": {
+  "w": 1280,
+  "h": 816,
+  "ratio": 1.5686,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "burning-bush": {
+  "w": 960,
+  "h": 720,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sweetspire": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "davids-viburnum": {
+  "w": 500,
+  "h": 375,
+  "ratio": 1.3333,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "laurustinus": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "fuchsia": {
+  "w": 500,
+  "h": 754,
+  "ratio": 0.6631,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "korean-spice-viburnum": {
+  "w": 1280,
+  "h": 854,
+  "ratio": 1.4988,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "chinese-witch-hazel": {
+  "w": 500,
+  "h": 375,
+  "ratio": 1.3333,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "chinese-privet": {
+  "w": 960,
+  "h": 720,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "glossy-privet": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "japanese-azalea": {
+  "w": 1280,
+  "h": 1711,
+  "ratio": 0.7481,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sasanqua-camellia": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "tea-tree": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "guelder-rose": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mezereon": {
+  "w": 1280,
+  "h": 1296,
+  "ratio": 0.9877,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "oregon-grape": {
+  "w": 1280,
+  "h": 869,
+  "ratio": 1.473,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "nandina": {
+  "w": 1280,
+  "h": 951,
+  "ratio": 1.346,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "shrubby-cinquefoil": {
+  "w": 1280,
+  "h": 1920,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-currant": {
+  "w": 1280,
+  "h": 957,
+  "ratio": 1.3375,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "spreading-cotoneaster": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "downy-serviceberry": {
+  "w": 1280,
+  "h": 928,
+  "ratio": 1.3793,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "european-elderberry": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "gooseberry": {
+  "w": 1280,
+  "h": 914,
+  "ratio": 1.4004,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "eastern-ninebark": {
+  "w": 1280,
+  "h": 720,
+  "ratio": 1.7778,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "red-raspberry": {
+  "w": 1280,
+  "h": 914,
+  "ratio": 1.4004,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "blackberry": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "japanese-pieris": {
+  "w": 1280,
+  "h": 1264,
+  "ratio": 1.0127,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "highbush-blueberry": {
+  "w": 500,
+  "h": 545,
+  "ratio": 0.9174,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "photinia": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "japanese-snowbell": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "rose-of-sharon": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "juniper": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sea-buckthorn": {
+  "w": 1280,
+  "h": 1617,
+  "ratio": 0.7916,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "alder-buckthorn": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "buckthorn": {
+  "w": 500,
+  "h": 588,
+  "ratio": 0.8503,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bell-heather": {
+  "w": 412,
+  "h": 640,
+  "ratio": 0.6438,
+  "widths": [
+   412
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "hazel": {
+  "w": 500,
+  "h": 368,
+  "ratio": 1.3587,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "chokeberry": {
+  "w": 500,
+  "h": 667,
+  "ratio": 0.7496,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mock-orange": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "carolina-allspice": {
+  "w": 1280,
+  "h": 833,
+  "ratio": 1.5366,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "smooth-hydrangea": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "forsythia": {
+  "w": 1280,
+  "h": 1259,
+  "ratio": 1.0167,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "common-sage": {
+  "w": 500,
+  "h": 375,
+  "ratio": 1.3333,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bearberry": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mountain-laurel": {
+  "w": 500,
+  "h": 400,
+  "ratio": 1.25,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "new-jersey-tea": {
+  "w": 960,
+  "h": 837,
+  "ratio": 1.147,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "fishtail-palm-2": {
+  "w": 1280,
+  "h": 2276,
+  "ratio": 0.5624,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lychee-2": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-locust-2": {
+  "w": 300,
+  "h": 401,
+  "ratio": 0.7481,
+  "widths": [
+   300
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "pin-oak-2": {
+  "w": 500,
+  "h": 612,
+  "ratio": 0.817,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "red-mangrove-2": {
+  "w": 500,
+  "h": 878,
+  "ratio": 0.5695,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "deodar-cedar-2": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "western-red-cedar-2": {
+  "w": 1280,
+  "h": 1871,
+  "ratio": 0.6841,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "eastern-hemlock-2": {
+  "w": 439,
+  "h": 800,
+  "ratio": 0.5488,
+  "widths": [
+   439
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "hinoki-cypress-2": {
+  "w": 1280,
+  "h": 1920,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bur-oak-2": {
+  "w": 1280,
+  "h": 905,
+  "ratio": 1.4144,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mediterranean-cypress-3": {
+  "w": 1280,
+  "h": 848,
+  "ratio": 1.5094,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "butterfly-bush": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-mangrove": {
+  "w": 500,
+  "h": 651,
+  "ratio": 0.768,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "boxwood": {
+  "w": 1280,
+  "h": 2021,
+  "ratio": 0.6333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "grey-mangrove": {
+  "w": 960,
+  "h": 720,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "white-mangrove": {
+  "w": 500,
+  "h": 375,
+  "ratio": 1.3333,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "pygmy-date-palm": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "queen-palm": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "windmill-palm": {
+  "w": 1280,
+  "h": 1173,
+  "ratio": 1.0912,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "royal-palm": {
+  "w": 1280,
+  "h": 1581,
+  "ratio": 0.8096,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "western-hemlock": {
+  "w": 1280,
+  "h": 872,
+  "ratio": 1.4679,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "leyland-cypress": {
+  "w": 500,
+  "h": 876,
+  "ratio": 0.5708,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "monkey-puzzle": {
+  "w": 1280,
+  "h": 1920,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "atlantic-cedar": {
+  "w": 500,
+  "h": 667,
+  "ratio": 0.7496,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "japanese-cedar-2": {
+  "w": 1280,
+  "h": 1775,
+  "ratio": 0.7211,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "american-arborvitae": {
+  "w": 500,
+  "h": 322,
+  "ratio": 1.5528,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "italian-stone-pine": {
+  "w": 1280,
+  "h": 857,
+  "ratio": 1.4936,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "eastern-red-cedar": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "longleaf-pine": {
+  "w": 960,
+  "h": 1376,
+  "ratio": 0.6977,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "tamarack": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "white-fir": {
+  "w": 500,
+  "h": 926,
+  "ratio": 0.54,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sitka-spruce": {
+  "w": 1280,
+  "h": 1900,
+  "ratio": 0.6737,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "cabbage-palm": {
+  "w": 1280,
+  "h": 1018,
+  "ratio": 1.2574,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "pomegranate-2": {
+  "w": 1280,
+  "h": 848,
+  "ratio": 1.5094,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "pear-2": {
+  "w": 500,
+  "h": 762,
+  "ratio": 0.6562,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "english-walnut": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "balsam-fir": {
+  "w": 960,
+  "h": 1200,
+  "ratio": 0.8,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-tupelo": {
+  "w": 1280,
+  "h": 1280,
+  "ratio": 1,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "pawpaw": {
+  "w": 1280,
+  "h": 842,
+  "ratio": 1.5202,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "oriental-plane": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "neem": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "tamarind": {
+  "w": 500,
+  "h": 667,
+  "ratio": 0.7496,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "jacaranda": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sour-cherry": {
+  "w": 462,
+  "h": 593,
+  "ratio": 0.7791,
+  "widths": [
+   462
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-mulberry": {
+  "w": 1280,
+  "h": 1911,
+  "ratio": 0.6698,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "horse-chestnut": {
+  "w": 1280,
+  "h": 2067,
+  "ratio": 0.6193,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "american-elm": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "white-ash": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "willow-oak": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "scarlet-oak": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "paperbark-maple": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "canary-island-date-palm": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bristlecone-pine": {
+  "w": 1280,
+  "h": 1596,
+  "ratio": 0.802,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "monterey-cypress": {
+  "w": 500,
+  "h": 751,
+  "ratio": 0.6658,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "european-ash-2": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "olive-2": {
+  "w": 494,
+  "h": 500,
+  "ratio": 0.988,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "rowan": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "american-beech-2": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "european-larch": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "japanese-maple-2": {
+  "w": 500,
+  "h": 375,
+  "ratio": 1.3333,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lebanon-cedar": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "blue-spruce": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "dawn-redwood": {
+  "w": 1280,
+  "h": 1920,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bald-cypress": {
+  "w": 1280,
+  "h": 1792,
+  "ratio": 0.7143,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mulberry": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "smoke-tree": {
+  "w": 500,
+  "h": 375,
+  "ratio": 1.3333,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "goldenrain-tree": {
+  "w": 1280,
+  "h": 899,
+  "ratio": 1.4238,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "crape-myrtle": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "northern-catalpa": {
+  "w": 1280,
+  "h": 1581,
+  "ratio": 0.8096,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "chinese-chestnut": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "quince": {
+  "w": 500,
+  "h": 714,
+  "ratio": 0.7003,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "weeping-willow": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-cherry": {
+  "w": 960,
+  "h": 1179,
+  "ratio": 0.8142,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "apple": {
+  "w": 1280,
+  "h": 434,
+  "ratio": 2.9493,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "eastern-redbud": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "american-sycamore": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "tulip-tree": {
+  "w": 960,
+  "h": 1440,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "american-holly": {
+  "w": 1280,
+  "h": 869,
+  "ratio": 1.473,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "quaking-aspen": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "paper-birch": {
+  "w": 1280,
+  "h": 851,
+  "ratio": 1.5041,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "norway-maple": {
+  "w": 1280,
+  "h": 894,
+  "ratio": 1.4318,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "white-oak": {
+  "w": 1280,
+  "h": 1029,
+  "ratio": 1.2439,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "date-palm": {
+  "w": 1280,
+  "h": 856,
+  "ratio": 1.4953,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sweet-chestnut": {
+  "w": 1280,
+  "h": 1042,
+  "ratio": 1.2284,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "eastern-white-pine": {
+  "w": 500,
+  "h": 584,
+  "ratio": 0.8562,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "giant-sequoia": {
+  "w": 1280,
+  "h": 2364,
+  "ratio": 0.5415,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "douglas-fir": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "breadfruit": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "linden-tree": {
+  "w": 1280,
+  "h": 1706,
+  "ratio": 0.7503,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "london-plane-tree": {
+  "w": 500,
+  "h": 334,
+  "ratio": 1.497,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "avocado": {
+  "w": 1280,
+  "h": 1600,
+  "ratio": 0.8,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "ginkgo": {
+  "w": 1280,
+  "h": 1760,
+  "ratio": 0.7273,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "white-spruce": {
+  "w": 1280,
+  "h": 1556,
+  "ratio": 0.8226,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "european-beech": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sweetgum": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sycamore": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "green-ash": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "coconut-palm": {
+  "w": 1280,
+  "h": 1916,
+  "ratio": 0.6681,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "common-yew": {
+  "w": 1280,
+  "h": 1116,
+  "ratio": 1.147,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "coast-redwood": {
+  "w": 1280,
+  "h": 1917,
+  "ratio": 0.6677,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "scots-pine": {
+  "w": 1280,
+  "h": 1920,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-walnut": {
+  "w": 1280,
+  "h": 893,
+  "ratio": 1.4334,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "japanese-cherry": {
+  "w": 1280,
+  "h": 874,
+  "ratio": 1.4645,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "norway-spruce": {
+  "w": 1280,
+  "h": 1920,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "southern-magnolia": {
+  "w": 1280,
+  "h": 848,
+  "ratio": 1.5094,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "almond": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "common-holly": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "flowering-dogwood": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "english-elm": {
+  "w": 500,
+  "h": 647,
+  "ratio": 0.7728,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "fig": {
+  "w": 500,
+  "h": 767,
+  "ratio": 0.6519,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "hawthorn": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "african-baobab": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "red-oak-2": {
+  "w": 1280,
+  "h": 1500,
+  "ratio": 0.8533,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "cacao": {
+  "w": 1280,
+  "h": 1920,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mahogany": {
+  "w": 500,
+  "h": 332,
+  "ratio": 1.506,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mango": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "teak": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "silver-birch": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "rubber-tree": {
+  "w": 431,
+  "h": 597,
+  "ratio": 0.7219,
+  "widths": [
+   431
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sugar-maple": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "english-oak": {
+  "w": 500,
+  "h": 676,
+  "ratio": 0.7396,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "midwife-toad": {
+  "w": 960,
+  "h": 733,
+  "ratio": 1.3097,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "painted-reed-frog": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "gray-tree-frog": {
+  "w": 500,
+  "h": 667,
+  "ratio": 0.7496,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "european-common-frog": {
+  "w": 1920,
+  "h": 1200,
+  "ratio": 1.6,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "northern-leopard-frog": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "spring-peeper": {
+  "w": 500,
+  "h": 375,
+  "ratio": 1.3333,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "whites-tree-frog": {
+  "w": 1280,
+  "h": 843,
+  "ratio": 1.5184,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "golden-mantella": {
+  "w": 500,
+  "h": 374,
+  "ratio": 1.3369,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lake-oku-clawed-frog": {
+  "w": 500,
+  "h": 375,
+  "ratio": 1.3333,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lake-titicaca-frog": {
+  "w": 1920,
+  "h": 1080,
+  "ratio": 1.7778,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "oregon-spotted-frog": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "california-red-legged-frog": {
+  "w": 450,
+  "h": 295,
+  "ratio": 1.5254,
+  "widths": [
+   450
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "green-and-golden-bell-frog": {
+  "w": 1920,
+  "h": 1318,
+  "ratio": 1.4568,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "blue-poison-dart-frog": {
+  "w": 1920,
+  "h": 1320,
+  "ratio": 1.4545,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "peru-poison-frog": {
+  "w": 1920,
+  "h": 1336,
+  "ratio": 1.4371,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "green-poison-dart-frog": {
+  "w": 1920,
+  "h": 1310,
+  "ratio": 1.4656,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "desert-horned-lizard": {
+  "w": 960,
+  "h": 640,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "chuckwalla": {
+  "w": 960,
+  "h": 1440,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "desert-iguana": {
+  "w": 1920,
+  "h": 1106,
+  "ratio": 1.736,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "marine-iguana": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "perentie": {
+  "w": 1920,
+  "h": 1286,
+  "ratio": 1.493,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lace-monitor": {
+  "w": 1280,
+  "h": 1920,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "rinkhals": {
+  "w": 1920,
+  "h": 2880,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "kihansi-spray-toad": {
+  "w": 1920,
+  "h": 1256,
+  "ratio": 1.5287,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "white-lipped-pit-viper": {
+  "w": 500,
+  "h": 414,
+  "ratio": 1.2077,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "asp-viper": {
+  "w": 1920,
+  "h": 1135,
+  "ratio": 1.6916,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "eyelash-viper": {
+  "w": 1920,
+  "h": 2711,
+  "ratio": 0.7082,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "alligator-snapping-turtle": {
+  "w": 500,
+  "h": 286,
+  "ratio": 1.7483,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "emerald-tree-boa": {
+  "w": 1920,
+  "h": 1682,
+  "ratio": 1.1415,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "eastern-box-turtle": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "nile-crocodile-2": {
+  "w": 1280,
+  "h": 1005,
+  "ratio": 1.2736,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "flying-snake": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "eastern-kingsnake": {
+  "w": 1920,
+  "h": 1086,
+  "ratio": 1.768,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "radiated-tortoise": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mangrove-snake": {
+  "w": 1280,
+  "h": 828,
+  "ratio": 1.5459,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "painted-turtle": {
+  "w": 1920,
+  "h": 1309,
+  "ratio": 1.4668,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "gaboon-viper": {
+  "w": 1920,
+  "h": 1271,
+  "ratio": 1.5106,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bushmaster": {
+  "w": 1920,
+  "h": 1277,
+  "ratio": 1.5035,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "egyptian-cobra": {
+  "w": 1920,
+  "h": 1284,
+  "ratio": 1.4953,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "spectacled-caiman": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "monocled-cobra": {
+  "w": 1920,
+  "h": 2254,
+  "ratio": 0.8518,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "green-mamba": {
+  "w": 960,
+  "h": 640,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "yellow-anaconda": {
+  "w": 500,
+  "h": 500,
+  "ratio": 1,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "american-crocodile": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "american-alligator": {
+  "w": 1920,
+  "h": 2560,
+  "ratio": 0.75,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "hermanns-tortoise": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "african-spurred-tortoise": {
+  "w": 1920,
+  "h": 1286,
+  "ratio": 1.493,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "green-anole": {
+  "w": 1920,
+  "h": 1069,
+  "ratio": 1.7961,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "slowworm": {
+  "w": 500,
+  "h": 374,
+  "ratio": 1.3369,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "crested-gecko": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "frilled-lizard": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "leopard-gecko": {
+  "w": 500,
+  "h": 277,
+  "ratio": 1.8051,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "common-basilisk": {
+  "w": 1920,
+  "h": 2880,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "nile-monitor": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bearded-dragon": {
+  "w": 1280,
+  "h": 986,
+  "ratio": 1.2982,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "corn-snake": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "green-tree-python": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "central-american-boa": {
+  "w": 500,
+  "h": 375,
+  "ratio": 1.3333,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "copperhead": {
+  "w": 960,
+  "h": 760,
+  "ratio": 1.2632,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "common-garter-snake": {
+  "w": 1920,
+  "h": 1600,
+  "ratio": 1.2,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sidewinder": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "water-moccasin": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "boa-constrictor": {
+  "w": 1920,
+  "h": 1920,
+  "ratio": 1,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-necked-spitting-cobra": {
+  "w": 500,
+  "h": 749,
+  "ratio": 0.6676,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "western-diamondback-rattlesnake": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "puff-adder": {
+  "w": 960,
+  "h": 544,
+  "ratio": 1.7647,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "indian-cobra": {
+  "w": 1920,
+  "h": 1885,
+  "ratio": 1.0186,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "burmese-python": {
+  "w": 500,
+  "h": 383,
+  "ratio": 1.3055,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "gelada": {
+  "w": 1920,
+  "h": 1920,
+  "ratio": 1,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "groundhog": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "guinea-pig": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-tailed-prairie-dog": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "red-eared-slider": {
+  "w": 1920,
+  "h": 1366,
+  "ratio": 1.4056,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "japanese-macaque": {
+  "w": 1920,
+  "h": 2358,
+  "ratio": 0.8142,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "striped-hyena": {
+  "w": 1280,
+  "h": 1123,
+  "ratio": 1.1398,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sea-otter": {
+  "w": 500,
+  "h": 457,
+  "ratio": 1.0941,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "maned-wolf": {
+  "w": 1920,
+  "h": 1773,
+  "ratio": 1.0829,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "giant-otter": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "three-toed-sloth": {
+  "w": 1280,
+  "h": 1707,
+  "ratio": 0.7499,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bonobo": {
+  "w": 960,
+  "h": 952,
+  "ratio": 1.0084,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "meerkat-2": {
+  "w": 1920,
+  "h": 1582,
+  "ratio": 1.2137,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "crab-eating-macaque": {
+  "w": 1920,
+  "h": 1920,
+  "ratio": 1,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "common-wombat": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "caracal": {
+  "w": 1280,
+  "h": 1585,
+  "ratio": 0.8076,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "moose-2": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "dhole": {
+  "w": 1920,
+  "h": 1784,
+  "ratio": 1.0762,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "eurasian-badger": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "walrus": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "african-wild-dog-2": {
+  "w": 1920,
+  "h": 1080,
+  "ratio": 1.7778,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "hamadryas-baboon": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "puma": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mandrill": {
+  "w": 1920,
+  "h": 2507,
+  "ratio": 0.7659,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "fennec-fox": {
+  "w": 1920,
+  "h": 1488,
+  "ratio": 1.2903,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "red-fox": {
+  "w": 1920,
+  "h": 1272,
+  "ratio": 1.5094,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "coyote": {
+  "w": 500,
+  "h": 581,
+  "ratio": 0.8606,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "eurasian-otter": {
+  "w": 500,
+  "h": 274,
+  "ratio": 1.8248,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "capybara": {
+  "w": 1920,
+  "h": 1281,
+  "ratio": 1.4988,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "north-american-beaver": {
+  "w": 500,
+  "h": 501,
+  "ratio": 0.998,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "harbor-seal": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "plains-zebra": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "white-handed-gibbon": {
+  "w": 1920,
+  "h": 1278,
+  "ratio": 1.5023,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "common-bottlenose-dolphin": {
+  "w": 1280,
+  "h": 946,
+  "ratio": 1.3531,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "chimpanzee-2": {
+  "w": 1920,
+  "h": 2880,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "western-lowland-gorilla": {
+  "w": 1920,
+  "h": 2144,
+  "ratio": 0.8955,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "platypus": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "red-kangaroo": {
+  "w": 1280,
+  "h": 854,
+  "ratio": 1.4988,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "dromedary": {
+  "w": 1920,
+  "h": 1285,
+  "ratio": 1.4942,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "siamang": {
+  "w": 1920,
+  "h": 2640,
+  "ratio": 0.7273,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "guanaco": {
+  "w": 1920,
+  "h": 1685,
+  "ratio": 1.1395,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "reindeer": {
+  "w": 1920,
+  "h": 1299,
+  "ratio": 1.4781,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bactrian-camel": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "grizzly-bear": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "american-bison": {
+  "w": 1920,
+  "h": 1252,
+  "ratio": 1.5335,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "white-rhinoceros": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "leopard": {
+  "w": 1920,
+  "h": 1918,
+  "ratio": 1.001,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "hippopotamus": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "jaguar": {
+  "w": 500,
+  "h": 345,
+  "ratio": 1.4493,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lion": {
+  "w": 1920,
+  "h": 1281,
+  "ratio": 1.4988,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sumatran-orangutan": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "atlantic-bluefin-tuna-2": {
+  "w": 1280,
+  "h": 844,
+  "ratio": 1.5166,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mandarinfish-2": {
+  "w": 1920,
+  "h": 1422,
+  "ratio": 1.3502,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "european-eel-2": {
+  "w": 400,
+  "h": 265,
+  "ratio": 1.5094,
+  "widths": [
+   400
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "coelacanth-2": {
+  "w": 960,
+  "h": 576,
+  "ratio": 1.6667,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "electric-eel-2": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "ploughshare-tortoise": {
+  "w": 500,
+  "h": 490,
+  "ratio": 1.0204,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "banded-sea-krait-2": {
+  "w": 1920,
+  "h": 1264,
+  "ratio": 1.519,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "tiger": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "kakapo": {
+  "w": 344,
+  "h": 450,
+  "ratio": 0.7644,
+  "widths": [
+   344
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "addax": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "saola": {
+  "w": 480,
+  "h": 462,
+  "ratio": 1.039,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "cross-river-gorilla": {
+  "w": 400,
+  "h": 267,
+  "ratio": 1.4981,
+  "widths": [
+   400
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "javan-rhinoceros": {
+  "w": 500,
+  "h": 327,
+  "ratio": 1.5291,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "african-forest-elephant": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "philippine-eagle": {
+  "w": 500,
+  "h": 874,
+  "ratio": 0.5721,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "hawksbill-turtle": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "amur-leopard": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "asian-elephant": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "giant-oarfish": {
+  "w": 1920,
+  "h": 722,
+  "ratio": 2.6593,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "atlantic-salmon": {
+  "w": 500,
+  "h": 175,
+  "ratio": 2.8571,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "beluga-sturgeon": {
+  "w": 1920,
+  "h": 1376,
+  "ratio": 1.3953,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "giant-freshwater-stingray": {
+  "w": 500,
+  "h": 375,
+  "ratio": 1.3333,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "great-white-shark": {
+  "w": 960,
+  "h": 668,
+  "ratio": 1.4371,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "atlantic-goliath-grouper": {
+  "w": 1920,
+  "h": 1364,
+  "ratio": 1.4076,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "ocean-sunfish": {
+  "w": 1280,
+  "h": 1000,
+  "ratio": 1.28,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "whale-shark": {
+  "w": 960,
+  "h": 480,
+  "ratio": 2,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "olm": {
+  "w": 500,
+  "h": 208,
+  "ratio": 2.4038,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-footed-ferret": {
+  "w": 500,
+  "h": 364,
+  "ratio": 1.3736,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "spider-tortoise": {
+  "w": 1280,
+  "h": 961,
+  "ratio": 1.3319,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "corroboree-frog": {
+  "w": 500,
+  "h": 387,
+  "ratio": 1.292,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "honduran-white-bat": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "armadillo-girdled-lizard-2": {
+  "w": 960,
+  "h": 960,
+  "ratio": 1,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sagalla-caecilian": {
+  "w": 500,
+  "h": 375,
+  "ratio": 1.3333,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "milos-viper": {
+  "w": 1920,
+  "h": 1282,
+  "ratio": 1.4977,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "purple-frog": {
+  "w": 1280,
+  "h": 970,
+  "ratio": 1.3196,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "european-fire-bellied-toad": {
+  "w": 500,
+  "h": 326,
+  "ratio": 1.5337,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "tomato-frog": {
+  "w": 485,
+  "h": 483,
+  "ratio": 1.0041,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "hellbender": {
+  "w": 1920,
+  "h": 1259,
+  "ratio": 1.525,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "surinam-toad": {
+  "w": 500,
+  "h": 492,
+  "ratio": 1.0163,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "gharial": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "chinese-alligator": {
+  "w": 1920,
+  "h": 1370,
+  "ratio": 1.4015,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "thorny-devil": {
+  "w": 1280,
+  "h": 760,
+  "ratio": 1.6842,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "fossa": {
+  "w": 1280,
+  "h": 968,
+  "ratio": 1.3223,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "tasmanian-devil": {
+  "w": 1920,
+  "h": 1252,
+  "ratio": 1.5335,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "vaquita": {
+  "w": 500,
+  "h": 250,
+  "ratio": 2,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "iberian-lynx": {
+  "w": 1920,
+  "h": 1920,
+  "ratio": 1,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "narwhal": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-rhinoceros": {
+  "w": 1920,
+  "h": 1080,
+  "ratio": 1.7778,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "common-mudpuppy": {
+  "w": 1920,
+  "h": 1378,
+  "ratio": 1.3933,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "tuatara": {
+  "w": 960,
+  "h": 768,
+  "ratio": 1.25,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "koala": {
+  "w": 960,
+  "h": 944,
+  "ratio": 1.0169,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "strawberry-poison-dart-frog": {
+  "w": 1920,
+  "h": 1546,
+  "ratio": 1.2419,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "blue-tongued-skink": {
+  "w": 1920,
+  "h": 1277,
+  "ratio": 1.5035,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "orangutan": {
+  "w": 1280,
+  "h": 1921,
+  "ratio": 0.6663,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "japanese-giant-salamander": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "inland-taipan": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "blue-whale": {
+  "w": 1920,
+  "h": 1329,
+  "ratio": 1.4447,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "goliath-frog": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "leatherback-sea-turtle": {
+  "w": 1280,
+  "h": 745,
+  "ratio": 1.7181,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "golden-poison-frog": {
+  "w": 500,
+  "h": 382,
+  "ratio": 1.3089,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "red-panda": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-mamba": {
+  "w": 1920,
+  "h": 1320,
+  "ratio": 1.4545,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "cheetah": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "african-clawed-frog": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "galapagos-giant-tortoise": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "chinese-giant-salamander": {
+  "w": 1920,
+  "h": 1281,
+  "ratio": 1.4988,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "gila-monster": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mountain-gorilla": {
+  "w": 1280,
+  "h": 1346,
+  "ratio": 0.951,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "fire-salamander": {
+  "w": 1920,
+  "h": 1206,
+  "ratio": 1.592,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "reticulated-python": {
+  "w": 1920,
+  "h": 1309,
+  "ratio": 1.4668,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "snow-leopard": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "american-bullfrog": {
+  "w": 1920,
+  "h": 1486,
+  "ratio": 1.2921,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "green-sea-turtle": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "polar-bear": {
+  "w": 500,
+  "h": 502,
+  "ratio": 0.996,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "axolotl": {
+  "w": 1920,
+  "h": 1071,
+  "ratio": 1.7927,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "saltwater-crocodile": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "gray-wolf": {
+  "w": 1920,
+  "h": 1487,
+  "ratio": 1.2912,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "red-eyed-tree-frog": {
+  "w": 1920,
+  "h": 1532,
+  "ratio": 1.2533,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "dyeing-poison-dart-frog": {
+  "w": 1920,
+  "h": 1310,
+  "ratio": 1.4656,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "komodo-dragon": {
+  "w": 1920,
+  "h": 1372,
+  "ratio": 1.3994,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "giant-panda": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bengal-tiger": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "african-bush-elephant": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sunda-pangolin": {
+  "w": 500,
+  "h": 340,
+  "ratio": 1.4706,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-footed-ferret-2": {
+  "w": 500,
+  "h": 364,
+  "ratio": 1.3736,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "cuban-whistling-duck": {
+  "w": 1920,
+  "h": 1444,
+  "ratio": 1.3296,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mountain-gorilla-5": {
+  "w": 1280,
+  "h": 1346,
+  "ratio": 0.951,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bald-eagle": {
+  "w": 1280,
+  "h": 1024,
+  "ratio": 1.25,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "arabian-oryx": {
+  "w": 1280,
+  "h": 1102,
+  "ratio": 1.1615,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "wandering-whistling-duck": {
+  "w": 500,
+  "h": 761,
+  "ratio": 0.657,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "gray-wolf-3": {
+  "w": 1280,
+  "h": 991,
+  "ratio": 1.2916,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "elephant-population-recovery": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "whooper-swan": {
+  "w": 1920,
+  "h": 1920,
+  "ratio": 1,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "california-condor": {
+  "w": 1280,
+  "h": 1114,
+  "ratio": 1.149,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-bellied-whistling-duck": {
+  "w": 1280,
+  "h": 935,
+  "ratio": 1.369,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "fulvous-whistling-duck": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "trumpeter-swan": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "greater-white-fronted-goose": {
+  "w": 1920,
+  "h": 1484,
+  "ratio": 1.2938,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "silent-invaders-invasive-species-extinction": {
+  "w": 1280,
+  "h": 850,
+  "ratio": 1.5059,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "protected-areas-work": {
+  "w": 1280,
+  "h": 1346,
+  "ratio": 0.951,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "greylag-goose": {
+  "w": 1280,
+  "h": 1055,
+  "ratio": 1.2133,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "habitat-loss-and-wildlife": {
+  "w": 1280,
+  "h": 1921,
+  "ratio": 0.6663,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "human-wildlife-conflict": {
+  "w": 331,
+  "h": 554,
+  "ratio": 0.5975,
+  "widths": [
+   331
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "rosss-goose": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "snow-goose": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "king-cobra": {
+  "w": 960,
+  "h": 718,
+  "ratio": 1.337,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "climate-change-effects-on-wildlife": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "sea-turtle-conservation-travel": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "smew": {
+  "w": 1920,
+  "h": 2546,
+  "ratio": 0.7541,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "manatee": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "capybara-3": {
+  "w": 1280,
+  "h": 854,
+  "ratio": 1.4988,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "african-painted-dog": {
+  "w": 1280,
+  "h": 720,
+  "ratio": 1.7778,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "meerkat-4": {
+  "w": 1280,
+  "h": 1054,
+  "ratio": 1.2144,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "blue-footed-booby": {
+  "w": 960,
+  "h": 1287,
+  "ratio": 0.7459,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "orangutan-rehabilitation-centers-borneo": {
+  "w": 1280,
+  "h": 1921,
+  "ratio": 0.6663,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "jaguar-3": {
+  "w": 500,
+  "h": 345,
+  "ratio": 1.4493,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "birding-hotspots-peru": {
+  "w": 1280,
+  "h": 1656,
+  "ratio": 0.7729,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "giraffe-sanctuaries-kenya": {
+  "w": 1280,
+  "h": 1712,
+  "ratio": 0.7477,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "arctic-wilderness": {
+  "w": 500,
+  "h": 502,
+  "ratio": 0.996,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "surf-scoter": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "komodo-national-park": {
+  "w": 1280,
+  "h": 914,
+  "ratio": 1.4004,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "stellers-eider": {
+  "w": 1280,
+  "h": 973,
+  "ratio": 1.3155,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "raja-ampat-marine-wildlife": {
+  "w": 960,
+  "h": 637,
+  "ratio": 1.5071,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "king-eider": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "diving-with-sharks": {
+  "w": 1280,
+  "h": 719,
+  "ratio": 1.7803,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "grizzly-bear-3": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "east-africa-flamingo-lakes": {
+  "w": 1280,
+  "h": 1019,
+  "ratio": 1.2561,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "cheetah-5": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lemur-trekking-madagascar": {
+  "w": 960,
+  "h": 1500,
+  "ratio": 0.64,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lion-walking-safari-zambia": {
+  "w": 1280,
+  "h": 854,
+  "ratio": 1.4988,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "common-goldeneye": {
+  "w": 960,
+  "h": 658,
+  "ratio": 1.459,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "wildlife-photography-safari": {
+  "w": 1280,
+  "h": 690,
+  "ratio": 1.8551,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "elephant-sanctuaries-thailand-southeast-asia": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "polar-bear-3": {
+  "w": 500,
+  "h": 502,
+  "ratio": 0.996,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "harlequin-duck": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "great-migration-tanzania": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "butterfly-sanctuaries-around-the-world": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "greater-scaup": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "yellowstone-national-park": {
+  "w": 500,
+  "h": 667,
+  "ratio": 0.7496,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "bufflehead": {
+  "w": 1920,
+  "h": 1388,
+  "ratio": 1.3833,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "tiger-reserves-in-india": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "penguin-watching-antarctica": {
+  "w": 500,
+  "h": 803,
+  "ratio": 0.6227,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "tufted-duck": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mountain-gorilla-4": {
+  "w": 1280,
+  "h": 1346,
+  "ratio": 0.951,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lesser-scaup": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "hummingbird-sanctuaries-worldwide": {
+  "w": 1280,
+  "h": 1280,
+  "ratio": 1,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "manta-rays": {
+  "w": 960,
+  "h": 637,
+  "ratio": 1.5071,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "american-wigeon": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "safari-in-kenya": {
+  "w": 500,
+  "h": 394,
+  "ratio": 1.269,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "red-panda-2": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "gadwall": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "hippopotamus-3": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "cackling-goose": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "redhead": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-howler-monkey": {
+  "w": 1280,
+  "h": 1280,
+  "ratio": 1,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "whale-watching-destinations": {
+  "w": 1280,
+  "h": 720,
+  "ratio": 1.7778,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "northern-shoveler": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "northern-pintail": {
+  "w": 500,
+  "h": 292,
+  "ratio": 1.7123,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "moose-5": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "blue-winged-teal": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "green-winged-teal": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mountain-gorilla-3": {
+  "w": 1280,
+  "h": 1346,
+  "ratio": 0.951,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "wood-duck": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "mallard": {
+  "w": 1920,
+  "h": 1920,
+  "ratio": 1,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "piping-guan": {
+  "w": 500,
+  "h": 351,
+  "ratio": 1.4245,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "maleo": {
+  "w": 1920,
+  "h": 2880,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "crested-guan": {
+  "w": 1920,
+  "h": 2880,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "great-curassow": {
+  "w": 1920,
+  "h": 1536,
+  "ratio": 1.25,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "horned-guan": {
+  "w": 1920,
+  "h": 2880,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "greater-sage-grouse": {
+  "w": 1920,
+  "h": 1536,
+  "ratio": 1.25,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "spruce-grouse": {
+  "w": 1280,
+  "h": 1280,
+  "ratio": 1,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "capercaillie": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "ocellated-turkey": {
+  "w": 1920,
+  "h": 1920,
+  "ratio": 1,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "okarito-kiwi": {
+  "w": 500,
+  "h": 620,
+  "ratio": 0.8065,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "common-quail": {
+  "w": 960,
+  "h": 1007,
+  "ratio": 0.9533,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lady-amhersts-pheasant-2": {
+  "w": 1920,
+  "h": 1282,
+  "ratio": 1.4977,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "yellow-legged-tinamou-2": {
+  "w": 303,
+  "h": 228,
+  "ratio": 1.3289,
+  "widths": [
+   303
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "northern-bobwhite-2": {
+  "w": 1920,
+  "h": 2400,
+  "ratio": 0.8,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "northern-cassowary": {
+  "w": 960,
+  "h": 1280,
+  "ratio": 0.75,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "malleefowl": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "dwarf-cassowary": {
+  "w": 960,
+  "h": 1449,
+  "ratio": 0.6625,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "brown-kiwi-2": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "ostrich-3": {
+  "w": 1280,
+  "h": 854,
+  "ratio": 1.4988,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "black-grouse": {
+  "w": 1280,
+  "h": 1920,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "greater-prairie-chicken": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "ruffed-grouse": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "tataupa-tinamou": {
+  "w": 1280,
+  "h": 1033,
+  "ratio": 1.2391,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "cinereous-tinamou": {
+  "w": 500,
+  "h": 358,
+  "ratio": 1.3966,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "spotted-tinamou": {
+  "w": 1920,
+  "h": 1225,
+  "ratio": 1.5673,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "thicket-tinamou": {
+  "w": 960,
+  "h": 720,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "rufescent-tinamou": {
+  "w": 1280,
+  "h": 2113,
+  "ratio": 0.6058,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "highland-tinamou": {
+  "w": 1280,
+  "h": 1632,
+  "ratio": 0.7843,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "japanese-quail": {
+  "w": 1280,
+  "h": 1581,
+  "ratio": 0.8096,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "white-throated-tinamou": {
+  "w": 500,
+  "h": 389,
+  "ratio": 1.2853,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "elegant-crested-tinamou": {
+  "w": 360,
+  "h": 480,
+  "ratio": 0.75,
+  "widths": [
+   360
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "gambels-quail": {
+  "w": 1920,
+  "h": 1536,
+  "ratio": 1.25,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "california-quail": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "congo-peafowl": {
+  "w": 1920,
+  "h": 1535,
+  "ratio": 1.2508,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "reevess-pheasant": {
+  "w": 360,
+  "h": 480,
+  "ratio": 0.75,
+  "widths": [
+   360
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "golden-pheasant": {
+  "w": 1280,
+  "h": 960,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "red-junglefowl": {
+  "w": 500,
+  "h": 343,
+  "ratio": 1.4577,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "green-peafowl": {
+  "w": 1920,
+  "h": 1371,
+  "ratio": 1.4004,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "indian-peafowl-2": {
+  "w": 1920,
+  "h": 2880,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "great-tinamou": {
+  "w": 500,
+  "h": 375,
+  "ratio": 1.3333,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "common-pheasant": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "hoatzin": {
+  "w": 1920,
+  "h": 2880,
+  "ratio": 0.6667,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "andean-tinamou": {
+  "w": 1280,
+  "h": 2183,
+  "ratio": 0.5863,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "rowi": {
+  "w": 500,
+  "h": 620,
+  "ratio": 0.8065,
+  "widths": [
+   480
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "little-tinamou": {
+  "w": 350,
+  "h": 221,
+  "ratio": 1.5837,
+  "widths": [
+   350
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "little-spotted-kiwi": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "emu": {
+  "w": 1920,
+  "h": 1536,
+  "ratio": 1.25,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lesser-rhea": {
+  "w": 1920,
+  "h": 1281,
+  "ratio": 1.4988,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "southern-cassowary": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "superb-starling": {
+  "w": 1920,
+  "h": 1278,
+  "ratio": 1.5023,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "why-elephants-do-wallowing": {
+  "w": 1280,
+  "h": 853,
+  "ratio": 1.5006,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "great-spotted-kiwi": {
+  "w": 1280,
+  "h": 1447,
+  "ratio": 0.8846,
+  "widths": [
+   480,
+   800,
+   1280
+  ],
+  "og": true,
+  "avif": true,
+  "ogq7": true
+ },
+ "lord-howe-island-stick-insect": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true
+ },
+ "african-fungus-growing-termite": {
+  "w": 1920,
+  "h": 1427,
+  "ratio": 1.3455,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true
+ },
+ "orchid-mantis": {
+  "w": 1920,
+  "h": 1334,
+  "ratio": 1.4393,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true
+ },
+ "desert-locust": {
+  "w": 1920,
+  "h": 1278,
+  "ratio": 1.5023,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true
+ },
+ "emperor-dragonfly": {
+  "w": 1920,
+  "h": 1440,
+  "ratio": 1.3333,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true
+ },
+ "periodical-cicada": {
+  "w": 1920,
+  "h": 1339,
+  "ratio": 1.4339,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true
+ },
+ "yellow-fever-mosquito": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true
+ },
+ "western-honey-bee": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true
+ },
+ "monarch-butterfly": {
+  "w": 1920,
+  "h": 1280,
+  "ratio": 1.5,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true
+ },
+ "goliath-beetle": {
+  "w": 1920,
+  "h": 1633,
+  "ratio": 1.1758,
+  "widths": [
+   480,
+   800,
+   1280,
+   1920
+  ],
+  "og": true,
+  "avif": true
+ }
+}

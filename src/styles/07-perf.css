@@ -1,0 +1,12 @@
+/* Rendering cost on weak connections and devices.
+   Lite connections (Save-Data or 2G; the class is set in the head before first paint) lose blur, motion and heavy shadows.
+   Sections below the first screen are already skipped by content-visibility (04-sections.css); on phones they are about 1,100px tall
+   on average (measured 370 to 2,850), not 720, so the remembered-size placeholder is raised there to stop the scrollbar growing as you scroll. */
+@media (max-width: 700px) { .section:not(.section--tight) { contain-intrinsic-size: auto 1100px; } }
+
+.lite *, .lite *::before, .lite *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+.lite .glass__panel, .lite .story__ghost, .lite .site-header, .lite [class*="glass"] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.lite .card, .lite .cat-card, .lite .slide-card, .lite .glass__photo, .lite .glass__panel { box-shadow: none !important; }
+
+/* An AVIF <picture> wrapper must not take part in layout: the img keeps filling its frame exactly as before */
+:is(.card__media, .tall, .spot__item, .pop__tile, .glass__photo, .bird__photo, .wild__plate, .atlas__plate, .mirror__plate) picture { display: contents; }

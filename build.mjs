@@ -1,0 +1,153 @@
+#!/usr/bin/env node
+// Static site build: content/ + src/ + static/ -> docs/ (served by GitHub Pages "Deploy from branch /docs").
+// Zero dependencies. Run: node build.mjs
+import { mkdirSync, rmSync, writeFileSync, readFileSync, readdirSync, cpSync, existsSync, statSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { createHash } from 'node:crypto';
+import vm from 'node:vm';
+import { site, absolute, posts, categories, searchIndex, plainExcerpt, ROOT } from './src/lib/data.mjs';
+import { homePage } from './src/templates/home.mjs';
+import { categoryPages, labelPages, latestPages, redListPages, searchPage } from './src/templates/listing.mjs';
+import { articlePage } from './src/templates/article.mjs';
+import { staticPages, notFoundPage } from './src/templates/static.mjs';
+import { esc } from './src/lib/html.mjs';
+
+const t0 = Date.now();
+const OUT = join(ROOT, 'docs');
+const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
+const write = (rel, data) => {
+  const file = join(OUT, rel);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, data);
+};
+
+// ---- clean output, copy static files ----
+rmSync(OUT, { recursive: true, force: true });
+mkdirSync(OUT, { recursive: true });
+cpSync(join(ROOT, 'static'), OUT, { recursive: true });
+
+// ---- CSS and JS bundles ----
+const minCss = (s) => s
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/\s+/g, ' ')
+  .replace(/\s*([{};,>])\s*/g, '$1')
+  .replace(/:\s+/g, ':')
+  .replace(/;}/g, '}')
+  .trim();
+const cssDir = join(ROOT, 'src', 'styles');
+const css = minCss(readdirSync(cssDir).filter((f) => f.endsWith('.css')).sort().map((f) => readFileSync(join(cssDir, f), 'utf8')).join('\n'));
+const cssName = `assets/site.${hash(css)}.css`;
+write(cssName, css);
+
+// Conservative: drop whole-line comments and indentation, never join lines (ASI-safe).
+// Only whole-line comments are removed (a block comment must start its line), so nothing inside a string or regex is touched; the result must still parse.
+const minJs = (s) => {
+  const out = s.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('//')).join('\n').replace(/^\/\*[\s\S]*?\*\/[ \t]*\n?/gm, '');
+  new vm.Script(out);
+  return out;
+};
+const js = minJs(readFileSync(join(ROOT, 'src', 'js', 'site.js'), 'utf8'));
+const jsName = `assets/site.${hash(js)}.js`;
+write(jsName, js);
+// article pages also load the reading-area script (progress, contents, listen); no other page does
+const rjs = minJs(readFileSync(join(ROOT, 'src', 'js', 'reader.js'), 'utf8'));
+const rjsName = `assets/reader.${hash(rjs)}.js`;
+write(rjsName, rjs);
+
+// ---- pages ----
+const minHtml = (s) => s
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .split('\n').map((l) => l.trim()).filter(Boolean).join('\n')
+  .replace(/href="http:\/\/(creativecommons\.org|commons\.wikimedia\.org|www\.flickr\.com|www\.inaturalist\.org)/g, 'href="https://$1')
+  .replace('__CSS__', '/' + cssName).replace('__JS__', '/' + jsName).replace('__RJS__', '/' + rjsName);
+
+const pages = [];
+const add = (p) => pages.push(p);
+add({ path: '/', html: homePage() });
+for (const c of categories) {
+  categoryPages(c).forEach(add);
+  for (const l of c.labels) labelPages(c, l).forEach(add);
+}
+latestPages().forEach(add);
+redListPages().forEach(add);
+add(searchPage());
+staticPages().forEach(add);
+for (const p of posts) add(articlePage(p));
+
+// Photo credits are not shown on the pages themselves (owner's request, 2026-12-08). Every hero credit is taken off its page here
+// and listed on /credits/ with links to the pages that use the photo, so CC BY / BY-SA attribution stays one click away (footer link).
+const CREDIT_RE = /<p class="hero__credit">([\s\S]*?)<\/p>/g;
+const heroCredits = new Map(); // credit html -> [{ path, title }]
+const pageTitle = (h) => (h.match(/<title>([\s\S]*?)<\/title>/)?.[1] || '').replace(/\s*\|\s*Wildlife Universe\s*$/, '').trim();
+for (const p of pages) {
+  p.html = p.html.replace(CREDIT_RE, (_, credit) => {
+    const key = credit.trim();
+    if (key) {
+      if (!heroCredits.has(key)) heroCredits.set(key, []);
+      const used = heroCredits.get(key);
+      if (!used.some((u) => u.path === p.path)) used.push({ path: p.path, title: pageTitle(p.html) });
+    }
+    return '';
+  });
+}
+const creditRows = [...heroCredits].map(([credit, used]) => {
+  const main = used.filter((u) => !/\/page\/\d+\/$/.test(u.path)); // paginated copies of a listing repeat its photo
+  const links = (main.length ? main : used).map((u) => `<a href="${esc(u.path)}">${u.title || esc(u.path)}</a>`).join(', ');
+  return `<tr><td data-label="Used on">${links}</td><td data-label="Credit">${credit}</td></tr>`;
+}).sort();
+const creditTable = `<div class="table-scroll"><table class="credits-table"><thead><tr><th>Used on</th><th>Photographer, licence and source</th></tr></thead><tbody>${creditRows.join('')}</tbody></table></div>`;
+const cp = pages.find((p) => p.path === '/credits/');
+if (!cp || !cp.html.includes('<div data-hero-credits></div>')) throw new Error('credits page placeholder missing');
+cp.html = cp.html.replace('<div data-hero-credits></div>', creditTable);
+
+const seen = new Set();
+for (const p of pages) {
+  if (seen.has(p.path)) throw new Error(`Duplicate page path: ${p.path}`);
+  seen.add(p.path);
+  write(p.path.endsWith('/') ? join(p.path, 'index.html') : p.path, minHtml(p.html));
+}
+// Old addresses (content/redirects.json, written when a category is split): a small page that sends the reader to the new address.
+// GitHub Pages has no server rules, so this is a meta refresh plus a canonical link, which search engines treat as a permanent move.
+for (const r of existsSync(join(ROOT, 'content', 'redirects.json')) ? JSON.parse(readFileSync(join(ROOT, 'content', 'redirects.json'), 'utf8')) : []) {
+  if (seen.has(r.from)) continue;
+  const to = absolute(r.to);
+  write(join(r.from, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>This page has moved</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${esc(to)}"><meta http-equiv="refresh" content="0; url=${esc(r.to)}"></head><body><p>This page has moved to <a href="${esc(r.to)}">${esc(to)}</a>.</p></body></html>`);
+}
+const nf = notFoundPage();
+write('404.html', minHtml(nf.html.replace(CREDIT_RE, '')));
+console.log(`photo credits: ${heroCredits.size} listed on /credits/, removed from page heroes`);
+
+// ---- data and feeds ----
+write('search-index.json', JSON.stringify(searchIndex()));
+
+// lastmod only moves when content does: articles use their own date, every other page the date of the newest article (not the build day)
+const newest = posts.reduce((m, p) => { const d = (p.updated || p.published).slice(0, 10); return d > m ? d : m; }, '1970-01-01');
+const noindex = new Set(['/search/']);
+// no <lastmod>: every article carries the same date, and search engines ignore a date that never changes
+const urls = pages.filter((p) => !noindex.has(p.path) && !p.noindex).map((p) => {
+  return `<url><loc>${esc(absolute(p.path))}</loc></url>`;
+});
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+
+const rssItems = posts.slice(0, 40).map((p) => `<item><title>${esc(p.title)}</title><link>${esc(absolute(p.url))}</link><guid isPermaLink="true">${esc(absolute(p.url))}</guid><pubDate>${new Date(p.published).toUTCString()}</pubDate><category>${esc(p.category)}</category><description>${esc(plainExcerpt(p, 280))}</description></item>`);
+write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${esc(site.name)}</title><link>${esc(site.url)}/</link><description>${esc(site.description)}</description><language>en</language><lastBuildDate>${new Date(newest + 'T12:00:00Z').toUTCString()}</lastBuildDate><atom:link href="${esc(site.url)}/rss.xml" rel="self" type="application/rss+xml"/>${rssItems.join('')}</channel></rss>\n`);
+
+// service worker: the shell it precaches is the hashed CSS/JS, the fonts and the offline page
+const shell = ['/offline.html', '/img/favicon-48.png', '/assets/icons.svg', '/' + cssName, '/' + jsName, '/' + rjsName, ...readdirSync(join(ROOT, 'static', 'fonts')).filter((f) => f.endsWith('.woff2')).map((f) => '/fonts/' + f)];
+write('sw.js', readFileSync(join(ROOT, 'src', 'js', 'sw.js'), 'utf8').replace('__SHELL__', JSON.stringify(shell)));
+write('offline.html', `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png"><meta name="description" content="This page is shown when the network is unavailable."><title>Offline | ${esc(site.name)}</title><style>:root{color-scheme:light dark}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b120d;color:#f4f7f1}main{max-width:34rem}h1{font:600 1.75rem/1.2 system-ui,sans-serif;margin:0 0 12px}p{margin:0 0 16px;color:#b8c2b3}a{color:#8fdc7a}@media (prefers-color-scheme:light){body{background:#f5f5f3;color:#111827}p{color:#4b5563}a{color:#006400}}</style></head><body><main><h1>You are offline</h1><p>${esc(site.name)} could not reach the network. Pages you have already opened are still available.</p><p><a href="/">Back to the home page</a></p></main></body></html>\n`);
+
+write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /search/\n\nSitemap: ${site.url}/sitemap.xml\n`);
+write('manifest.webmanifest', JSON.stringify({
+  name: site.name, short_name: 'Wildlife', description: site.description, start_url: '/', display: 'standalone',
+  background_color: '#0b120d', theme_color: '#0b120d',
+  icons: [{ src: '/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }],
+}));
+write('CNAME', new URL(site.url).hostname + '\n');
+write('.nojekyll', '');
+
+// ---- report ----
+const size = (dir) => readdirSync(dir, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? size(join(dir, e.name)) : statSync(join(dir, e.name)).size), 0);
+const mb = (n) => (n / 1048576).toFixed(1) + ' MB';
+console.log(`built ${pages.length + 1} pages in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+console.log(`css ${(css.length / 1024).toFixed(1)} KB, js ${(js.length / 1024).toFixed(1)} KB, docs/ ${mb(size(OUT))} (limit 1 GB)`);

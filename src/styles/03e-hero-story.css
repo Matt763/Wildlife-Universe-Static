@@ -1,0 +1,76 @@
+/* Story hero (Posts section): the photograph on top, a deep gradient underneath that is taken from the photograph's own colours.
+   The headline, a short intro and two buttons grow out of the gradient; the photo melts into a blurred copy of itself on the way down.
+   Layers, back to front: photo, blurred copy (masked), gradient, copy, buttons, credit.
+   Colours: --s-deep (gradient floor), --s-mid (the colour it passes through), --s-accent (primary button, chip dot), --s-ink (text on the accent). */
+.slide--story {
+  --s-deep: #0c241a; --s-mid: #15402c; --s-accent: #d4af37; --s-ink: #08150e; --f: 0.5;
+  --pad: clamp(52px, 9svh, 96px);                       /* distance of the copy from the bottom edge */
+  background: var(--s-deep); color: #f6f8f4; isolation: isolate;
+}
+.story__photo { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.story__photo :is(img, picture) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
+.story__photo img { object-fit: cover; object-position: 50% calc(var(--f) * 100%); animation: story-photo 1.6s var(--ease) both; }
+
+/* the photograph dissolves into a blurred, slightly darkened copy of itself: this is what makes the lower third feel like mist, not a black bar */
+.story__fog { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to top, #000 0, #000 24%, transparent 62%); mask-image: linear-gradient(to top, #000 0, #000 24%, transparent 62%); }
+.story__fog img { position: absolute; inset: -6%; width: 112%; height: 112%; max-width: none; object-fit: cover; object-position: 50% calc(var(--f) * 100%); filter: blur(34px) saturate(1.2) brightness(0.8); }
+
+.story__grad { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--s-ink) 62%, transparent) 0, color-mix(in srgb, var(--s-ink) 18%, transparent) 14%, transparent 28%),
+    linear-gradient(0deg, var(--s-deep) 0, var(--s-deep) 12%, color-mix(in srgb, var(--s-deep) 90%, transparent) 26%, color-mix(in srgb, var(--s-mid) 58%, transparent) 46%, color-mix(in srgb, var(--s-mid) 14%, transparent) 64%, transparent 78%); }
+
+.story__copy { position: absolute; z-index: 4; left: var(--hg); bottom: var(--pad); width: min(780px, calc(100% - var(--hg) * 2 - 340px)); display: flex; flex-direction: column; align-items: flex-start; animation: story-up 1s var(--ease) 0.15s both; }
+.story__chip { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 clamp(14px, 2.4svh, 22px); padding: 8px 13px 8px 11px; border-radius: 7px; background: rgba(250, 252, 248, 0.94); color: var(--s-ink); font: 500 0.8125rem / 1 var(--display); letter-spacing: 0.02em; text-decoration: none; transition: transform 0.3s var(--ease), background-color 0.2s; }
+.story__chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--s-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--s-accent) 28%, transparent); }
+a.story__chip:hover, a.story__chip:focus-visible { background: #fff; transform: translateY(-2px); }
+.story__title { margin: 0; font: 700 clamp(2.15rem, 4.5vw, 4.4rem) / 1.02 var(--display); letter-spacing: -0.028em; text-wrap: balance; text-shadow: 0 2px 26px rgba(0, 0, 0, 0.32); }
+.story__lead { display: block; }
+.story__sub { display: block; margin-top: 0.34em; font-weight: 500; font-size: 0.5em; line-height: 1.2; letter-spacing: -0.012em; color: rgba(246, 248, 244, 0.86); max-width: 30ch; text-wrap: balance; }
+.story__text { margin: clamp(14px, 2.4svh, 22px) 0 0; max-width: 54ch; font-size: clamp(0.92rem, 1.05vw, 1.04rem); line-height: 1.66; color: rgba(246, 248, 244, 0.8); text-wrap: pretty; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.story__meta { margin: clamp(12px, 2svh, 18px) 0 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font: 600 0.8125rem / 1.4 var(--display); letter-spacing: 0.02em; color: rgba(246, 248, 244, 0.6); }
+.story__meta .sep { opacity: 0.5; }
+
+.story__actions { position: absolute; z-index: 4; right: var(--hg); bottom: var(--pad); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; animation: story-up 1s var(--ease) 0.3s both; }
+.story__primary, .story__ghost { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px; border-radius: 9px; font: 500 0.875rem / 1 var(--display); letter-spacing: 0.02em; text-decoration: none; transition: transform 0.35s var(--ease), background-color 0.25s, border-color 0.25s, box-shadow 0.35s; }
+.story__primary { background: var(--s-accent); color: var(--s-ink); }
+.story__primary .icon { width: 17px; height: 17px; transform: rotate(90deg); transition: transform 0.35s var(--ease); }
+.story__primary:hover, .story__primary:focus-visible { filter: brightness(1.06); }
+.story__primary:hover .icon, .story__primary:focus-visible .icon { transform: rotate(90deg) translateX(3px); }
+.story__ghost { color: #f6f8f4; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.28); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.story__ghost:hover, .story__ghost:focus-visible { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.5); transform: translateY(-3px); }
+.story__primary:focus-visible, .story__ghost:focus-visible, .story__chip:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.slide--story .hero__credit { left: var(--hg); right: auto; width: fit-content; max-width: min(78ch, 60vw); bottom: clamp(12px, 2.2vh, 22px); text-align: left; text-shadow: none; color: rgba(246, 248, 244, 0.6); }
+
+@keyframes story-photo { from { opacity: 0; transform: scale(1.045); } to { opacity: 1; transform: none; } }
+@keyframes story-up { from { opacity: 0; transform: translate3d(0, 22px, 0); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .story__photo img, .story__copy, .story__actions { animation: none; } }
+
+/* narrow screens and anything taller than wide: the photograph keeps the top, the copy takes the lower half, the buttons sit under it */
+@media (max-width: 1099px), (max-aspect-ratio: 5/4) {
+  .slide--story { --pad: clamp(44px, 7svh, 70px); }
+  .story__copy { width: auto; right: var(--hg); bottom: calc(var(--pad) + 124px); }
+  .story__actions { left: var(--hg); right: var(--hg); justify-content: flex-start; bottom: var(--pad); }
+  .story__primary, .story__ghost { min-height: 50px; padding: 0 20px; }
+  .story__fog { -webkit-mask-image: linear-gradient(to top, #000 0, #000 30%, transparent 74%); mask-image: linear-gradient(to top, #000 0, #000 30%, transparent 74%); }
+  .story__grad { background:
+    linear-gradient(180deg, color-mix(in srgb, var(--s-ink) 62%, transparent) 0, color-mix(in srgb, var(--s-ink) 16%, transparent) 14%, transparent 26%),
+    linear-gradient(0deg, var(--s-deep) 0, var(--s-deep) 22%, color-mix(in srgb, var(--s-deep) 92%, transparent) 40%, color-mix(in srgb, var(--s-mid) 60%, transparent) 58%, color-mix(in srgb, var(--s-mid) 12%, transparent) 76%, transparent 90%); }
+}
+@media (max-width: 560px) {
+  .slide--story { --pad: clamp(64px, 10svh, 76px); }          /* room for a three-line photo credit under the buttons at 280-320px */
+  .slide--story .hero__credit { max-width: calc(100% - var(--hg) * 2); }
+  .story__text { -webkit-line-clamp: 2; line-clamp: 2; }
+  .story__meta { display: none; }
+  .story__copy { bottom: calc(var(--pad) + 128px); }
+  .story__actions { flex-direction: column; align-items: stretch; }
+  .story__primary, .story__ghost { justify-content: space-between; }
+  .story__ghost { min-height: 46px; }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 8/5) {
+  .story__text, .story__meta { display: none; }
+  .story__copy { width: min(60vw, 620px); }
+}
+@media (forced-colors: active) { .story__primary { background: ButtonText; color: ButtonFace; } }

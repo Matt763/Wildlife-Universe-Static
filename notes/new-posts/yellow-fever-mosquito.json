@@ -1,0 +1,49 @@
+{
+  "slug": "yellow-fever-mosquito",
+  "title": "Yellow Fever Mosquito (Aedes aegypti)",
+  "scientific": "Aedes aegypti",
+  "label": "Diptera",
+  "iucn": "NE",
+  "commonNames": [
+    "Yellow fever mosquito"
+  ],
+  "metaTitle": "Yellow Fever Mosquito (Aedes aegypti): Life and Bites",
+  "keywords": "yellow fever mosquito, Aedes aegypti, mosquito life cycle, dengue mosquito, Zika mosquito, chikungunya, mosquito eggs, day biting mosquito, Wolbachia, prevent mosquito bites, Diptera",
+  "tags": [
+    "Insects",
+    "Mosquitoes",
+    "Diptera",
+    "Aedes",
+    "Dengue",
+    "Zika",
+    "Chikungunya",
+    "Yellow fever",
+    "Public health",
+    "Africa",
+    "Disease vector",
+    "Wolbachia"
+  ],
+  "coverQuery": "Aedes aegypti mosquito adult close up",
+  "faq": [
+    {
+      "q": "Which mosquitoes bite, males or females?",
+      "a": "Only females bite. A female yellow fever mosquito needs blood to produce eggs. Males cannot pierce skin, and they drink nectar from plants. Females drink nectar too. A female bites mostly by day, at dusk and at dawn, and she can also bite at night in well-lit places."
+    },
+    {
+      "q": "Which diseases can the yellow fever mosquito spread?",
+      "a": "It can spread dengue, Zika, chikungunya and yellow fever. WHO names it as the main carrier of dengue. A mosquito carries a virus only after it bites someone who has it, and most mosquitoes carry no virus. WHO advises anyone with warning signs of severe dengue, such as severe stomach pain or bleeding, to get medical care at once."
+    },
+    {
+      "q": "How long can mosquito eggs survive without water?",
+      "a": "According to CDC, eggs of this mosquito can survive drying out for up to eight months. In the southern United States they can also survive a winter. A female lays them on the inside wall of a container, just above the waterline. They hatch when rain or a sprinkler covers them with water."
+    },
+    {
+      "q": "How can I reduce mosquito bites at home?",
+      "a": "Once a week, empty and scrub, turn over, cover or throw away anything that holds water, such as tyres, buckets and flowerpot saucers. Use an EPA-registered repellent and follow the label. Wear loose, long-sleeved clothes, and use screens on windows and doors. Fix any holes in the screens."
+    },
+    {
+      "q": "Where did the yellow fever mosquito come from?",
+      "a": "Scientists think it began in Africa. The form that lives with people seems to have started in the Sahel in West Africa, about 5,000 years ago. From Africa it travelled on ships to the Americas and the Mediterranean. International travel and trade have helped it spread to warm regions around the world."
+    }
+  ]
+}

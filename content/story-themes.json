@@ -1,0 +1,513 @@
+{
+ "black-footed-ferret-2": {
+  "deep": "#19120d",
+  "mid": "#3c291b",
+  "accent": "#d4af37",
+  "ink": "#0f0b08",
+  "focus": 0.49
+ },
+ "mountain-gorilla-5": {
+  "deep": "#141a0d",
+  "mid": "#2e3d19",
+  "accent": "#d4af37",
+  "ink": "#0c0f08",
+  "focus": 0.49
+ },
+ "bald-eagle": {
+  "deep": "#0d121a",
+  "mid": "#19283e",
+  "accent": "#6198e5",
+  "ink": "#080b0f",
+  "focus": 0.51
+ },
+ "arabian-oryx": {
+  "deep": "#18120e",
+  "mid": "#3b291c",
+  "accent": "#e59861",
+  "ink": "#0f0b08",
+  "focus": 0.43
+ },
+ "gray-wolf-3": {
+  "deep": "#1a170c",
+  "mid": "#3f3517",
+  "accent": "#dae561",
+  "ink": "#100e07",
+  "focus": 0.49
+ },
+ "elephant-population-recovery": {
+  "deep": "#1d1509",
+  "mid": "#453012",
+  "accent": "#e5ae61",
+  "ink": "#110c06",
+  "focus": 0.52
+ },
+ "california-condor": {
+  "deep": "#1a0f0c",
+  "mid": "#3f2117",
+  "accent": "#6198e5",
+  "ink": "#100907",
+  "focus": 0.52
+ },
+ "ecotourism-benefits": {
+  "deep": "#1a180d",
+  "mid": "#3d3a19",
+  "accent": "#d4af37",
+  "ink": "#0f0f08",
+  "focus": 0.52
+ },
+ "species-reintroduction": {
+  "deep": "#191a0c",
+  "mid": "#3c3f18",
+  "accent": "#e5ae61",
+  "ink": "#0f1007",
+  "focus": 0.49
+ },
+ "habitat-restoration-techniques": {
+  "deep": "#19180d",
+  "mid": "#3d3a1a",
+  "accent": "#6182e5",
+  "ink": "#0f0f08",
+  "focus": 0.52
+ },
+ "wildlife-protection-laws": {
+  "deep": "#1a140d",
+  "mid": "#3d2e19",
+  "accent": "#d4af37",
+  "ink": "#0f0c08",
+  "focus": 0.5
+ },
+ "pesticides-and-wildlife": {
+  "deep": "#121b0b",
+  "mid": "#284016",
+  "accent": "#d4af37",
+  "ink": "#0b1007",
+  "focus": 0.52
+ },
+ "wildlife-corridors": {
+  "deep": "#18140e",
+  "mid": "#3b2e1c",
+  "accent": "#d4af37",
+  "ink": "#0f0c08",
+  "focus": 0.52
+ },
+ "technology-against-poaching": {
+  "deep": "#0d1219",
+  "mid": "#1a283d",
+  "accent": "#c4e561",
+  "ink": "#080b0f",
+  "focus": 0.49
+ },
+ "community-conservation-programs": {
+  "deep": "#1a190c",
+  "mid": "#3f3c18",
+  "accent": "#6198e5",
+  "ink": "#100f07",
+  "focus": 0.52
+ },
+ "silent-invaders-invasive-species-extinction": {
+  "deep": "#1a140c",
+  "mid": "#3f2f18",
+  "accent": "#e5ae61",
+  "ink": "#100c07",
+  "focus": 0.5
+ },
+ "protected-areas-work": {
+  "deep": "#0a151c",
+  "mid": "#142f43",
+  "accent": "#61aee5",
+  "ink": "#060c11",
+  "focus": 0.52
+ },
+ "ocean-pollution": {
+  "deep": "#1a120d",
+  "mid": "#3d2819",
+  "accent": "#6182e5",
+  "ink": "#0f0b08",
+  "focus": 0.52
+ },
+ "habitat-loss-and-wildlife": {
+  "deep": "#1a1b0b",
+  "mid": "#3d4116",
+  "accent": "#d4af37",
+  "ink": "#0f1007",
+  "focus": 0.46
+ },
+ "human-wildlife-conflict": {
+  "deep": "#14180e",
+  "mid": "#2e3b1c",
+  "accent": "#aee561",
+  "ink": "#0c0f08",
+  "focus": 0.5
+ },
+ "poaching-crisis": {
+  "deep": "#18190d",
+  "mid": "#3a3d1a",
+  "accent": "#d4af37",
+  "ink": "#0f0f08",
+  "focus": 0.52
+ },
+ "climate-change-effects-on-wildlife": {
+  "deep": "#0d1917",
+  "mid": "#1a3d36",
+  "accent": "#d4af37",
+  "ink": "#080f0e",
+  "focus": 0.42
+ },
+ "sea-turtle-conservation-travel": {
+  "deep": "#12190d",
+  "mid": "#283d1a",
+  "accent": "#61e5ae",
+  "ink": "#0b0f08",
+  "focus": 0.52
+ },
+ "manatee": {
+  "deep": "#0b1a1b",
+  "mid": "#153e42",
+  "accent": "#61c4e5",
+  "ink": "#071010",
+  "focus": 0.52
+ },
+ "capybara-3": {
+  "deep": "#171a0c",
+  "mid": "#353f17",
+  "accent": "#d4af37",
+  "ink": "#0e1007",
+  "focus": 0.52
+ },
+ "african-painted-dog": {
+  "deep": "#1c120a",
+  "mid": "#442713",
+  "accent": "#e59861",
+  "ink": "#110b06",
+  "focus": 0.52
+ },
+ "meerkat-4": {
+  "deep": "#1d1109",
+  "mid": "#452711",
+  "accent": "#e59861",
+  "ink": "#110b06",
+  "focus": 0.52
+ },
+ "blue-footed-booby": {
+  "deep": "#18110e",
+  "mid": "#3a241c",
+  "accent": "#d4af37",
+  "ink": "#0f0a08",
+  "focus": 0.52
+ },
+ "serengeti": {
+  "deep": "#1c180a",
+  "mid": "#433713",
+  "accent": "#6198e5",
+  "ink": "#110e06",
+  "focus": 0.52
+ },
+ "orangutan-rehabilitation-centers-borneo": {
+  "deep": "#1c180a",
+  "mid": "#433713",
+  "accent": "#dae561",
+  "ink": "#110e06",
+  "focus": 0.5
+ },
+ "jaguar-3": {
+  "deep": "#19120d",
+  "mid": "#3d281a",
+  "accent": "#e58261",
+  "ink": "#0f0b08",
+  "focus": 0.52
+ },
+ "birding-hotspots-peru": {
+  "deep": "#1a190c",
+  "mid": "#3f3c18",
+  "accent": "#dae561",
+  "ink": "#100f07",
+  "focus": 0.52
+ },
+ "giraffe-sanctuaries-kenya": {
+  "deep": "#1a140c",
+  "mid": "#3e2e18",
+  "accent": "#dae561",
+  "ink": "#100c07",
+  "focus": 0.38
+ },
+ "arctic-wilderness": {
+  "deep": "#19160d",
+  "mid": "#3c341a",
+  "accent": "#6198e5",
+  "ink": "#0f0d08",
+  "focus": 0.52
+ },
+ "desert-wildlife-safari-namibia": {
+  "deep": "#1c120a",
+  "mid": "#442713",
+  "accent": "#61aee5",
+  "ink": "#110b06",
+  "focus": 0.52
+ },
+ "komodo-national-park": {
+  "deep": "#0d1917",
+  "mid": "#1a3d36",
+  "accent": "#aee561",
+  "ink": "#080f0e",
+  "focus": 0.51
+ },
+ "raja-ampat-marine-wildlife": {
+  "deep": "#1b0f0c",
+  "mid": "#402117",
+  "accent": "#e5ae61",
+  "ink": "#100907",
+  "focus": 0.5
+ },
+ "diving-with-sharks": {
+  "deep": "#091b1d",
+  "mid": "#114145",
+  "accent": "#61c4e5",
+  "ink": "#061011",
+  "focus": 0.52
+ },
+ "grizzly-bear-3": {
+  "deep": "#0d1917",
+  "mid": "#1a3d36",
+  "accent": "#d4af37",
+  "ink": "#080f0e",
+  "focus": 0.46
+ },
+ "costa-rica-wildlife": {
+  "deep": "#101a0d",
+  "mid": "#223e19",
+  "accent": "#98e561",
+  "ink": "#0a0f08",
+  "focus": 0.5
+ },
+ "wings-and-wild-places-bird-photography": {
+  "deep": "#09111d",
+  "mid": "#112745",
+  "accent": "#6198e5",
+  "ink": "#060b11",
+  "focus": 0.52
+ },
+ "east-africa-flamingo-lakes": {
+  "deep": "#0c141a",
+  "mid": "#182f3f",
+  "accent": "#e5ae61",
+  "ink": "#070c10",
+  "focus": 0.52
+ },
+ "cheetah-5": {
+  "deep": "#1a170c",
+  "mid": "#3e3518",
+  "accent": "#dae561",
+  "ink": "#100e07",
+  "focus": 0.52
+ },
+ "african-safari-experience-2": {
+  "deep": "#171b0b",
+  "mid": "#364016",
+  "accent": "#c4e561",
+  "ink": "#0e1007",
+  "focus": 0.52
+ },
+ "lemur-trekking-madagascar": {
+  "deep": "#19120e",
+  "mid": "#3b291c",
+  "accent": "#d4af37",
+  "ink": "#0f0b08",
+  "focus": 0.43
+ },
+ "lion-walking-safari-zambia": {
+  "deep": "#1a120d",
+  "mid": "#3e2819",
+  "accent": "#e5ae61",
+  "ink": "#0f0b08",
+  "focus": 0.48
+ },
+ "marine-conservation-travel": {
+  "deep": "#1c150b",
+  "mid": "#422f15",
+  "accent": "#61aee5",
+  "ink": "#110c06",
+  "focus": 0.5
+ },
+ "wildlife-photography-safari": {
+  "deep": "#171a0c",
+  "mid": "#353f18",
+  "accent": "#c4e561",
+  "ink": "#0e1007",
+  "focus": 0.45
+ },
+ "african-dry-season-safari": {
+  "deep": "#1b1a0b",
+  "mid": "#423e15",
+  "accent": "#e5ae61",
+  "ink": "#101007",
+  "focus": 0.52
+ },
+ "polar-bear-3": {
+  "deep": "#19160d",
+  "mid": "#3c341b",
+  "accent": "#d4af37",
+  "ink": "#0f0d08",
+  "focus": 0.45
+ },
+ "great-migration-tanzania": {
+  "deep": "#1c170b",
+  "mid": "#423715",
+  "accent": "#61aee5",
+  "ink": "#110e06",
+  "focus": 0.51
+ },
+ "butterfly-sanctuaries-around-the-world": {
+  "deep": "#0e1219",
+  "mid": "#1b293b",
+  "accent": "#e5da61",
+  "ink": "#080b0f",
+  "focus": 0.51
+ },
+ "coral-reef-snorkeling-destinations": {
+  "deep": "#1b170b",
+  "mid": "#423615",
+  "accent": "#61c4e5",
+  "ink": "#100e07",
+  "focus": 0.52
+ },
+ "yellowstone-national-park": {
+  "deep": "#1b120b",
+  "mid": "#412815",
+  "accent": "#6182e5",
+  "ink": "#100b07",
+  "focus": 0.52
+ },
+ "tiger-reserves-in-india": {
+  "deep": "#1c150a",
+  "mid": "#432f13",
+  "accent": "#d4af37",
+  "ink": "#110c06",
+  "focus": 0.52
+ },
+ "penguin-watching-antarctica": {
+  "deep": "#0e1218",
+  "mid": "#1c293b",
+  "accent": "#6198e5",
+  "ink": "#080b0f",
+  "focus": 0.52
+ },
+ "mountain-gorilla-4": {
+  "deep": "#161a0d",
+  "mid": "#343e19",
+  "accent": "#c4e561",
+  "ink": "#0d0f08",
+  "focus": 0.52
+ },
+ "hummingbird-sanctuaries-worldwide": {
+  "deep": "#1a1c0b",
+  "mid": "#3e4215",
+  "accent": "#e5da61",
+  "ink": "#101106",
+  "focus": 0.51
+ },
+ "manta-rays": {
+  "deep": "#091d18",
+  "mid": "#114538",
+  "accent": "#61dae5",
+  "ink": "#06110e",
+  "focus": 0.52
+ },
+ "safari-in-kenya": {
+  "deep": "#1b140c",
+  "mid": "#402f17",
+  "accent": "#e5ae61",
+  "ink": "#100c07",
+  "focus": 0.46
+ },
+ "birdwatching-in-the-amazon-rainforest": {
+  "deep": "#1a1b0b",
+  "mid": "#3d4116",
+  "accent": "#e5da61",
+  "ink": "#0f1007",
+  "focus": 0.44
+ },
+ "african-safari-experience": {
+  "deep": "#121a0d",
+  "mid": "#283e19",
+  "accent": "#c4e561",
+  "ink": "#0b0f08",
+  "focus": 0.49
+ },
+ "red-panda-2": {
+  "deep": "#151d0a",
+  "mid": "#2f4412",
+  "accent": "#aee561",
+  "ink": "#0c1106",
+  "focus": 0.45
+ },
+ "hippopotamus-3": {
+  "deep": "#0d1917",
+  "mid": "#1a3d36",
+  "accent": "#d4af37",
+  "ink": "#080f0e",
+  "focus": 0.52
+ },
+ "black-howler-monkey": {
+  "deep": "#14190d",
+  "mid": "#2e3d1a",
+  "accent": "#c4e561",
+  "ink": "#0c0f08",
+  "focus": 0.48
+ },
+ "whale-watching-destinations": {
+  "deep": "#19120e",
+  "mid": "#3b291c",
+  "accent": "#d4af37",
+  "ink": "#0f0b08",
+  "focus": 0.52
+ },
+ "costa-rica-sustainable-eco-lodge-retreats": {
+  "deep": "#1c0b0a",
+  "mid": "#441713",
+  "accent": "#e5616c",
+  "ink": "#110706",
+  "focus": 0.48
+ },
+ "moose-5": {
+  "deep": "#1b120c",
+  "mid": "#402817",
+  "accent": "#aee561",
+  "ink": "#100b07",
+  "focus": 0.5
+ },
+ "galapagos-islands-2": {
+  "deep": "#171c0b",
+  "mid": "#374215",
+  "accent": "#aee561",
+  "ink": "#0e1106",
+  "focus": 0.48
+ },
+ "mountain-gorilla-3": {
+  "deep": "#181a0d",
+  "mid": "#3a3d19",
+  "accent": "#dae561",
+  "ink": "#0f0f08",
+  "focus": 0.47
+ },
+ "why-elephants-do-wallowing": {
+  "deep": "#19140e",
+  "mid": "#3b2e1b",
+  "accent": "#e5ae61",
+  "ink": "#0f0c08",
+  "focus": 0.49
+ },
+ "elephant-sanctuaries-thailand-southeast-asia": {
+  "deep": "#18120e",
+  "mid": "#3b291c",
+  "accent": "#e59861",
+  "ink": "#0f0b08",
+  "focus": 0.51
+ },
+ "wildlife-through-the-lens-greatest-national-parks-for-wildlife-photography": {
+  "deep": "#1d1109",
+  "mid": "#452711",
+  "accent": "#e59861",
+  "ink": "#110b06",
+  "focus": 0.41
+ }
+}

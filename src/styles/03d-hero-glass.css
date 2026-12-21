@@ -1,0 +1,93 @@
+/* Glass hero (plants): the plant stands in front of a frosted panel, laid over a darkened, out-of-focus copy of its own photograph.
+   Colours (--g-*) come from the plant; --r is the cut-out's width/height ratio, --n the longest headline line. */
+.slide--glass {
+  --H: clamp(min(560px, 100svh), 100svh, 1180px);   /* never taller than the screen: a phone on its side is 375px high */
+  --g-ground: #143520; --g-deep: #0a1f12; --g-glow: #266138; --g-accent: #c4e582; --g-ink: #f3f7f1; --r: 0.8;
+  --px-in: max(clamp(14px, 6.5vw, 120px), calc((100vw - 1680px) / 2));                       /* panel inset, left and right */
+  --pt: calc(var(--header) + clamp(10px, 3.2svh, 34px));    /* panel top */
+  --pb: clamp(18px, 7svh, 76px);                            /* panel bottom */
+  --ph: calc(var(--H) - var(--pt) - var(--pb));             /* panel height */
+  --bh: min(calc(var(--ph) * 1.1), calc(40vw / var(--r)));  /* the plant overflows the panel a little, top and bottom */
+  --pw: calc(var(--bh) * var(--r));
+  background: var(--g-deep); color: var(--g-ink); isolation: isolate;
+}
+.glass__bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.glass__bg img { position: absolute; inset: -3%; width: 106%; height: 106%; max-width: none; object-fit: cover; transform: translate3d(calc(var(--px, 0) * 10px), calc(var(--py, 0) * 6px), 0); transition: transform 1s var(--ease); will-change: transform; }
+.glass__veil { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(120% 90% at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.5) 100%), linear-gradient(180deg, rgba(3, 12, 6, 0.4) 0, rgba(3, 12, 6, 0) 28%); }
+
+.glass__panel {
+  position: absolute; z-index: 2; top: var(--pt); bottom: var(--pb); left: var(--px-in); right: var(--px-in); border-radius: clamp(16px, 2vw, 28px);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--g-glow) 40%, transparent), color-mix(in srgb, var(--g-deep) 46%, transparent));
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15); backdrop-filter: blur(22px) saturate(1.15);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass__panel { background: color-mix(in srgb, var(--g-deep) 90%, var(--g-glow)); } }
+@media (prefers-reduced-transparency: reduce) { .glass__panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: color-mix(in srgb, var(--g-deep) 94%, var(--g-glow)); } }
+
+/* the plant: left of the panel, taller than the panel so its leaves break out of the frame */
+.glass__pic { position: absolute; z-index: 3; left: calc(var(--px-in) + clamp(0px, 1.4vw, 24px)); bottom: calc(var(--pb) - var(--ph) * 0.045); height: var(--bh); pointer-events: none; }
+.glass__img { height: 100%; width: auto; max-width: none; filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.34)); transform: translate3d(calc(var(--px, 0) * -12px), calc(var(--py, 0) * -7px), 0); transition: transform 0.7s var(--ease); will-change: transform; }
+/* no clean cut-out: the photograph sits in a rounded frame in the same place */
+.glass__photo { position: absolute; z-index: 3; left: calc(var(--px-in) + clamp(10px, 1.6vw, 28px)); top: calc(var(--pt) + clamp(10px, 1.6vw, 28px)); bottom: calc(var(--pb) + clamp(10px, 1.6vw, 28px)); width: min(38%, calc(var(--ph) * 0.92)); border-radius: clamp(12px, 1.5vw, 22px); overflow: hidden; box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45); }
+.glass__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.glass__photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); background: linear-gradient(0deg, color-mix(in srgb, var(--g-deep) 55%, transparent), transparent 40%); pointer-events: none; }
+
+/* copy on the right: label, name in big type, then the scientific name, a rule and a few lines, then pills */
+.glass__copy {
+  position: absolute; z-index: 4; top: var(--pt); bottom: var(--pb); left: calc(var(--px-in) + max(var(--pw), 36%) + clamp(18px, 3vw, 56px)); right: calc(var(--px-in) + clamp(18px, 3.4vw, 64px));
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; padding: clamp(18px, 3.4svh, 36px) 0;
+  transform: translate3d(calc(var(--px, 0) * 5px), calc(var(--py, 0) * 3px), 0); transition: transform 0.9s var(--ease);
+}
+.glass__eyebrow { margin: 0; font: 500 clamp(0.8125rem, 0.9vw, 0.9375rem) / 1.2 var(--display); letter-spacing: 0.02em; color: rgba(243, 247, 241, 0.84); }
+.glass__title { align-self: center; justify-self: end; margin: 0; text-align: right; font: 700 min(5.6vw, 11svh, calc((100vw - var(--px-in) * 2 - max(var(--pw), 36%) - 14vw) / (var(--n, 8) * 0.56))) / 1.02 var(--display); letter-spacing: -0.02em; text-wrap: balance; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35); }
+.glass__title .line { display: block; }
+.glass__title .nb { white-space: nowrap; }
+.glass__name { margin: 0; font: italic 400 clamp(1.15rem, min(2vw, 3.8svh), 1.9rem) / 1.2 var(--serif); color: var(--g-ink); }
+.glass__rule { display: block; width: min(100%, 360px); height: 1px; margin: clamp(10px, 1.8svh, 16px) 0; background: linear-gradient(90deg, color-mix(in srgb, var(--g-accent) 80%, transparent), transparent); }
+.glass__text { margin: 0; max-width: 46ch; font-size: clamp(0.84rem, 0.98vw, 1rem); line-height: 1.66; color: rgba(243, 247, 241, 0.86); text-wrap: pretty; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+.glass__pills { margin-top: clamp(14px, 2.6svh, 26px); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.glass__pills a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 20px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.5); font: 600 0.84rem / 1 var(--display); letter-spacing: 0.01em; color: var(--g-ink); background: rgba(255, 255, 255, 0.05); transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.3s var(--ease); }
+.glass__pills a:hover, .glass__pills a:focus-visible { border-color: #fff; background: rgba(255, 255, 255, 0.16); }
+.glass__pills .glass__primary { background: var(--g-ink); color: var(--g-deep); border-color: var(--g-ink); }
+.glass__pills .glass__primary:hover, .glass__pills .glass__primary:focus-visible { background: #fff; transform: translateY(2px); }
+.glass__pills .icon { width: 16px; height: 16px; transform: rotate(90deg); }
+.glass__pills i { width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--g-accent)); }
+.slide--glass .hero__credit { left: var(--px-in); right: var(--px-in); bottom: clamp(6px, calc(var(--pb) * 0.28), 22px); text-align: left; color: rgba(243, 247, 241, 0.72); }
+
+/* entrance: transform and opacity only */
+@keyframes glass-in { from { opacity: 0; transform: translate3d(-4%, 5%, 0); } to { opacity: 1; transform: none; } }
+@keyframes glass-up { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+@keyframes glass-fade { from { opacity: 0; } to { opacity: 1; } }
+.slide--glass .glass__pic, .slide--glass .glass__photo { animation: glass-in 1.1s var(--ease) 0.1s both; }
+.slide--glass .glass__panel { animation: glass-fade 0.9s var(--ease) both; }
+.slide--glass .glass__copy { animation: glass-up 1s var(--ease) 0.2s both; }
+.slide--glass .glass__bg img { animation: glass-fade 0.9s var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { .slide--glass :is(.glass__pic, .glass__photo, .glass__panel, .glass__copy, .glass__bg img) { animation: none; } }
+
+/* stacked composition: the plant on top half of the panel, the copy under it */
+@media (max-width: 899px), (max-aspect-ratio: 5/4) {
+  .slide--glass { --px-in: clamp(12px, 3.6vw, 28px); --bh: min(calc(var(--ph) * 0.5), calc(78vw / var(--r))); --pb: 34px; }
+  .glass__pic { left: 50%; translate: -50% 0; bottom: auto; top: calc(var(--pt) - 2.6svh); height: var(--bh); }
+  .glass__photo { left: calc(var(--px-in) + 12px); right: calc(var(--px-in) + 12px); width: auto; top: calc(var(--pt) + 12px); bottom: auto; height: calc(var(--ph) * 0.4); }
+  .glass__copy { left: calc(var(--px-in) + 18px); right: calc(var(--px-in) + 18px); top: calc(var(--pt) + var(--ph) * 0.5); bottom: var(--pb); padding: 6px 0 14px; grid-template-rows: auto auto auto 1fr auto; align-content: start; }
+  .glass__eyebrow { display: none; }
+  .glass__title { grid-row: 1; align-self: start; justify-self: start; text-align: left; font-size: min(14vw, 8.6svh, calc((100vw - var(--px-in) * 2 - 36px) / (var(--n, 8) * 0.6))); }
+  .glass__name { grid-row: 2; margin-top: 6px; font-size: clamp(1rem, 4.4vw, 1.3rem); }
+  .glass__rule, .glass__text { display: none; }
+  .glass__pills { grid-row: 5; align-self: end; margin-top: 10px; gap: 8px; }
+  .glass__pills a { min-height: 44px; padding: 0 16px; font-size: 0.8rem; }
+  .slide--glass .hero__credit { left: var(--px-in); right: var(--px-in); bottom: 8px; }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 8/5) {
+  .slide--glass { --px-in: clamp(14px, 3vw, 40px); --pt: calc(var(--header) + 4px); --pb: 26px; --bh: min(calc(var(--ph) * 1.06), calc(34vw / var(--r))); }
+  .glass__pic { left: calc(var(--px-in) + 8px); translate: none; top: auto; bottom: calc(var(--pb) - 6px); }
+  .glass__photo { left: calc(var(--px-in) + 10px); right: auto; width: 34%; top: calc(var(--pt) + 10px); bottom: calc(var(--pb) + 10px); height: auto; }
+  .glass__copy { left: calc(var(--px-in) + max(var(--pw), 34%) + 20px); right: calc(var(--px-in) + 20px); top: var(--pt); bottom: var(--pb); padding: 10px 0; grid-template-rows: auto 1fr auto; }
+  .glass__eyebrow, .glass__rule, .glass__text { display: none; }
+  .glass__title { grid-row: 1; align-self: start; justify-self: end; text-align: right; font-size: min(5.4vw, 17svh); }
+  .glass__name { grid-row: 2; align-self: end; }
+  .glass__pills { grid-row: 3; margin-top: 8px; }
+  .glass__pills a { min-height: 44px; padding: 0 14px; }
+  .slide--glass .hero__credit { left: var(--px-in); right: var(--px-in); bottom: 4px; }
+}

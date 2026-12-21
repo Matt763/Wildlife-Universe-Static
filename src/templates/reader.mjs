@@ -1,0 +1,119 @@
+// The reading area of an article: everything under the hero.
+// Layout after the Mayobe Bros post page: breadcrumbs, a contents card on the left that follows you down the page, the article in the middle with
+// a Share + Listen row, a side panel on the right, then tags, share, author, previous / next and more to read.
+// Colours come from the animal's hero (src/lib/palette.mjs); see 05b-reader.css.
+import { html, raw, attr } from '../lib/html.mjs';
+import { site, postsIn, bySlug, fmtDate } from '../lib/data.mjs';
+import { icon, postCard, sectionHead } from './components.mjs';
+import { readerTheme } from '../lib/palette.mjs';
+import { railArea, thumb, NBSP } from './reader-rail.mjs';
+
+// ---------- share ----------
+function shareBar(url, title, { label = 'Share', end = false } = {}) {
+  const u = encodeURIComponent(url), t = encodeURIComponent(title);
+  return html`<div class="rshare${end ? ' rshare--end' : ''}">
+    <span class="rshare__label">${icon('share')}<span>${label}</span></span>
+    <span class="rshare__btns">
+      <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" rel="noopener" target="_blank" aria-label="Share on Facebook">${icon('facebook', 'icon--fill')}</a>
+      <a href="https://www.threads.com/intent/post?text=${t}&amp;url=${u}" rel="noopener" target="_blank" aria-label="Share on Threads">${icon('threads', 'icon--fill')}</a>
+      <a href="https://wa.me/?text=${t}%20${u}" rel="noopener" target="_blank" aria-label="Share on WhatsApp">${icon('whatsapp')}</a>
+      <button type="button" data-copy="${url}" aria-label="Copy link">${icon('link')}</button>
+    </span>
+    <span class="rshare__note" data-copy-note role="status" aria-live="polite"></span>
+  </div>`;
+}
+
+// ---------- what to read next ----------
+// the curated related list first, then articles from the same group that share the most tags, then the rest of the group
+function readingPool(p, label) {
+  const group = (label ? postsIn(p.category, label.slug) : postsIn(p.category)).filter((x) => x.slug !== p.slug);
+  const mine = new Set(p.tags.map((t) => t.toLowerCase()));
+  const shared = (x) => x.tags.reduce((n, t) => n + (mine.has(t.toLowerCase()) ? 1 : 0), 0);
+  const ranked = group.map((x, i) => ({ x, i, s: shared(x) })).sort((a, b) => b.s - a.s || a.i - b.i).map((r) => r.x);
+  return [...p.related.map((s) => bySlug[s]).filter(Boolean), ...ranked].filter((x, i, a) => x && x.slug !== p.slug && a.indexOf(x) === i);
+}
+
+// ---------- listen to this article ----------
+const listenButton = () => html`<button class="rlisten" type="button" data-listen hidden aria-controls="listen-player" title="Listen to this article">
+    <span class="rlisten__ico">${icon('headphones', 'i-head')}<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></span>
+    <span class="rlisten__text"><span data-listen-label>Listen</span><span class="rlisten__long"> to this article</span><span class="rlisten__time" data-listen-time></span></span>
+  </button>`;
+
+const listenPlayer = () => html`<div class="rplayer" id="listen-player" data-listen-player role="region" aria-label="Listen to this article" hidden>
+    <div class="rplayer__track" data-lp-track role="progressbar" aria-label="Listening progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-lp-fill></span></div>
+    <div class="rplayer__row">
+      <button type="button" class="rplayer__btn" data-lp="prev" aria-label="Previous paragraph">${icon('skip-back')}</button>
+      <button type="button" class="rplayer__btn rplayer__main" data-lp="toggle" aria-label="Pause">${icon('pause', 'i-pause')}${icon('play', 'i-play')}</button>
+      <button type="button" class="rplayer__btn" data-lp="next" aria-label="Next paragraph">${icon('skip-forward')}</button>
+      <div class="rplayer__info"><p class="rplayer__label" data-lp-label>Listening</p><p class="rplayer__sub" data-lp-sub></p></div>
+      <button type="button" class="rplayer__btn rplayer__speed" data-lp="speed" aria-label="Reading speed: 1 times">1×</button>
+      <button type="button" class="rplayer__btn" data-lp="close" aria-label="Stop listening and close the player">${icon('close')}</button>
+    </div>
+    <p class="sr-only" role="status" aria-live="polite" data-lp-status></p>
+  </div>`;
+
+// ---------- previous / next ----------
+function pnCard(x, dir, label, cat) {
+  if (!x) return '';
+  return html`<a class="rpn rpn--${dir}" href="${x.url}" rel="${dir}">
+    ${thumb(x, '(min-width: 700px) 360px, 90vw')}
+    <span class="rpn__shade" aria-hidden="true"></span>
+    <span class="rpn__body"><span class="rpn__dir">${dir === 'prev' ? icon('arrow-left') : ''}${dir === 'prev' ? 'Previous' : 'Next'}<span class="rpn__long"> article</span>${dir === 'next' ? icon('arrow-right') : ''}</span><strong>${x.title}</strong><span class="rpn__meta">${(label || cat).name} · ${x.minutes}\u00a0min\u00a0read</span></span>
+  </a>`;
+}
+
+// ---------- the whole area ----------
+export function readerArea({ p, body, toc, cat, label, url, status, updated, trail }) {
+  const theme = readerTheme(p);
+  const pool = readingPool(p, label);
+  const group = label ? postsIn(p.category, label.slug) : postsIn(p.category);
+  const at = group.findIndex((x) => x.slug === p.slug);
+  const older = at > 0 ? group[at - 1] : null;
+  const newer = at >= 0 && at < group.length - 1 ? group[at + 1] : null;
+  const keep = pool.slice(5, 8).length === 3 ? pool.slice(5, 8) : pool.slice(0, 3);
+  const items = [...toc, ...(p.faq.length ? [{ id: 'faq-h', text: 'Frequently asked questions' }] : [])];
+  const hasToc = items.length >= 3;
+  const topics = p.tags.slice(0, 8);
+
+  return html`<div class="reader${hasToc ? '' : ' reader--no-toc'}" data-reader style="${theme.style}">
+    <div id="profile" class="profile-anchor"></div>
+    <nav class="wrap reader__crumbs" aria-label="Breadcrumb"><ol>${trail.map((t, i) => html`<li>${i < trail.length - 1 ? html`<a href="${t.href}">${t.name}</a>` : html`<span aria-current="page">${t.name}</span>`}</li>`)}</ol></nav>
+  ${hasToc ? html`<aside class="reader__toc" aria-label="Contents">
+    <nav class="rtoc">
+      <details class="rtoc__box" data-toc-details open>
+        <summary><span class="rtoc__ico">${icon('list')}</span><span class="rtoc__text"><span class="rtoc__label">In this article</span><span class="rtoc__now" data-toc-now aria-hidden="true" hidden></span></span><span class="rtoc__prog" data-ring aria-hidden="true"><span class="rtoc__left" data-ring-left>${p.minutes}${NBSP}min read</span><span class="rring__dial" style="--p:0"></span><span class="rtoc__pct" data-ring-pct>0%</span></span></summary>
+        <ol>${items.map((t) => html`<li><a href="#${t.id}">${t.text}</a></li>`)}</ol>
+      </details>
+    </nav>
+    <button class="rtoc__listen" type="button" data-listen-proxy hidden aria-label="Listen to this article">${icon('headphones')}</button>
+  </aside>` : ''}
+    <div class="wrap reader__layout">
+      <div class="reader__main">
+        <div class="reader__tools">${shareBar(url, p.title)}${listenButton()}</div>
+        <article class="article" data-reader-body>
+          <div class="prose" id="article">${raw(body)}</div>
+          ${p.faq.length ? html`<section class="faq prose" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2>${p.faq.map((f) => html`<details><summary>${f.q}</summary><p>${raw(f.a)}</p></details>`)}</section>` : ''}
+        </article>
+        <div class="reader__end">
+          ${topics.length ? html`<div class="rtags"><span>${icon('tag')} Tags</span>${topics.map((t) => html`<a href="/search/?q=${encodeURIComponent(t)}">${t}</a>`)}</div>` : ''}
+          ${shareBar(url, p.title, { label: 'Found this useful? Share it', end: true })}
+          <div class="rauthor">
+            <img src="/img/icon-192.png" width="72" height="72" alt="" loading="lazy" decoding="async">
+            <div>
+              <p class="rauthor__name">Written by <a href="/team/">${site.byline}</a></p>
+              <p>Articles are produced by our editorial team. An editor checks the facts and takes responsibility for what is published, under our <a href="/legal/fact-checking/">fact-checking policy</a>.</p>
+              <a class="rauthor__more" href="/team/">About the team${icon('arrow-right')}</a>
+            </div>
+          </div>
+          <p class="rnote">Spotted a mistake? <a href="mailto:${site.email}?subject=${encodeURIComponent('Correction: ' + p.title)}">Email us a correction</a> and we will fix it. See our <a href="/legal/eeat/">editorial policy</a>.${updated ? html` Last updated ${fmtDate(new Date(p.updated))}.` : ''}</p>
+          ${older || newer ? html`<nav class="rpns${older && newer ? '' : ' rpns--one'}" aria-label="Previous and next articles">${pnCard(older, 'prev', label, cat)}${pnCard(newer, 'next', label, cat)}</nav>` : ''}
+        </div>
+      </div>
+      ${railArea({ p, body, items, cat, label, status, updated, pool, url })}
+    </div>
+    ${keep.length ? html`<section class="section reader__more"><div class="wrap">${sectionHead({ eyebrow: 'Keep reading', title: label ? `More in ${label.name}` : `More in ${cat.name}`, link: { href: (label || cat).url, label: `All ${(label || cat).name.toLowerCase()}` } })}<div class="grid grid--3">${keep.map((x) => postCard(x))}</div></div></section>` : ''}
+    <div class="progress" data-progress aria-hidden="true"></div>
+    <button class="to-top" type="button" data-to-top aria-label="Back to top">${icon('arrow-up')}</button>
+    ${listenPlayer()}
+  </div>`;
+}

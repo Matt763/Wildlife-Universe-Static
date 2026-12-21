@@ -1,0 +1,8 @@
+hawksbill-turtle javan-rhinoceros stop-slop 38/37 (below 40): polish pass at the end
+armadillo-girdled-lizard-2 (NT) and asp-viper (VU): IUCN category rests on Wikipedia citing 2022 assessments; Reptile Database/SANBI/EUNIS still show LC. Owner to confirm on the Red List. koala: text keeps Endangered; fact-check must settle (IUCN may be VU).
+bactrian-camel: text now says Endangered (META iucn EN) from Mammal Diversity Database and a Kent article; the wild Bactrian camel was long listed Critically Endangered. Owner to confirm on the Red List (it returned 403 to the checker). atlantic-salmon: NT (Dec 2023). koala: VU.
+california-red-legged-frog: IUCN changed VU to NT from Wikipedia citing a 2022 assessment only; owner to confirm on the Red List. blue-poison-dart-frog: kept VU, could not verify (D. azureus not reachable). Other IUCN changes applied this session: koala VU, atlantic-salmon NT, african-spurred-tortoise EN, alligator-snapping-turtle EN, bactrian-camel EN (2025 downgrade, two weak sources).
+- congo-peafowl: changed VU -> NT from the BirdLife factsheet only (iucnredlist.org not opened). Owner to confirm.
+- eyelash-viper: CITES Appendix II claim removed (no listing found). brain-coral: CR from SeaLifeBase/Wikipedia only, owner to confirm on iucnredlist.org. fire-salamander: global IUCN status unsettled (LC 2008 vs VU 2023?), left as in text.
+- flower-pot-coral: LC -> NT from Coral Trait Database/checklist only. Owner to confirm on iucnredlist.org.
+- gaboon-viper: IUCN category unsettled (LC in text/posts.json; some sources say VU after the B. rhinoceros split). Owner to check iucnredlist.org ID 13300893.

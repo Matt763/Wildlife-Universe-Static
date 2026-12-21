@@ -1,0 +1,46 @@
+/* Loading states. Only where the layout is predictable and the content arrives late:
+   photographs (lazy and hot-linked), search results while the index downloads, the video player.
+   Quiet neutral blocks that keep the final box, one slow pulse, no sweep, nothing at all without JS.
+   Heroes are left out on purpose: they are the LCP image and must not wait for a fade. */
+
+:root {
+  --skel: color-mix(in srgb, var(--fg) 9%, transparent);
+  --skel-hi: color-mix(in srgb, var(--fg) 16%, transparent);
+}
+
+@keyframes skel-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+@keyframes img-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- photographs: the box already has its aspect ratio and the card colour (--ph); the pending image lightens it and breathes ---- */
+.js img.is-loading {
+  background-color: color-mix(in srgb, var(--fg) 11%, var(--bg-card));
+  color: transparent;
+}
+/* cards with white text over a dark scrim keep a dark block so the label stays readable while the photo loads */
+.js .slide-card img.is-loading, .js .tall img.is-loading, .js .cat-card img.is-loading, .js .spot img.is-loading, .js .pop img.is-loading { background-color: color-mix(in srgb, #fff 13%, #0b120d); }
+.js img.is-in { animation: img-in 0.4s var(--ease) both; }
+
+/* ---- shared skeleton shapes ---- */
+.skel { display: block; background: var(--skel); border-radius: var(--radius-sm); }
+.skel--circle { border-radius: 50%; }
+.skel--pill { border-radius: 999px; }
+.skel--line { height: 14px; border-radius: 4px; }
+.skel--sm { height: 11px; }
+
+/* ---- search results while search-index.json downloads: same grid as .result ---- */
+.result--skel { pointer-events: none; }
+.result--skel .skel--circle { width: 56px; height: 56px; }
+.result--skel > span { display: grid; gap: 8px; }
+.result--skel .skel--pill { width: 84px; height: 22px; }
+@media (max-width: 560px) { .result--skel .skel--pill { display: none; } }
+
+/* ---- video player: the 16:9 (or 9:16) frame holds its space until the embed answers ---- */
+.player__frame.is-loading { background: color-mix(in srgb, #fff 8%, #000); }
+.player__frame.is-loading::after { content: ""; position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: color-mix(in srgb, #fff 14%, transparent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js img.is-loading, .result--skel .skel, .player__frame.is-loading::after { animation: skel-pulse 1.6s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js img.is-in { animation: none; }
+}

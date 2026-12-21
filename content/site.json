@@ -1,0 +1,424 @@
+{
+  "name": "Wildlife Universe",
+  "url": "https://www.wildlifeuniverse.org",
+  "tagline": "Animals, plants, birds and insects, written up properly",
+  "description": "Species profiles, conservation stories and travel guides covering animals, plants, birds and insects, with IUCN Red List status on every threatened species.",
+  "email": "mclean@wildlifeuniverse.org",
+  "byline": "Wildlife Universe Editorial Team",
+  "spotlightSpecies": [
+    "african-wild-dog-2",
+    "maleo",
+    "monkey-puzzle",
+    "giant-otter",
+    "green-peafowl"
+  ],
+  "spotlightPool": {
+    "animals": [
+      "african-wild-dog-2",
+      "giant-otter",
+      "red-panda",
+      "asian-elephant",
+      "sumatran-orangutan",
+      "amur-leopard",
+      "tasmanian-devil",
+      "tiger"
+    ],
+    "birds": [
+      "maleo",
+      "green-peafowl"
+    ],
+    "plants": [
+      "monkey-puzzle",
+      "dawn-redwood",
+      "giant-sequoia",
+      "ginkgo",
+      "coast-redwood"
+    ],
+    "stories": [
+      "black-footed-ferret-2",
+      "bald-eagle",
+      "gray-wolf-3",
+      "california-condor"
+    ]
+  },
+  "popularPosts": [
+    "tiger-reserves-in-india",
+    "california-condor",
+    "whale-watching-destinations",
+    "species-reintroduction",
+    "raja-ampat-marine-wildlife",
+    "polar-bear-3"
+  ],
+  "social": [
+    {
+      "name": "Facebook",
+      "href": "https://www.facebook.com/wildlifeuniverse",
+      "icon": "facebook"
+    },
+    {
+      "name": "Instagram",
+      "href": "https://www.instagram.com/wildlifeuniiverse/",
+      "icon": "instagram"
+    },
+    {
+      "name": "Threads",
+      "href": "https://www.threads.com/@wildlifeuniiverse",
+      "icon": "threads"
+    },
+    {
+      "name": "YouTube",
+      "href": "https://www.youtube.com/@wildlifeuniverse",
+      "icon": "youtube"
+    },
+    {
+      "name": "TikTok",
+      "href": "https://www.tiktok.com/@wildlifeuniverse",
+      "icon": "tiktok"
+    }
+  ],
+  "slides": [
+    {
+      "id": "africa",
+      "image": "elephants",
+      "alt": "A family of five African elephants walking through golden grass on the Maasai Mara, Kenya",
+      "kicker": "One planet, every creature",
+      "title": "Africa",
+      "text": "Elephants, lions and the grasslands they share. Field notes on the animals of the African savanna.",
+      "cta": {
+        "label": "Watch the film",
+        "href": "https://www.youtube.com/watch?v=WW0ibGA57jw",
+        "video": "WW0ibGA57jw"
+      },
+      "focus": 0.445,
+      "layout": "poster"
+    },
+    {
+      "id": "serengeti",
+      "image": "lions",
+      "alt": "Two male lions resting on a granite outcrop in Serengeti National Park under a blue sky",
+      "kicker": "The lions of",
+      "cardLabel": "Lions of the savanna",
+      "title": "Serengeti",
+      "text": "Male lions rest on granite outcrops above the Serengeti plains, watching the herds below.",
+      "cta": {
+        "label": "Discover animals",
+        "href": "/animals/"
+      },
+      "focus": 0.415,
+      "layout": "poster"
+    },
+    {
+      "id": "birds",
+      "image": "flamingos",
+      "alt": "Thousands of flamingos wading in Lake Nakuru, Kenya, with a hazy blue hill behind",
+      "kicker": "Avian kingdom",
+      "title": "Birds",
+      "headline": [
+        "Birds",
+        "of every feather"
+      ],
+      "text": "Flamingos, waterfowl, game birds and songbirds, with notes on where they live and how they are doing.",
+      "cta": {
+        "label": "Explore birds",
+        "href": "/birds/"
+      },
+      "focus": 0.32,
+      "layout": "bird",
+      "cutout": "kingfisher"
+    },
+    {
+      "id": "plants",
+      "image": "baobabs",
+      "alt": "Baobab trees in silhouette against an orange sunset sky on the Avenue of the Baobabs, Madagascar",
+      "kicker": "Where life takes root",
+      "title": "Plants",
+      "text": "Trees, shrubs and herbs from every continent, and the part each one plays in the places it grows.",
+      "cta": {
+        "label": "Explore plants",
+        "href": "/plants/"
+      },
+      "focus": 0.31,
+      "layout": "poster"
+    },
+    {
+      "id": "insects",
+      "image": "butterfly",
+      "alt": "A swallowtail butterfly feeding on a small red flower against a soft green background",
+      "kicker": "Insect world",
+      "title": "Insects",
+      "text": "Beetles, butterflies, bees, dragonflies and the other insect groups, with the facts behind how they live.",
+      "cta": {
+        "label": "Explore insects",
+        "href": "/insects/"
+      },
+      "focus": 0.5,
+      "layout": "caption"
+    },
+    {
+      "id": "invertebrates",
+      "image": "sections/octopus",
+      "alt": "A red octopus looking out from a crevice in a coral reef",
+      "kicker": "Animals without a backbone",
+      "title": "Invertebrates",
+      "text": "Sponges, corals, jellyfish, worms and molluscs, and the part each one plays in the sea and on land.",
+      "cta": {
+        "label": "Explore invertebrates",
+        "href": "/invertebrates/"
+      },
+      "focus": 0.5,
+      "layout": "caption"
+    }
+  ],
+  "categoryInfo": {
+    "animals": {
+      "kicker": "Field guide",
+      "text": "Mammals, reptiles, amphibians and fish, profiled with their habitat, behaviour and IUCN status.",
+      "cardText": "Mammals, reptiles, amphibians & more",
+      "accent": "#5dc23a",
+      "image": "lions",
+      "layout": "bird",
+      "cutout": "animals-lion",
+      "headline": [
+        "Animals",
+        "of every kind"
+      ],
+      "focus": 0.415,
+      "alt": "Two male lions resting on a granite outcrop in Serengeti National Park"
+    },
+    "plants": {
+      "kicker": "Field guide",
+      "text": "Trees, shrubs and herbs from every continent, with notes on ecology and range.",
+      "cardText": "Trees, shrubs, herbs & rare flora",
+      "accent": "#3ab860",
+      "image": "baobabs",
+      "layout": "poster",
+      "focus": 0.31,
+      "alt": "Baobab trees in silhouette against a sunset sky, Madagascar"
+    },
+    "birds": {
+      "kicker": "Field guide",
+      "text": "Waterfowl, game birds and songbirds: how they live, where they range and how they are doing.",
+      "cardText": "Raptors, songbirds & waterfowl",
+      "accent": "#4a90d8",
+      "image": "flamingos",
+      "layout": "bird",
+      "cutout": "kingfisher",
+      "headline": [
+        "Birds",
+        "of every feather"
+      ],
+      "focus": 0.32,
+      "alt": "Flamingos wading in Lake Nakuru, Kenya"
+    },
+    "insects": {
+      "kicker": "Insect field guide",
+      "text": "Beetles, butterflies, bees, flies, dragonflies and more, grouped by insect order.",
+      "cardText": "Beetles, butterflies, bees & more",
+      "accent": "#c88020",
+      "image": "butterfly",
+      "layout": "caption",
+      "focus": 0.5,
+      "alt": "A swallowtail butterfly on a small red flower"
+    },
+    "posts": {
+      "feature": "great-migration-tanzania",
+      "kicker": "Stories",
+      "text": "Conservation stories, travel guides and answers to wildlife questions.",
+      "cardText": "Conservation, tourism & wildlife stories",
+      "accent": "#30a0b8",
+      "image": "balloon",
+      "layout": "caption",
+      "focus": 0.5,
+      "alt": "A hot-air balloon drifting over the savanna at dawn"
+    },
+    "invertebrates": {
+      "kicker": "Animals without a backbone",
+      "text": "Sponges, corals, jellyfish, worms, snails, octopuses and the other animals that have no backbone.",
+      "cardText": "Corals, molluscs, worms & more",
+      "accent": "#1f9aa8",
+      "image": "sections/octopus",
+      "layout": "caption",
+      "focus": 0.5,
+      "alt": "A red octopus looking out from a crevice in a coral reef"
+    }
+  },
+  "labelInfo": {
+    "animals/mammals": {
+      "text": "Warm-blooded animals that nurse their young, from groundhogs and geladas to hyenas.",
+      "image": "sections/mammals",
+      "alt": "A young Kodiak brown bear sitting in a dark river with a salmon in its paws",
+      "feature": "african-bush-elephant"
+    },
+    "animals/reptiles": {
+      "text": "Lizards, snakes, turtles and crocodilians, from desert iguanas to monitor lizards.",
+      "image": "sections/reptiles",
+      "alt": "A bright green tree python coiled on dark leaf litter",
+      "feature": "komodo-dragon"
+    },
+    "animals/amphibians": {
+      "text": "Frogs, toads and salamanders: animals that depend on both water and land.",
+      "image": "sections/amphibians",
+      "alt": "A fire salamander, black with yellow blotches, beside a shallow stream",
+      "feature": "red-eyed-tree-frog"
+    },
+    "animals/fish": {
+      "text": "Fish of the open ocean, rivers and reefs, from bluefin tuna to coelacanths.",
+      "image": "sections/fish",
+      "alt": "A whale shark gliding near the surface with its mouth open"
+    },
+    "animals/iucn-redlist": {
+      "text": "Animals assessed for the IUCN Red List, including orangutans, tigers and kakapo.",
+      "image": "sections/iucn-redlist",
+      "alt": "A mountain gorilla chewing a plant stem among dense green leaves in Uganda"
+    },
+    "plants/trees": {
+      "text": "Palms, cedars, oaks, mangroves and other trees, with notes on where they grow.",
+      "image": "sections/trees",
+      "alt": "Giant sequoias seen from the forest floor, towering into a blue sky"
+    },
+    "plants/shrubs": {
+      "text": "Hollies, lavenders and other woody plants that grow beneath the canopy.",
+      "image": "sections/shrubs",
+      "alt": "A king protea flower with pink-tipped bracts open among dark green leaves"
+    },
+    "plants/herbs": {
+      "text": "Wildflowers and herbs, from gentian and teasel to tarragon.",
+      "image": "sections/herbs",
+      "alt": "A thick carpet of bluebells under tall beech trees in Kent"
+    },
+    "birds/basal": {
+      "text": "Guans, curassows, maleos, grouse and other early-branching game birds.",
+      "image": "sections/basal",
+      "alt": "A male greater sage-grouse displaying with inflated air sacs and a fan of spiked tail feathers"
+    },
+    "birds/waterfowl": {
+      "text": "Ducks, geese, swans and whistling-ducks.",
+      "image": "sections/waterfowl",
+      "alt": "Whooper swans and greylag geese flying together over a forested shore"
+    },
+    "birds/song": {
+      "text": "Songbirds such as the superb starling.",
+      "image": "sections/song",
+      "alt": "A European robin perched on a branch"
+    },
+    "posts/conservation": {
+      "feature": "black-footed-ferret-2",
+      "text": "Recovery stories and the work behind them, from black-footed ferrets to California condors."
+    },
+    "posts/tourism": {
+      "feature": "serengeti",
+      "text": "Where to see wildlife responsibly, from the Serengeti to the Galápagos."
+    },
+    "posts/why-questions": {
+      "feature": "why-elephants-do-wallowing",
+      "text": "Why animals do the things they do."
+    },
+    "invertebrates/porifera": {
+      "text": "Sponges: the simplest animals, filtering water on reefs and sea floors.",
+      "image": "sections/porifera",
+      "alt": "A yellow tube sponge on a reef wall in deep blue water with sunbeams above"
+    },
+    "invertebrates/cnidaria": {
+      "text": "Jellyfish, corals and other animals that sting to feed.",
+      "image": "sections/cnidaria",
+      "alt": "A lion's mane jellyfish drifting in dark teal water, its tentacles trailing"
+    },
+    "insects/coleoptera": {
+      "text": "Beetles: the largest order of insects, from tiny weevils to heavy goliaths.",
+      "image": "sections/coleoptera",
+      "alt": "A yellow and black beetle feeding on a spiky pink flower"
+    },
+    "insects/lepidoptera": {
+      "text": "Butterflies and moths, and the long journeys some of them make.",
+      "image": "sections/lepidoptera",
+      "alt": "A zebra swallowtail butterfly feeding on an orange flower in a meadow"
+    },
+    "insects/hymenoptera": {
+      "text": "Bees, wasps and ants: insects that pollinate crops and build colonies.",
+      "image": "sections/hymenoptera",
+      "alt": "A honey bee dusted with pollen on a yellow flower"
+    },
+    "insects/diptera": {
+      "text": "True flies and mosquitoes, with their single pair of working wings.",
+      "image": "sections/diptera",
+      "alt": "A robber fly with green eyes perched on a thorny stem"
+    },
+    "insects/hemiptera": {
+      "text": "True bugs, from cicadas to shield bugs, that feed through a piercing beak.",
+      "image": "sections/hemiptera",
+      "alt": "A patterned shield bug on a white flower"
+    },
+    "insects/odonata": {
+      "text": "Dragonflies and damselflies: fast flyers that hunt on the wing.",
+      "image": "sections/odonata",
+      "alt": "A blue damselfly perched on a dry twig"
+    },
+    "insects/orthoptera": {
+      "text": "Grasshoppers, locusts and crickets, the jumpers and the singers.",
+      "image": "sections/orthoptera",
+      "alt": "A green bush cricket resting on a leaf"
+    },
+    "insects/mantodea": {
+      "text": "Praying mantises: patient ambush hunters with grasping front legs.",
+      "image": "sections/mantodea",
+      "alt": "A green praying mantis climbing through leafy shrub"
+    },
+    "insects/blattodea": {
+      "text": "Cockroaches and termites, including the builders of tall mounds.",
+      "image": "sections/blattodea",
+      "alt": "A termite mound rising from African savanna grass beneath trees"
+    },
+    "insects/phasmatodea": {
+      "text": "Stick and leaf insects, masters of looking like plants.",
+      "image": "sections/phasmatodea",
+      "alt": "A stick insect hanging from a green conifer branch against a blue background"
+    }
+  },
+  "iucn": {
+    "EX": {
+      "name": "Extinct",
+      "color": "#888888",
+      "desc": "A taxon is Extinct when there is no reasonable doubt that the last individual has died. This includes species that have vanished from the planet entirely, with exhaustive surveys across their historic range failing to record any individual. Extinction is irreversible - once a species is lost, it is lost forever."
+    },
+    "EW": {
+      "name": "Extinct in the Wild",
+      "color": "#9c5abc",
+      "desc": "A taxon is Extinct in the Wild when it is known only to survive in cultivation, captivity, or as a naturalized population outside its native range. These species have vanished from their natural habitats but cling to existence through human-managed care - zoos, botanical gardens, and breeding programs become their last refuge."
+    },
+    "CR": {
+      "name": "Critically Endangered",
+      "color": "#dc2020",
+      "desc": "Critically Endangered species face an extremely high probability of extinction in the wild. Population sizes have crashed - often fewer than 250 mature individuals remain. Habitats are critically fragmented, and without immediate, targeted conservation action, these species will vanish within our lifetimes."
+    },
+    "EN": {
+      "name": "Endangered",
+      "color": "#e06820",
+      "desc": "Endangered species face a very high risk of extinction in the wild. Population declines, habitat loss, and ongoing threats place these animals and plants on a dangerous trajectory. Conservation efforts can still make a critical difference - but only if action is taken with urgency before populations collapse beyond recovery."
+    },
+    "VU": {
+      "name": "Vulnerable",
+      "color": "#d4a800",
+      "desc": "Vulnerable species face a high risk of endangerment if the factors causing their decline continue to operate. These species are not yet at the brink, but habitat degradation, overexploitation, and climate change are pushing them in that direction. Proactive conservation now can prevent a slide toward endangered status."
+    },
+    "NT": {
+      "name": "Near Threatened",
+      "color": "#90c020",
+      "desc": "Near Threatened species are close to qualifying as Vulnerable or are likely to qualify in the near future. They do not currently meet the thresholds for a threatened category, but their populations are under pressure and warrant close monitoring. Without continued vigilance, these species could quickly move into threatened status."
+    },
+    "LC": {
+      "name": "Least Concern",
+      "color": "#2f9e44",
+      "desc": "Least Concern species are widespread, abundant, and do not currently qualify for a more threatened category. They have been evaluated against the IUCN criteria and found to be at low risk. However, Least Concern is not a guarantee of safety - continued monitoring ensures that any emerging threats are caught early."
+    },
+    "DD": {
+      "name": "Data Deficient",
+      "color": "#6b7280",
+      "desc": "Data Deficient species lack adequate information to make a direct or indirect assessment of their risk of extinction. Their true conservation status remains uncertain - they may be threatened, or they may be relatively secure. More research, field surveys, and data collection are urgently needed to reveal their situation."
+    },
+    "NE": {
+      "name": "Not Evaluated",
+      "color": "#9ca3af",
+      "desc": "Not Evaluated species have not yet been assessed against the IUCN Red List criteria. Their conservation status is unknown - they may be common and secure, or they may be at risk. Formal assessment is the prerequisite for prioritisation, funding, and protection."
+    }
+  }
+}

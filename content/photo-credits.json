@@ -1,0 +1,228 @@
+{
+ "elephants": {
+  "artist": ". Ray in Manila",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gentle_Giants,_A_Family_of_Five_Elephants_in_Maasai_Mara_-_Flickr_-_._Ray_in_Manila.jpg",
+  "title": "Gentle Giants, A Family of Five Elephants in Maasai Mara - Flickr - . Ray in Manila.jpg"
+ },
+ "lions": {
+  "artist": "William Warby",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lion-0035.jpg",
+  "title": "Lion-0035.jpg"
+ },
+ "flamingos": {
+  "artist": "Syllabub",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Large_number_of_flamingos_at_Lake_Nakuru.jpg",
+  "title": "Large number of flamingos at Lake Nakuru.jpg"
+ },
+ "baobabs": {
+  "artist": "Gavinevans",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Avenue_of_the_Baobabs_at_Sunset.jpg",
+  "title": "Avenue of the Baobabs at Sunset.jpg"
+ },
+ "kingfisher": {
+  "artist": "白士 李",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kingfisher_(24185612586).jpg",
+  "title": "Kingfisher (24185612586).jpg",
+  "note": "cut out"
+ },
+ "animals-lion": {
+  "artist": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
+  "title": "020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
+  "note": "lion, cut out"
+ },
+ "sections/mammals": {
+  "artist": "USFWSAlaska",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Kodiak_brown_bear_eating_decayed_salmon_(53297907916).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kodiak_brown_bear_eating_decayed_salmon_(53297907916).jpg",
+  "title": "Kodiak brown bear eating decayed salmon (53297907916).jpg"
+ },
+ "sections/reptiles": {
+  "artist": "JJ Harrison",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_Tree_Python_0A2A0428.jpg",
+  "title": "Green Tree Python 0A2A0428.jpg"
+ },
+ "sections/amphibians": {
+  "artist": "Ermell",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tiefenst%C3%BCrmig_Feuersalamander_-20200314-RM-171544.jpg",
+  "title": "Tiefenstürmig Feuersalamander -20200314-RM-171544.jpg"
+ },
+ "sections/fish": {
+  "artist": "Matthew T Rader",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Whale_Shark_(Rhincodon_typus)_with_open_mouth_in_La_Paz,_Mexico.jpg",
+  "title": "Whale Shark (Rhincodon typus) with open mouth in La Paz, Mexico.jpg"
+ },
+ "sections/iucn-redlist": {
+  "artist": "Rod Waddington",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mountain_Gorilla,_Bwindi_(24490249134).jpg",
+  "title": "Mountain Gorilla, Bwindi (24490249134).jpg"
+ },
+ "sections/trees": {
+  "artist": "Dietmar Rabich",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Yosemite_National_Park_(California,_USA),_Mariposa_Grove_of_Giant_Sequoias_--_2012_--_4595.jpg",
+  "title": "Yosemite National Park (California, USA), Mariposa Grove of Giant Sequoias -- 2012 -- 4595.jpg"
+ },
+ "sections/shrubs": {
+  "artist": "SAplants",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Protea_cynaroides_1DS-II_5856.jpg",
+  "title": "Protea cynaroides 1DS-II 5856.jpg"
+ },
+ "sections/herbs": {
+  "artist": "mendhak",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:It%27s_Bluebell_Season.jpg",
+  "title": "It's Bluebell Season.jpg"
+ },
+ "sections/basal": {
+  "artist": "Bureau  of Land Management",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Greater_sage-grouse_(Centrocercus_urophasianus).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Greater_sage-grouse_(Centrocercus_urophasianus).jpg",
+  "title": "Greater sage-grouse (Centrocercus urophasianus).jpg"
+ },
+ "sections/waterfowl": {
+  "artist": "P-O Rehnberg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Whooper_swans_(Cygnus_cygnus)_and_greylag_geese_(Anser_anser).jpg",
+  "title": "Whooper swans (Cygnus cygnus) and greylag geese (Anser anser).jpg"
+ },
+ "sections/song": {
+  "artist": "Alexis Lours",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:European_Robin_2023-10-10.jpg",
+  "title": "European Robin 2023-10-10.jpg"
+ },
+ "sections/porifera": {
+  "artist": "q phia",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:2017,_cuba,_jardines_aggressor,_five_seas,_yellow_tube_sponge_(37521047442).jpg",
+  "title": "2017, cuba, jardines aggressor, five seas, yellow tube sponge (37521047442).jpg"
+ },
+ "sections/cnidaria": {
+  "artist": "W.carter",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Lion%27s_mane_jellyfish_in_Gullmarn_fjord_at_S%C3%A4mstad_3.jpg",
+  "title": "Lion's mane jellyfish in Gullmarn fjord at Sämstad 3.jpg"
+ },
+ "sections/site-search": {
+  "artist": "Charles J. Sharp",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Three_meerkats_Suricata_suricatta.jpg",
+  "title": "Three meerkats Suricata suricatta.jpg"
+ },
+ "sections/site-latest": {
+  "artist": "Cape Hatteras National Seashore",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Sea_turtle_hatchling_making_its_way_to_the_ocean_near_South_Beach_Road_(51353193479).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sea_turtle_hatchling_making_its_way_to_the_ocean_near_South_Beach_Road_(51353193479).jpg",
+  "title": "Sea turtle hatchling making its way to the ocean near South Beach Road (51353193479).jpg"
+ },
+ "sections/octopus": {
+  "artist": "National Marine Sanctuaries",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:GRNMS_Common_Octopus_(49123753761).jpg",
+  "title": "GRNMS Common Octopus (49123753761).jpg"
+ },
+ "sections/coleoptera": {
+  "artist": "Jean and Fred",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jewel_beetle_Castiarina_simulata_ssp._phryne_on_Beaufortia_bicolor.jpg",
+  "title": "Jewel beetle Castiarina simulata ssp. phryne on Beaufortia bicolor.jpg"
+ },
+ "sections/lepidoptera": {
+  "artist": "U.S. Fish and Wildlife Service - Midwest Region",
+  "license": "Public domain",
+  "licenseUrl": "https://commons.wikimedia.org/wiki/File:Zebra_swallowtail_butterfly_on_butterfly_milkweed_(51249357038).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Zebra_swallowtail_butterfly_on_butterfly_milkweed_(51249357038).jpg",
+  "title": "Zebra swallowtail butterfly on butterfly milkweed (51249357038).jpg"
+ },
+ "sections/hymenoptera": {
+  "artist": "Reinhold Möller Ermell",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Honigbiene_(Apis_mellifera)_Sonnenbraut-20250809-RM-151909.jpg",
+  "title": "Honigbiene (Apis mellifera) Sonnenbraut-20250809-RM-151909.jpg"
+ },
+ "sections/diptera": {
+  "artist": "Zakidot",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Robber_fly_(asilidae).jpg",
+  "title": "Robber fly (asilidae).jpg"
+ },
+ "sections/hemiptera": {
+  "artist": "Vijayanrajapuram",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Eurydema_ornata_shield_bug_Pentatomidae_vijayanrajapuram_13.jpg",
+  "title": "Eurydema ornata shield bug Pentatomidae vijayanrajapuram 13.jpg"
+ },
+ "sections/odonata": {
+  "artist": "Mathias Krumbholz",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Damselfly_08_(MK).jpg",
+  "title": "Damselfly 08 (MK).jpg"
+ },
+ "sections/orthoptera": {
+  "artist": "Nayanjain1306",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Katydid_(Bush_cricket_or_Long-horned_grasshopper).jpg",
+  "title": "Katydid (Bush cricket or Long-horned grasshopper).jpg"
+ },
+ "sections/mantodea": {
+  "artist": "Christian Ferrer",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mantis_religiosa,_immature_female,_S%C3%A8te_01.jpg",
+  "title": "Mantis religiosa, immature female, Sète 01.jpg"
+ },
+ "sections/blattodea": {
+  "artist": "Cosal",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Termite_mound_Okavango_Delta.jpg",
+  "title": "Termite mound Okavango Delta.jpg"
+ },
+ "sections/phasmatodea": {
+  "artist": "GARRY MEDINA",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Phasmid.jpg",
+  "title": "Phasmid.jpg"
+ }
+}

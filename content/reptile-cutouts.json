@@ -1,0 +1,1288 @@
+{
+ "desert-horned-lizard": {
+  "ok": true,
+  "master": [
+   922,
+   524
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.76,
+  "heights": [
+   524
+  ],
+  "widths": [
+   922
+  ],
+  "habitat": "desert-dunes"
+ },
+ "chuckwalla": {
+  "ok": true,
+  "master": [
+   657,
+   1057
+  ],
+  "lo": "#df4411",
+  "hi": "#fc865f",
+  "ratio": 0.622,
+  "heights": [
+   1057,
+   655
+  ],
+  "widths": [
+   657,
+   407
+  ],
+  "habitat": "desert-dunes"
+ },
+ "desert-iguana": {
+  "ok": true,
+  "master": [
+   1154,
+   575
+  ],
+  "ratio": 2.007,
+  "heights": [
+   575
+  ],
+  "widths": [
+   1154
+  ],
+  "habitat": "desert-dunes"
+ },
+ "marine-iguana": {
+  "ok": true,
+  "master": [
+   951,
+   702
+  ],
+  "ratio": 1.355,
+  "heights": [
+   702
+  ],
+  "widths": [
+   951
+  ],
+  "habitat": "coast"
+ },
+ "perentie": {
+  "ok": true,
+  "master": [
+   1088,
+   1219
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 0.893,
+  "heights": [
+   1219,
+   756
+  ],
+  "widths": [
+   1088,
+   675
+  ],
+  "habitat": "outback"
+ },
+ "lace-monitor": {
+  "ok": true,
+  "master": [
+   450,
+   1018
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 0.442,
+  "heights": [
+   1018,
+   631
+  ],
+  "widths": [
+   450,
+   279
+  ],
+  "habitat": "eucalyptus-forest"
+ },
+ "rinkhals": {
+  "ok": false,
+  "reason": "cut by the frame",
+  "lo": "#df8911",
+  "hi": "#fcba5f"
+ },
+ "asp-viper": {
+  "ok": true,
+  "master": [
+   1758,
+   1211
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "source": {
+   "artist": "Bernard DUPONT from FRANCE",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Asp_Viper_(Vipera_aspis)_male_(found_by_Jean_NICOLAS)_(35620422551).jpg",
+   "title": "Asp Viper (Vipera aspis) male (found by Jean NICOLAS) (35620422551).jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.452,
+  "heights": [
+   1211,
+   751
+  ],
+  "widths": [
+   1758,
+   1090
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "white-lipped-pit-viper": {
+  "ok": true,
+  "master": [
+   1845,
+   761
+  ],
+  "lo": "#89df11",
+  "hi": "#bafc5f",
+  "source": {
+   "artist": "Rushenb",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Trimeresurus_albolabris_(adult,_female).jpg",
+   "title": "Trimeresurus albolabris (adult, female).jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 2.424,
+  "heights": [
+   761,
+   472
+  ],
+  "widths": [
+   1845,
+   1144
+  ],
+  "habitat": "rainforest"
+ },
+ "eyelash-viper": {
+  "ok": true,
+  "master": [
+   1493,
+   1150
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "source": {
+   "artist": "Michael Barera",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Milwaukee_County_Zoo_August_2022_105_(eyelash_viper).jpg",
+   "title": "Milwaukee County Zoo August 2022 105 (eyelash viper).jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.298,
+  "heights": [
+   1150,
+   713
+  ],
+  "widths": [
+   1493,
+   926
+  ],
+  "habitat": "rainforest"
+ },
+ "flying-snake": {
+  "ok": true,
+  "master": [
+   1621,
+   1183
+  ],
+  "lo": "#89df11",
+  "hi": "#bafc5f",
+  "source": {
+   "artist": "Rushen",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Chrysopelea_paradisi,_Paradise_tree_snake_-_Kaeng_Krachan_National_Park_(40913315223).jpg",
+   "title": "Chrysopelea paradisi, Paradise tree snake - Kaeng Krachan National Park (40913315223).jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.37,
+  "heights": [
+   1183,
+   733
+  ],
+  "widths": [
+   1621,
+   1004
+  ],
+  "habitat": "rainforest"
+ },
+ "alligator-snapping-turtle": {
+  "ok": true,
+  "master": [
+   1884,
+   962
+  ],
+  "lo": "#dfab11",
+  "hi": "#fcd55f",
+  "source": {
+   "artist": "Chad Wallis",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Alligator_Snapping_Turtle_-_Flickr_-_chadwallis89.jpg",
+   "title": "Alligator Snapping Turtle - Flickr - chadwallis89.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.958,
+  "heights": [
+   962,
+   596
+  ],
+  "widths": [
+   1884,
+   1167
+  ],
+  "habitat": "wetland-river"
+ },
+ "emerald-tree-boa": {
+  "ok": true,
+  "master": [
+   1479,
+   1160
+  ],
+  "lo": "#abdf11",
+  "hi": "#d5fc5f",
+  "source": {
+   "artist": "Amaury Laporte",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Emerald_Tree_Boa_Snake_Wrapped_Around_Branch.jpg",
+   "title": "Emerald Tree Boa Snake Wrapped Around Branch.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.275,
+  "heights": [
+   1160,
+   719
+  ],
+  "widths": [
+   1479,
+   917
+  ],
+  "habitat": "rainforest"
+ },
+ "eastern-box-turtle": {
+  "ok": true,
+  "master": [
+   1500,
+   1144
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.311,
+  "heights": [
+   1144,
+   709
+  ],
+  "widths": [
+   1500,
+   930
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "nile-crocodile-2": {
+  "ok": true,
+  "master": [
+   1945,
+   474
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "source": {
+   "artist": "Diego Delso",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cocodrilo_del_Nilo_(Crocodylus_niloticus),_reserva_natural_Mas%C3%A1i_Mara,_Kenia,_2024-05-20,_DD_71.jpg",
+   "title": "Cocodrilo del Nilo (Crocodylus niloticus), reserva natural Masái Mara, Kenia, 2024-05-20, DD 71.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 4.103,
+  "heights": [
+   474
+  ],
+  "widths": [
+   1945
+  ],
+  "habitat": "wetland-river"
+ },
+ "eastern-kingsnake": {
+  "ok": true,
+  "master": [
+   1853,
+   938
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.975,
+  "heights": [
+   938,
+   582
+  ],
+  "widths": [
+   1853,
+   1150
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "radiated-tortoise": {
+  "ok": true,
+  "master": [
+   786,
+   562
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.399,
+  "heights": [
+   562
+  ],
+  "widths": [
+   786
+  ],
+  "habitat": "savanna"
+ },
+ "painted-turtle": {
+  "ok": true,
+  "master": [
+   1760,
+   1127
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.562,
+  "heights": [
+   1127,
+   699
+  ],
+  "widths": [
+   1760,
+   1092
+  ],
+  "habitat": "wetland-river"
+ },
+ "mangrove-snake": {
+  "ok": true,
+  "master": [
+   1173,
+   1160
+  ],
+  "lo": "#dfab11",
+  "hi": "#fcd55f",
+  "source": {
+   "artist": "Rushen",
+   "license": "CC BY-SA 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Boiga_dendrophila,_Mangrove_cat_snake_-_Khao_Sok_National_Park_(29537974162).jpg",
+   "title": "Boiga dendrophila, Mangrove cat snake - Khao Sok National Park (29537974162).jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.011,
+  "heights": [
+   1160,
+   719
+  ],
+  "widths": [
+   1173,
+   727
+  ],
+  "habitat": "wetland-river"
+ },
+ "gaboon-viper": {
+  "ok": true,
+  "master": [
+   1550,
+   1220
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.27,
+  "heights": [
+   1220,
+   756
+  ],
+  "widths": [
+   1550,
+   960
+  ],
+  "habitat": "rainforest"
+ },
+ "bushmaster": {
+  "ok": true,
+  "master": [
+   1859,
+   1155
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.61,
+  "heights": [
+   1155,
+   716
+  ],
+  "widths": [
+   1859,
+   1152
+  ],
+  "habitat": "rainforest"
+ },
+ "egyptian-cobra": {
+  "ok": true,
+  "master": [
+   1585,
+   1054
+  ],
+  "lo": "#df4411",
+  "hi": "#fc865f",
+  "ratio": 1.504,
+  "heights": [
+   1054,
+   653
+  ],
+  "widths": [
+   1585,
+   982
+  ],
+  "habitat": "desert-dunes"
+ },
+ "spectacled-caiman": {
+  "ok": true,
+  "master": [
+   1851,
+   604
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 3.065,
+  "heights": [
+   604
+  ],
+  "widths": [
+   1851
+  ],
+  "habitat": "wetland-river"
+ },
+ "monocled-cobra": {
+  "ok": true,
+  "master": [
+   1786,
+   1155
+  ],
+  "source": {
+   "artist": "Charles J. Sharp",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Monocled_cobra_(Naja_kaouthia)_Bach_Ma.jpg",
+   "title": "Monocled cobra (Naja kaouthia) Bach Ma.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.546,
+  "heights": [
+   1155,
+   716
+  ],
+  "widths": [
+   1786,
+   1107
+  ],
+  "habitat": "rainforest"
+ },
+ "green-mamba": {
+  "ok": false,
+  "reason": "several subjects",
+  "lo": "#df8911",
+  "hi": "#fcba5f"
+ },
+ "yellow-anaconda": {
+  "ok": true,
+  "master": [
+   780,
+   743
+  ],
+  "lo": "#dfab11",
+  "hi": "#fcd55f",
+  "ratio": 1.05,
+  "heights": [
+   743
+  ],
+  "widths": [
+   780
+  ],
+  "habitat": "wetland-river"
+ },
+ "american-alligator": {
+  "ok": true,
+  "master": [
+   955,
+   1211
+  ],
+  "ratio": 0.789,
+  "heights": [
+   1211,
+   751
+  ],
+  "widths": [
+   955,
+   592
+  ],
+  "habitat": "wetland-river"
+ },
+ "american-crocodile": {
+  "ok": true,
+  "master": [
+   1656,
+   1150
+  ],
+  "ratio": 1.44,
+  "heights": [
+   1150,
+   713
+  ],
+  "widths": [
+   1656,
+   1027
+  ],
+  "habitat": "wetland-river"
+ },
+ "hermanns-tortoise": {
+  "ok": true,
+  "master": [
+   667,
+   530
+  ],
+  "lo": "#dfab11",
+  "hi": "#fcd55f",
+  "ratio": 1.258,
+  "heights": [
+   530
+  ],
+  "widths": [
+   667
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "red-eared-slider": {
+  "ok": true,
+  "master": [
+   965,
+   635
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.52,
+  "heights": [
+   635
+  ],
+  "widths": [
+   965
+  ],
+  "habitat": "wetland-river"
+ },
+ "african-spurred-tortoise": {
+  "ok": true,
+  "master": [
+   1955,
+   973
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 2.009,
+  "heights": [
+   973,
+   603
+  ],
+  "widths": [
+   1955,
+   1212
+  ],
+  "habitat": "desert-dunes"
+ },
+ "green-anole": {
+  "ok": true,
+  "master": [
+   1886,
+   1127
+  ],
+  "lo": "#dfce11",
+  "hi": "#fcef5f",
+  "source": {
+   "artist": "Judy Gallagher",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Green_Anole_-_Anolis_carolinensis,_Little_River_Canyon_National_Preserve,_Fort_Payne,_Alabama.jpg",
+   "title": "Green Anole - Anolis carolinensis, Little River Canyon National Preserve, Fort Payne, Alabama.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.673,
+  "heights": [
+   1127,
+   699
+  ],
+  "widths": [
+   1886,
+   1170
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "slowworm": {
+  "ok": false,
+  "reason": "cut by the frame",
+  "lo": "#df8911",
+  "hi": "#fcba5f"
+ },
+ "crested-gecko": {
+  "ok": true,
+  "master": [
+   946,
+   748
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.265,
+  "heights": [
+   748
+  ],
+  "widths": [
+   946
+  ],
+  "habitat": "rainforest"
+ },
+ "frilled-lizard": {
+  "ok": true,
+  "master": [
+   701,
+   670
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.046,
+  "heights": [
+   670
+  ],
+  "widths": [
+   701
+  ],
+  "habitat": "outback"
+ },
+ "leopard-gecko": {
+  "ok": true,
+  "master": [
+   1844,
+   495
+  ],
+  "lo": "#dfab11",
+  "hi": "#fcd55f",
+  "source": {
+   "artist": "Tylwyth Eldar",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Alligator_Bay_-_Eublepharis_macularius_02.jpg",
+   "title": "Alligator Bay - Eublepharis macularius 02.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 3.725,
+  "heights": [
+   495
+  ],
+  "widths": [
+   1844
+  ],
+  "habitat": "desert-dunes"
+ },
+ "common-basilisk": {
+  "ok": true,
+  "master": [
+   229,
+   1186
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 0.193,
+  "heights": [
+   1186,
+   735
+  ],
+  "widths": [
+   229,
+   142
+  ],
+  "habitat": "rainforest"
+ },
+ "nile-monitor": {
+  "ok": true,
+  "master": [
+   1958,
+   522
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "source": {
+   "artist": "Diego Delso",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Varano_del_Nilo_(Varanus_niloticus),_reserva_natural_Mas%C3%A1i_Mara,_Kenia,_2024-05-20,_DD_56.jpg",
+   "title": "Varano del Nilo (Varanus niloticus), reserva natural Masái Mara, Kenia, 2024-05-20, DD 56.jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 3.751,
+  "heights": [
+   522
+  ],
+  "widths": [
+   1958
+  ],
+  "habitat": "wetland-river"
+ },
+ "bearded-dragon": {
+  "ok": true,
+  "master": [
+   1211,
+   918
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.319,
+  "heights": [
+   918,
+   569
+  ],
+  "widths": [
+   1211,
+   751
+  ],
+  "habitat": "outback"
+ },
+ "corn-snake": {
+  "ok": true,
+  "master": [
+   690,
+   540
+  ],
+  "lo": "#df4411",
+  "hi": "#fc865f",
+  "ratio": 1.278,
+  "heights": [
+   540
+  ],
+  "widths": [
+   690
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "green-tree-python": {
+  "ok": true,
+  "master": [
+   1298,
+   955
+  ],
+  "lo": "#67df11",
+  "hi": "#a0fc5f",
+  "ratio": 1.359,
+  "heights": [
+   955,
+   592
+  ],
+  "widths": [
+   1298,
+   805
+  ],
+  "habitat": "rainforest"
+ },
+ "central-american-boa": {
+  "ok": false,
+  "reason": "no usable alternative photograph (checked species and condition)"
+ },
+ "copperhead": {
+  "ok": true,
+  "master": [
+   932,
+   756
+  ],
+  "lo": "#df4411",
+  "hi": "#fc865f",
+  "ratio": 1.233,
+  "heights": [
+   756
+  ],
+  "widths": [
+   932
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "common-garter-snake": {
+  "ok": true,
+  "master": [
+   1560,
+   1159
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.346,
+  "heights": [
+   1159,
+   719
+  ],
+  "widths": [
+   1560,
+   968
+  ],
+  "habitat": "wetland-river"
+ },
+ "sidewinder": {
+  "ok": true,
+  "master": [
+   1633,
+   1183
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.38,
+  "heights": [
+   1183,
+   733
+  ],
+  "widths": [
+   1633,
+   1012
+  ],
+  "habitat": "desert-dunes"
+ },
+ "water-moccasin": {
+  "ok": true,
+  "master": [
+   1258,
+   879
+  ],
+  "lo": "#df1122",
+  "hi": "#fc5f6c",
+  "ratio": 1.431,
+  "heights": [
+   879,
+   545
+  ],
+  "widths": [
+   1258,
+   780
+  ],
+  "habitat": "wetland-river"
+ },
+ "boa-constrictor": {
+  "ok": true,
+  "master": [
+   1077,
+   990
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.088,
+  "heights": [
+   990,
+   614
+  ],
+  "widths": [
+   1077,
+   668
+  ],
+  "habitat": "rainforest"
+ },
+ "black-necked-spitting-cobra": {
+  "ok": false,
+  "reason": "no usable alternative photograph (checked species and condition)"
+ },
+ "western-diamondback-rattlesnake": {
+  "ok": true,
+  "master": [
+   1776,
+   1156
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "source": {
+   "artist": "Peter Paplanus from St. Louis, Missouri",
+   "license": "CC BY 2.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Western_Diamondback_Rattlesnake_(Crotalus_atrox)_-_Flickr_-_2ndPeter_(1).jpg",
+   "title": "Western Diamondback Rattlesnake (Crotalus atrox) - Flickr - 2ndPeter (1).jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.536,
+  "heights": [
+   1156,
+   717
+  ],
+  "widths": [
+   1776,
+   1102
+  ],
+  "habitat": "desert-dunes"
+ },
+ "puff-adder": {
+  "ok": false,
+  "reason": "no usable alternative photograph (checked species and condition)"
+ },
+ "indian-cobra": {
+  "ok": true,
+  "master": [
+   1241,
+   1151
+  ],
+  "lo": "#df4411",
+  "hi": "#fc865f",
+  "ratio": 1.078,
+  "heights": [
+   1151,
+   714
+  ],
+  "widths": [
+   1241,
+   770
+  ],
+  "habitat": "rainforest"
+ },
+ "burmese-python": {
+  "ok": true,
+  "master": [
+   492,
+   538
+  ],
+  "lo": "#dfab11",
+  "hi": "#fcd55f",
+  "ratio": 0.914,
+  "heights": [
+   538
+  ],
+  "widths": [
+   492
+  ],
+  "habitat": "wetland-river"
+ },
+ "ploughshare-tortoise": {
+  "ok": false,
+  "reason": "cut by the frame",
+  "lo": "#df8911",
+  "hi": "#fcba5f"
+ },
+ "banded-sea-krait-2": {
+  "ok": true,
+  "master": [
+   1273,
+   1192
+  ],
+  "ratio": 1.068,
+  "heights": [
+   1192,
+   739
+  ],
+  "widths": [
+   1273,
+   789
+  ],
+  "habitat": "coast"
+ },
+ "spider-tortoise": {
+  "ok": true,
+  "master": [
+   1279,
+   848
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.508,
+  "heights": [
+   848,
+   526
+  ],
+  "widths": [
+   1279,
+   793
+  ],
+  "habitat": "desert-dunes"
+ },
+ "armadillo-girdled-lizard-2": {
+  "ok": true,
+  "master": [
+   649,
+   887
+  ],
+  "lo": "#dfab11",
+  "hi": "#fcd55f",
+  "ratio": 0.732,
+  "heights": [
+   887,
+   550
+  ],
+  "widths": [
+   649,
+   402
+  ],
+  "habitat": "desert-dunes"
+ },
+ "milos-viper": {
+  "ok": true,
+  "master": [
+   1377,
+   1154
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "source": {
+   "artist": "Bloopityboop",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Milos_viper_(Macrovipera_lebetina_schweizeri).jpg",
+   "title": "Milos viper (Macrovipera lebetina schweizeri).jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 1.193,
+  "heights": [
+   1154,
+   715
+  ],
+  "widths": [
+   1377,
+   853
+  ],
+  "habitat": "temperate-woodland"
+ },
+ "gharial": {
+  "ok": true,
+  "master": [
+   1849,
+   559
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 3.308,
+  "heights": [
+   559
+  ],
+  "widths": [
+   1849
+  ],
+  "habitat": "wetland-river"
+ },
+ "chinese-alligator": {
+  "ok": true,
+  "master": [
+   1824,
+   774
+  ],
+  "source": {
+   "artist": "Michael Barera",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Milwaukee_County_Zoo_August_2022_094_(Chinese_alligator).jpg",
+   "title": "Milwaukee County Zoo August 2022 094 (Chinese alligator).jpg",
+   "via": "Wikimedia Commons"
+  },
+  "ratio": 2.357,
+  "heights": [
+   774,
+   480
+  ],
+  "widths": [
+   1824,
+   1131
+  ],
+  "habitat": "wetland-river"
+ },
+ "thorny-devil": {
+  "ok": true,
+  "master": [
+   693,
+   680
+  ],
+  "lo": "#df4411",
+  "hi": "#fc865f",
+  "ratio": 1.019,
+  "heights": [
+   680
+  ],
+  "widths": [
+   693
+  ],
+  "habitat": "outback"
+ },
+ "tuatara": {
+  "ok": false,
+  "reason": "cut by the frame",
+  "lo": "#dfab11",
+  "hi": "#fcd55f"
+ },
+ "blue-tongued-skink": {
+  "ok": true,
+  "master": [
+   1067,
+   1193
+  ],
+  "ratio": 0.894,
+  "heights": [
+   1193,
+   740
+  ],
+  "widths": [
+   1067,
+   662
+  ],
+  "habitat": "outback"
+ },
+ "inland-taipan": {
+  "ok": false,
+  "reason": "several subjects",
+  "lo": "#df6711",
+  "hi": "#fca05f"
+ },
+ "leatherback-sea-turtle": {
+  "ok": true,
+  "master": [
+   1635,
+   665
+  ],
+  "ratio": 2.459,
+  "heights": [
+   665
+  ],
+  "widths": [
+   1635
+  ],
+  "habitat": "coast"
+ },
+ "black-mamba": {
+  "ok": true,
+  "master": [
+   1750,
+   1164
+  ],
+  "ratio": 1.503,
+  "heights": [
+   1164,
+   722
+  ],
+  "widths": [
+   1750,
+   1085
+  ],
+  "habitat": "savanna"
+ },
+ "galapagos-giant-tortoise": {
+  "ok": true,
+  "master": [
+   1741,
+   1224
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.422,
+  "heights": [
+   1224,
+   759
+  ],
+  "widths": [
+   1741,
+   1080
+  ],
+  "habitat": "savanna"
+ },
+ "gila-monster": {
+  "ok": true,
+  "master": [
+   1394,
+   1211
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.151,
+  "heights": [
+   1211,
+   751
+  ],
+  "widths": [
+   1394,
+   864
+  ],
+  "habitat": "desert-dunes"
+ },
+ "reticulated-python": {
+  "ok": false,
+  "reason": "cut by the frame",
+  "lo": "#dfab11",
+  "hi": "#fcd55f"
+ },
+ "green-sea-turtle": {
+  "ok": true,
+  "master": [
+   801,
+   493
+  ],
+  "lo": "#df8911",
+  "hi": "#fcba5f",
+  "ratio": 1.625,
+  "heights": [
+   493
+  ],
+  "widths": [
+   801
+  ],
+  "habitat": "coast"
+ },
+ "saltwater-crocodile": {
+  "ok": true,
+  "master": [
+   1752,
+   1148
+  ],
+  "lo": "#df6711",
+  "hi": "#fca05f",
+  "ratio": 1.526,
+  "heights": [
+   1148,
+   712
+  ],
+  "widths": [
+   1752,
+   1087
+  ],
+  "habitat": "wetland-river"
+ },
+ "king-cobra": {
+  "ok": true,
+  "master": [
+   965,
+   761
+  ],
+  "ratio": 1.268,
+  "heights": [
+   761,
+   472
+  ],
+  "widths": [
+   965,
+   599
+  ],
+  "habitat": "rainforest"
+ },
+ "komodo-dragon": {
+  "ok": true,
+  "master": [
+   1176,
+   648
+  ],
+  "ratio": 1.815,
+  "heights": [
+   648
+  ],
+  "widths": [
+   1176
+  ],
+  "habitat": "savanna"
+ }
+}
