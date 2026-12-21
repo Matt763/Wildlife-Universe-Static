@@ -1,9 +1,9 @@
 import { html, raw, esc } from '../lib/html.mjs';
 import { site, absolute, posts, categories, photoCredits, booksData, images, hasStatus } from '../lib/data.mjs';
-import { hero, icon, crumbs, photoCreditLine } from './components.mjs';
+import { hero, icon, crumbs, photoCreditLine, newsletterForm } from './components.mjs';
 import { page } from './layout.mjs';
 
-const UPDATED = '8 December 2026';
+const UPDATED = '22 December 2026';
 const mail = (subject = '') => `mailto:${site.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
 const contactBox = html`<div class="callout"><b>Questions?</b>Email <a href="${mail()}">${site.email}</a>. We reply within two business days.</div>`;
 
@@ -115,7 +115,7 @@ export function staticPages() {
 
   out.push(legal('/legal/privacy/', 'Privacy policy', 'What this site collects, why, and the choices you have.', html`
     <h2>1. Overview</h2>
-    <p>${site.name} (“we”, “us”) operates ${site.url.replace('https://', '')}. This policy explains what information is processed when you visit. The site has no accounts, comments or sign-up forms, so we collect very little.</p>
+    <p>${site.name} (“we”, “us”) operates ${site.url.replace('https://', '')}. This policy explains what information is processed when you visit. The site has no accounts or comments. The only form is the optional email newsletter, so we collect very little.</p>
     <h2>2. What we collect</h2>
     <ul>
       <li>Information you send us. If you email us, we receive your email address and your message, and we use them only to reply.</li>
@@ -124,17 +124,25 @@ export function staticPages() {
       <li>Offline copies on your device. Your browser keeps copies of the site's files and the pages you open, so repeat visits are faster and pages you have read still open without a connection. These copies stay on your device and are not sent to us.</li>
     </ul>
     <p>We do not run analytics or advertising trackers on this site.</p>
-    <h2>3. Third-party content</h2>
+    <h2 id="newsletter">3. The email newsletter</h2>
+    <p>If you subscribe, we keep your email address, whether you have confirmed it, and the dates of sign-up and confirmation. We use them only to send an email when new articles are published (at most one a day), and to confirm or end your subscription. Nothing is sent until you press the link in the confirmation email.</p>
+    <ul>
+      <li>Who handles it. The sign-up runs on Cloudflare (a small service with a database) and the emails are sent by Resend. Both process your address for us and for no other purpose. We do not sell or share the list.</li>
+      <li>No tracking. The emails contain no tracking pixels and no tracked links. We do not know whether you opened them.</li>
+      <li>Spam protection. To stop abuse we count sign-up attempts per network for one hour, using a scrambled code, not your IP address. The count is deleted after a day.</li>
+      <li>Unsubscribing. Every email has an Unsubscribe link. We then stop sending and keep only your address, marked as unsubscribed, so that nobody can add it again without your confirmation. Write to us if you want it erased completely. Sign-ups that are never confirmed are deleted after 7 days.</li>
+    </ul>
+    <h2>4. Third-party content</h2>
     <ul>
       <li>Photos. Most photos are served from this site. A small number of article covers still load from Wikimedia Commons or iNaturalist, and those services see your IP address when your browser requests the image.</li>
       <li>Videos. The still pictures of the documentaries on the home page load from YouTube's image server, which sees your IP address. The films themselves are not loaded until you press play. Once you do, YouTube's own privacy policy applies. Our TikTok shorts are served from this site and contact no one. The Follow on TikTok button opens TikTok, where TikTok's own policy applies.</li>
       <li>Links. Articles link to outside sites such as the IUCN Red List and Wikipedia. We are not responsible for their practices.</li>
     </ul>
-    <h2>4. Your rights</h2>
-    <p>You can ask us to access, correct or delete anything you have emailed to us. Write to <a href="${mail()}">${site.email}</a>.</p>
-    <h2>5. Children</h2>
+    <h2>5. Your rights</h2>
+    <p>You can ask us to access, correct or delete anything you have emailed to us or given us through the newsletter form. Write to <a href="${mail()}">${site.email}</a>.</p>
+    <h2>6. Children</h2>
     <p>The site suits general audiences. We do not knowingly collect personal information from children under 13.</p>
-    <h2>6. Changes</h2>
+    <h2>7. Changes</h2>
     <p>We will post changes to this policy on this page with a new date.</p>
     ${contactBox}`));
 
@@ -149,7 +157,7 @@ export function staticPages() {
     <p>Links to other sites are for convenience. We are not responsible for their content.</p>
     <h2>5. Disclaimer and limit of liability</h2>
     <p>The site is provided “as is”, without warranties of any kind. To the fullest extent the law allows, ${site.name} is not liable for indirect or consequential loss arising from your use of the site.</p>
-    <h2>6. Changes</h2>
+    <h2>7. Changes</h2>
     <p>We may update these terms or change the site at any time. Continued use means you accept the changes.</p>
     <h2>7. Governing law</h2>
     <p>These terms are governed by the laws that apply in the operator's jurisdiction.</p>
@@ -237,7 +245,22 @@ export function staticPages() {
       <h2>More</h2><ul><li><a href="/redlist/">IUCN Red List</a></li><li><a href="/latest/">Latest articles</a></li><li><a href="/search/">Search</a></li><li><a href="/about/">About</a></li><li><a href="/team/">Editorial team</a></li><li><a href="/contact/">Contact</a></li><li><a href="/advertise/">Advertise</a></li><li><a href="/credits/">Photo credits</a></li><li><a href="/rss.xml">RSS feed</a></li></ul>`,
   }));
 
+  out.push(newsletterPage());
   return out;
+}
+
+// The page the links in the newsletter emails open: confirm (#c=code), unsubscribe (#u=code) or, with no code, the sign-up form. site.js fills it in.
+export function newsletterPage() {
+  const h = HEROES.legal;
+  const slide = { id: 'newsletter', ...h, kicker: 'Newsletter', title: 'Newsletter', text: 'New articles by email.', credit: photoCreditLine(h.image) };
+  const main = html`<div class="page wrap"><div class="prose nlpage" data-nl-page>
+    <h2 data-nl-title>Newsletter</h2>
+    <p data-nl-text>Opening your link…</p>
+    <div data-nl-signup hidden>${newsletterForm('nl-page')}</div>
+    <noscript><p>This page needs JavaScript to confirm or end a subscription. You can also write to <a href="${mail()}">${site.email}</a>.</p></noscript>
+    <p><a href="/">Back to the home page</a></p>
+  </div></div>`;
+  return { path: '/newsletter/', noindex: true, html: page({ title: 'Newsletter', description: 'Confirm or end your Wildlife Universe email subscription.', path: '/newsletter/', hero: hero({ slides: [slide], variant: 'page', compact: true }), main, noindex: true, preloadHero: h.image }) };
 }
 
 export function notFoundPage() {

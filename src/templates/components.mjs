@@ -8,6 +8,17 @@ import { site, images, cutouts, categories, cover, plainExcerpt, fmtDate, labelO
 import { titleWidth } from '../lib/titlewidth.mjs';
 
 export const icon = (name, extra = '') => html`<svg class="icon ${extra}" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#${name}"/></svg>`;
+// The newsletter sign-up. site.js sends it to the Worker in newsletter-worker/ (data-endpoint); with no endpoint set it is shown switched off.
+export function newsletterForm(id) {
+  const endpoint = (site.newsletter && site.newsletter.endpoint) || '';
+  return html`<form class="nl" data-newsletter data-endpoint="${endpoint}" novalidate>
+    <label class="sr-only" for="${id}-email">Email address</label>
+    <div class="nl__field">${icon('mail')}<input id="${id}-email" class="nl__input" type="email" name="email" placeholder="Your email address" autocomplete="email" inputmode="email" maxlength="254" required ${endpoint ? '' : 'disabled'}><button class="nl__btn" type="submit" ${endpoint ? '' : 'disabled'}>Subscribe</button></div>
+    <input class="nl__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="nl__msg" role="status" aria-live="polite">${endpoint ? '' : 'Email sign-up opens soon.'}</p>
+  </form>`;
+}
+
 export const iucnInfo = (code) => site.iucn[code];
 
 // ---------- header, menu, footer ----------

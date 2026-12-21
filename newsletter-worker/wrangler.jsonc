@@ -1,0 +1,28 @@
+{
+  // Wildlife Universe newsletter (Cloudflare Worker + D1). Deploy steps are in README.md.
+  "name": "wildlife-news",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://www.wildlifeuniverse.org,https://wildlifeuniverse.org,https://matt763.github.io",
+    "SITE_ORIGIN": "https://www.wildlifeuniverse.org",
+    "MAIL_FROM": "Wildlife Universe <news@wildlifeuniverse.org>",
+    "REPLY_TO": "mclean@wildlifeuniverse.org",
+    "API_ORIGIN": "https://wildlife-news.mattmclean763.workers.dev",
+    // Article emails go out only when this is exactly "true". Sign-ups, confirmations and the first-run seeding work either way.
+    "NEWSLETTER_SEND": "false",
+    // Resend's free plan allows 100 emails a day: keep a margin for confirmations. Raise it on a paid plan.
+    "DAILY_EMAIL_LIMIT": "90"
+  },
+  // One daily check at 07:00 UTC, then every 30 minutes until 09:30 to finish a long list. One expression = one of the Free plan's 5 Cron Triggers.
+  "triggers": { "crons": ["0,30 7-9 * * *"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "wildlife-news", "database_id": "REPLACE-WITH-THE-ID-FROM-wrangler-d1-create", "migrations_dir": "migrations" }
+  ]
+  // Secrets (set with `wrangler secret put`, never in this file):
+  //   RESEND_API_KEY  a Resend key with "Sending access"; without it sign-ups answer "off"
+  //   TOKEN_SECRET    a long random string: signs the confirm and unsubscribe links and hashes visitor networks
+}

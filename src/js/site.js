@@ -1738,4 +1738,66 @@
     input.addEventListener('input', run);
     $('form.search').addEventListener('submit', (e) => { e.preventDefault(); run(); });
   }
+
+  // ---- newsletter: the sign-up form, and the /newsletter/ page that the links in our emails open ----
+  // The Worker in newsletter-worker/ keeps the list and sends the emails; the site itself stays static.
+  (() => {
+    const say = {
+      email: 'Email looks incorrect.',
+      rate: 'Too many tries. Try again in an hour.',
+      busy: 'Too many sign-ups today. Try again tomorrow.',
+      off: 'Sign-up is not available right now.',
+      fail: 'Could not sign you up right now. Try again later.',
+    };
+    const call = async (endpoint, path, data) => {
+      try {
+        const r = await fetch(endpoint + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+        let j = {}; try { j = await r.json(); } catch (e) { /* no body */ }
+        return { status: r.status, ...j };
+      } catch (e) { return { status: 0, error: 'net' }; }
+    };
+    $$('form[data-newsletter]').forEach((form) => {
+      const endpoint = form.dataset.endpoint;
+      const msg = $('.nl__msg', form);
+      const input = $('.nl__input', form);
+      const btn = $('.nl__btn', form);
+      const set = (state, text) => { form.dataset.state = state; msg.textContent = text || ''; };
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!endpoint || form.dataset.state === 'sending') return;
+        const email = input.value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { set('error', say.email); input.focus(); return; }
+        set('sending', 'Sending…'); btn.disabled = true;
+        const r = await call(endpoint, '/v1/subscribe', { email, website: $('.nl__hp', form).value });
+        btn.disabled = false;
+        if (r.ok) { set('sent', 'Check your inbox. We sent a link to confirm your address.'); doc.dispatchEvent(new CustomEvent('wu:subscribed')); return; }
+        set('error', r.error === 'email' ? say.email : say[r.error] || say.fail);
+      });
+      input.addEventListener('input', () => { if (form.dataset.state === 'error') set('idle', ''); });
+    });
+
+    const page = $('[data-nl-page]');
+    if (!page) return;
+    const title = $('[data-nl-title]', page), text = $('[data-nl-text]', page), signup = $('[data-nl-signup]', page);
+    const show = (t, p) => { title.textContent = t; text.textContent = p; };
+    addEventListener('hashchange', () => { if (/^#[cu]=/.test(location.hash)) location.reload(); });   // a second email link opened in this same tab
+    const code = /^#([cu])=([\w.-]+)$/.exec(location.hash);
+    history.replaceState(null, '', location.pathname);          // the code leaves the address bar and the history
+    const endpoint = ($('form[data-newsletter]', page) || {}).dataset && $('form[data-newsletter]', page).dataset.endpoint;
+    if (!code) {
+      show('Subscribe to our newsletter', 'Get an email when new articles are published, at most once a day.');
+      signup.hidden = false;
+      doc.addEventListener('wu:subscribed', () => { show('Check your inbox', 'We sent a link to confirm your address.'); });
+      return;
+    }
+    if (!endpoint) { show('Not available', 'This page cannot reach the newsletter service right now.'); return; }
+    show(code[1] === 'c' ? 'Confirming…' : 'Unsubscribing…', 'One moment.');
+    call(endpoint, code[1] === 'c' ? '/v1/confirm' : '/v1/unsubscribe', { token: code[2] }).then((r) => {
+      if (code[1] === 'c' && r.ok) show('You are subscribed', 'Thanks for confirming. We will email you when new articles are published.');
+      else if (code[1] === 'c' && r.state === 'gone') { show('You unsubscribed earlier', 'To get the emails again, sign up below.'); signup.hidden = false; }
+      else if (code[1] === 'u' && r.ok) { show('You are unsubscribed', 'We will not email you again. Changed your mind? Sign up again below.'); signup.hidden = false; }
+      else if (r.status === 400) show('Link is invalid or expired', 'Ask for a new link by signing up again.'), (signup.hidden = false);
+      else show('Something went wrong', 'Try the link again in a few minutes.');
+    });
+  })();
 })();

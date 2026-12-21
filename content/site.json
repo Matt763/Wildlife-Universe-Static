@@ -2,8 +2,9 @@
   "name": "Wildlife Universe",
   "url": "https://www.wildlifeuniverse.org",
   "tagline": "Animals, plants, birds and insects, written up properly",
-  "description": "Species profiles, conservation stories and travel guides covering animals, plants, birds and insects, with IUCN Red List status on every threatened species.",
+  "description": "Species profiles, conservation stories and travel guides covering animals, plants, birds, insects and invertebrates, with IUCN Red List status on every threatened species.",
   "email": "mclean@wildlifeuniverse.org",
+  "newsletter": { "endpoint": "https://wildlife-news.mattmclean763.workers.dev" },
   "byline": "Wildlife Universe Editorial Team",
   "spotlightSpecies": [
     "african-wild-dog-2",

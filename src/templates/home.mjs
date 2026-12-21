@@ -1,6 +1,6 @@
 import { html, raw, esc, attr } from '../lib/html.mjs';
 import { site, absolute, redListUrl, posts, categories, catBySlug, postsIn, hasStatus, iucnGroups, IUCN_ORDER, videos, booksData, videoTitle, filmTitle, bySlug, cover, images, plainExcerpt } from '../lib/data.mjs';
-import { hero, icon, pager, postCard, circle, tallCard, avifCover, sectionHead, followTikTok, photoCreditLine, iucnInfo, cutFor, themeStyle } from './components.mjs';
+import { hero, icon, pager, postCard, circle, tallCard, avifCover, sectionHead, followTikTok, photoCreditLine, iucnInfo, cutFor, themeStyle, newsletterForm } from './components.mjs';
 import { page } from './layout.mjs';
 
 const latest = (list, n) => list.slice(0, n);
@@ -238,8 +238,14 @@ export function booksSection() {
 function followSection() {
   return html`<section class="section"><div class="wrap follow">
     <p class="eyebrow">Stay in touch</p><h2 class="section__title">Follow along</h2>
-    <p class="section__lead">Find us on social media, or add the RSS feed to any feed reader.</p>
+    <p class="section__lead">Find us on social media, add the RSS feed to any feed reader, or get new articles by email.</p>
     <div class="follow__list">${site.social.map((s) => html`<a href="${s.href}" rel="noopener" target="_blank">${icon(s.icon, s.icon === 'instagram' || s.icon === 'youtube' ? '' : 'icon--fill')}${s.name}</a>`)}<a href="/rss.xml">${icon('rss')}RSS</a></div>
+    <div class="follow__news">
+      <h3>Get new articles by email</h3>
+      <p>One email when new articles are published, at most once a day. Unsubscribe whenever you like.</p>
+      ${newsletterForm('nl-home')}
+      <p class="nl__fine">We use your address only for this email. <a href="/legal/privacy/#newsletter">Privacy</a></p>
+    </div>
   </div></section>`;
 }
 

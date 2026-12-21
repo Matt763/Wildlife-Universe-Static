@@ -129,7 +129,10 @@ const urls = pages.filter((p) => !noindex.has(p.path) && !p.noindex).map((p) => 
 });
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 
-const rssItems = posts.slice(0, 40).map((p) => `<item><title>${esc(p.title)}</title><link>${esc(absolute(p.url))}</link><guid isPermaLink="true">${esc(absolute(p.url))}</guid><pubDate>${new Date(p.published).toUTCString()}</pubDate><category>${esc(p.category)}</category><description>${esc(plainExcerpt(p, 280))}</description></item>`);
+// each item carries its category and label, and the 1200 x 630 link-preview picture as an enclosure (the newsletter email shows it)
+const rssCats = (p) => `<category>${esc(categories.find((c) => c.slug === p.category)?.name || p.category)}</category>${p.label ? `<category>${esc(p.label)}</category>` : ''}`;
+const rssImage = (p) => { const f = join(ROOT, 'static', 'img', 'covers', `${p.slug}-og.jpg`); return existsSync(f) ? `<enclosure url="${esc(absolute(`/img/covers/${p.slug}-og.jpg`))}" length="${statSync(f).size}" type="image/jpeg"/>` : ''; };
+const rssItems = posts.slice(0, 40).map((p) => `<item><title>${esc(p.title)}</title><link>${esc(absolute(p.url))}</link><guid isPermaLink="true">${esc(absolute(p.url))}</guid><pubDate>${new Date(p.published).toUTCString()}</pubDate>${rssCats(p)}<description>${esc(plainExcerpt(p, 280))}</description>${rssImage(p)}</item>`);
 write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${esc(site.name)}</title><link>${esc(site.url)}/</link><description>${esc(site.description)}</description><language>en</language><lastBuildDate>${new Date(newest + 'T12:00:00Z').toUTCString()}</lastBuildDate><atom:link href="${esc(site.url)}/rss.xml" rel="self" type="application/rss+xml"/>${rssItems.join('')}</channel></rss>\n`);
 
 // service worker: the shell it precaches is the hashed CSS/JS, the fonts and the offline page

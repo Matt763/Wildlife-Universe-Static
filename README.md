@@ -26,6 +26,7 @@ node tools/check-pictures.mjs  # no two category or label pages may show the sam
 | `static/` | fonts, icons and generated images, copied as is |
 | `media-src/` | original photos used to generate `static/img/` (`node tools/build-images.mjs`) |
 | `tools/` | one-off importers (`import-backup.mjs`, `fetch-credits.mjs`), image pipeline, link checker, picture-uniqueness check (`check-pictures.mjs`), `section-covers.py` (category and label photographs), `cutout-bird.py` (bird cut-outs, needs Python + rembg) |
+| `newsletter-worker/` | the email newsletter (Cloudflare Worker + D1 + Resend). Not deployed until the owner follows its README. |
 | `docs/` | build output. This is what GitHub Pages serves. Commit it. |
 
 ## Hero layouts

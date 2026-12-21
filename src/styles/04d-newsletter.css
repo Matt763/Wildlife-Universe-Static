@@ -1,0 +1,28 @@
+/* newsletter sign-up (Stay in touch section and the /newsletter/ page) */
+.follow { grid-template-columns: minmax(0, 1fr); }
+.follow__news, .nl { min-width: 0; box-sizing: border-box; }
+.nl { grid-template-columns: minmax(0, 1fr); }
+.nl__input { width: 100%; }
+.follow__news { display: grid; gap: 10px; justify-items: center; width: min(100%, 520px); margin-top: 14px; padding-top: 26px; border-top: 1px solid var(--line); }
+.follow__news h3 { font-size: 1.15rem; margin: 0; }
+.follow__news p { margin: 0; color: var(--fg-soft); font-size: 0.95rem; }
+.nl { width: 100%; display: grid; gap: 8px; }
+.nl__field { display: flex; align-items: center; gap: 6px; padding: 5px 5px 5px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-card); transition: border-color 0.2s, box-shadow 0.2s; }
+.nl__field:focus-within { border-color: var(--fg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 14%, transparent); }
+.nl__field .icon { flex: none; width: 18px; height: 18px; opacity: 0.6; }
+.nl__input { flex: 1 1 auto; min-width: 0; min-height: 44px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 1rem; outline: none; }
+.nl__input::placeholder { color: var(--fg-soft); opacity: 0.85; }
+.nl__btn { flex: none; min-height: 44px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--fg); color: var(--bg); font: inherit; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: opacity 0.2s, transform 0.2s; }
+.nl__btn:hover { opacity: 0.88; }
+.nl__btn:active { transform: scale(0.97); }
+.nl__btn:disabled, .nl__input:disabled { cursor: not-allowed; opacity: 0.55; }
+.nl[data-state="sending"] .nl__btn { opacity: 0.6; cursor: progress; }
+.nl__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.nl__msg { min-height: 1.4em; margin: 0; font-size: 0.92rem; color: var(--fg-soft); }
+.nl[data-state="error"] .nl__msg { color: #b3261e; }
+.nl[data-state="sent"] .nl__msg { color: #1f7a3a; font-weight: 600; }
+.nl[data-state="sent"] .nl__field { display: none; }
+.nl__fine { font-size: 0.82rem; margin: 0; }
+.nlpage .nl { max-width: 460px; }
+@media (max-width: 420px) { .nl__field { padding-left: 12px; } .nl__field .icon { display: none; } .nl__btn { padding: 0 16px; } }
+@media (prefers-reduced-motion: reduce) { .nl__field, .nl__btn { transition: none; } }
