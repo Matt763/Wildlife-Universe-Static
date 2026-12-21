@@ -20,7 +20,7 @@
   // One daily check at 07:00 UTC, then every 30 minutes until 09:30 to finish a long list. One expression = one of the Free plan's 5 Cron Triggers.
   "triggers": { "crons": ["0,30 7-9 * * *"] },
   "d1_databases": [
-    { "binding": "DB", "database_name": "wildlife-news", "database_id": "REPLACE-WITH-THE-ID-FROM-wrangler-d1-create", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "wildlife-news", "database_id": "80ebbb58-c769-499d-bd3a-829025b5be0f", "migrations_dir": "migrations" }
   ]
   // Secrets (set with `wrangler secret put`, never in this file):
   //   RESEND_API_KEY  a Resend key with "Sending access"; without it sign-ups answer "off"

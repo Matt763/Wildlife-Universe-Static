@@ -9,7 +9,8 @@ The site is static, so the list lives in one small Cloudflare Worker (free plan)
 
 Publishing needs no extra step: push the new `docs/` to GitHub as usual and the next morning's run notices the new articles.
 
-## One-time setup (the owner's accounts; nothing here has been done yet)
+## One-time setup
+Done on 2026-12-22: D1 database `wildlife-news` created and migrated, Worker deployed at https://wildlife-news.mattmclean763.workers.dev, `TOKEN_SECRET` set. Still open: Resend domain and key (step 1, plus the `RESEND_API_KEY` secret), then `NEWSLETTER_SEND`. `notes/edge-extension-prompt.md` is a ready prompt for a browser agent that does the account-side steps (GitHub Pages, DNS, Resend, search engines).
 1. **Resend** (resend.com, free plan: 100 emails a day, 3,000 a month). Add the domain `wildlifeuniverse.org`, add the DNS records Resend shows (SPF and DKIM) at your DNS host, wait for "Verified", then create an API key with *Sending access*.
 2. **Cloudflare**, from this folder (`cd newsletter-worker`):
    ```
