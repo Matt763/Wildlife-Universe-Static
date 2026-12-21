@@ -4,3 +4,6 @@ node_modules/
 .playwright-cli/
 .venv/
 .admin-token
+engage-worker/.wrangler/
+newsletter-worker/.wrangler/
+.wrangler/
