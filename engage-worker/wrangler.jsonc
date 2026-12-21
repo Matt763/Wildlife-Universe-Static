@@ -18,7 +18,7 @@
   // Once a day: delete the expired rate-limit counters. One expression = one of the Free plan's 5 Cron Triggers (the newsletter Worker uses one).
   "triggers": { "crons": ["17 3 * * *"] },
   "d1_databases": [
-    { "binding": "DB", "database_name": "wildlife-engage", "database_id": "REPLACE-WITH-THE-ID-FROM-wrangler-d1-create", "migrations_dir": "migrations" }
+    { "binding": "DB", "database_name": "wildlife-engage", "database_id": "3547c5c3-db97-4ed2-abea-0920cdd78461", "migrations_dir": "migrations" }
   ]
   // Secrets (set with `wrangler secret put`, never in this file):
   //   ADMIN_TOKEN     16+ random characters: lets tools/comments.mjs approve, hide, delete and reply
