@@ -1,0 +1,81 @@
+{
+ "slug": "okarito-kiwi",
+ "title": "Okarito Kiwi (Apteryx rowi)",
+ "category": "birds",
+ "label": "Basal",
+ "excerpt": "Discover the Okarito Kiwi (Apteryx rowi), New Zealand's rarest kiwi species. Explore its unique anatomy, nocturnal habits, olfactory hunting, and the conservation efforts pulling it back from the brink of extinction in the Ōkārito Forest.",
+ "description": "An in-depth ornithological portrait of the Okarito Kiwi (rowi) — its anatomy, nocturnal behaviour, ecological role, and the remarkable conservation programme rescuing it from extinction.",
+ "metaTitle": "Okarito Kiwi (Apteryx rowi): Biology, Behaviour & Conservation",
+ "keywords": "Okarito Kiwi, Apteryx rowi, rowi, New Zealand kiwi, flightless bird, Ōkārito Forest, Operation Nest Egg, ratite, kiwi conservation, brown kiwi",
+ "tags": [
+  "Okarito Kiwi",
+  "Apteryx rowi",
+  "rowi",
+  "kiwi",
+  "ratite",
+  "flightless birds",
+  "New Zealand wildlife",
+  "Ōkārito Forest",
+  "Operation Nest Egg",
+  "endemic birds",
+  "conservation",
+  "nocturnal birds",
+  "Ngāi Tahu",
+  "Department of Conservation"
+ ],
+ "cover": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Okarito_kiwi_2.jpg",
+ "coverCaption": "Wikipedia/Wikimedia Commons — “Okarito kiwi”",
+ "palette": [
+  "#0c4a1a",
+  "#3aa15a",
+  "#d4af37"
+ ],
+ "iucn": "VU",
+ "scientific": "Apteryx rowi",
+ "published": "2026-05-29T09:26:09.794Z",
+ "updated": "2026-07-04T09:20:39.396854Z",
+ "minutes": 22,
+ "faq": [
+  {
+   "q": "What is the difference between the Okarito Kiwi and other kiwi species?",
+   "a": "The Okarito Kiwi (Apteryx rowi) is genetically distinct from other kiwi species, with divergence dating back six to seven million years. It is geographically restricted to the Ōkārito Forest on New Zealand's South Island, displays shared incubation by both parents, and sometimes shows white facial patches not typically seen in the closely related North Island Brown Kiwi."
+  },
+  {
+   "q": "Why is the Okarito Kiwi so rare?",
+   "a": "The species has always had a limited range, but it became critically threatened in the late 20th century due to predation by introduced stoats, which killed nearly all wild chicks. By the 1990s, fewer than 200 birds remained. Conservation intervention — particularly Operation Nest Egg — has driven a steady recovery."
+  },
+  {
+   "q": "Can the Okarito Kiwi fly?",
+   "a": "No. Like all kiwi, the Okarito Kiwi is completely flightless. Its wings are reduced to tiny stumps hidden beneath loose plumage, and it lacks the sternum keel that anchors flight muscles in airborne birds. It is, however, a strong runner and a capable swimmer."
+  },
+  {
+   "q": "What does the Okarito Kiwi eat?",
+   "a": "The Okarito Kiwi feeds primarily on soil-dwelling invertebrates — native earthworms, beetle larvae, weta, spiders, and centipedes. It uses its long, sensitive bill to probe deep into the forest floor, locating prey through smell and tactile vibration rather than sight."
+  },
+  {
+   "q": "How do conservationists protect Okarito Kiwi chicks?",
+   "a": "The Department of Conservation operates the Operation Nest Egg programme, in which eggs are collected from wild burrows, artificially incubated, and reared on predator-free islands. Once juveniles reach about one kilogram in weight — large enough to defend themselves against stoats — they are returned to the Ōkārito Forest."
+  },
+  {
+   "q": "Are both parents involved in raising rowi chicks?",
+   "a": "Yes. Unlike most other kiwi species where the male shoulders most incubation duty, Okarito Kiwi parents share incubation roughly equally, with each taking shifts of 1 to 3 days. After hatching, chicks are precocial and feed independently, though they remain within the parental territory for several weeks."
+  },
+  {
+   "q": "How long does an Okarito Kiwi live?",
+   "a": "Okarito Kiwi can live 40 to 50 years in the wild, an exceptional lifespan among birds. This longevity is supported by their low metabolic rate, low body temperature, and absence of natural predators in their original ecological context."
+  },
+  {
+   "q": "Where can I see an Okarito Kiwi in the wild?",
+   "a": "Wild rowi can be observed — usually by ear — only in the Ōkārito Forest on New Zealand's South Island. Licensed guided night walks offer the best chance of an encounter. Captive populations also exist in specialist facilities such as the West Coast Wildlife Centre in Franz Josef, where the species' recovery programme is showcased."
+  },
+  {
+   "q": "What is the current IUCN status of the Okarito Kiwi?",
+   "a": "The Okarito Kiwi is currently listed as Vulnerable on the IUCN Red List. It was downlisted from Endangered following sustained population recovery driven by conservation management, with the current population estimated at approximately 600 to 700 mature individuals and increasing."
+  },
+  {
+   "q": "Is the Okarito Kiwi the same as the rowi?",
+   "a": "Yes — &quot;rowi&quot; is the Māori name for the Okarito Kiwi, and the two terms are used interchangeably. The name derives from traditional regional usage and is now widely adopted in scientific and conservation literature."
+  }
+ ],
+ "related": []
+}

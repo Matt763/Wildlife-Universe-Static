@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { html, raw, esc, attr } from '../lib/html.mjs';
 import { ROOT, site, absolute, posts, postsIn, catBySlug, labelOf, cover, fmtDate, bySlug, hasStatus, birdCutouts, mammalCutouts, plantCutouts, mammalFloat, reptileCutouts, amphibianCutouts, herpHabitat, herpHabitatName, herpFloat, coverFocus, heroText, storyThemes, habitats, mammalHabitat } from '../lib/data.mjs';
@@ -6,9 +6,11 @@ import { stripTags } from '../lib/sanitize.mjs';
 import { linkArticle } from '../lib/autolink.mjs';
 import { hero, icon, postCard, crumbs, coverCreditLine, sectionHead, iucnInfo, articleCut, mammalCut, plantCut, herpCut, commonName, plateFor, plateCreditLine, nameLines, imgPreload, fontPreload, cutSrcset, WILD_SIZES } from './components.mjs';
 import { page } from './layout.mjs';
+import { enhanceSources } from '../lib/sources.mjs';
 import { ID, at, graph, orgNode, teamNode, websiteNode, webPageNode, breadcrumbNode, imageNode } from '../lib/jsonld.mjs';
 import { readerArea } from './reader.mjs';
 
+const sourceLog = existsSync(join(ROOT, 'content', 'sources.json')) ? JSON.parse(readFileSync(join(ROOT, 'content', 'sources.json'), 'utf8')) : {};
 const slugify = (s) => stripTags(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'section';
 
 // Adds ids to h2 headings and returns the table of contents.
@@ -48,7 +50,7 @@ export function articlePage(p) {
   const label = labelOf(p);
   const c = cover(p);
   const raw0 = readFileSync(join(ROOT, 'content', 'posts', `${p.slug}.html`), 'utf8');
-  const { body, toc } = withIds(linkArticle(raw0, p).body);
+  const { body, toc } = withIds(enhanceSources(linkArticle(raw0, p).body, p, sourceLog[p.slug]));
   const url = absolute(p.url);
   const status = hasStatus(p) ? iucnInfo(p.iucn) : null;
   const same = (label ? postsIn(p.category, label.slug) : postsIn(p.category)).filter((x) => x.slug !== p.slug);

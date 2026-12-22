@@ -414,3 +414,6 @@ main:has(.reader) + .site-footer { margin-top: 0; }
 }
 
 .tagbtn { font: inherit; cursor: pointer; }
+
+.rmeta { margin: 0 0 1rem; color: var(--fg-soft); font-size: 0.92rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0.6rem; align-items: center; }
+.rmeta a { color: inherit; text-decoration: underline; text-underline-offset: 0.18em; }

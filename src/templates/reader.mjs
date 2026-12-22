@@ -95,6 +95,10 @@ function commentsBlock(p) {
 }
 
 // ---------- the whole area ----------
+// the hero of mammals, reptiles, amphibians and plants has no byline line, so the reading area states it
+// Questions and answers are shown only while site.json has "faq": true. They were written outside the rewrite and fact-check process, so they stay off until each answer is checked.
+const showFaq = (p) => site.faq === true && p.faq.length > 0;
+const needsByline = (p, label) => p.category === 'plants' || (p.category === 'animals' && ['mammals', 'reptiles', 'amphibians'].includes(label && label.slug));
 export function readerArea({ p, body, toc, cat, label, url, status, updated, trail }) {
   const theme = readerTheme(p);
   const pool = readingPool(p, label);
@@ -103,7 +107,7 @@ export function readerArea({ p, body, toc, cat, label, url, status, updated, tra
   const older = at > 0 ? group[at - 1] : null;
   const newer = at >= 0 && at < group.length - 1 ? group[at + 1] : null;
   const keep = pool.slice(5, 8).length === 3 ? pool.slice(5, 8) : pool.slice(0, 3);
-  const items = [...toc, ...(p.faq.length ? [{ id: 'faq-h', text: 'Frequently asked questions' }] : [])];
+  const items = [...toc, ...(showFaq(p) ? [{ id: 'faq-h', text: 'Frequently asked questions' }] : [])];
   const hasToc = items.length >= 3;
   const topics = p.tags.slice(0, 8);
 
@@ -121,11 +125,13 @@ export function readerArea({ p, body, toc, cat, label, url, status, updated, tra
   </aside>` : ''}
     <div class="wrap reader__layout">
       <div class="reader__main">
+        ${needsByline(p, label) ? html`<p class="rmeta">By <a href="/team/">${site.byline}</a><span class="sep" aria-hidden="true">·</span>Published <time datetime="${p.published}">${fmtDate(p.date)}</time>${updated ? html`<span class="sep" aria-hidden="true">·</span>Updated <time datetime="${p.updated}">${fmtDate(new Date(p.updated))}</time>` : ''}</p>` : ''}
         <div class="reader__tools">${shareBar(url, p.title)}${listenButton()}</div>
         <article class="article" data-reader-body>
           <div class="prose" id="article">${raw(body)}</div>
-          ${p.faq.length ? html`<section class="faq prose" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2>${p.faq.map((f) => html`<details><summary>${f.q}</summary><p>${raw(f.a)}</p></details>`)}</section>` : ''}
+          ${showFaq(p) ? html`<section class="faq prose" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2>${p.faq.map((f) => html`<details><summary>${f.q}</summary><p>${raw(f.a)}</p></details>`)}</section>` : ''}
         </article>
+        ${p.category === 'plants' ? html`<p class="rnote">What this article says about how people use a plant is general information, not medical advice. Ask a doctor or pharmacist before using any plant or plant product for your health, and never eat a wild plant you have not identified for certain. See our <a href="/legal/terms/">terms</a>.</p>` : ''}
         <div class="reader__end">
           ${reactionsBlock(p)}
           ${topics.length ? html`<div class="rtags"><span>${icon('tag')} Tags</span>${topics.map((t) => html`<button type="button" class="tagbtn" data-q="${t}">${t}</button>`)}</div>` : ''}

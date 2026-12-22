@@ -4,10 +4,18 @@
   "tagline": "Animals, plants, birds and insects, written up properly",
   "description": "Species profiles, conservation stories and travel guides covering animals, plants, birds, insects and invertebrates, with IUCN Red List status on every threatened species.",
   "email": "info@wildlifeuniverse.org",
-  "newsletter": { "endpoint": "https://api-news.wildlifeuniverse.org" },
-  "analytics": { "token": "892ded960095427ca4f023044bc6cf88" },
-  "turnstile": { "siteKey": "0x4AAAAAAG7-fY_pxssMahH9" },
-  "engage": { "endpoint": "https://api-engage.wildlifeuniverse.org" },
+  "newsletter": {
+    "endpoint": "https://api-news.wildlifeuniverse.org"
+  },
+  "analytics": {
+    "token": "892ded960095427ca4f023044bc6cf88"
+  },
+  "turnstile": {
+    "siteKey": "0x4AAAAAAG7-fY_pxssMahH9"
+  },
+  "engage": {
+    "endpoint": "https://api-engage.wildlifeuniverse.org"
+  },
   "byline": "Wildlife Universe Editorial Team",
   "spotlightSpecies": [
     "african-wild-dog-2",
@@ -424,5 +432,6 @@
       "color": "#9ca3af",
       "desc": "Not Evaluated species have not yet been assessed against the IUCN Red List criteria. Their conservation status is unknown - they may be common and secure, or they may be at risk. Formal assessment is the prerequisite for prioritisation, funding, and protection."
     }
-  }
+  },
+  "faq": false
 }

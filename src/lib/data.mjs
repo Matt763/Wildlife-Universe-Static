@@ -82,7 +82,10 @@ function readingMinutes(slug, fallback) {
   const words = body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 230));
 }
-export const posts = rawPosts.map((p) => ({ ...p, ...splitTitle(p), url: postUrl(p), date: new Date(p.published), minutes: readingMinutes(p.slug, p.minutes) }));
+// date of the rewrite (content/sources.json, from the rewrite logs): the 'updated' date of a rewritten article, never earlier than its published date
+const sourceLog = optional('sources.json', {});
+const rewrittenAt = (p) => { const on = sourceLog[p.slug]?.on; if (!on) return p.updated; const t = `${on}T12:00:00.000Z`; return t > p.published ? t : p.updated; };
+export const posts = rawPosts.map((p) => ({ ...p, ...splitTitle(p), url: postUrl(p), date: new Date(p.published), updated: rewrittenAt(p), rewritten: Boolean(sourceLog[p.slug]), minutes: readingMinutes(p.slug, p.minutes) }));
 export const bySlug = Object.fromEntries(posts.map((p) => [p.slug, p]));
 
 // Only labels that have articles are listed; empty ones stay out of menus and lists.

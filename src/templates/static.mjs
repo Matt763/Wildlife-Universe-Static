@@ -172,9 +172,11 @@ export function staticPages() {
     <p>Links to other sites are for convenience. We are not responsible for their content.</p>
     <h2>5. Disclaimer and limit of liability</h2>
     <p>The site is provided “as is”, without warranties of any kind. To the fullest extent the law allows, ${site.name} is not liable for indirect or consequential loss arising from your use of the site.</p>
+    <h2>6. Health and safety information</h2>
+    <p>Where an article mentions how people have used a plant or animal for food, medicine or in other ways, that is general information and not medical advice. Do not use a plant or plant product for your health, or eat a wild plant or fungus, without advice from a doctor or pharmacist and a reliable identification. Some plants are poisonous.</p>
     <h2>7. Changes</h2>
     <p>We may update these terms or change the site at any time. Continued use means you accept the changes.</p>
-    <h2>7. Governing law</h2>
+    <h2>8. Governing law</h2>
     <p>These terms are governed by the laws that apply in the operator's jurisdiction.</p>
     ${contactBox}`));
 

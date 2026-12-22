@@ -138,9 +138,10 @@ write('search-index.json', JSON.stringify(searchIndex()));
 // lastmod only moves when content does: articles use their own date, every other page the date of the newest article (not the build day)
 const newest = posts.reduce((m, p) => { const d = (p.updated || p.published).slice(0, 10); return d > m ? d : m; }, '1970-01-01');
 const noindex = new Set(['/search/']);
-// no <lastmod>: every article carries the same date, and search engines ignore a date that never changes
+// <lastmod> only for rewritten articles, whose date is the day the rewrite was written; the rest carry an import date that never changes, so it is left out
+const lastmodOf = new Map(posts.filter((p) => p.rewritten).map((p) => [p.url, p.updated.slice(0, 10)]));
 const urls = pages.filter((p) => !noindex.has(p.path) && !p.noindex).map((p) => {
-  return `<url><loc>${esc(absolute(p.path))}</loc></url>`;
+  return `<url><loc>${esc(absolute(p.path))}</loc>${lastmodOf.has(p.path) ? `<lastmod>${lastmodOf.get(p.path)}</lastmod>` : ''}</url>`;
 });
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
 

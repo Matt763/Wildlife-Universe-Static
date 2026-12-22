@@ -1,0 +1,4508 @@
+{
+ "acropora-coral": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Ferrario et al., Nature Communications, 2014",
+    "url": "https://pubs.usgs.gov/publication/70121533"
+   },
+   {
+    "label": "Hönisch et al., Science, 2012",
+    "url": "https://news.columbia.edu/node/859"
+   }
+  ]
+ },
+ "addax": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN, Saharan addax antelope faces imminent extinction",
+    "url": "https://www.iucn.org/content/saharan-addax-antelope-faces-imminent-extinction-0"
+   },
+   {
+    "label": "USFWS, Federal Register 05-17431",
+    "url": "https://www.fws.gov/sites/default/files/federal_register_document/05-17431.pdf"
+   },
+   {
+    "label": "IUCN, Arabian oryx factsheet",
+    "url": "https://iucn.org/sites/default/files/import/downloads/arabian_oryx_factsheet.pdf"
+   }
+  ]
+ },
+ "african-baobab": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "african-bush-elephant": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Natural History Museum, African elephants now listed as Endangered and Critically Endangered",
+    "url": "https://nhm.ac.uk/discover/news/2021/march/african-elephants-now-listed-endangered-critically-endangered.html"
+   },
+   {
+    "label": "Wittemyer et al., PNAS, Illegal killing for ivory drives global decline in African elephants",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4246956"
+   }
+  ]
+ },
+ "african-clawed-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": [
+   {
+    "label": "AmphibiaWeb, Xenopus laevis",
+    "url": "https://amphibiaweb.org/species/5255"
+   },
+   {
+    "label": "Science, Scheele and others, Amphibian fungal panzootic causes catastrophic and ongoing loss of biodiversity, 2019",
+    "url": "https://researchportalplus.anu.edu.au/en/publications/amphibian-fungal-panzootic-causes-catastrophic-and-ongoing-loss-o-2/"
+   },
+   {
+    "label": "CDC Emerging Infectious Diseases, Weldon and others, Origin of the amphibian chytrid fungus, 2004",
+    "url": "https://wwwnc.cdc.gov/eid/article/10/12/03-0804"
+   },
+   {
+    "label": "AmphibiaWeb and SANBI assessment",
+    "url": "https://speciesstatus.sanbi.org/assessment/last-assessment/1520/"
+   }
+  ]
+ },
+ "african-dry-season-safari": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "Wikipedia, Kruger National Park",
+    "url": "https://en.wikipedia.org/wiki/Kruger_National_Park"
+   },
+   {
+    "label": "African Elephant Database",
+    "url": "https://africanelephantdatabase.org/survey_aerial_sample_count_strata/163"
+   },
+   {
+    "label": "The Independent, Obituary: Norman Carr, 20 May 1997, as cited by Wikipedia, Norman Carr",
+    "url": "https://en.wikipedia.org/wiki/Norman_Carr"
+   }
+  ]
+ },
+ "african-forest-elephant": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN, DNA methods help uncover further African forest elephants but species remains Critically Endangered, 2025",
+    "url": "https://iucn.org/press-release/202511/dna-methods-help-uncover-further-african-forest-elephants-species-remains"
+   }
+  ]
+ },
+ "african-fungus-growing-termite": {
+  "on": "2026-12-19",
+  "checked": false,
+  "links": []
+ },
+ "african-painted-dog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "african-safari-experience-2": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "The Independent, Obituary: Norman Carr, 1997, as cited by Wikipedia, Norman Carr",
+    "url": "https://en.wikipedia.org/wiki/Norman_Carr"
+   }
+  ]
+ },
+ "african-safari-experience": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "Wikipedia, Kruger National Park",
+    "url": "https://en.wikipedia.org/wiki/Kruger_National_Park"
+   },
+   {
+    "label": "African Elephant Database",
+    "url": "https://africanelephantdatabase.org/survey_aerial_sample_count_strata/163"
+   },
+   {
+    "label": "The Independent, Obituary: Norman Carr, 1997, as cited by Wikipedia, Norman Carr",
+    "url": "https://en.wikipedia.org/wiki/Norman_Carr"
+   }
+  ]
+ },
+ "african-spurred-tortoise": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "african-wild-dog-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "IUCN Red List, Woodroffe and Sillero-Zubiri, Lycaon pictus assessment, 2020",
+    "url": "https://www.cms.int/document/iucn-red-list-assessment-2020-african-wild-dog-lycaon-pictus"
+   },
+   {
+    "label": "Swansea University repository, Masai Mara pack study; Lumen Learning, Africa's Vanishing Predator",
+    "url": "https://courses.lumenlearning.com/suny-monroe-environmentalbiology/chapter/5-1-africas-vanishing-predator-the-african-wild-dog/"
+   }
+  ]
+ },
+ "alder-buckthorn": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "alligator-snapping-turtle": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "almond": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "aloe-vera": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "american-alligator": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "IUCN CSG species sheet; National Geographic, American Alligator",
+    "url": "https://www.nationalgeographic.com/animals/reptiles/a/alligator"
+   },
+   {
+    "label": "Erickson and others, PLoS ONE, 2012; National Geographic, 2012",
+    "url": "https://www.nationalgeographic.com/animals/article/120315-crocodiles-bite-force-erickson-science-plos-one-strongest"
+   }
+  ]
+ },
+ "american-arborvitae": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "american-beech-2": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "american-bison": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "IUCN Red List, Aune, Jorgensen and Gates, Bison bison, 2017",
+    "url": "https://dx.doi.org/10.2305/IUCN.UK.2017-3.RLTS.T2815A45156541.en"
+   },
+   {
+    "label": "Parks Canada, Wood Bison",
+    "url": "https://parks.canada.ca/pn-np/nt/woodbuffalo/nature/science_nature/bison"
+   }
+  ]
+ },
+ "american-bullfrog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": [
+   {
+    "label": "Wikipedia, American bullfrog",
+    "url": "https://en.wikipedia.org/wiki/American_bullfrog"
+   },
+   {
+    "label": "IUCN Invasive Species Specialist Group, Global Invasive Species Database, 2026",
+    "url": "https://iucngisd.org/gisd/species.php?sc=80"
+   }
+  ]
+ },
+ "american-cranberry-viburnum": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "american-crocodile": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "Smithsonian Ocean, American Crocodile",
+    "url": "https://www.ocean.si.edu/node/108194"
+   },
+   {
+    "label": "US Fish and Wildlife Service, final rule reclassifying the American crocodile, Federal Register, 2007",
+    "url": "https://www.fws.gov/story/2007-03/recovering-american-crocodile-reclassified-endangered-threatened"
+   }
+  ]
+ },
+ "american-elm": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "american-holly": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "american-sycamore": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "american-wigeon": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "BirdLife/IUCN factsheet, American Wigeon, 2018 assessment",
+    "url": "https://datazone.birdlife.org/species/factsheet/american-wigeon-mareca-americana"
+   },
+   {
+    "label": "Audubon, American Wigeon conservation",
+    "url": "https://explorer.audubon.org/explore/species/1473/american-wigeon/conservation-challenges"
+   },
+   {
+    "label": "US EPA",
+    "url": "https://www.epa.gov/node/79899"
+   }
+  ]
+ },
+ "amur-leopard": {
+  "on": "2026-12-13",
+  "checked": true,
+  "links": [
+   {
+    "label": "WWF UK, Amur leopard",
+    "url": "https://www.wwf.org.uk/node/50041"
+   },
+   {
+    "label": "Wildlife Conservation Society, Land of the Leopard Opens in Russia, 2012",
+    "url": "https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/5225/Land-of-the-Leopard-Opens-in-Russia.aspx"
+   },
+   {
+    "label": "Ecological Diversity",
+    "url": "https://journal.hep.com.cn/ecoldivers/EN/10.70322/ecoldivers.2026.10004"
+   }
+  ]
+ },
+ "andean-tinamou": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Neotropical Birds Online",
+    "url": "https://birdsoftheworld.org/bow/historic/nb/andtin1/1.0/breeding"
+   }
+  ]
+ },
+ "apple": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "arabian-oryx": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "arctic-wilderness": {
+  "on": "2026-12-13",
+  "checked": true,
+  "links": [
+   {
+    "label": "NOAA Ocean Service, Bowhead whale",
+    "url": "https://oceanservice.noaa.gov/facts/bowhead.html"
+   },
+   {
+    "label": "Canadian Encyclopedia, Walrus",
+    "url": "https://www.thecanadianencyclopedia.ca/article/walrus"
+   },
+   {
+    "label": "IUCN, polar bear assessment",
+    "url": "https://www.iucn.org/content/new-assessment-highlights-climate-change-most-serious-threat-polar-bear-survival-iucn-red"
+   }
+  ]
+ },
+ "armadillo-girdled-lizard-2": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Wikipedia, Armadillo girdled lizard, citing IUCN 2022",
+    "url": "https://en.wikipedia.org/wiki/Armadillo_girdled_lizard"
+   },
+   {
+    "label": "SANBI, Red List of South African Species",
+    "url": "https://speciesstatus.sanbi.org/assessment/last-assessment/2387/"
+   }
+  ]
+ },
+ "asian-elephant": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Wikipedia, Asian elephant, citing IUCN 2020",
+    "url": "https://en.wikipedia.org/wiki/Asian_elephant"
+   }
+  ]
+ },
+ "asp-viper": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Wikipedia, Asp viper",
+    "url": "https://en.wikipedia.org/wiki/Vipera_aspis"
+   }
+  ]
+ },
+ "atlantic-bluefin-tuna-2": {
+  "on": "2026-12-13",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN, Tuna species recovering despite growing pressures on marine life, 2021",
+    "url": "https://iucn.org/news/species/202109/tuna-species-recovering-despite-growing-pressures-marine-life-iucn-red-list"
+   }
+  ]
+ },
+ "atlantic-cedar": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "atlantic-goliath-grouper": {
+  "on": "2026-12-13",
+  "checked": true,
+  "links": [
+   {
+    "label": "Wikipedia, Atlantic goliath grouper, citing the IUCN Red List",
+    "url": "https://en.wikipedia.org/wiki/Atlantic_goliath_grouper"
+   },
+   {
+    "label": "FishBase, Epinephelus itajara",
+    "url": "https://fishbase.se/summary/16"
+   },
+   {
+    "label": "Florida Museum / NOAA Fisheries species pages",
+    "url": "https://www.fisheries.noaa.gov/species/atlantic-goliath-grouper/science"
+   },
+   {
+    "label": "NOAA Fisheries, Atlantic Goliath Grouper",
+    "url": "https://www.fisheries.noaa.gov/species/atlantic-goliath-grouper"
+   }
+  ]
+ },
+ "atlantic-salmon": {
+  "on": "2026-12-13",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN, press release \"Freshwater fish highlight escalating climate impacts\", Red List update, 2023",
+    "url": "https://iucn.org/press-release/202312/freshwater-fish-highlight-escalating-climate-impacts-species-iucn-red-list"
+   },
+   {
+    "label": "Government of Canada, COSEWIC assessment and status report on the Atlantic Salmon",
+    "url": "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/atlantic-salmon-inner-bay-fundy-2006.html"
+   }
+  ]
+ },
+ "avocado": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "axolotl": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN Red List assessment of Ambystoma mexicanum",
+    "url": "https://www.inaturalist.org/projects/mexico-amphibian-redlist-assessment-forum/assessments/1078-ambystoma-mexicanum"
+   },
+   {
+    "label": "Conservation International, \"Axolotls are on the brink. Can we bring them back?\"",
+    "url": "https://www.conservation.org/news/axolotls-are-on-the-brink-can-we-bring-them-back"
+   }
+  ]
+ },
+ "azure-vase-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "bactrian-camel": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Zoological Society of London, news on wild Bactrian camel research, 2022",
+    "url": "https://www.zsl.org/news-and-events/news/wild-bactrian-camel-research"
+   }
+  ]
+ },
+ "bald-cypress": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "bald-eagle": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "ball-sponge-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "PLOS ONE, Sponge Mass Mortalities in a Warming Mediterranean Sea, 2011",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3105983/"
+   }
+  ]
+ },
+ "balsam-fir": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "banded-sea-krait-2": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Inventaire National du Patrimoine Naturel",
+    "url": "https://www.frontiersin.org/articles/10.3389/fmars.2024.1416178/full"
+   },
+   {
+    "label": "Wikipedia Banded sea krait and venom studies",
+    "url": "https://www.pubmed.gov/28688916/"
+   },
+   {
+    "label": "Aquarium of the Pacific, banded sea krait",
+    "url": "https://aquariumofpacific.org/onlinelearningcenter/species/banded_sea_krait"
+   }
+  ]
+ },
+ "barley": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "barrel-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "McMurray, Blum and Pawlik, Redwood of the reef, Marine Biology, 2008",
+    "url": "https://link.springer.com/doi/10.1007/s00227-008-1014-z"
+   }
+  ]
+ },
+ "basil-2": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "bayberry": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "bearberry": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "bearded-dragon": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Wikipedia, Central bearded dragon, citing the IUCN Red List",
+    "url": "https://en.wikipedia.org/wiki/Central_bearded_dragon"
+   },
+   {
+    "label": "Nature, Holleley et al., 2015",
+    "url": "https://link.springer.com/10.1038/nature14574"
+   },
+   {
+    "label": "Woinarski and colleagues, Wildlife Research 45",
+    "url": "https://connectsci.au/wr/article/45/3/247/40826/How-many-reptiles-are-killed-by-cats-in-Australia"
+   }
+  ]
+ },
+ "beautyberry": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "bell-heather": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "beluga-sturgeon": {
+  "on": "2026-12-13",
+  "checked": true,
+  "links": [
+   {
+    "label": "FishBase, Huso huso",
+    "url": "https://fishbase.se/summary/2067"
+   },
+   {
+    "label": "Guinness World Records, largest anadromous fish",
+    "url": "https://www.guinnessworldrecords.com/world-records/542172-largest-anadromous-fish"
+   }
+  ]
+ },
+ "bengal-tiger": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "WCS, New IUCN assessment finds hope for tiger recovery, 2022",
+    "url": "https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/25319/New-IUCN-Assessment-Finds-Hope-for-Tiger-Recovery-Despite-Critical-Depletion.aspx"
+   },
+   {
+    "label": "Press Information Bureau, Government of India, 2023",
+    "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1943922"
+   },
+   {
+    "label": "IUCN, High hopes for mountain tigers in Bhutan, 2017",
+    "url": "https://iucn.org/news/species/201707/high-hopes-mountain-tigers-bhutan"
+   }
+  ]
+ },
+ "bergamot": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "birding-hotspots-peru": {
+  "on": "2026-12-13",
+  "checked": true,
+  "links": [
+   {
+    "label": "UNESCO World Heritage Centre, Manú National Park",
+    "url": "https://whc.unesco.org/en/list/402/"
+   },
+   {
+    "label": "Guinness World Records, Most bird species",
+    "url": "https://guinnessworldrecords.com/world-records/684249-most-bird-species-country"
+   },
+   {
+    "label": "Hummingbird Central, Hummingbirds of Peru",
+    "url": "https://www.hummingbirdcentral.com/hummingbirds-of-peru.htm"
+   },
+   {
+    "label": "Wikipedia, Cock-of-the-rock",
+    "url": "https://en.wikipedia.org/wiki/Cock-of-the-rock"
+   },
+   {
+    "label": "World Land Trust, Andean Cock-of-the-rock",
+    "url": "https://www.worldlandtrust.org/species/andean-cock-of-the-rock/"
+   }
+  ]
+ },
+ "birdwatching-in-the-amazon-rainforest": {
+  "on": "2026-12-13",
+  "checked": true,
+  "links": [
+   {
+    "label": "Guinness World Records, Most bird species",
+    "url": "https://www.guinnessworldrecords.com/world-records/684252-most-bird-species-national-park"
+   },
+   {
+    "label": "Guinness World Records, Largest tropical rainforest",
+    "url": "https://www.guinnessworldrecords.com/world-records/83409-largest-tropical-rainforest"
+   },
+   {
+    "label": "Statista, Amazon land area share 2022",
+    "url": "https://statista.com/statistics/1251193/amazon-land-area-distribution-country"
+   }
+  ]
+ },
+ "black-bellied-whistling-duck": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "BirdLife International, Black-bellied Whistling-duck factsheet, 2021",
+    "url": "https://datazone.birdlife.org/species/factsheet/black-bellied-whistling-duck-dendrocygna-autumnalis/text"
+   }
+  ]
+ },
+ "black-cherry": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "black-currant": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "black-footed-ferret-2": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "black-footed-ferret": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Mammal Diversity Database, Mustela nigripes",
+    "url": "https://www.mammaldiversity.org/taxon/1005873"
+   },
+   {
+    "label": "Smithsonian National Zoo, Black-footed ferrets: top milestones",
+    "url": "https://nationalzoo.si.edu/animals/news/black-footed-ferrets-top-milestones-species-once-presumed-extinct"
+   },
+   {
+    "label": "US Fish and Wildlife Service press release, 2021",
+    "url": "https://fws.gov/press-release/2021-02/genetic-research-boosts-black-footed-ferret-conservation-efforts"
+   }
+  ]
+ },
+ "black-grouse": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "BirdLife DataZone, Black Grouse",
+    "url": "https://datazone.birdlife.org/species/factsheet/black-grouse-lyrurus-tetrix"
+   },
+   {
+    "label": "BTO BirdFacts",
+    "url": "https://bto.org/understanding-birds/birdfacts/black-grouse"
+   }
+  ]
+ },
+ "black-howler-monkey": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "NASA Earth Observatory, Tracking Forest Cover in Belize",
+    "url": "https://science.nasa.gov/earth/earth-observatory/tracking-forest-cover-in-belize-152947/"
+   },
+   {
+    "label": "UNESCO World Heritage Centre, Belize Barrier Reef Reserve System",
+    "url": "https://whc.unesco.org/en/list/764/"
+   },
+   {
+    "label": "New World Encyclopedia, Cockscomb Basin Wildlife Sanctuary",
+    "url": "https://www.newworldencyclopedia.org/entry/Cockscomb_Basin_Wildlife_Sanctuary"
+   }
+  ]
+ },
+ "black-locust-2": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "black-mamba": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "National Geographic, Black mamba, 2024",
+    "url": "https://www.nationalgeographic.com/animals/reptiles/b/black-mamba/"
+   },
+   {
+    "label": "University of Pretoria, Why knowing what black mamba venom does to the human body is crucial, 2019",
+    "url": "https://www.up.ac.za/news/why-knowing-what-black-mamba-venom-does-human-body-crucial"
+   },
+   {
+    "label": "Nature, Diochot et al., 2012",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23034652/"
+   }
+  ]
+ },
+ "black-mangrove": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "black-mulberry": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "black-necked-spitting-cobra": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "The Reptile Database, Naja nigricollis",
+    "url": "https://reptile-database.reptarium.cz/Naja/nigricollis"
+   },
+   {
+    "label": "Science, Kazandjian et al., 2021",
+    "url": "https://livrepository.liverpool.ac.uk/3183883/"
+   },
+   {
+    "label": "Bangor University press release via ScienceDaily, 2021",
+    "url": "https://sciencedaily.com/releases/2021/01/210121150954.htm"
+   },
+   {
+    "label": "Reptile Database / Wikipedia search results, 2025",
+    "url": "https://en.wikipedia.org/wiki/Black-necked_spitting_cobra"
+   }
+  ]
+ },
+ "black-rhinoceros": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN, Poaching of African rhinos down, drought and other threats drive losses globally, 2025",
+    "url": "https://iucn.org/press-release/202508/poaching-african-rhinos-down-drought-and-other-threats-drive-losses-globally"
+   },
+   {
+    "label": "IUCN",
+    "url": "https://iucn.org/node/44309"
+   },
+   {
+    "label": "Pachyderm journal and Lake Nakuru sanctuary papers, search results",
+    "url": "https://pachydermjournal.org/index.php/pachyderm/article/download/1334/1327/2921"
+   },
+   {
+    "label": "San Diego Zoo library fact sheet",
+    "url": "https://ielc.libguides.com/sdzg/factsheets/blackrhino/population"
+   }
+  ]
+ },
+ "black-sponge-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "black-tailed-prairie-dog": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "reference summary of the IUCN listing",
+    "url": "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/black-tailed-prairie-dog-2024.html"
+   },
+   {
+    "label": "Defenders of Wildlife, Prairie dog",
+    "url": "https://defenders.org/wildlife/prairie-dog"
+   },
+   {
+    "label": "Wyoming Game and Fish Department",
+    "url": "https://wgfd.wyo.gov/media/7685/download"
+   }
+  ]
+ },
+ "black-tupelo": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "black-walnut": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "blackberry": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "bloody-red-sponge-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "Garrabou and others, Marine heatwaves drive recurrent mass mortalities in the Mediterranean Sea, Global Change Biology, 2022",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35848527/"
+   }
+  ]
+ },
+ "blue-cohosh": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "blue-footed-booby": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "BirdLife International, Blue-footed booby factsheet, 2021",
+    "url": "https://datazone.birdlife.org/species/factsheet/blue-footed-booby-sula-nebouxii/text"
+   },
+   {
+    "label": "BirdLife",
+    "url": "https://www.nationalgeographic.com/science/article/140425-galapagos-blue-footed-booby-endangered-birds-science-animals"
+   },
+   {
+    "label": "Galapagos Conservancy, Española tortoises return home, 2020",
+    "url": "https://galapagos.org/?p=5746"
+   },
+   {
+    "label": "Galapagos Government Council",
+    "url": "https://www.gobiernogalapagos.gob.ec/galapagos-fee/"
+   },
+   {
+    "label": "IUCN World Heritage Outlook, Galápagos Islands",
+    "url": "https://worldheritageoutlook.iucn.org/node/957"
+   }
+  ]
+ },
+ "blue-poison-dart-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": [
+   {
+    "label": "Wikimedia Species",
+    "url": "https://species.wikimedia.org/wiki/Dendrobates_azureus"
+   },
+   {
+    "label": "Amphibian and Reptile Conservation, Vol 13 No 2, 2019",
+    "url": "https://www.amphibian-reptile-conservation.org/pdfs/Volume/Vol_13_no_2/ARC_13_2_[General_Section]_259-264_e210.pdf"
+   }
+  ]
+ },
+ "blue-spruce": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "blue-tongued-skink": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "blue-whale": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Wikipedia and national red list mirrors, search results 2025",
+    "url": "https://en.wikipedia.com/wiki/Blue_whale"
+   },
+   {
+    "label": "University of Washington, 2026",
+    "url": "https://www.washington.edu/news/2026/11/05/as-antarctic-blue-whales-advance-along-the-road-to-recovery-continued-oversight-is-key/"
+   },
+   {
+    "label": "same University of Washington / Branch 2008",
+    "url": "https://swfsc-publications.fisheries.noaa.gov/publications/CR/2008/2008Branch.pdf"
+   }
+  ]
+ },
+ "blue-winged-teal": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Ducks Unlimited species page and BirdLife factsheet",
+    "url": "https://www.ducks.org/hunting/waterfowl-id/blue-winged-teal"
+   },
+   {
+    "label": "USGS publication on the Prairie Pothole Region, 2025 and 1998 chapter",
+    "url": "https://pubs.usgs.gov/publication/70273790"
+   }
+  ]
+ },
+ "bluebeard": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "boa-constrictor": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "bonobo": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "IUCN Red List, Pan paniscus assessment",
+    "url": "https://www.storre.stir.ac.uk/bitstream/1893/26839/1/10.2305_IUCN.UK.2016-2.RLTS.T15932A17964305.en.pdf"
+   },
+   {
+    "label": "Bessone et al., International Journal of Primatology, 2024",
+    "url": "https://link.springer.com/article/10.1007/s10764-024-00468-w"
+   },
+   {
+    "label": "IFAW, Bonobos",
+    "url": "https://www.ifaw.org/animals/bonobos"
+   },
+   {
+    "label": "IUCN World Heritage Outlook, Salonga National Park",
+    "url": "https://worldheritageoutlook.iucn.org/node/1012"
+   }
+  ]
+ },
+ "boot-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "WoRMS data as quoted by NI habitas.org.uk and GBIF",
+    "url": "https://www.gbif.org/species/2242742"
+   },
+   {
+    "label": "Van Soest and others, Global Diversity of Sponges, PLoS ONE, 2012",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3338747"
+   }
+  ]
+ },
+ "borage": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "boring-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "Tapanila, Devonian Entobia borings from Nevada, Journal of Paleontology, 2006",
+    "url": "https://cambridge.org/core/journals/journal-of-paleontology/article/devonian-entobia-borings-from-nevada-with-a-revision-of-topsentopsis/ED1C9A5A8D03D7BD387344707C428F45"
+   }
+  ]
+ },
+ "boxwood": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "brain-coral": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN Red List, Diploria labyrinthiformis, assessed 2021, via SeaLifeBase",
+    "url": "https://sealifebase.org/summary/46692"
+   },
+   {
+    "label": "Ferrario et al., Nature Communications, 2014",
+    "url": "https://pubs.usgs.gov/publication/70121533"
+   },
+   {
+    "label": "NOAA National Ocean Service, What is a brain coral?",
+    "url": "https://oceanservice.noaa.gov/facts/brain-coral.html"
+   },
+   {
+    "label": "IUCN, Status and Trends of Caribbean Coral Reefs 1970 to 2012, 2014",
+    "url": "https://pubs.usgs.gov/publication/70115405"
+   }
+  ]
+ },
+ "branching-vase-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "University of Bristol, Molecule of the Month: Eribulin",
+    "url": "https://www.chm.bris.ac.uk/motm/eribulin/eribulinh.htm"
+   },
+   {
+    "label": "CaSponges",
+    "url": "https://casponges.poriferatreeoflife.org/programfiles/ShowSpecies.php?SpNo=002"
+   }
+  ]
+ },
+ "breadfruit": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "bristlecone-pine": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "brown-kiwi-2": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "BirdLife DataZone, Southern Brown Kiwi",
+    "url": "https://datazone.birdlife.org/species/factsheet/southern-brown-kiwi-apteryx-australis/text"
+   }
+  ]
+ },
+ "brown-sponge-2": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "de Goeij et al., Science 342:108-110, 2013; University of Amsterdam press release 2013",
+    "url": "https://www.uva.nl/en/news/2013/sponge-feces-as-the-driving-force-behind-tropical-coral-reefs"
+   },
+   {
+    "label": "Nakamura, Kobayashi, Ohizumi, Hirata, Tetrahedron Letters 23:5555, 1982; J. Chem. Soc. Perkin 1, 1987",
+    "url": "https://pubs.rsc.org/en/Content/ArticleLanding/1987/P1/P19870000173"
+   },
+   {
+    "label": "Australian Faunal Directory, Aaptos aaptos",
+    "url": "https://biodiversity.org.au/afd/taxa/Aaptos_aaptos/bibliography"
+   },
+   {
+    "label": "NOAA Fisheries, Hawksbill Turtle",
+    "url": "https://www.fisheries.noaa.gov/species/hawksbill-turtle"
+   }
+  ]
+ },
+ "buckbrush": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "buckthorn": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "bufflehead": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "BirdLife International factsheet / IUCN",
+    "url": "https://datazone.birdlife.org/species/factsheet/bufflehead-bucephala-albeola/details"
+   },
+   {
+    "label": "USFWS press release 1991-09",
+    "url": "https://fws.gov/press-release/1991-09/steel-shot-required-nationwide-upcoming-waterfowl-hunting-season"
+   }
+  ]
+ },
+ "bur-oak-2": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "burmese-python": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "US National Park Service, Burmese pythons, Big Cypress National Preserve",
+    "url": "https://www.nps.gov/bicy/learn/nature/python.htm"
+   },
+   {
+    "label": "Dorcas et al., PNAS, 2012",
+    "url": "https://pubs.usgs.gov/publication/70004570"
+   }
+  ]
+ },
+ "burning-bush": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "bushmaster": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "Reptile Database, Lachesis muta",
+    "url": "https://reptile-database.reptarium.cz/Lachesis/muta"
+   },
+   {
+    "label": "Wikipedia, Lachesis muta, 2024",
+    "url": "https://en.wikipedia.org/wiki/Lachesis_muta"
+   },
+   {
+    "label": "Ribeiro et al., Biological Conservation 142",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4950577"
+   }
+  ]
+ },
+ "butterfly-bush": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "butterfly-sanctuaries-around-the-world": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "Butterfly Conservation, State of the UK's Butterflies 2022",
+    "url": "https://www.butterfly-conservation.org/news-and-blog/80-of-uk-butterflies-have-decreased-scientists-warn-time-is-running-out"
+   },
+   {
+    "label": "Xerces Society, Western Monarch Count, January 2026",
+    "url": "https://xerces.org/press/western-monarch-numbers-remain-at-historic-low"
+   },
+   {
+    "label": "Lonely Planet, Entopia by Penang Butterfly Farm",
+    "url": "https://www.lonelyplanet.com/points-of-interest/entopia-by-penang-butterfly-farm/1218904"
+   }
+  ]
+ },
+ "cabbage-palm": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "cacao": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "cackling-goose": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "calendula": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "california-condor": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "california-lilac": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "california-quail": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "California State Capitol Museum",
+    "url": "https://capitolmuseum.ca.gov/state-symbols/bird-california-valley-quail/"
+   },
+   {
+    "label": "New Zealand Birds Online, California quail",
+    "url": "https://www.nzbirdsonline.org.nz/species/california-quail"
+   }
+  ]
+ },
+ "california-red-legged-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": [
+   {
+    "label": "Wikipedia, California red-legged frog",
+    "url": "https://en.wikipedia.org/wiki/California_red-legged_frog"
+   },
+   {
+    "label": "California Department of Fish and Wildlife, Amphibian and Reptile Species of Special Concern, 2016",
+    "url": "https://wildlife.ca.gov/Conservation/SSC/Amphibians-Reptiles"
+   },
+   {
+    "label": "US Fish and Wildlife Service, California red-legged frog",
+    "url": "https://fws.gov/species/california-red-legged-frog-rana-draytonii"
+   }
+  ]
+ },
+ "canary-island-date-palm": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "capercaillie": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Bray and Thurlow, The Auk 1942",
+    "url": "https://sora.unm.edu/sites/default/files/journals/auk/v059n03/p0379-p0387.pdf"
+   }
+  ]
+ },
+ "capybara-3": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "PMC8677733 and Agência FAPESP, 2023",
+    "url": "https://agencia.fapesp.br/49974"
+   }
+  ]
+ },
+ "capybara": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "San Diego Zoo Global fact sheet, Capybaras",
+    "url": "https://ielc.libguides.com/sdzg/factsheets/capybaras/population"
+   },
+   {
+    "label": "Pantanal jaguar diet study, 2021",
+    "url": "https://www.biorxiv.org/content/10.1101/2021.03.29.437596v2.full.pdf"
+   },
+   {
+    "label": "Strassburg et al., Nature Ecology and Evolution, 2017, via",
+    "url": "https://agenciabrasil.ebc.com.br/en/geral/noticia/2017-03/species-native-brazil-savanna-likely-face-extinction-study-says"
+   },
+   {
+    "label": "Atlas Obscura, Capybara in Venezuela",
+    "url": "https://AtlasObscura.com/foods/capybara-venezuela"
+   },
+   {
+    "label": "Royal Society Open Science, Resizing the largest known extinct rodents, 2022",
+    "url": "https://ui.adsabs.harvard.edu/abs/2022RSOS....920370E"
+   }
+  ]
+ },
+ "caracal": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "Veals et al., Mammalian Species 52",
+    "url": "https://bioone.org/journals/mammalian-species/volume-52/issue-993/seaa006/----Custom-HTML----Caracal/10.1093/mspecies/seaa006.full"
+   },
+   {
+    "label": "Live History India, Mughal Emperors and the Imperial Hunt",
+    "url": "https://livehistoryindia.com/story/people/mughal-hunt"
+   }
+  ]
+ },
+ "caraway": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "cardamom": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "carolina-allspice": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "central-american-boa": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN Red List, Boa imperator, 2018",
+    "url": "https://www.iucnredlist.org/species/203879/2771951"
+   },
+   {
+    "label": "Zoological Science 26",
+    "url": "https://drewschield.github.io/pubs/2016CardMPE.pdf"
+   },
+   {
+    "label": "Smithsonian National Zoo, Boa Constrictor",
+    "url": "https://nationalzoo.si.edu/animals/boa-constrictor"
+   }
+  ]
+ },
+ "cheetah-5": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN Red List, Acinonyx jubatus, 2021",
+    "url": "https://www.cms.int/sites/default/files/document/cites-cms_aci2_inf.10_cheetah-iucn-red-list_e.pdf"
+   },
+   {
+    "label": "Wilson et al., Locomotion dynamics of hunting in wild cheetahs, Nature, 2013",
+    "url": "https://ui.adsabs.harvard.edu/abs/2013Natur.498..185W"
+   },
+   {
+    "label": "Cheetah Conservation Fund, 2022",
+    "url": "https://cheetah.org/uk/2022/09/14/cheetahs-india/"
+   },
+   {
+    "label": "Cheetah Conservation Fund, New estimates sharpen call for coordinated action on Namibia's large carnivores",
+    "url": "https://cheetah.org/?p=16576"
+   }
+  ]
+ },
+ "cheetah": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN Red List cheetah assessment as quoted by a CITES/CMS document and Discover Magazine, 2022",
+    "url": "https://www.cms.int/sites/default/files/document/cites-cms_aci2_inf.10_cheetah-iucn-red-list_e.pdf"
+   },
+   {
+    "label": "World Land Trust, Cheetah",
+    "url": "https://www.worldlandtrust.org/species/cheetah/"
+   },
+   {
+    "label": "Phys.org, Cheetahs fast running to extinction as cub trade thrives, 2021",
+    "url": "https://phys.org/news/2021-11-cheetahs-fast-extinction-cub.html"
+   },
+   {
+    "label": "Divyabhanusinh, The End of a Trail",
+    "url": "https://macmillan.yale.edu/sites/default/files/files/locked/Divyabhanusinh.pdf"
+   },
+   {
+    "label": "Mongabay, 2024; IUCN document, 2025",
+    "url": "https://engage.iucn.org/system/files/2025-01/Asiatic%20Cheetah%20Population%20Monitoring%20in%20Northern%20Habitats.pdf"
+   }
+  ]
+ },
+ "chicken-liver-sponge": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "chimpanzee-2": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN Red List, Pan troglodytes, 2016",
+    "url": "https://www.storre.stir.ac.uk/bitstream/1893/26837/1/Chimpanzee%2010.2305_IUCN.UK.2016-2.RLTS.T15933A17964454.en.pdf"
+   },
+   {
+    "label": "WWF, Chimpanzee",
+    "url": "https://worldwildlife.org/species/chimpanzee"
+   },
+   {
+    "label": "American Museum of Natural History, DNA: Comparing Humans and Chimps",
+    "url": "https://www.amnh.org/exhibitions/permanent-exhibitions/anne-and-bernard-spitzer-hall-of-human-origins/understanding-our-past/dna-comparing-humans-and-chimps"
+   }
+  ]
+ },
+ "chinese-alligator": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Wildlife Conservation Society China",
+    "url": "https://china.wcs.org"
+   },
+   {
+    "label": "Rio and Turvey 2018 as cited in Oryx; Duke thesis",
+    "url": "https://dukespace.lib.duke.edu/server/api/core/bitstreams/465fabc1-ff0d-43a8-8baa-48dd5c45d27d/content"
+   }
+  ]
+ },
+ "chinese-chestnut": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "chinese-giant-salamander": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "Turvey and colleagues, Current Biology, 2018",
+    "url": "https://www.pubmed.gov/29787717/"
+   },
+   {
+    "label": "Mongabay, 2018",
+    "url": "https://news.mongabay.com/2018/05/chinese-giant-salamander-is-at-least-five-species-all-nearly-extinct/"
+   },
+   {
+    "label": "Guinness World Records, Largest living amphibian",
+    "url": "https://www.guinnessworldrecords.com/world-records/71023-largest-amphibian-present-day"
+   }
+  ]
+ },
+ "chinese-holly": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "chinese-privet": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "chinese-witch-hazel": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "chokeberry": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "chokecherry": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "chuckwalla": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Wikipedia, Sauromalus ater, citing IUCN 2007",
+    "url": "https://en.wikipedia.org/wiki/Sauromalus_ater"
+   },
+   {
+    "label": "Wikipedia, Chuckwalla",
+    "url": "https://en.wikipedia.org/wiki/Chuckwalla"
+   },
+   {
+    "label": "Animal Diversity Web, University of Michigan",
+    "url": "https://animaldiversity.org/accounts/Sauromalus_ater/"
+   }
+  ]
+ },
+ "cilantro": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "cinereous-tinamou": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN Red List via BirdLife DataZone",
+    "url": "https://datazone.birdlife.org/species/factsheet/cinereous-tinamou-crypturellus-cinereus"
+   }
+  ]
+ },
+ "climate-change-effects-on-wildlife": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "coast-redwood": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "coconut-palm": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "coelacanth-2": {
+  "on": "2026-12-13",
+  "checked": true,
+  "links": [
+   {
+    "label": "NOAA 2015 status review",
+    "url": "https://www.fisheries.noaa.gov/species/african-coelacanth"
+   },
+   {
+    "label": "Animal Diversity Web, Latimeria chalumnae",
+    "url": "https://animaldiversity.org/accounts/Latimeria_chalumnae"
+   },
+   {
+    "label": "CITES CoP7 Amendments to Appendices, Lausanne 1989",
+    "url": "https://cites.org/sites/default/files/fra/cop/07/F07-Amendments-to-Appendices.pdf"
+   },
+   {
+    "label": "Inoue et al. 2005",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15777665/"
+   }
+  ]
+ },
+ "colonial-sponge": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Riisgard and Larsen, Filtration rates and scaling in demosponges / Goldstein et al. 2019",
+    "url": "https://orbit.dtu.dk/en/publications/exhalant-jet-speed-of-single-osculum-explants-of-the-demosponge-h/"
+   },
+   {
+    "label": "bacterial removal study of H. permollis and Suberites ficus",
+    "url": "https://core.ac.uk/download/13721453.pdf"
+   },
+   {
+    "label": "Nature Communications 2019",
+    "url": "https://link.springer.com/10.1038/s41467-019-11297-4"
+   }
+  ]
+ },
+ "comfrey": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "common-basilisk": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "common-bath-sponge-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "Mediterranean Marine Science epidemic papers",
+    "url": "https://www.vliz.be/imisdocs/publications/355459.pdf"
+   },
+   {
+    "label": "Mediterranean mortality papers",
+    "url": "https://www.vliz.be/imisdocs/publications/ocrd/355419.pdf"
+   }
+  ]
+ },
+ "common-bath-sponge-3": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "common-bottlenose-dolphin": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "UNSW Newsroom, Keeping it in the family, 2012",
+    "url": "https://newsroom.unsw.edu.au/news/science/keeping-it-family"
+   }
+  ]
+ },
+ "common-encrusting-sponge": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "common-garter-snake": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "common-goldeneye": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "BirdLife International factsheet",
+    "url": "https://datazone.birdlife.org/species/factsheet/common-goldeneye-bucephala-clangula/details"
+   }
+  ]
+ },
+ "common-holly": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "common-mudpuppy": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "COSEWIC, Mudpuppy assessment, 2023",
+    "url": "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/cosewic-assessments-status-reports/mudpuppy-2023.html"
+   }
+  ]
+ },
+ "common-pheasant": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "BirdLife DataZone, Common Pheasant, 2016",
+    "url": "https://datazone.birdlife.org/species/factsheet/common-pheasant-phasianus-colchicus/details"
+   }
+  ]
+ },
+ "common-quail": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "BirdLife International, Common Quail factsheet",
+    "url": "https://datazone.birdlife.org/species/factsheet/common-quail-coturnix-coturnix/text"
+   },
+   {
+    "label": "Wikipedia Coturnism and a 1980 cultural-ecological study",
+    "url": "https://www.wikipedia.org/wiki/Coturnism"
+   }
+  ]
+ },
+ "common-sage": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "common-wombat": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "University library fact sheet citing IUCN",
+    "url": "https://ielc.libguides.com/sdzg/factsheets/wombats/population"
+   },
+   {
+    "label": "Ecology and Evolution 2023",
+    "url": "https://connectsci.au/pc/article/28/2/115/38076/Conservation-status-of-common-wombats-in-Tasmania"
+   },
+   {
+    "label": "Australian Geographic",
+    "url": "https://www.australiangeographic.com.au/?p=57301"
+   },
+   {
+    "label": "NSW Government",
+    "url": "https://www.environment.nsw.gov.au/node/16726"
+   }
+  ]
+ },
+ "common-yew": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "community-conservation-programs": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "congo-peafowl": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "BirdLife DataZone, Congo Peafowl factsheet",
+    "url": "https://datazone.birdlife.org/species/factsheet/congo-peafowl-afropavo-congensis/text"
+   },
+   {
+    "label": "AMNH, Curious collections",
+    "url": "https://www.amnh.org/explore/news-blogs/from-the-collections-posts/curious-collections-identifying-a-rare-bird"
+   }
+  ]
+ },
+ "copperhead": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "National Geographic and Wikipedia Eastern copperhead citing IUCN",
+    "url": "https://www.nationalgeographic.com/animals/reptiles/facts/copperhead-snakes"
+   },
+   {
+    "label": "University of Michigan BioKIDS and Animal Diversity Web",
+    "url": "https://animaldiversity.org/accounts/Agkistrodon_contortrix/"
+   }
+  ]
+ },
+ "coral-reef-snorkeling-destinations": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": [
+   {
+    "label": "Great Barrier Reef Marine Park Authority, Past reef health updates",
+    "url": "https://www.gbrmpa.gov.au/learn/reef-health/past-reef-health-updates"
+   },
+   {
+    "label": "Wikipedia, Geography of the Maldives",
+    "url": "https://en.wikipedia.org/wiki/Geography_of_the_Maldives"
+   },
+   {
+    "label": "UNESCO World Heritage Centre, Belize Barrier Reef Reserve System",
+    "url": "https://whc.unesco.org/en/list/764"
+   },
+   {
+    "label": "Hawaii Revised Statutes 342D-21",
+    "url": "https://law.justia.com/codes/hawaii/2021/title-19/chapter-342d/section-342d-21/"
+   },
+   {
+    "label": "NPR, 2018",
+    "url": "https://www.npr.org/2018/11/02/663308800/palau-in-western-pacific-is-first-nation-to-ban-reef-toxic-sunscreens"
+   },
+   {
+    "label": "WWF, Raja Ampat, Indonesia",
+    "url": "https://wwf.panda.org/knowledge_hub/where_we_work/coraltriangle/coraltrianglefacts/places/rajaampatindonesia"
+   }
+  ]
+ },
+ "corn-snake": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Wikipedia Corn snake",
+    "url": "https://en.wikipedia.org/wiki/Corn_snake"
+   },
+   {
+    "label": "NCWRC says the state believes it is declining in most areas",
+    "url": "https://www.ncwildlife.gov/species/corn-snake"
+   },
+   {
+    "label": "US National Park Service, Longleaf Pine",
+    "url": "https://home.nps.gov/bith/learn/nature/longleaf-pine.htm"
+   }
+  ]
+ },
+ "corn": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "cornflower": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "corroboree-frog": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "NSW Government, Southern corroboree frog listing",
+    "url": "https://www.environment.nsw.gov.au/topics/animals-and-plants/threatened-species/nsw-threatened-species-scientific-committee/determinations/final-determinations/2008-2010/southern-corroboree-frog-pseudophryne-corroboree-critically-endangered-species-listing"
+   },
+   {
+    "label": "Journal of Natural Products 2002",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC419554"
+   }
+  ]
+ },
+ "costa-rica-sustainable-eco-lodge-retreats": {
+  "on": "2026-12-13",
+  "checked": true,
+  "links": [
+   {
+    "label": "CRHoy, ICT impulsa la Certificacion de Sostenibilidad Turistica con nuevo sitio web, 2026",
+    "url": "https://crhoy.com/economia/ict-impulsa-la-certificacion-de-sostenibilidad-turistica-con-nuevo-sitio-web/"
+   },
+   {
+    "label": "CDC, Travelers' Health, Costa Rica; CDC malaria notice 2023",
+    "url": "https://www.cdc.gov/malaria/new_info/2023/Costa_Rica.html"
+   },
+   {
+    "label": "OECD, Environmental Performance Reviews: Costa Rica, 2023; Protected Planet",
+    "url": "https://protectedplanet.net/country/CRI"
+   },
+   {
+    "label": "Tico Times, 2007",
+    "url": "https://ticotimes.net/2007/06/22/climate-change-endangering-biodiversity"
+   }
+  ]
+ },
+ "costa-rica-wildlife": {
+  "on": "2026-12-13",
+  "checked": true,
+  "links": [
+   {
+    "label": "Asociación Ornitológica de Costa Rica via Wikipedia, List of birds of Costa Rica",
+    "url": "https://en.wikipedia.org/wiki/List_of_birds_of_Costa_Rica"
+   },
+   {
+    "label": "Lonely Planet, Refugio Nacional de Vida Silvestre Ostional",
+    "url": "https://www.lonelyplanet.com/points-of-interest/refugio-nacional-de-vida-silvestre-ostional/1532393"
+   },
+   {
+    "label": "SINAC via Tico Times",
+    "url": "https://ticotimes.net/?p=203038"
+   },
+   {
+    "label": "Wikipedia, Santa Rosa National Park, citing decree 3694",
+    "url": "https://en.wikipedia.org/wiki/Santa_Rosa_National_Park"
+   }
+  ]
+ },
+ "cotton-lavender": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "coyote-brush": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "coyote": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "Center for Biological Diversity press releases summarising USDA Wildlife Services reports, 2017 to 2024",
+    "url": "https://biologicaldiversity.org/w/news/press-releases/375000-native-animals-killed-by-federal-program-in-2023-2024-04-03/"
+   },
+   {
+    "label": "vonHoldt et al., eastern coyote ancestry, 2014",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3899836"
+   }
+  ]
+ },
+ "crab-eating-macaque": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "crape-myrtle": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "creosote-bush": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "crested-gecko": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "IUCN Red List, Correlophus ciliatus, cited by Wikipedia and Endemia.nc",
+    "url": "https://endemia.nc/en/faune/fiche1023"
+   }
+  ]
+ },
+ "crested-guan": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "cross-river-gorilla": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "crumb-of-bread-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "MarLIN, Breadcrumb sponge species page, 2019",
+    "url": "https://www.marlin.ac.uk/species/detail/1407"
+   }
+  ]
+ },
+ "cuban-whistling-duck": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "cup-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "daffodil": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "date-palm": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "davids-viburnum": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "dawn-redwood": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "deodar-cedar-2": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "desert-horned-lizard": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "CITES CoP19 Prop. 17, citing IUCN Red List",
+    "url": "https://cites.org/sites/default/files/documents/E-CoP19-Prop-17.pdf"
+   }
+  ]
+ },
+ "desert-iguana": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "desert-locust": {
+  "on": "2026-12-19",
+  "checked": false,
+  "links": []
+ },
+ "desert-wildlife-safari-namibia": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "Wikipedia, Namib",
+    "url": "https://en.wikipedia.org/wiki/Namib"
+   },
+   {
+    "label": "Wikipedia, Sossusvlei",
+    "url": "https://en.wikipedia.org/wiki/Sossusvlei"
+   },
+   {
+    "label": "Wikipedia, Deadvlei",
+    "url": "https://en.wikipedia.org/wiki/Deadvlei"
+   },
+   {
+    "label": "Ministry of Environment, Forestry and Tourism",
+    "url": "https://meft.gov.na/services/conservancies/193/"
+   },
+   {
+    "label": "WWF, 2021",
+    "url": "https://www.worldwildlife.org/magazine/issues/summer-2021/articles/rhino-populations-are-recovering-in-namibia-thanks-to-community-led-interventions"
+   },
+   {
+    "label": "International Dark-Sky Association via Phys.org, 2012",
+    "url": "https://phys.org/news/2012-05-namibrand-nature-reserve-africa-international.html"
+   }
+  ]
+ },
+ "desert-willow": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "deutzia": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "dhole": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN SSC Canid Specialist Group dhole assessment, 2015, via",
+    "url": "https://canids.org/dhole-working-group"
+   },
+   {
+    "label": "Animal Diversity Web",
+    "url": "https://animaldiversity.org/accounts/cuon_alpinus"
+   }
+  ]
+ },
+ "diving-with-sharks": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "Smithsonian Magazine, \"Mexico bans great white shark-related tourism on Guadalupe Island\", 2023",
+    "url": "https://www.smithsonianmag.com/smart-news/mexico-bans-great-white-shark-related-tourism-on-guadalupe-island-180981616/"
+   },
+   {
+    "label": "Daily Maverick, 6 December 2023",
+    "url": "https://www.dailymaverick.co.za/article/2023-12-06-great-whites-may-finally-be-creeping-back-into-false-bay-after-lengthy-absence/"
+   }
+  ]
+ },
+ "douglas-fir": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "downy-serviceberry": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "dromedary": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "FAO camel page",
+    "url": "https://www.fao.org/dairy-production-products/dairy/camels/en"
+   },
+   {
+    "label": "FAO world camel population by country",
+    "url": "https://www.fao.org/4/t0755e/t0755e06.htm"
+   },
+   {
+    "label": "CSIRO Rangeland Journal",
+    "url": "https://publish.csiro.au/RJ/RJ09058"
+   }
+  ]
+ },
+ "dwarf-cassowary": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "BirdLife International factsheet, 2024",
+    "url": "https://datazone.birdlife.org/species/factsheet/dwarf-cassowary-casuarius-bennetti"
+   }
+  ]
+ },
+ "dyeing-poison-dart-frog": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN Red List via Amphibian Species of the World",
+    "url": "https://amphibiansoftheworld.amnh.org"
+   },
+   {
+    "label": "Rojas and Pasukonis, PeerJ, 2019",
+    "url": "https://peerj.com/articles/7648"
+   }
+  ]
+ },
+ "east-africa-flamingo-lakes": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "BirdLife International, Lesser Flamingo species factsheet, 2018",
+    "url": "https://datazone.birdlife.org/species/factsheet/lesser-flamingo-phoeniconaias-minor"
+   },
+   {
+    "label": "Kenya Wildlife Service, Lake Nakuru National Park",
+    "url": "https://kws.go.ke/park/lake-nakuru-national-park/"
+   }
+  ]
+ },
+ "eastern-box-turtle": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN Tortoise and Freshwater Turtle Specialist Group, Terrapene carolina account, 2015",
+    "url": "https://iucn-tftsg.org/cbftt/species-accounts/terrapene-carolina-085/"
+   },
+   {
+    "label": "NCpedia",
+    "url": "https://ncpedia.org/node/819"
+   }
+  ]
+ },
+ "eastern-hemlock-2": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "eastern-kingsnake": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN Red List, Lampropeltis getula, 2019",
+    "url": "https://www.iucnredlist.org"
+   },
+   {
+    "label": "Virginia Herpetological Society, Eastern Kingsnake",
+    "url": "https://virginiaherpetologicalsociety.com/reptiles/snakes/eastern-kingsnake/"
+   }
+  ]
+ },
+ "eastern-ninebark": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "eastern-red-cedar": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "eastern-redbud": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "eastern-white-pine": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "echinacea": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "ecotourism-benefits": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "egyptian-cobra": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "electric-eel-2": {
+  "on": "2026-12-13",
+  "checked": true,
+  "links": [
+   {
+    "label": "FishBase / IUCN, Electrophorus electricus",
+    "url": "https://fishbase.se/summary/4535"
+   },
+   {
+    "label": "de Santana and others, Nature Communications, 2019; Cornell University, 2019",
+    "url": "https://news.cornell.edu/node/313316"
+   }
+  ]
+ },
+ "elegant-crested-tinamou": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "US Fish and Wildlife Service taxonomic tree",
+    "url": "https://www.fws.gov/taxonomic-tree/1672561"
+   }
+  ]
+ },
+ "elephant-population-recovery": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "elephant-sanctuaries-thailand-southeast-asia": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": [
+   {
+    "label": "Wildlife Conservation Society Thailand, Asian Elephant",
+    "url": "https://thailand.wcs.org/en-us/Wildlife/Asian-Elephant.aspx"
+   },
+   {
+    "label": "FAO, Thailand logging ban report",
+    "url": "https://www.fao.org/3/AD031E/ad031e0i.htm"
+   }
+  ]
+ },
+ "emerald-tree-boa": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Wikipedia Corallus batesii, Reptile Database",
+    "url": "https://en.wikipedia.org/wiki/Corallus_batesii"
+   }
+  ]
+ },
+ "emperor-dragonfly": {
+  "on": "2026-12-19",
+  "checked": false,
+  "links": []
+ },
+ "emu": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "encrusting-purple-sponge-2": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "National Cancer Institute, NCI Drug Dictionary, eribulin mesylate",
+    "url": "https://www.cancer.gov/publications/dictionaries/cancer-drug/def/eribulin-mesylate"
+   },
+   {
+    "label": "Brazilian taxonomic study via search",
+    "url": "https://repository.si.edu/bitstream/handle/10088/7656/iz_Ruetzler_et_al_2007c.pdf"
+   }
+  ]
+ },
+ "english-elm": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "english-oak": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "english-walnut": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "escallonia": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "eurasian-badger": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Judge and others, Scientific Reports 2017.",
+    "url": "https://www.nature.com/articles/s41598-017-00378-3"
+   }
+  ]
+ },
+ "eurasian-otter": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "european-ash-2": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "european-beech": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "european-common-frog": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": []
+ },
+ "european-eel-2": {
+  "on": "2026-12-13",
+  "checked": true,
+  "links": []
+ },
+ "european-elderberry": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "european-fire-bellied-toad": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN Red List, Bombina bombina, 2009, via AmphibiaWeb and EUNIS",
+    "url": "https://amphibiaweb.org/species/2041"
+   },
+   {
+    "label": "Fluet-Chouinard et al., Nature, 2023",
+    "url": "https://link.springer.com/article/10.1038/s41586-022-05572-6"
+   }
+  ]
+ },
+ "european-larch": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "evening-primrose": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "eyelash-viper": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": [
+   {
+    "label": "Reptile Database, Bothriechis schlegelii",
+    "url": "https://reptile-database.reptarium.cz/species?genus=Bothriechis&species=schlegelii"
+   }
+  ]
+ },
+ "fennec-fox": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN Red List, Vulpes zerda, 2015, e.T41588A46173447, via canids.org",
+    "url": "https://canids.org/canids/fennec-fox/"
+   },
+   {
+    "label": "CITES Appendices",
+    "url": "https://gazette.gc.ca/rp-pr/p2/2025/2025-03-26/html/sor-dors73-eng.html"
+   },
+   {
+    "label": "Arab News, Six national animals from across the Arab world",
+    "url": "https://arabnews.com/node/1329176"
+   }
+  ]
+ },
+ "feverfew": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "fig": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "fire-salamander": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": [
+   {
+    "label": "Martel et al., PNAS, 2013",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3780879"
+   }
+  ]
+ },
+ "fire-sponge": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "fishtail-palm-2": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "flower-pot-coral": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "flowering-almond": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "flowering-currant": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "flowering-dogwood": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "flying-snake": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "forsythia": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "fossa": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "fragrant-sumac": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "frill-sponge": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "frilled-lizard": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "fringetree": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "fuchsia": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "fulvous-whistling-duck": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "gaboon-viper": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "gadwall": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "galapagos-giant-tortoise": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "galapagos-islands-2": {
+  "on": "2026-12-13",
+  "checked": true,
+  "links": [
+   {
+    "label": "Yale Environment 360, \"Captive breeding program saves Galapagos tortoises from near extinction\", 2020",
+    "url": "https://e360.yale.edu/digest/captive-breeding-program-saves-galapagos-tortoises-from-near-extinction"
+   },
+   {
+    "label": "UN Environment Programme, \"Diego, key to saving his species, returns home\", 2020",
+    "url": "https://unep.org/news-and-stories/story/diego-key-saving-his-species-returns-home-after-more-80-years"
+   },
+   {
+    "label": "PLoS ONE, \"Archipelago-wide island restoration in the Galapagos Islands\", 2011",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3092746"
+   }
+  ]
+ },
+ "gambels-quail": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "gelada": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "gemmifera-acropora": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": [
+   {
+    "label": "Ferrario et al., Nature Communications, 2014",
+    "url": "https://www.usgs.gov/news/coral-reefs-are-critical-risk-reduction-adaptation"
+   },
+   {
+    "label": "AIMS",
+    "url": "https://www.aims.gov.au/cots"
+   }
+  ]
+ },
+ "gentian": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "gharial": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "giant-barrel-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "giant-freshwater-stingray": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "giant-glass-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "giant-oarfish": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "giant-otter": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "giant-panda": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "giant-sequoia": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "gila-monster": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "ginger": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "giraffe-sanctuaries-kenya": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "globe-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "glossy-privet": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "glove-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "golden-mantella": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "golden-pheasant": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "golden-poison-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "goliath-beetle": {
+  "on": "2026-12-19",
+  "checked": false,
+  "links": []
+ },
+ "goliath-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "gooseberry": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "gray-tree-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "gray-wolf-3": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "gray-wolf": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "great-curassow": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "great-migration-tanzania": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "great-spotted-kiwi": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "great-tinamou": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "great-white-shark": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "greater-prairie-chicken": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "greater-sage-grouse": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "greater-scaup": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "greater-white-fronted-goose": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "green-and-golden-bell-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "green-anole": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "green-ash": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "green-mamba": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "green-peafowl": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "green-poison-dart-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "green-sea-anemone": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "green-sea-turtle": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "green-tree-python": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "green-winged-teal": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "grey-mangrove": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "greylag-goose": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "grizzly-bear-3": {
+  "on": "2026-12-13",
+  "checked": true,
+  "links": [
+   {
+    "label": "NPS Katmai, History, 2024",
+    "url": "https://www.nps.gov/katm/learn/historyculture/history.htm"
+   },
+   {
+    "label": "ADF&G, McNeil River management report, 2005",
+    "url": "https://adfg.alaska.gov/static/lands/protectedareas/mcneilriver/pdfs/2005mcneilmanagementreport.pdf"
+   },
+   {
+    "label": "ADF&G, Brown Bear",
+    "url": "https://adfg.alaska.gov/static/education/wns/brown_bear.pdf"
+   },
+   {
+    "label": "US Fish and Wildlife Service, Kodiak National Wildlife Refuge, About Us",
+    "url": "https://www.fws.gov/locations/kodiak-national-wildlife-refuge/about-us"
+   }
+  ]
+ },
+ "grizzly-bear": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "groundhog": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "guanaco": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "guelder-rose": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "guinea-pig": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "habitat-loss-and-wildlife": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "habitat-restoration-techniques": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "hamadryas-baboon": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "harbor-seal": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "harlequin-duck": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "hawksbill-turtle": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "hawthorn": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "hazel": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "hellbender": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "hepatica": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "hermanns-tortoise": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "hermit-crab-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "highbush-blueberry": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "highland-tinamou": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "hippopotamus-3": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": [
+   {
+    "label": "CITES, Hippopotamus amphibius, CoP19 proposal, 2022",
+    "url": "https://cites.org/sites/default/files/eng/cop/19/prop/as_received/E-Hippopotamus_amphibius.pdf"
+   },
+   {
+    "label": "Ramsar and World Heritage Conventions case study, Okavango Delta",
+    "url": "https://www.ramsar.org/sites/default/files/documents/library/ramsar_whc_case_study_okavango_delta_e.pdf"
+   }
+  ]
+ },
+ "hippopotamus": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "hoatzin": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "honduran-white-bat": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "honeycomb-glass-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "horned-guan": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "horse-chestnut": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "human-wildlife-conflict": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "hummingbird-sanctuaries-worldwide": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": [
+   {
+    "label": "Cornell Lab of Ornithology, BirdNET+ taxonomy, Ensifera ensifera, 2024",
+    "url": "https://birdnet.cornell.edu/taxonomy/species/Ensifera%20ensifera"
+   },
+   {
+    "label": "Hummingbird Central, Hummingbirds of South America, 2024",
+    "url": "https://hummingbirdcentral.com/hummingbirds-of-south-america.htm"
+   },
+   {
+    "label": "Hummingbird Central, Hummingbirds of Ecuador",
+    "url": "https://hummingbirdcentral.com/hummingbirds-of-ecuador.htm"
+   }
+  ]
+ },
+ "iberian-lynx": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "indian-cobra": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "indian-peafowl-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "inland-taipan": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "italian-stone-pine": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "jacaranda": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "jaguar-3": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": [
+   {
+    "label": "Oryx, The jaguar's spots are darker than they appear, 2017",
+    "url": "https://www.cambridge.org/core/product/07988F672DDB1CD701370FC3E196199E/core-reader"
+   }
+  ]
+ },
+ "jaguar": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "japanese-azalea": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "japanese-beautyberry": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "japanese-cedar-2": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "japanese-giant-salamander": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "japanese-holly": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "japanese-macaque": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "japanese-pieris": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "japanese-pittosporum": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "japanese-quail": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "japanese-snowbell": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "javan-rhinoceros": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "jojoba": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "juniper": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "kakapo": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "kihansi-spray-toad": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "king-cobra": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "king-eider": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "koala": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "komodo-dragon": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "komodo-national-park": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": [
+   {
+    "label": "Natural History Museum, Komodo dragon is now listed as Endangered, 2021",
+    "url": "https://www.nhm.ac.uk/discover/news/2021/september/komodo-dragon-is-now-listed-as-endangered-from-rising-sea-levels.html"
+   },
+   {
+    "label": "WWF, Komodo National Park, Indonesia",
+    "url": "https://wwf.panda.org/knowledge_hub/where_we_work/coraltriangle/coraltrianglefacts/places/komodonationalparkindonesia"
+   },
+   {
+    "label": "IUCN World Heritage Outlook, Komodo National Park",
+    "url": "https://worldheritageoutlook.iucn.org/node/1051"
+   }
+  ]
+ },
+ "korean-spice-viburnum": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "lace-monitor": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "lady-amhersts-pheasant-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "lake-oku-clawed-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "lake-titicaca-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "laurustinus": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "lavender": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "leatherback-sea-turtle": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "leathery-sponge-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "lemon-balm": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "lemongrass": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "lemur-trekking-madagascar": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": [
+   {
+    "label": "Lemur Conservation Network, The IUCN Red List and lemurs, 2021",
+    "url": "https://www.lemurconservationnetwork.org/learn/the-iucn-red-list-and-lemurs/"
+   }
+  ]
+ },
+ "leopard-gecko": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "leopard": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "lesser-rhea": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "lesser-scaup": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "leucothoe": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "lion-walking-safari-zambia": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "World Bank, Enhancing Conservation Through Data-Driven Decision Making in Zambia, 2025",
+    "url": "https://www.worldbank.org/en/news/feature/2025/04/10/enhancing-conservation-through-data-driven-decision-making-in-zambia"
+   }
+  ]
+ },
+ "lion": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "lions-mane-jellyfish": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "little-spotted-kiwi": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "little-tinamou": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "loggerhead-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "lord-howe-island-stick-insect": {
+  "on": "2026-12-19",
+  "checked": false,
+  "links": []
+ },
+ "lovage": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "maleo": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "mallard": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "malleefowl": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "manatee": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN Red List, Trichechus manatus, Deutsch and Morales-Vela, 2024 assessment",
+    "url": "https://www.iucnredlist.org"
+   },
+   {
+    "label": "U.S. Fish and Wildlife Service, Crystal River National Wildlife Refuge",
+    "url": "https://www.fws.gov/refuge/crystal-river/about-us"
+   }
+  ]
+ },
+ "mandarinfish-2": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "mandrill": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "maned-wolf": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "mangrove-snake": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "manta-rays": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": [
+   {
+    "label": "Shark and Ray Areas",
+    "url": "https://peerj.com/articles/11992"
+   },
+   {
+    "label": "Ari and D'Agostino, Journal of Ethology, 2016; Stewart and others, Manta Trust, 2016",
+    "url": "https://research.mantatrust.org/stewart-et-al-2016-3"
+   },
+   {
+    "label": "O'Malley, Lee-Brooks and Medd, PLoS ONE, 2013",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3669133"
+   },
+   {
+    "label": "CITES, CoP16 Prop. 46, 2013",
+    "url": "https://cites.org/sites/default/files/eng/cop/16/prop/E-CoP16-Prop-46.pdf"
+   }
+  ]
+ },
+ "manzanita": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "marigold": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "marine-conservation-travel": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": [
+   {
+    "label": "WWF, Coral Triangle facts",
+    "url": "https://wwf.panda.org/knowledge_hub/where_we_work/coraltriangle/coraltrianglefacts"
+   },
+   {
+    "label": "NASA Earth Observatory, Lighthouse Reef and the Great Blue Hole",
+    "url": "https://science.nasa.gov/earth/earth-observatory/lighthouse-reef-and-the-great-blue-hole-147158"
+   },
+   {
+    "label": "World Economic Forum, This nation is the first to require tourists to sign an eco pledge, 2017",
+    "url": "https://www.weforum.org/stories/2017/12/this-nation-is-the-first-to-require-tourists-to-sign-an-eco-pledge/"
+   }
+  ]
+ },
+ "marine-iguana": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "mediterranean-heather": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "mediterranean-jellyfish": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "mediterranean-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "meerkat-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "meerkat-4": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "GBIF, Suricata suricatta",
+    "url": "https://gbif.org/species/12332862"
+   },
+   {
+    "label": "SANParks, Kgalagadi Transfrontier Park overview",
+    "url": "https://www.sanparks.org/conservation/transfrontier/kgalagadi/overview"
+   },
+   {
+    "label": "Tswalu Kalahari Reserve, fact sheet 2024",
+    "url": "https://tswalu.com/wp-content/uploads/2024/10/241016-Tswalu-Fact-Sheet-2024_compressed.pdf"
+   }
+  ]
+ },
+ "mexican-orange-blossom": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "mezereon": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "midwife-toad": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "milk-thistle": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "milos-viper": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "mock-orange": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "monarch-butterfly": {
+  "on": "2026-12-19",
+  "checked": false,
+  "links": []
+ },
+ "monocled-cobra": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "moose-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "moose-5": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "Maine Department of Inland Fisheries and Wildlife, moose pages and 2012 aerial survey",
+    "url": "https://www.maine.gov/ifw/fish-wildlife/wildlife/species-information/mammals/moose.html"
+   },
+   {
+    "label": "Ontario Parks, Algonquin Provincial Park",
+    "url": "https://ontarioparks.ca/park/algonquin"
+   },
+   {
+    "label": "US National Park Service, Denali park statistics",
+    "url": "https://www.nps.gov/dena/learn/management/statistics.htm"
+   }
+  ]
+ },
+ "mountain-gorilla-3": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "mountain-gorilla-4": {
+  "on": "2026-12-14",
+  "checked": true,
+  "links": []
+ },
+ "mountain-gorilla-5": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "mountain-gorilla": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "mountain-laurel": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "mushroom-jellyfish": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "nandina": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "narwhal": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "nettle": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "new-jersey-tea": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "nile-crocodile-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "nile-monitor": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "north-american-beaver": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "northern-bobwhite-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "northern-cassowary": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "northern-leopard-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "northern-pintail": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "northern-shoveler": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "ocean-pollution": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "ocean-sunfish": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "ocellated-turkey": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "olm": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "orange-ball-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "orangutan-rehabilitation-centers-borneo": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN Red List via Mongabay, \"Bornean orangutan declared Critically Endangered as forests shrink\", 2016",
+    "url": "https://news.mongabay.com/2016/07/bornean-orangutan-declared-critically-endangered-as-forests-shrink/"
+   },
+   {
+    "label": "Voigt and others, Current Biology, 2018, via NPR",
+    "url": "https://www.npr.org/sections/thetwo-way/2018/02/15/585983258/borneo-has-lost-100-000-orangutans-since-1999"
+   },
+   {
+    "label": "Sabah Wildlife Department, Sepilok 50th anniversary, 2014",
+    "url": "https://kepkas.sabah.gov.my/sepilok-orangutan-rehab-centre-to-mark-50th-anniversary"
+   }
+  ]
+ },
+ "orangutan": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "orchid-mantis": {
+  "on": "2026-12-19",
+  "checked": false,
+  "links": []
+ },
+ "oregon-grape": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "oregon-spotted-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "ostrich-3": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "pagoda-dogwood": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "painted-reed-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "painted-turtle": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "palo-verde": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "parsley": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "penguin-watching-antarctica": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "Guinness World Records, Fastest bird swimmer",
+    "url": "https://guinnessworldrecords.com/world-records/70933-fastest-bird-swimmer"
+   },
+   {
+    "label": "IAATO, General visitor guidelines",
+    "url": "https://iaato.org"
+   }
+  ]
+ },
+ "perentie": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "periodical-cicada": {
+  "on": "2026-12-19",
+  "checked": false,
+  "links": []
+ },
+ "peru-poison-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "pesticides-and-wildlife": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "philippine-eagle": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "photinia": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "pink-vase-sponge-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "pipe-organ-coral": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "piping-guan": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "plains-zebra": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "plating-montipora": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "platypus": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "ploughshare-tortoise": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "poaching-crisis": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "polar-bear-3": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN SSC Polar Bear Specialist Group, status reports 2021 and 2024 to 2025",
+    "url": "https://iucn.org/sites/default/files/2025-04/2024-2025-iucn-ssc-polar-bear-sg-report_publication_r2.pdf"
+   },
+   {
+    "label": "CBC News, \"Polar bear decline in Western Hudson Bay 'a lot larger' than expected\", 2022",
+    "url": "https://amp.cbc.ca/news/science/canadian-polar-bears-1.6696586"
+   }
+  ]
+ },
+ "polar-bear": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "possumhaw": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "protected-areas-work": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "puff-adder": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "puma": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "purple-frog": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "purple-sponge-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "purple-tube-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "radiated-tortoise": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "raja-ampat-marine-wildlife": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "The Nature Conservancy, Protecting the Bird's Head Seascape",
+    "url": "https://nature.org/en-us/about-us/where-we-work/asia-pacific/indonesia/stories-in-indonesia/birds-head-seascape"
+   }
+  ]
+ },
+ "ramose-glass-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "raspberry-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "red-boring-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "red-eared-slider": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "red-eyed-tree-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "red-fox": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "red-junglefowl": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "red-kangaroo": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "red-panda-2": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "GBIF/IUCN listing; TRAFFIC, Red panda briefing",
+    "url": "https://www.traffic.org/site/assets/files/10540/red-panda-briefing-en.pdf"
+   }
+  ]
+ },
+ "red-panda": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "red-raspberry": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "red-sea-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "red-sponge-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "red-sponge-3": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "red-volcano-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "redhead": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "reef-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "reevess-pheasant": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "reindeer": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "reticulated-python": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "rice": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "rinkhals": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "rose-of-sharon": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "rosss-goose": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "rufescent-tinamou": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "ruffed-grouse": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "safari-in-kenya": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "Lewa Wildlife Conservancy, The Grevy's zebra",
+    "url": "https://www.lewa.org/what-we-do/the-grevys-zebra/"
+   },
+   {
+    "label": "Kenya Wildlife Service, Our Conservation Journey",
+    "url": "https://kws.go.ke/our-story/"
+   },
+   {
+    "label": "WWF UK, Kenya's black rhinos continue rebound",
+    "url": "https://www.wwf.org.uk/press-release/kenyas-black-rhinos-continue-rebound"
+   },
+   {
+    "label": "BirdLife International, Kakamega Forest IBA factsheet",
+    "url": "https://datazone.birdlife.org/site/factsheet/kakamega-forest-iba-kenya"
+   }
+  ]
+ },
+ "saffron": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "sagalla-caecilian": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "saltwater-crocodile": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "saola": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "sasanqua-camellia": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "sea-buckthorn": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "sea-nettle": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "sea-otter": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "sea-turtle-conservation-travel": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "IUCN, Red List update, October 2025",
+    "url": "https://iucn.org/press-release/202510/arctic-seals-threatened-climate-change-birds-decline-globally-iucn-red-list"
+   },
+   {
+    "label": "Sea Turtle Conservancy",
+    "url": "https://conserveturtles.org/?p=237"
+   },
+   {
+    "label": "Sea Turtle Conservancy",
+    "url": "https://conserveturtles.org/?p=418"
+   },
+   {
+    "label": "Queensland Government, Loggerhead turtles",
+    "url": "https://www.qld.gov.au/environment/plants-animals/conservation/threatened-species/featured-projects/loggerhead-turtles"
+   },
+   {
+    "label": "Wikipedia, National Marine Park of Zakynthos",
+    "url": "https://en.wikipedia.org/wiki/National_Marine_Park_of_Zakynthos"
+   }
+  ]
+ },
+ "serengeti": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "Wikipedia, Serengeti National Park",
+    "url": "https://en.wikipedia.org/wiki/Serengeti_National_Park"
+   },
+   {
+    "label": "BirdLife International, Serengeti National Park IBA factsheet",
+    "url": "https://datazone.birdlife.org/site/factsheet/serengeti-national-park-iba-tanzania/text"
+   },
+   {
+    "label": "WWF, Greater Serengeti grassland ecosystem",
+    "url": "https://ecoregions.worldwildlife.org/ecoregions/at0714"
+   }
+  ]
+ },
+ "sheet-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "shrubby-cinquefoil": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "siamang": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "sidewinder": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "silent-invaders-invasive-species-extinction": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "simple-glass-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "slowworm": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "smew": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "smooth-hydrangea": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "smooth-sumac": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "snow-goose": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "snow-leopard": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "sorrel": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "southern-cassowary": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "spearmint": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "species-reintroduction": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "spectacled-caiman": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "spicebush": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "spider-tortoise": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "spotted-tinamou": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "spreading-cotoneaster": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "spring-peeper": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "spruce-grouse": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "stellers-eider": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "strawberry-poison-dart-frog": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "strawberry-sponge-2": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "strawberry-tree": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "striped-hyena": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "sumatran-orangutan": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "summersweet": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "sunda-pangolin": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "superb-starling": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "surf-scoter": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "surinam-toad": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "sweetbay-magnolia": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "sweetspire": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "sycon-sponge": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "tarragon": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "tasmanian-devil": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "tatarian-honeysuckle": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "tataupa-tinamou": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "tea-tree": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "teasel": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "technology-against-poaching": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "thicket-tinamou": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "thorny-devil": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "thornyleaf-elaeagnus": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "three-toed-sloth": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "tiger-reserves-in-india": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "Government of India, Press Information Bureau",
+    "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2076921"
+   },
+   {
+    "label": "PIB, Status of Tigers 2022",
+    "url": "https://www.business-standard.com/india-news/india-has-3682-tigers-home-to-75-of-global-numbers-tiger-census-data-123072900501_1.html"
+   },
+   {
+    "label": "Mongabay India, 2019",
+    "url": "https://india.mongabay.com/2019/08/commentary-tiger-tiger-burning-bright-historical-efforts-have-yielded-conservation-results"
+   },
+   {
+    "label": "PIB / WWF",
+    "url": "https://www.worldwildlife.org/magazine/issues/winter-2023/articles/in-india-a-massive-survey-holds-good-news-for-tigers"
+   }
+  ]
+ },
+ "tiger": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "tomato-frog": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "touch-me-not-sponge": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "toyon": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "trumpeter-swan": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "tuatara": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "tufted-duck": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "turmeric": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "vaquita": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "variegated-tinamou": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "venus-flower-basket": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "virginia-witch-hazel": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "walrus": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "wandering-whistling-duck": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "warty-sea-sponge": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "water-moccasin": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "wax-myrtle": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "west-indian-sea-sponge": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "western-diamondback-rattlesnake": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "western-honey-bee": {
+  "on": "2026-12-19",
+  "checked": false,
+  "links": []
+ },
+ "western-lowland-gorilla": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "whale-shark": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "whale-watching-destinations": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "South African Tourism, The Whale Crier of Hermanus",
+    "url": "https://southafrica.net/au/en/travel/article/the-whale-crier-of-hermanus"
+   },
+   {
+    "label": "National Geographic Society press release, 2023",
+    "url": "https://news.nationalgeographic.org/dominica-establishes-worlds-first-sperm-whale-reserve-a-boost-for-climate-biodiversity-and-the-local-economy/"
+   },
+   {
+    "label": "UNESCO World Heritage Centre",
+    "url": "https://whc.unesco.org/en/list/554"
+   }
+  ]
+ },
+ "wheat": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "white-handed-gibbon": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "white-lipped-pit-viper": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "white-rhinoceros": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "white-throated-tinamou": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "whites-tree-frog": {
+  "on": "2026-12-13",
+  "checked": false,
+  "links": []
+ },
+ "whooper-swan": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "why-elephants-do-wallowing": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "wildlife-corridors": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "wildlife-photography-safari": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": [
+   {
+    "label": "Africa Geographic and &Beyond, Mashatu photographic hides",
+    "url": "https://www.andbeyond.com/experiences/africa/botswana/mashatu-game-reserve/photo-mashatu/"
+   }
+  ]
+ },
+ "wildlife-protection-laws": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": []
+ },
+ "wildlife-through-the-lens-greatest-national-parks-for-wildlife-photography": {
+  "on": "2026-12-08",
+  "checked": false,
+  "links": [
+   {
+    "label": "Parks Canada, Wapusk National Park",
+    "url": "https://parks.canada.ca/pn-np/mb/wapusk"
+   },
+   {
+    "label": "Wikipedia, Serengeti",
+    "url": "https://en.wikipedia.org/wiki/Serengeti"
+   }
+  ]
+ },
+ "wings-and-wild-places-bird-photography": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "African Bird Club, Uganda introduction",
+    "url": "https://www.africanbirdclub.org/countries/uganda/uganda-introduction/"
+   },
+   {
+    "label": "BirdLife International, Sri Lanka country profile",
+    "url": "https://datazone.birdlife.org/country/sri-lanka/species"
+   },
+   {
+    "label": "Howler Magazine, Beautiful Birds of Costa Rica, 2021",
+    "url": "https://www.pressreader.com/costa-rica/howler-magazine/20210801/282312503118438"
+   }
+  ]
+ },
+ "winter-jasmine": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "wood-duck": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "wood-sponge-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "yarrow": {
+  "on": "2026-12-18",
+  "checked": false,
+  "links": []
+ },
+ "yellow-anaconda": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "yellow-fever-mosquito": {
+  "on": "2026-12-19",
+  "checked": false,
+  "links": []
+ },
+ "yellow-legged-tinamou-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "yellow-sponge-2": {
+  "on": "2026-12-14",
+  "checked": false,
+  "links": []
+ },
+ "yellowstone-national-park": {
+  "on": "2026-12-08",
+  "checked": true,
+  "links": [
+   {
+    "label": "National Park Service, Yellowstone park facts",
+    "url": "https://www.nps.gov/yell/planyourvisit/parkfacts.htm"
+   },
+   {
+    "label": "National Park Service, Yellowstone grizzly pages",
+    "url": "https://www.nps.gov/yell/learn/forty-years-of-grizzly-bear-recovery.htm"
+   }
+  ]
+ }
+}
