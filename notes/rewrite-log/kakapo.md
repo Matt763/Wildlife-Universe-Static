@@ -37,3 +37,16 @@ IUCN: Critically Endangered (CR) in the text, same as posts.json. Not checked on
 
 META description: The kakapo is the world's heaviest parrot, and it cannot fly. Only about 247 are left, each with a name. See how a rescue team keeps them alive.
 META excerpt: The kakapo is a flightless, night-living parrot with only about 247 birds left. It lost its forests to predators, and a dedicated team is now bringing it back.
+
+## Profile sections added (2026-12-22)
+- Length 58 to 64 cm, wingspan 82 cm, males 1.5 to 3 kg, females 0.95 to 1.6 kg; colour and markings; soft feathers; no keel, flight muscle 3.3% of body mass; parachutes, females glide 3 to 4 m. Source: Wikipedia, Kakapo, https://en.wikipedia.org/wiki/K%C4%81k%C4%81p%C5%8D
+- Males weigh up to 4 kg; lifespan possibly 60 to 90 years. Source: New Zealand Department of Conservation, Kakapo, https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/kakapo/
+- Foods (shoots, roots, seeds, nuts, berries, fruit, moss, fungi, bark), 1984 study of 25 plant species, small gizzard and foregut fermentation, fibre balls. Source: Wikipedia, Kakapo, https://en.wikipedia.org/wiki/K%C4%81k%C4%81p%C5%8D
+- Herbivore; rimu fruit from high branch tips, supplejack, tubers; feeds almost only on key foods when abundant; crescent chews; ridged upper mandible; extra food in breeding season; breeds only when rimu masts; females at least 5 years old; males display from December, boom up to 8 hours a night for 2 to 3 months; males do not help; nest sites; 1 to 4 eggs; hatch after about 30 days; mother alone, leaves nest at night; fledge at about 10 weeks; fed up to 6 months. Source: New Zealand Department of Conservation, Kakapo behaviour, https://doc.govt.nz/nature/native-animals/birds/birds-a-z/kakapo/behaviour
+FACTCHECKED: yes
+
+## Possible errors found
+- Article says females start breeding at 9 to 11 years; DOC says at least 5 years, often older (Wikipedia notes 5-year-old breeders). Not changed.
+- Article says rimu fruits every two to five years; DOC says every 2 to 4 years. Not changed.
+- Article says the boom carries up to five kilometres; DOC says hundreds of metres, Wikipedia says at least 1 km. Not changed.
+- Article says about 247 birds alive; the DOC kakapo page currently says 325 (and a DOC 2026 search snippet gave 236 before the 2026 season). Not changed.

@@ -44,3 +44,21 @@ IUCN: Critically Endangered in the text, same as posts.json (CR). Not checked on
 
 META description: The Javan rhinoceros is Earth's rarest large land mammal, with about 72 to 82 left on one Indonesian peninsula. See what threatens it.
 META excerpt: Fewer than a hundred Javan rhinos live in one forest, and none live in zoos. Find out how camera traps, rangers and a planned second home may save them.
+
+## Profile sections added (2026-12-22)
+- Adults are 1.5 to 1.7 m at the shoulder and 2 to 4 m long including the head. Source: International Rhino Foundation, Javan Rhino, https://rhinos.org/about-rhinos/rhino-species/javan-rhino/
+- Weights reported from 900 to 2,300 kg. Source: Wikipedia, Javan rhinoceros, https://en.wikipedia.org/wiki/Javan_rhinoceros
+- Males and females similar in size, females may be slightly bigger; skin hairless, grey or grey-brown, folds to shoulder, back, rump, saddle shape at neck. Source: Wikipedia, Javan rhinoceros, https://en.wikipedia.org/wiki/Javan_rhinoceros
+- Folds look like armour plates. Source: International Rhino Foundation, Javan Rhino, https://rhinos.org/about-rhinos/rhino-species/javan-rhino/
+- Only males have a horn, usually under 25 cm, longest 27 cm; females hornless, may have a tiny bump; long pointed prehensile upper lip. Source: Wikipedia, Javan rhinoceros, https://en.wikipedia.org/wiki/Javan_rhinoceros
+- Herbivore that does not eat grass; prefers softer plants such as some figs; bends taller plants. Source: Animal Diversity Web, Rhinoceros sondaicus, https://animaldiversity.org/accounts/Rhinoceros_sondaicus
+- Pure browser in current habitat (shoots, twigs, young leaves, fallen fruit); knocks down saplings; needs salt; no salt licks at Ujung Kulon; drinks seawater. Source: Wikipedia, Javan rhinoceros, https://en.wikipedia.org/wiki/Javan_rhinoceros
+- More than 300 plant species in the diet; may have been a mixed feeder elsewhere. Source: International Rhino Foundation, Javan Rhino, https://rhinos.org/about-rhinos/rhino-species/javan-rhino/
+- Solitary except breeding pairs and mothers with calves; no captive births; at least four calves recorded Aug 2023 to 2024, one aged 3 to 5 months in May 2024; lifespan 30 to 45 years. Source: Wikipedia, Javan rhinoceros, https://en.wikipedia.org/wiki/Javan_rhinoceros
+- Males mature at about 10 years; one calf at a time; weaned within 1 to 2 years; cow stays with calf up to two years; lifespan 30 to 40 years. Source: Animal Diversity Web, Rhinoceros sondaicus, https://animaldiversity.org/accounts/Rhinoceros_sondaicus
+- Longevity unknown, probably 30 to 40 years. Source: International Rhino Foundation, Javan Rhino, https://rhinos.org/about-rhinos/rhino-species/javan-rhino/
+FACTCHECKED: yes
+
+## Possible errors found
+- The article says a female has a calf every four to five years (matches Animal Diversity Web). The International Rhino Foundation says inter-birth intervals are unknown but probably 2 to 3 years, and gives gestation as presumed 15 to 16 months. Worth softening in a later pass.
+- Seasonal diet changes could not be sourced, so none are described.

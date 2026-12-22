@@ -35,3 +35,20 @@ META excerpt: A desert antelope that never needs to drink was once seen in herds
 - CITES Appendix I "since 1975": year dropped (US Fish and Wildlife Service rule gives 1983, so sources conflict). Appendix I kept. Source: USFWS, Federal Register 05-17431 (2005), https://www.fws.gov/sites/default/files/federal_register_document/05-17431.pdf
 - Arabian oryx moved "from Critically Endangered to Vulnerable in 2011": corrected to Endangered to Vulnerable. Source: IUCN, Arabian oryx factsheet (2011), https://iucn.org/sites/default/files/import/downloads/arabian_oryx_factsheet.pdf
 FACTCHECKED: yes
+
+## Profile sections added (2026-12-22)
+- Shoulder height 95 to 115 cm and weight 60 to 125 kg; males slightly larger; tail 25 to 35 cm. Source: Animal Diversity Web, Addax nasomaculatus, https://animaldiversity.org/accounts/Addax_nasomaculatus/
+- Horns with 1.5 to 3 spiral twists, average about 72 cm; white markings on face, ears, belly, hips, legs; black forehead tuft. Source: Animal Diversity Web, Addax nasomaculatus, https://animaldiversity.org/accounts/Addax_nasomaculatus/
+- Brown or black X over the nose; scent glands on all four feet; also called screwhorn antelope (from article). Source: Wikipedia, Addax, https://en.wikipedia.org/wiki/Addax
+- Staple grasses Aristida, Panicum, Stipagrostis; seeds the main protein; browses acacia leaves only when grasses are absent. Source: Wikipedia, Addax, https://en.wikipedia.org/wiki/Addax
+- Eats scrub, leaves, stems, flowers; travels great distances for sparse plants; most water from food. Source: Animal Diversity Web, Addax nasomaculatus, https://animaldiversity.org/accounts/Addax_nasomaculatus/
+- Collects morning dew from leaves. Source: Smithsonian's National Zoo, Addax, https://nationalzoo.si.edu/animals/addax
+- Breeds all year with birth peaks in winter and early spring; gestation 257 to 264 days; usually one young (range 1 to 2). Source: Animal Diversity Web, Addax nasomaculatus, https://animaldiversity.org/accounts/Addax_nasomaculatus/
+- Females mature at 2 to 3 years, males about 2 years; newborn about 5 kg; mating again 2 to 3 days after birth; weaning 23 to 29 weeks. Source: Wikipedia, Addax, https://en.wikipedia.org/wiki/Addax
+- Weaning range up to 39 weeks; captive lifespan up to 25 years. Source: Animal Diversity Web, Addax nasomaculatus, https://animaldiversity.org/accounts/Addax_nasomaculatus/
+- Wild lifespan up to 19 years. Source: Wikipedia, Addax, https://en.wikipedia.org/wiki/Addax
+FACTCHECKED: yes
+Notes: sources disagree on head-body length (ADW 150 to 170 cm, Wikipedia 120 to 130 cm) and shoulder height (Smithsonian 85 to 95 cm), so length was left out and the overlapping shoulder range used. Smithsonian reports captive records of only 11 and 14 years.
+
+## Possible errors found
+- None found in the existing text.

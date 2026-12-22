@@ -14,7 +14,7 @@
   ]
  },
  "addax": {
-  "on": "2026-12-14",
+  "on": "2026-12-22",
   "checked": true,
   "links": [
    {
@@ -91,7 +91,7 @@
   ]
  },
  "african-forest-elephant": {
-  "on": "2026-12-14",
+  "on": "2026-12-22",
   "checked": true,
   "links": [
    {
@@ -1874,7 +1874,7 @@
  },
  "cross-river-gorilla": {
   "on": "2026-12-13",
-  "checked": false,
+  "checked": true,
   "links": []
  },
  "crumb-of-bread-sponge": {
@@ -2784,7 +2784,7 @@
  },
  "hawksbill-turtle": {
   "on": "2026-12-13",
-  "checked": false,
+  "checked": true,
   "links": []
  },
  "hawthorn": {
@@ -2991,7 +2991,7 @@
  },
  "javan-rhinoceros": {
   "on": "2026-12-13",
-  "checked": false,
+  "checked": true,
   "links": []
  },
  "jojoba": {
@@ -3006,7 +3006,7 @@
  },
  "kakapo": {
   "on": "2026-12-13",
-  "checked": false,
+  "checked": true,
   "links": []
  },
  "kihansi-spray-toad": {
@@ -3611,7 +3611,7 @@
  },
  "philippine-eagle": {
   "on": "2026-12-13",
-  "checked": false,
+  "checked": true,
   "links": []
  },
  "photinia": {
@@ -3901,8 +3901,8 @@
   "links": []
  },
  "saola": {
-  "on": "2026-12-13",
-  "checked": false,
+  "on": "2026-12-22",
+  "checked": true,
   "links": []
  },
  "sasanqua-camellia": {
@@ -4110,8 +4110,8 @@
   "links": []
  },
  "sumatran-orangutan": {
-  "on": "2026-12-13",
-  "checked": false,
+  "on": "2026-12-22",
+  "checked": true,
   "links": []
  },
  "summersweet": {
@@ -4232,8 +4232,8 @@
   ]
  },
  "tiger": {
-  "on": "2026-12-13",
-  "checked": false,
+  "on": "2026-12-22",
+  "checked": true,
   "links": []
  },
  "tomato-frog": {

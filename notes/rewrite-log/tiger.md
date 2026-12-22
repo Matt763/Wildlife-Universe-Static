@@ -36,3 +36,15 @@ Stop-slop score: directness 8, rhythm 8, trust 8, authenticity 7, density 8 = 39
 
 META description: Tigers once numbered about 100,000; today only 3,726 to 5,578 are left in the wild. See where they live, what they do for forests and how to save them.
 META excerpt: The world's biggest cat has lost more than 93% of its range. See where tigers survive, why forests need them and what is bringing some populations back.
+
+## Profile sections added (2026-12-22)
+- Head and body 1.4 to 2.8 m, tail 0.6 to 1.1 m, shoulder height 0.8 to 1.1 m; Bengal males 200 to 260 kg, females 100 to 160 kg; Sumatran males 100 to 140 kg, females 75 to 110 kg. Source: Wikipedia, Tiger, https://en.wikipedia.org/wiki/Tiger
+- Orange coat, white underparts, dark stripes, white ear spots, paler and nearly white forms, Bengal canines 7.5 to 10 cm, retractable claws, rough tongue. Source: Animal Diversity Web, Panthera tigris, https://animaldiversity.org/accounts/Panthera_tigris/
+- Prey (sambar, chital, gaur, wild pigs, monkeys, peafowl, porcupines, fish, livestock and dogs), 30 m attack distance, 56 km/h sprint, about 50 kg in one sitting, kills about once a week, hunting success 5 to 50%. Source: Wikipedia, Tiger, https://en.wikipedia.org/wiki/Tiger
+- Hunts mainly at night, neck and throat bites, 1 in 10 to 20 attacks succeed, does not eat every day, mothers raise kill rate 50%. Source: Animal Diversity Web, Panthera tigris, https://animaldiversity.org/accounts/Panthera_tigris/
+- Maturity females 3 to 4 and males 4 to 5; breeding November to April; receptive 3 to 6 days every 3 to 9 weeks; litter 1 to 7; newborn 780 to 1,600 g; eyes open 6 to 14 days; weaning 3 to 6 months; cubs join hunts at 5 to 6 months; stay 18 months to 3 years; wild lifespan 8 to 10 years, some in their 20s. Source: Animal Diversity Web, Panthera tigris, https://animaldiversity.org/accounts/Panthera_tigris/
+- Cubs leave den at about two months; males independent earlier; wild Bengal tigers live 12 to 15 years. Source: Wikipedia, Tiger, https://en.wikipedia.org/wiki/Tiger
+FACTCHECKED: yes
+
+## Possible errors found
+- None found. Sources differ on weight ranges (ADW gives larger Siberian figures, not used) and cub independence (18 months to 3 years against 18 to 24 months); the article's 18 months is the low end.

@@ -38,3 +38,16 @@ Stop-slop score: directness 8, rhythm 8, trust 8, authenticity 8, density 8 = 40
 
 META description: The saola was unknown to science until 1992, and no scientist has seen one alive in the wild. See why this rare Annamite bovid is Critically Endangered.
 META excerpt: A skull in a hunter's house revealed a new kind of large mammal in 1992. Today snares may have left only a few dozen saola, and the last camera photo is from 2013.
+
+## Profile sections added (2026-12-22)
+- Weight 80 to 100 kg; head and body about 150 cm; brown coat; white patches on neck; black stripe from shoulders; striped tail; white bands on lower legs; sharp-tipped horns on both sexes. Source: Animal Diversity Web, Pseudoryx nghetinhensis, https://animaldiversity.org/accounts/Pseudoryx_nghetinhensis/
+- Captive female: shoulder height 84 cm, back about 12 cm higher; horns about 35 to 50 cm, dark brown or black, roughly twice the head length; white patches on face, throat, neck sides; facial glands and musky paste; fed on ferns and broad-leaved shrubs and trees, preferring the latter; fed by day with long tongue; watched about 15 days. Source: Wikipedia, Saola, https://en.wikipedia.org/wiki/Saola
+- Facial glands possibly the largest of any living mammal. Source: Animal Diversity Web, Pseudoryx nghetinhensis, https://animaldiversity.org/accounts/Pseudoryx_nghetinhensis/
+- Diet mainly leaves, ferns and flowering plants. Source: Animal Diversity Web, Pseudoryx nghetinhensis, https://animaldiversity.org/accounts/Pseudoryx_nghetinhensis/
+- Mating August to November; births April to June; one young, about one a year; gestation about 8 months (estimate); dependence perhaps a year (inferred from relatives); related bovines live 15 to 20 years. Source: Animal Diversity Web, Pseudoryx nghetinhensis, https://animaldiversity.org/accounts/Pseudoryx_nghetinhensis/
+- Captives survive weeks to months. Source: Wikipedia, Saola, https://en.wikipedia.org/wiki/Saola
+- Dropped an unsourced villager-diet sentence before saving.
+FACTCHECKED: yes
+
+## Possible errors found
+- Article says every captive saola died within weeks. Animal Diversity Web says captives generally did not survive beyond 5 months; Wikipedia says weeks to months.

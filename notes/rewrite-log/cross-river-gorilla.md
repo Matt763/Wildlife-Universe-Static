@@ -44,3 +44,15 @@ META excerpt: The rarest great ape on Earth hides in scattered forest patches an
 - Kagwene Sanctuary created 2008, first sanctuary for this gorilla: confirmed (3 April 2008). Source: Wildlife Conservation Society, 2008 news release, https://newsroom.wcs.org/News-Releases/articleType/ArticleView/articleId/5091/Good-News-for-Great-Ape.aspx ; Mongabay, 2008. Note: "first in Africa for a gorilla subspecies" kept as sources say first sanctuary for this subspecies.
 - Eleven to twelve groups and 12,000 sq km range; 98% DNA: not checked.
 FACTCHECKED: partial
+
+## Profile sections added (2026-12-22)
+- Males 1.65 to 1.75 m and 140 to 200 kg; females about 1.4 m and 100 kg; barrel chest; bare black face and chest; even hair. Source: Wikipedia, Cross River gorilla, https://en.wikipedia.org/wiki/Cross_River_gorilla
+- Body size and limb length not known to differ much from western lowland gorilla; smaller palate, braincase, shorter skull, smaller teeth. Source: Wikipedia, Cross River gorilla, https://en.wikipedia.org/wiki/Cross_River_gorilla
+- Males up to 175 cm and 200 kg; females 140 cm and 100 kg; one dominant male, several females and young; prefers fruit, eats vegetation, liana, bark in the dry season; gestation 8.5 to 9 months; little known about reproduction; high infant mortality. Source: One Earth, Species of the week: Cross River gorilla, https://www.oneearth.org/species-of-the-week-cross-river-gorilla
+- Diet of fruit, herbs, lianas, bark; leafy herbs, bark and leaves in fruit-scarce months; Aframomum at Afi Mountain; Amorphophallus difformis preferred in wet season; tree nests more common in wet season, ground nests in dry. Source: Wikipedia, Cross River gorilla, https://en.wikipedia.org/wiki/Cross_River_gorilla
+- Western gorillas: nursing 3 to 4 years; births about every 4 years but surviving young only every 6 to 8 years; groups of 5 to 15. Source: Animal Diversity Web, Gorilla gorilla, https://animaldiversity.org/accounts/Gorilla_gorilla/
+FACTCHECKED: yes
+Notes: Cross River breeding data are scarce, so the breeding section says so and uses western gorilla figures, labelled as such. Western gorilla lifespan was left out (ADW gives conflicting figures).
+
+## Possible errors found
+- Article says females give birth at 12 to 14 years; ADW gives about 10 years for western gorillas. Different animals, so not necessarily wrong.

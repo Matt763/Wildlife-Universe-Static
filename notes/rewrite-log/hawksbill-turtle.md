@@ -42,3 +42,20 @@ IUCN: Critically Endangered in the text, same as posts.json (CR). Not checked on
 
 META description: Hawksbill turtles have eaten reef sponges for over 100 million years, which keeps coral healthy. Find out why they are critically endangered.
 META excerpt: Hawksbills keep sponges from smothering coral, so losing them harms the whole reef. Learn how hunting, lost beaches and warming seas pushed them to the edge.
+
+## Profile sections added (2026-12-22)
+- Shell about 71 to 89 cm, adults 46 to 70 kg. Source: Sea Turtle Conservancy, Hawksbill, https://conserveturtles.org/sea-turtle-information/hawksbill/
+- Heaviest on record 127 kg; males more intensely coloured; two claws on each front flipper; hooked beak sharper than other sea turtles. Source: Wikipedia, Hawksbill sea turtle, https://en.wikipedia.org/wiki/Hawksbill_sea_turtle
+- Shell mottled amber, orange, red, yellow, black, brown; overlapping scutes; serrated back edge; tapered head; V-shaped lower jaw; beak lets it reach into holes and crevices. Source: NOAA Fisheries, Hawksbill Turtle, https://www.fisheries.noaa.gov/species/hawksbill-turtle
+- Sponges 70 to 95 percent of diet; also seagrasses, mangrove fruits and seeds, anemones, tunicates, bryozoans, barnacles, crabs; feeds on Portuguese man o' war with eyes closed. Source: Wikipedia, Hawksbill sea turtle, https://en.wikipedia.org/wiki/Hawksbill_sea_turtle
+- Also eats algae, corals, squid, jellyfish, sea urchins, small fish; opportunistic in Hawaii because sponges are scarce. Source: NOAA Fisheries, Hawksbill Turtle, https://www.fisheries.noaa.gov/species/hawksbill-turtle
+- Shrimp and squid in diet. Source: Sea Turtle Conservancy, Hawksbill, https://conserveturtles.org/sea-turtle-information/hawksbill/
+- Mating about April to November (Atlantic), about September to February (Indian Ocean, Seychelles); about 60 days incubation in Caribbean and Florida nests; hatchlings under 24 g. Source: Wikipedia, Hawksbill sea turtle, https://en.wikipedia.org/wiki/Hawksbill_sea_turtle
+- Nesting season April to November in most places, varies by location; eggs incubate about two months; hatchlings mostly brown; lifespan estimated 50 to 60 years. Source: NOAA Fisheries, Hawksbill Turtle, https://www.fisheries.noaa.gov/species/hawksbill-turtle
+- Hatchlings mostly brown with pale blotches on scutes; eggs incubate about 60 days. Source: Sea Turtle Conservancy, Hawksbill, https://conserveturtles.org/sea-turtle-information/hawksbill/
+FACTCHECKED: yes
+
+## Possible errors found
+- Article says adulthood at 20 to 40 years; NOAA Fisheries gives 20 to 35 years. Left unchanged.
+- Article says a female nests four to five times a season; NOAA gives three to five and Sea Turtle Conservancy gives 3 to 6. Left unchanged.
+- Article says nesting every two to five years; Sea Turtle Conservancy gives two to four years. Left unchanged.

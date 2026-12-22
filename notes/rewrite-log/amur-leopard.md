@@ -45,3 +45,17 @@ META excerpt: The Amur leopard has a thick coat for minus 30 degrees and about 1
 - Northeast China park over 1.4 million hectares: confirmed (14,612 km2 per Wikipedia and a 2026 journal article, opened 2021). Source: Ecological Diversity (journal), A Transboundary Network of Protected Areas for the Far Eastern Leopard, 2026, https://journal.hep.com.cn/ecoldivers/EN/10.70322/ecoldivers.2026.10004
 - "Biggest recovery of any critically endangered big cat subspecies": claim dropped, no source. Also dropped "most in four decades".
 FACTCHECKED: yes
+
+## Profile sections added (2026-12-22)
+- Males 32 to 48 kg, up to 75 kg; females 25 to 43 kg; tail wraps around the body to keep warm. Source: WWF UK, Amur leopards, https://www.wwf.org.uk/learn/wildlife/amur-leopards
+- Males 64 to 78 cm at the shoulder, tail 82 to 90 cm; summer back hair 20 to 25 mm; winter coat light yellow to yellowish red with golden tinge; summer coat brighter; rosettes about 5 cm, widely spaced, thick unbroken rings, darker centres. Source: Wikipedia, Amur leopard, https://en.wikipedia.org/wiki/Amur_leopard
+- Pale coat helps camouflage in snow; ambush with bursts up to 35 mph (about 56 km/h); hides unfinished kills, sometimes up trees. Source: Conserve Wildcats, Amur Leopard Facts, https://conservewildcats.org/resources/amur-leopard-facts/
+- Prey roe deer, wild boar, sika deer, badgers, hares. Source: WWF UK, Amur leopards, https://www.wwf.org.uk/learn/wildlife/amur-leopards
+- Also wapiti, musk deer, fowl, mice, Asian black bear cubs under two years; roe deer main prey year-round at Kedrovaya Pad; follows herds and reuses hunting trails; sources disagree on night versus dawn, dusk and day activity. Source: Wikipedia, Amur leopard, https://en.wikipedia.org/wiki/Amur_leopard
+- Heat lasts 12 to 18 days; cubs mostly seen late March to May, one female gave birth in late June; newborn 500 to 700 g; eyes open days 7 to 10; crawl at 12 to 15 days; leave den at about two months and start eating meat; weaned about three months, nursing five or six months; cubs stay with mother about 18 months to 2 years. Source: Wikipedia, Amur leopard, https://en.wikipedia.org/wiki/Amur_leopard
+- Zoo births peak late spring and early summer; wild lifespan 10 to 15 years; up to about 20 in captivity. Source: Conserve Wildcats, Amur Leopard Facts, https://conservewildcats.org/resources/amur-leopard-facts/
+FACTCHECKED: yes
+
+## Possible errors found
+- Article says males need home ranges of 300 to 500 square kilometres; Wikipedia (citing field studies) gives territories of 5,000 to 30,000 hectares (50 to 300 square kilometres) and ranges near 100 square kilometres where prey is dense. Left unchanged.
+- WWF factsheet cites a wild lifespan of up to 12 years, lower than the 10 to 15 years used above.

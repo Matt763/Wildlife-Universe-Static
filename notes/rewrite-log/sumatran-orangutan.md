@@ -47,3 +47,18 @@ Stop-slop score: directness 8, rhythm 8, trust 8, authenticity 8, density 8 = 40
 
 META description: A female Sumatran orangutan has a baby only every 7 to 9 years. See why this forest ape is Critically Endangered and what is being done to save it.
 META excerpt: Sumatran orangutans plant the forest by spreading seeds, but fewer than 14,000 remain. See how palm oil, fire and slow breeding threaten them and what could help.
+
+## Profile sections added (2026-12-22)
+- Males weigh 50 to 90 kg and are about 1.8 m long; females weigh 30 to 50 kg and are about 1.3 m long; arm span about 2.25 m; long fine red hair; males have white-haired cheek pads, white hairs on face and groin, beards. Source: Animal Diversity Web, Pongo abelii, https://animaldiversity.org/accounts/Pongo_abelii/
+- Thinner, longer face, longer and paler red hair than Bornean; cheek pads develop in sub-adulthood (about 8 to 13-15). Source: Wikipedia, Sumatran orangutan, https://en.wikipedia.org/wiki/Sumatran_orangutan
+- Diet 60% fruit, 25% young leaves, 10% flowers and bark, 5% insects, occasional eggs. Source: Animal Diversity Web, Pongo abelii, https://animaldiversity.org/accounts/Pongo_abelii/
+- Favourite fruits; Ketambe study (over 92 fruit types, 13 leaf types, at least 17 insect types); slow lorises when fruit scarce; stick tools at Suaq Balimbing; groups feed at figs. Source: Wikipedia, Sumatran orangutan, https://en.wikipedia.org/wiki/Sumatran_orangutan
+- Male first breeding 15 to 24 years (sources range 15.4 to 20); gestation 227 to 275 days; usually one infant; weaning about 48 months; wild lifespan females 44 to 53, males 47 to 58. Source: Animal Diversity Web, Pongo abelii, https://animaldiversity.org/accounts/Pongo_abelii/
+- Twins occasional, birth weight 1.5 to 2.3 kg, weaning up to 5 to 8 years, interbirth interval 9.3 years, wild lifespan 40 to 45 years. Source: San Diego Zoo Wildlife Alliance Library, Orangutan fact sheet reproduction, https://ielc.libguides.com/sdzg/factsheets/orangutans/reproduction
+- Interbirth 9.3 years longest of great apes; wild lifespan 44 to 53 and 47 to 58. Source: Wikipedia, Sumatran orangutan, https://en.wikipedia.org/wiki/Sumatran_orangutan
+FACTCHECKED: yes
+
+## Possible errors found
+- Article says births come every seven to nine years; ADW and Wikipedia give an average of 9.3 years (ADW's own breeding list also says 3 to 4, which conflicts). Not changed.
+- Article says a male weighs "over 90 kilograms"; ADW gives 50 to 90 kg. Not changed.
+- IUCN Red List and Animal Diversity Web pages could not be opened by the fetch tool this session (domain check failed), so status was not re-checked.

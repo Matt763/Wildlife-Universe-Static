@@ -44,3 +44,20 @@ META excerpt: Forest elephants plant the Congo rainforest by carrying seeds in t
 - Gabon 40,000 to 50,000: corrected to about two thirds of all forest elephants (IUCN says 66%). Same source.
 - 700,000 in the early 1900s and 1980s: detail dropped, no reliable source found.
 FACTCHECKED: yes
+
+## Profile sections added (2026-12-22)
+- Smallest of the three living elephant species; average shoulder height 2.16 m, some studies give bulls up to 3 m; weights 2 t average adult males (2015 study), 4 to 7 t bulls (2000 study). Source: Wikipedia, African forest elephant, https://en.wikipedia.org/wiki/African_forest_elephant
+- Grey skin looks yellow to reddish after wallowing; nearly straight back; oval ears with small tips; five toenails on each front foot, four on each hind foot. Source: Wikipedia, African forest elephant, https://en.wikipedia.org/wiki/African_forest_elephant
+- Ears described as rounded. Source: Animal Diversity Web, Loxodonta cyclotis, https://animaldiversity.org/accounts/Loxodonta_cyclotis/
+- Tusks in both sexes, pinkish, thinner and harder than savanna elephants'; bull tusks grow for life, cow tusks stop at maturity; longest 2.41 m and 60 kg. Source: Wikipedia, African forest elephant, https://en.wikipedia.org/wiki/African_forest_elephant
+- Diet of fruit, leaves, bark and twigs; eats soil for minerals. Source: Animal Diversity Web, Loxodonta cyclotis, https://animaldiversity.org/accounts/Loxodonta_cyclotis/
+- Over 300 plant species; fruit makes up the bulk of the diet. Source: National Geographic, African forest elephant, https://www.nationalgeographic.com/animals/mammals/facts/african-forest-elephant
+- Lopé: mostly bark and leaves, at least 72 fruit types; seasonal movement follows ripe fruit; mineral-rich waterholes and licks; about a third of large seeds carried over 5 km. Source: Wikipedia, African forest elephant, https://en.wikipedia.org/wiki/African_forest_elephant
+- Mating year-round, peak in wet season about October to May. Source: National Geographic, African forest elephant, https://www.nationalgeographic.com/animals/mammals/facts/african-forest-elephant
+- Calf about 105 kg at birth; weaned about 4 or 5 years; allomothering; family groups up to 20 at Dzanga-Sangha, 3 to 8 at Lopé; young bulls leave at maturity; lifespan 60 to 70 years. Source: Wikipedia, African forest elephant, https://en.wikipedia.org/wiki/African_forest_elephant
+- Calves nursed exclusively about 3 months; stay within about 5 m of mother. Source: Animal Diversity Web, Loxodonta cyclotis, https://animaldiversity.org/accounts/Loxodonta_cyclotis/
+FACTCHECKED: yes
+
+## Possible errors found
+- Sources disagree on size (shoulder height 1.44 to 3 m, weight 2 to 7 t), so the text gives the spread. Animal Diversity Web lifespan data are inferred from savanna elephants.
+- The article's 11 to 12 years to maturity is inside the sourced range (Wikipedia 8 to 12, ADW 11 to 14); its calf every four to six years differs a little from Wikipedia (5 to 6) and National Geographic (3 to 6). Not changed.
