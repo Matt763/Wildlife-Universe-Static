@@ -123,7 +123,7 @@ ${jsonld.map(ldJson)}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${header(home ? 'home' : current, path, rail || home)}
+${header(home ? 'home' : current, path, rail || home, ogType === 'article')}
 ${rail || home ? html`<div class="rail-host">${hero}${sideRail(home ? 'home' : current, path)}</div>` : hero}
 <main id="main">${main}</main>
 ${footer()}

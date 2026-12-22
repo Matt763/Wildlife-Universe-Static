@@ -36,13 +36,13 @@ const HEADER_LINKS = [{ name: 'About', href: '/about/' }, { name: 'Advertise', h
 // Header menu on large screens: the four main sections first (clear site-wide links for search engines and readers), 
 const HEADER_NAV = [{ name: 'Animals', href: '/animals/' }, { name: 'Plants', href: '/plants/' }, { name: 'Birds', href: '/birds/' }, { name: 'Insects', href: '/insects/' }, { name: 'Invertebrates', href: '/invertebrates/' }, { name: 'Articles', href: '/posts/' }];
 
-export function header(current = '', path = '', rail = false) {
-  const nav = HEADER_NAV.map((l) => html`<a href="${l.href}"${attr('aria-current', path.startsWith(l.href) ? (path === l.href ? 'page' : 'true') : '')}>${l.name}</a>`);
+export function header(current = '', path = '', rail = false, reading = false) {
+  const nav = (reading ? HEADER_NAV : HEADER_LINKS).map((l) => html`<a href="${l.href}"${attr('aria-current', reading ? (path.startsWith(l.href) ? (path === l.href ? 'page' : 'true') : '') : (path === l.href ? 'page' : ''))}>${l.name}</a>`);
   return html`<header class="site-header" data-header>
   <div class="site-header__bar">
     <div class="site-header__left">
       <a class="icon-btn menu-btn${rail ? ' menu-btn--rail' : ''}" href="/sitemap/" data-menu aria-label="Open menu" aria-controls="menu" aria-haspopup="dialog">${icon('menu')}</a>
-      <nav class="primary-nav" aria-label="Site">${nav}</nav>
+      <nav class="primary-nav${reading ? ' primary-nav--sections' : ''}" aria-label="Site">${nav}</nav>
     </div>
     <a class="logo" href="/" aria-label="${site.name}, home"><img src="/img/logo-white.webp" width="300" height="79" alt="${site.name}" fetchpriority="high"></a>
     <div class="site-header__right">
