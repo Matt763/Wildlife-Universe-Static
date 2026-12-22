@@ -33,8 +33,11 @@ const navGlyph = (item) => (item.key === 'home'
   : icon(item.icon));
 const HEADER_LINKS = [{ name: 'About', href: '/about/' }, { name: 'Advertise', href: '/advertise/' }, { name: 'RSS feed', href: '/rss.xml' }];
 
+// Header menu on large screens: the four main sections first (clear site-wide links for search engines and readers), then About.
+const HEADER_NAV = [{ name: 'Animals', href: '/animals/' }, { name: 'Plants', href: '/plants/' }, { name: 'Birds', href: '/birds/' }, { name: 'Articles', href: '/posts/' }, { name: 'About', href: '/about/' }];
+
 export function header(current = '', path = '', rail = false) {
-  const nav = HEADER_LINKS.map((l) => html`<a href="${l.href}"${attr('aria-current', path === l.href ? 'page' : '')}>${l.name}</a>`);
+  const nav = HEADER_NAV.map((l) => html`<a href="${l.href}"${attr('aria-current', path === l.href || (l.href !== '/about/' && path.startsWith(l.href)) ? (path === l.href ? 'page' : 'true') : '')}>${l.name}</a>`);
   return html`<header class="site-header" data-header>
   <div class="site-header__bar">
     <div class="site-header__left">
