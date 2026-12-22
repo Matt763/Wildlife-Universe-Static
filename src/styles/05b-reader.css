@@ -34,7 +34,8 @@
 .reader__crumbs ol { display: flex; flex-wrap: wrap; gap: 0.2rem 0; align-items: center; padding-bottom: 0.8rem; border-bottom: 1px solid var(--rd-line); font-size: 0.92rem; color: var(--fg-soft); }
 .reader__crumbs li + li::before { content: "/"; margin: 0 0.6rem; opacity: 0.55; }
 .reader__crumbs a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--rd-link); font-weight: 600; }
-.reader__crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.reader__crumbs a { transition: color 0.25s; }
+.reader__crumbs a:hover { color: var(--hover-green); }
 .reader__crumbs [aria-current] { color: var(--fg); max-width: 60ch; }
 
 /* ---------- two columns: article | side panel (the contents is a bar above them, see below) ---------- */

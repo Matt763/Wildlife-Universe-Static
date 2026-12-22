@@ -3,7 +3,7 @@
 @property --glow { syntax: "<color>"; inherits: true; initial-value: #3a4a3a; }
 .books { overflow: clip; }
 .bflow { --w: clamp(200px, 22vw, 300px); position: relative; isolation: isolate; max-width: 1800px; margin: 8px auto 0; padding-block: 8px 28px; overflow: clip; touch-action: pan-y; transition: --glow 1s ease; }
-.bflow:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+.bflow:focus-visible { outline: 2px solid var(--emerald-lit); outline-offset: -4px; }
 .bflow::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 46% 52% at 50% 38%, color-mix(in srgb, var(--glow) 38%, transparent), transparent 72%); }
 .bflow__track { list-style: none; margin: 0; padding: 12px var(--gutter) 4px; display: flex; gap: 20px; justify-content: safe center; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .bflow__item { position: relative; flex: 0 0 var(--w); scroll-snap-align: center; }
