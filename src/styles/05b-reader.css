@@ -45,21 +45,22 @@
 .rcards { display: grid; gap: 1.4rem; align-content: start; min-width: 0; }
 @media (max-width: 1179.98px) { .reader__layout.wrap { width: min(100% - 2 * var(--gutter), 50rem); } }
 @media (min-width: 700px) { .rcards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
-/* The article takes the room the contents column used to have, so it starts at the left edge of the page column.
+/* Sidebar width is 5% larger than the first version (owner's request, 2026-12-22).
+   The article takes the room the contents column used to have, so it starts at the left edge of the page column.
    The article fills the space beside the panel, and the type size steps up with the screen so a line stays comfortable. */
 @media (min-width: 1180px) {
-  .reader__layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(16rem, 20vw, 20rem); justify-content: stretch; gap: clamp(1.75rem, 2.4vw, 3rem); align-items: start; }
+  .reader__layout { display: grid; grid-template-columns: minmax(0, 1fr) clamp(16.8rem, 21vw, 21rem); justify-content: stretch; gap: clamp(1.75rem, 2.4vw, 3rem); align-items: start; }
   .reader__rail { margin-top: 0; align-self: stretch; }
   .rcards { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 1440px) {
   .reader__layout.wrap { width: min(100% - 2 * var(--gutter), 90rem); }
-  .reader__layout { grid-template-columns: minmax(0, 1fr) clamp(17rem, 19vw, 21rem); }
+  .reader__layout { grid-template-columns: minmax(0, 1fr) clamp(17.85rem, 19.95vw, 22.05rem); }
   .reader .prose { font-size: 1.3125rem; }
 }
 @media (min-width: 1800px) {
   .reader__layout.wrap { width: min(100% - 2 * var(--gutter), 105rem); }
-  .reader__layout { grid-template-columns: minmax(0, 1fr) clamp(19rem, 18vw, 23rem); }
+  .reader__layout { grid-template-columns: minmax(0, 1fr) clamp(19.95rem, 18.9vw, 24.15rem); }
   .reader .prose { font-size: 1.4rem; }
 }
 
