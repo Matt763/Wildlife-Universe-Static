@@ -308,7 +308,6 @@ export function homePage() {
     path: '/',
     image: '/img/og-default.jpg',
     preloadHero: site.slides[0].image,
-    preconnect: ['https://thumb.wikimedia.org'],
     hero: heroHtml,
     main,
     after,

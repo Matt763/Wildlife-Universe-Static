@@ -1,5 +1,8 @@
 /* Reactions and comments under an article. Colours come from the article's own theme (--rd-*, see 05b-reader.css). Script: src/js/engage.js. */
-.eng-react[hidden], .eng-comments[hidden] { display: none; }
+.eng-react[hidden], .eng-comments[hidden] { display: block; visibility: hidden; }
+/* the space is held while the script loads, so the footer does not jump when the sections appear */
+.eng-react[hidden] { min-height: 11rem; }
+.eng-comments[hidden] { min-height: 22rem; }
 
 /* ---------- reactions ---------- */
 .eng-react { display: grid; gap: 1rem; padding: clamp(1.1rem, 2.6vw, 1.6rem); border: 1px solid var(--rd-line); border-radius: 22px; background: var(--rd-soft); }
