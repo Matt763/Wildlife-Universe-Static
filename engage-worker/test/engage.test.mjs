@@ -20,6 +20,11 @@ globalThis.fetch = async (url, init = {}) => {
   const u = String(url);
   if (u === `${ORIGIN}/data/slugs.json`) return new Response(JSON.stringify([SLUG, OTHER]), { status: 200 });
   if (u === 'https://api.resend.com/emails') { sent.push(JSON.parse(init.body)); return new Response('{}', { status: 200 }); }
+  if (u === 'https://challenges.cloudflare.com/turnstile/v0/siteverify') {
+    const t = new URLSearchParams(init.body).get('response');
+    const good = t === 'good-token', foreign = t === 'foreign-token';
+    return new Response(JSON.stringify({ success: good || foreign, hostname: foreign ? 'evil.example' : 'site.test' }), { status: 200 });
+  }
   return realFetch(url, init);
 };
 
@@ -290,4 +295,15 @@ test('the daily clean-up forgets expired rate-limit counters and keeps live ones
   const jobs = []; await worker.scheduled({}, env, { waitUntil: (p) => jobs.push(p) }); await Promise.all(jobs);
   const after = env.DB.raw.prepare('SELECT k FROM hits').all().map((r) => r.k);
   assert.ok(before > 1); assert.ok(!after.includes('old')); assert.ok(after.length >= 1);
+});
+
+test('with Turnstile switched on, a comment needs a real token from one of our own pages', async () => {
+  const env = makeEnv({ TURNSTILE_SECRET: 'secret', ALLOWED_ORIGINS: 'https://site.test' });
+  const ok = (c, tt) => say(c, SLUG, 'A lovely article about monarchs.', { tt, ts: Date.now() - 10000 });
+  assert.equal((await ok(client(env), undefined)).status, 400);
+  assert.equal((await ok(client(env), 'bad-token')).status, 400);
+  assert.equal((await ok(client(env), 'foreign-token')).status, 400);
+  const good = await ok(client(env), 'good-token');
+  assert.equal(good.status, 201);
+  assert.equal(good.json.status, 'approved');
 });

@@ -11,6 +11,40 @@ var reactBox = $('[data-engage="react"]');
 var commentBox = $('[data-engage="comments"]');
 var EDIT_MIN = 30; // minutes a reader can edit; the Worker has the final say
 var KINDS = ['like', 'amazed', 'sad', 'angry'];
+var TS_KEY = parts[0].getAttribute('data-ts') || '';
+var tsApi = null;
+function tsLoad() {
+if (tsApi) return tsApi;
+tsApi = new Promise(function (ok, no) {
+if (window.turnstile) return ok(window.turnstile);
+var s = doc.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true;
+s.onload = function () { ok(window.turnstile); }; s.onerror = function () { tsApi = null; no(new Error('check')); };
+doc.head.appendChild(s);
+});
+return tsApi;
+}
+function tsFor(form, siteKey) {
+var box = null, id = null, tok = '', waiters = [];
+function done(t) { tok = t || ''; if (tok) waiters.splice(0).forEach(function (w) { w(tok); }); }
+function prepare() {
+if (!siteKey || id !== null) return;
+id = -1;
+tsLoad().then(function (t) {
+box = doc.createElement('div'); box.className = 'ts-box'; form.appendChild(box);
+id = t.render(box, { sitekey: siteKey, appearance: 'interaction-only', callback: done, 'expired-callback': function () { tok = ''; }, 'error-callback': function () { tok = ''; } });
+}, function () { id = null; });
+}
+function token() {
+if (!siteKey) return Promise.resolve('');
+prepare();
+if (tok) return Promise.resolve(tok);
+return new Promise(function (ok, no) { waiters.push(ok); setTimeout(function () { no(new Error('check')); }, 20000); });
+}
+function reset() { tok = ''; try { if (window.turnstile && typeof id === 'string') window.turnstile.reset(id); } catch (e) { /* the next try renders again */ } }
+form.addEventListener('focusin', prepare, { once: true });
+form.addEventListener('pointerdown', prepare, { once: true });
+return { prepare: prepare, token: token, reset: reset };
+}
 function store(k, v) {
 try {
 if (v === undefined) return localStorage.getItem(k);
@@ -128,6 +162,7 @@ if (reactBox) reactBox.addEventListener('click', function (e) {
 var b = e.target.closest('[data-r]');
 if (b && reactBox.contains(b)) react(b.getAttribute('data-r'));
 });
+var check = { token: function () { return Promise.resolve(''); }, reset: function () {} };
 var form, list, status, moreBtn, countEl, nameIn, bodyIn, sendBtn, cancelBtn, parentIn, charsEl, formHome;
 function setStatus(msg, bad) { status.textContent = msg || ''; status.classList.toggle('is-bad', !!bad); }
 function showComments() {
@@ -137,6 +172,7 @@ form = $('.eng-form', commentBox); list = $('[data-list]', commentBox); status =
 moreBtn = $('[data-more]', commentBox); countEl = $('[data-count]', commentBox);
 nameIn = form.elements.name; bodyIn = form.elements.body; parentIn = form.elements.parent;
 sendBtn = $('.eng-form__send', form); cancelBtn = $('[data-cancel]', form); charsEl = $('[data-chars]', form); formHome = form.parentNode;
+check = tsFor(form, TS_KEY);
 form.dataset.t = String(Date.now());
 nameIn.value = store('wu_name') || '';
 bodyIn.addEventListener('input', function () { charsEl.textContent = bodyIn.value.length + ' / 1500'; });
@@ -264,7 +300,10 @@ if (name.length < 2) { setStatus('Please enter your name (at least 2 letters).',
 if (body.length < 3) { setStatus('Please write a comment first.', true); bodyIn.focus(); return; }
 sendBtn.disabled = true; setStatus('Sending…');
 var parent = parentIn.value ? Number(parentIn.value) : null;
-post('/posts/' + encodeURIComponent(SLUG) + '/comments', { name: name, body: body, parent: parent || undefined, cid: cid(), website: form.elements.website.value, ts: Number(form.dataset.t) }).then(function (j) {
+check.token().then(function (tt) {
+return post('/posts/' + encodeURIComponent(SLUG) + '/comments', { name: name, body: body, parent: parent || undefined, cid: cid(), website: form.elements.website.value, ts: Number(form.dataset.t), tt: tt });
+}).then(function (j) {
+check.reset();
 store('wu_name', name);
 if (j.id && j.token) { mine[j.id] = { s: SLUG, t: j.token, at: Date.now(), n: name, b: body, st: j.status === 'approved' ? 'approved' : 'pending' }; saveMine(mine); }
 bodyIn.value = ''; charsEl.textContent = '0 / 1500';
@@ -279,7 +318,7 @@ setStatus('You already posted this comment.');
 } else {
 setReply(null); renderList(); setStatus('Thank you. Your comment is waiting for review and will appear once it is approved.');
 }
-}, function (err) { setStatus(err.message, true); }).then(function () { sendBtn.disabled = false; });
+}, function (err) { check.reset(); setStatus(err.message === 'check' ? 'The security check did not finish. Please try again.' : err.message, true); }).then(function () { sendBtn.disabled = false; });
 }
 function startEdit(li, id) {
 var f = find(id); if (!f) return;

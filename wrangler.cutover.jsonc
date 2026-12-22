@@ -1,0 +1,13 @@
+// Used once, after the old GitHub DNS records are deleted in the Cloudflare dashboard:
+//   npx wrangler deploy -c wrangler.cutover.jsonc
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wildlife-universe",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "www.wildlifeuniverse.org", "custom_domain": true },
+    { "pattern": "wildlifeuniverse.org", "custom_domain": true }
+  ],
+  "assets": { "directory": "./docs", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+}

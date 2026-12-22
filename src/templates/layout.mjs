@@ -130,6 +130,7 @@ ${footer()}
 ${menu(home ? 'home' : current, path)}
 ${after}
 <script src="__JS__" defer></script>
+${site.analytics && site.analytics.token ? raw(`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(site.analytics.token)}"}'></script>`) : ''}
 </body>
 </html>
 `;

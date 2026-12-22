@@ -1,0 +1,13 @@
+// The Wildlife Universe site itself: the built docs/ folder served by Cloudflare (Workers static assets, free plan).
+// Deploy: node build.mjs && npx wrangler deploy      (custom domains are attached in the dashboard)
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wildlife-universe",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./docs",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

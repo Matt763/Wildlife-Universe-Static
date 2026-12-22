@@ -11,7 +11,7 @@ export const icon = (name, extra = '') => html`<svg class="icon ${extra}" aria-h
 // The newsletter sign-up. site.js sends it to the Worker in newsletter-worker/ (data-endpoint); with no endpoint set it is shown switched off.
 export function newsletterForm(id) {
   const endpoint = (site.newsletter && site.newsletter.endpoint) || '';
-  return html`<form class="nl" data-newsletter data-endpoint="${endpoint}" novalidate>
+  return html`<form class="nl" data-newsletter data-endpoint="${endpoint}" data-ts="${(site.turnstile && site.turnstile.siteKey) || ''}" novalidate>
     <label class="sr-only" for="${id}-email">Email address</label>
     <div class="nl__field">${icon('mail')}<input id="${id}-email" class="nl__input" type="email" name="email" placeholder="Your email address" autocomplete="email" inputmode="email" maxlength="254" required ${endpoint ? '' : 'disabled'}><button class="nl__btn" type="submit" ${endpoint ? '' : 'disabled'}>Subscribe</button></div>
     <input class="nl__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">

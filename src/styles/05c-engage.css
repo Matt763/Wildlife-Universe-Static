@@ -94,3 +94,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .eng-react__btn, .eng-form__send, .eng-c__act { transition: none; } .eng-react__btn:hover, .eng-form__send:hover:not(:disabled) { transform: none; } }
 @media print { .eng-react, .eng-comments { display: none !important; } }
+
+/* Cloudflare Turnstile: invisible unless Cloudflare needs to ask a question */
+.ts-box:empty { display: none; }
+.ts-box { margin-top: 0.75rem; }

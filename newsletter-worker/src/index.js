@@ -1,6 +1,7 @@
 // Wildlife Universe newsletter: sign-up with email confirmation, unsubscribe, and one "new articles" email a day.
 // Cloudflare Worker (free plan) + D1. Emails go through Resend. No other backend; the site itself stays static.
 import { now, dayKey, makeToken, readToken, visitor, EMAIL_RE, corsHeaders, json } from './util.js';
+import { humanOk } from './turnstile.js';
 import { send, sendBatch, confirmMail, welcomeMail, digestMail } from './mail.js';
 
 const SIGNUPS_PER_HOUR = 6;      // per visitor network
@@ -34,6 +35,7 @@ async function subscribe(env, request) {
   const email = b.email.trim().toLowerCase();
   if (email.length > 254 || !EMAIL_RE.test(email)) return [400, { error: 'email' }];
   if (!env.RESEND_API_KEY || !env.TOKEN_SECRET) return [503, { error: 'off' }];
+  if (!(await humanOk(env, b.tt))) return [400, { error: 'check' }];
 
   const who = await visitor(env, request);
   const t = now();

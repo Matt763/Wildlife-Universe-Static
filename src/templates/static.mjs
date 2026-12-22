@@ -107,7 +107,7 @@ export function staticPages() {
         <li>Sponsors never review or approve editorial copy.</li>
         <li>Sponsored content is labelled as sponsored, in plain view and not in a small “in partnership with” line at the bottom.</li>
         <li>We can decline a placement that conflicts with our conservation coverage.</li>
-        <li>The site runs no tracking pixels and no third-party ad cookies.</li>
+        <li>The site runs no tracking pixels and no third-party ad cookies. Its only measurement is the privacy-friendly visitor count described in the privacy policy.</li>
       </ul>
       <p>These rules sit alongside our <a href="/legal/eeat/">editorial policy</a>.</p>
       <p><a class="btn btn--solid" href="${mail('Advertising enquiry')}" style="text-decoration:none;color:#fff">${icon('mail')} Email about a sponsorship</a></p>`,
@@ -119,11 +119,11 @@ export function staticPages() {
     <h2>2. What we collect</h2>
     <ul>
       <li>Information you send us. If you email us, we receive your email address and your message, and we use them only to reply.</li>
-      <li>Standard server logs. The site is hosted on GitHub Pages. GitHub may process your IP address, browser type and the pages you request for security and delivery. See GitHub's privacy statement for details.</li>
+      <li>Standard server logs. The site is hosted on Cloudflare. Cloudflare may process your IP address, browser type and the pages you request for security and delivery. See Cloudflare's privacy policy for details.</li>
       <li>Preferences on your device. If you pick a light or dark theme, the choice is stored in your browser's local storage. It never leaves your device.</li>
       <li>Offline copies on your device. Your browser keeps copies of the site's files and the pages you open, so repeat visits are faster and pages you have read still open without a connection. These copies stay on your device and are not sent to us.</li>
+      <li>Visitor counts. We use Cloudflare Web Analytics to see how many people visit and which pages they read. It sets no cookies, does not track you across sites and does not build a profile of you. We do not run advertising trackers.</li>
     </ul>
-    <p>We do not run analytics or advertising trackers on this site.</p>
     <h2 id="newsletter">3. The email newsletter</h2>
     <p>If you subscribe, we keep your email address, whether you have confirmed it, and the dates of sign-up and confirmation. We use them only to send an email when new articles are published (at most one a day), and to confirm or end your subscription. Nothing is sent until you press the link in the confirmation email.</p>
     <ul>

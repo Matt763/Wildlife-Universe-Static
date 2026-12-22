@@ -20,6 +20,7 @@
 
 import { screen, looksLikeTeam } from './moderation.js';
 import { SLUG_RE, TOKEN_RE, CID_RE, now, reply, fail, sha, ipHash, same, newToken, readJson, hit, siteOrigin } from './util.js';
+import { humanOk } from './turnstile.js';
 
 export const REACTIONS = ['like', 'amazed', 'sad', 'angry'];
 const COL = { like: 'r_like', amazed: 'r_amazed', sad: 'r_sad', angry: 'r_angry' };
@@ -225,6 +226,7 @@ async function handle(request, env, ctx) {
     const b = await readJson(request);
     // bots: a filled hidden field or a form submitted faster than a person can type. Pretend it worked.
     if (b.website || (Number(b.ts) && now() - Number(b.ts) < 2500)) return reply({ ok: true, status: 'pending' }, 202, cors);
+    if (!(await humanOk(env, b.tt))) return fail('Please wait a moment for the check to finish, then try again.', 400, cors);
     const clean = cleanComment(b.name, b.body);
     if (clean.error) return fail(clean.error, 400, cors);
     const { name, body } = clean;

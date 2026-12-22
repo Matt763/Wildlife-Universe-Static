@@ -1748,7 +1748,44 @@
       busy: 'Too many sign-ups today. Try again tomorrow.',
       off: 'Sign-up is not available right now.',
       fail: 'Could not sign you up right now. Try again later.',
+      check: 'The security check did not finish. Please try again.',
     };
+
+  /* ---------- Cloudflare Turnstile: a free, cookie-less check that a person is posting. The script loads only when someone starts typing. ---------- */
+  var tsApi = null;
+  function tsLoad() {
+    if (tsApi) return tsApi;
+    tsApi = new Promise(function (ok, no) {
+      if (window.turnstile) return ok(window.turnstile);
+      var s = doc.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; s.async = true;
+      s.onload = function () { ok(window.turnstile); }; s.onerror = function () { tsApi = null; no(new Error('check')); };
+      doc.head.appendChild(s);
+    });
+    return tsApi;
+  }
+  // returns { prepare(), token(), reset() } for one form; the widget stays invisible unless Cloudflare needs to ask something
+  function tsFor(form, siteKey) {
+    var box = null, id = null, tok = '', waiters = [];
+    function done(t) { tok = t || ''; if (tok) waiters.splice(0).forEach(function (w) { w(tok); }); }
+    function prepare() {
+      if (!siteKey || id !== null) return;
+      id = -1;
+      tsLoad().then(function (t) {
+        box = doc.createElement('div'); box.className = 'ts-box'; form.appendChild(box);
+        id = t.render(box, { sitekey: siteKey, appearance: 'interaction-only', callback: done, 'expired-callback': function () { tok = ''; }, 'error-callback': function () { tok = ''; } });
+      }, function () { id = null; });
+    }
+    function token() {
+      if (!siteKey) return Promise.resolve('');
+      prepare();
+      if (tok) return Promise.resolve(tok);
+      return new Promise(function (ok, no) { waiters.push(ok); setTimeout(function () { no(new Error('check')); }, 20000); });
+    }
+    function reset() { tok = ''; try { if (window.turnstile && typeof id === 'string') window.turnstile.reset(id); } catch (e) { /* the next try renders again */ } }
+    form.addEventListener('focusin', prepare, { once: true });
+    form.addEventListener('pointerdown', prepare, { once: true });
+    return { prepare: prepare, token: token, reset: reset };
+  }
     const call = async (endpoint, path, data) => {
       try {
         const r = await fetch(endpoint + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
@@ -1762,13 +1799,17 @@
       const input = $('.nl__input', form);
       const btn = $('.nl__btn', form);
       const set = (state, text) => { form.dataset.state = state; msg.textContent = text || ''; };
+      const check = tsFor(form, form.dataset.ts || '');
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!endpoint || form.dataset.state === 'sending') return;
         const email = input.value.trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { set('error', say.email); input.focus(); return; }
         set('sending', 'Sending…'); btn.disabled = true;
-        const r = await call(endpoint, '/v1/subscribe', { email, website: $('.nl__hp', form).value });
+        let tt = '';
+        try { tt = await check.token(); } catch (err) { btn.disabled = false; set('error', say.check); return; }
+        const r = await call(endpoint, '/v1/subscribe', { email, website: $('.nl__hp', form).value, tt });
+        check.reset();
         btn.disabled = false;
         if (r.ok) { set('sent', 'Check your inbox. We sent a link to confirm your address.'); doc.dispatchEvent(new CustomEvent('wu:subscribed')); return; }
         set('error', r.error === 'email' ? say.email : say[r.error] || say.fail);

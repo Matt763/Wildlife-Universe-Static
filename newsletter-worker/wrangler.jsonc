@@ -13,7 +13,7 @@
     "REPLY_TO": "info@wildlifeuniverse.org",
     "API_ORIGIN": "https://wildlife-news.mattmclean763.workers.dev",
     // Article emails go out only when this is exactly "true". Sign-ups, confirmations and the first-run seeding work either way.
-    "NEWSLETTER_SEND": "false",
+    "NEWSLETTER_SEND": "true",
     // Resend's free plan allows 100 emails a day: keep a margin for confirmations. Raise it on a paid plan.
     "DAILY_EMAIL_LIMIT": "90"
   },

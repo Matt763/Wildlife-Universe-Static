@@ -77,7 +77,7 @@ function reactionsBlock(p) {
 }
 function commentsBlock(p) {
   if (!engageEndpoint()) return '';
-  return html`<section class="eng-comments" id="comments" data-engage="comments" data-slug="${p.slug}" data-endpoint="${engageEndpoint()}" aria-labelledby="eng-h" hidden>
+  return html`<section class="eng-comments" id="comments" data-engage="comments" data-slug="${p.slug}" data-endpoint="${engageEndpoint()}" data-ts="${(site.turnstile && site.turnstile.siteKey) || ''}" aria-labelledby="eng-h" hidden>
     <h2 id="eng-h" tabindex="-1">Comments <span class="eng-comments__count" data-count>(0)</span></h2>
     <p class="eng-comments__intro">Share what you saw, ask a question or point out a mistake. Please be kind, and leave out links.</p>
     <form class="eng-form" novalidate>
