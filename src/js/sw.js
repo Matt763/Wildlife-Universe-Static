@@ -1,7 +1,7 @@
 /* Wildlife Universe service worker. Static site, GitHub Pages (short HTTP cache), so repeat visits and bad networks are the job here.
    - hashed CSS, JS and fonts: cache first (their names change with their content)
    - photographs: cache first, newest 220 kept
-   - pages: network first with 1.5 seconds of patience, then the copy from the last visit (refreshed in the background), then /offline.html
+   - pages: network first with 1.5 seconds of patience, then the copy from the last visit (refreshed in the background), then /offline
    - search index: stale while revalidate
    Only same-origin GET requests are touched. Cross-origin images (Wikimedia) and video files are left to the browser. */
 const ASSETS = 'wu-assets-v1', IMGS = 'wu-img-v1', PAGES = 'wu-pages-v1', DATA = 'wu-data-v1';
@@ -58,7 +58,7 @@ const navigate = async (e) => {
   if (quick) return quick;
   const hit = await caches.match(req);
   if (hit) return hit;
-  return (await stored) || (await caches.match('/offline.html')) || Response.error();
+  return (await stored) || (await caches.match('/offline')) || Response.error();
 };
 
 self.addEventListener('fetch', (e) => {
