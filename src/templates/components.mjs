@@ -41,7 +41,7 @@ export function header(current = '', path = '', rail = false, reading = false) {
   return html`<header class="site-header" data-header>
   <div class="site-header__bar">
     <div class="site-header__left">
-      <a class="icon-btn menu-btn${rail ? ' menu-btn--rail' : ''}" href="/sitemap/" data-menu aria-label="Open menu" aria-controls="menu" aria-haspopup="dialog">${icon('menu')}</a>
+      <a class="icon-btn menu-btn${rail ? ' menu-btn--rail' : ''}${reading ? ' menu-btn--wide' : ''}" href="/sitemap/" data-menu aria-label="Open menu" aria-controls="menu" aria-haspopup="dialog">${icon('menu')}</a>
       <nav class="primary-nav${reading ? ' primary-nav--sections' : ''}" aria-label="Site">${nav}</nav>
     </div>
     <a class="logo" href="/" aria-label="${site.name}, home"><img src="/img/logo-white.webp" width="300" height="79" alt="${site.name}" fetchpriority="high"></a>
