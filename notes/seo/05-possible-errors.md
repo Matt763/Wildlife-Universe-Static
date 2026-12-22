@@ -44,3 +44,8 @@ Reported by the fact-check writers, NOT changed. Each needs a decision: check th
 ## amur-leopard
 - Article says males need home ranges of 300 to 500 square kilometres; Wikipedia (citing field studies) gives territories of 5,000 to 30,000 hectares (50 to 300 square kilometres) and ranges near 100 square kilometres where prey is dense. Left unchanged.
 - WWF factsheet cites a wild lifespan of up to 12 years, lower than the 10 to 15 years used above.
+
+## Resolved (2026-12-22)
+Wording changed to match the sources named above, with no new facts added: orangutan birth interval (about nine years) and male weight (up to about 90 kg); kakapo count ("a few hundred" now, 247 kept only as the dated 2023 figure), rimu every 2 to 4 years, boom carries at least a kilometre; saola captives died within weeks or months; Javan rhino calf "every few years"; forest elephant calf "every five years or so"; hawksbill maturity 20 to 35 years, 3 to 5 nestings, every 2 to 4 years; Amur leopard home range 50 to 300 sq km and wild life 10 to 12 years. The same claims were fixed in FAQ answers, descriptions and excerpts.
+Left as is, because the sources fit: cross-river gorilla (12 to 14 years, a different animal from the one ADW describes), tiger, addax, the philippine-eagle and elephant maturity ranges.
+Still unchecked: IUCN status of the orangutan profile (IUCN site was unreachable). The kakapo number should be updated from DOC when the owner next checks.
