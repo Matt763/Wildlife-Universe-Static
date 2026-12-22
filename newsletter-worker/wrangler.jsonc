@@ -3,7 +3,8 @@
   "name": "wildlife-news",
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
-  "workers_dev": true,
+  "workers_dev": false,
+  "routes": [{ "pattern": "api-news.wildlifeuniverse.org", "custom_domain": true }],
   "preview_urls": false,
   "observability": { "enabled": true },
   "vars": {
@@ -11,7 +12,7 @@
     "SITE_ORIGIN": "https://www.wildlifeuniverse.org",
     "MAIL_FROM": "Wildlife Universe <noreply@wildlifeuniverse.org>",
     "REPLY_TO": "info@wildlifeuniverse.org",
-    "API_ORIGIN": "https://wildlife-news.mattmclean763.workers.dev",
+    "API_ORIGIN": "https://api-news.wildlifeuniverse.org",
     // Article emails go out only when this is exactly "true". Sign-ups, confirmations and the first-run seeding work either way.
     "NEWSLETTER_SEND": "true",
     // Resend's free plan allows 100 emails a day: keep a margin for confirmations. Raise it on a paid plan.

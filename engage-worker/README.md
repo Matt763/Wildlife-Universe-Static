@@ -26,7 +26,7 @@ npx wrangler d1 migrations apply wildlife-engage --remote
 openssl rand -base64 48 | npx wrangler secret put HASH_SALT
 openssl rand -base64 36 | tee ../.admin-token | npx wrangler secret put ADMIN_TOKEN   # .admin-token is git-ignored: it is your moderation key
 npx wrangler secret put RESEND_API_KEY                      # optional: only for the "comment held" e-mail
-npx wrangler deploy                                         # prints https://wildlife-engage.<account>.workers.dev
+npx wrangler deploy                                         # prints https://wildlife-engage.<account>.workers.dev (the site uses api-engage.wildlifeuniverse.org)
 ```
 
 Then make sure `engage.endpoint` in `content/site.json` is that address, run `node build.mjs`, and push.

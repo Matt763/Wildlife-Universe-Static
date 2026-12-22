@@ -4,7 +4,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   X-Frame-Options: DENY
-  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://wildlife-news.mattmclean763.workers.dev; object-src 'none'
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://api-news.wildlifeuniverse.org; object-src 'none'
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 /sw.js

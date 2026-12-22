@@ -4,10 +4,10 @@
   "tagline": "Animals, plants, birds and insects, written up properly",
   "description": "Species profiles, conservation stories and travel guides covering animals, plants, birds, insects and invertebrates, with IUCN Red List status on every threatened species.",
   "email": "info@wildlifeuniverse.org",
-  "newsletter": { "endpoint": "https://wildlife-news.mattmclean763.workers.dev" },
+  "newsletter": { "endpoint": "https://api-news.wildlifeuniverse.org" },
   "analytics": { "token": "892ded960095427ca4f023044bc6cf88" },
   "turnstile": { "siteKey": "0x4AAAAAAG7-fY_pxssMahH9" },
-  "engage": { "endpoint": "https://wildlife-engage.mattmclean763.workers.dev" },
+  "engage": { "endpoint": "https://api-engage.wildlifeuniverse.org" },
   "byline": "Wildlife Universe Editorial Team",
   "spotlightSpecies": [
     "african-wild-dog-2",
