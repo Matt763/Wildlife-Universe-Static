@@ -32,7 +32,7 @@
 <link rel="preload" as="image" type="image/avif" media="(max-aspect-ratio: 7/8)" imagesrcset="/img/elephants-m-640.avif 640w, /img/elephants-m-1080.avif 1080w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" type="image/avif" media="(min-aspect-ratio: 7/8)" imagesrcset="/img/elephants-1280.avif 1280w, /img/elephants-1920.avif 1920w, /img/elephants-2560.avif 2560w" imagesizes="100vw" fetchpriority="high">
 <script>document.documentElement.className="js";try{var t=localStorage.getItem("wu-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}try{var n=navigator.connection;if(n&&(n.saveData||/(^|-)2g$/.test(n.effectiveType||"")))document.documentElement.classList.add("lite")}catch(e){}</script>
-<link rel="stylesheet" href="/assets/site.426571e46c.css">
+<link rel="stylesheet" href="/assets/site.2389db7150.css">
 <style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script>addEventListener("pagereveal",function(e){if(e.viewTransition)document.documentElement.classList.add("vt-in")})</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.wildlifeuniverse.org/#org","name":"Wildlife Universe","url":"https://www.wildlifeuniverse.org/","logo":{"@type":"ImageObject","@id":"https://www.wildlifeuniverse.org/#logo","url":"https://www.wildlifeuniverse.org/img/icon-512.png","contentUrl":"https://www.wildlifeuniverse.org/img/icon-512.png","width":512,"height":512},"description":"Species profiles, conservation stories and travel guides covering animals, plants, birds, insects and invertebrates, with IUCN Red List status on every threatened species.","email":"info@wildlifeuniverse.org","sameAs":["https://www.facebook.com/wildlifeuniverse","https://www.instagram.com/wildlifeuniiverse/","https://www.threads.com/@wildlifeuniiverse","https://www.youtube.com/@wildlifeuniverse","https://www.tiktok.com/@wildlifeuniverse"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"info@wildlifeuniverse.org","availableLanguage":"English"},"publishingPrinciples":"https://www.wildlifeuniverse.org/legal/eeat/","correctionsPolicy":"https://www.wildlifeuniverse.org/legal/fact-checking/"},{"@type":"WebSite","@id":"https://www.wildlifeuniverse.org/#website","url":"https://www.wildlifeuniverse.org/","name":"Wildlife Universe","alternateName":"wildlifeuniverse.org","description":"Species profiles, conservation stories and travel guides covering animals, plants, birds, insects and invertebrates, with IUCN Red List status on every threatened species.","inLanguage":"en","publisher":{"@id":"https://www.wildlifeuniverse.org/#org"}},{"@type":"WebPage","@id":"https://www.wildlifeuniverse.org/#webpage","url":"https://www.wildlifeuniverse.org/","name":"Wildlife Universe: animals, plants, birds, insects and invertebrates","description":"Species profiles, conservation stories and travel guides covering animals, plants, birds, insects and invertebrates, with IUCN Red List status on every threatened species.","inLanguage":"en","isPartOf":{"@id":"https://www.wildlifeuniverse.org/#website"},"about":{"@id":"https://www.wildlifeuniverse.org/#org"}}]}</script>
 </head>
@@ -46,7 +46,7 @@
 </div>
 <a class="logo" href="/" aria-label="Wildlife Universe, home"><img src="/img/logo-white.webp" width="300" height="79" alt="Wildlife Universe" fetchpriority="high"></a>
 <div class="site-header__right">
-<a class="icon-btn" href="/search/" aria-label="Search"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.7fec517583.svg#search"/></svg></a>
+<a class="icon-btn" href="/search/" data-search-open aria-haspopup="dialog" aria-label="Search"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.7fec517583.svg#search"/></svg></a>
 <button class="icon-btn theme-btn" type="button" data-theme-toggle data-mode="light" aria-label="Colour theme: light. Press to change."><svg class="icon i-sun" aria-hidden="true" focusable="false"><use href="/assets/icons.7fec517583.svg#sun"/></svg><svg class="icon i-moon" aria-hidden="true" focusable="false"><use href="/assets/icons.7fec517583.svg#moon"/></svg></button>
 <ul class="social-list"><li><a href="https://www.facebook.com/wildlifeuniverse" rel="noopener" target="_blank" aria-label="Facebook"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="/assets/icons.7fec517583.svg#facebook"/></svg></a></li><li><a href="https://www.instagram.com/wildlifeuniiverse/" rel="noopener" target="_blank" aria-label="Instagram"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.7fec517583.svg#instagram"/></svg></a></li><li><a href="https://www.threads.com/@wildlifeuniiverse" rel="noopener" target="_blank" aria-label="Threads"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="/assets/icons.7fec517583.svg#threads"/></svg></a></li><li><a href="https://www.youtube.com/@wildlifeuniverse" rel="noopener" target="_blank" aria-label="YouTube"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.7fec517583.svg#youtube"/></svg></a></li><li><a href="https://www.tiktok.com/@wildlifeuniverse" rel="noopener" target="_blank" aria-label="TikTok"><svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="/assets/icons.7fec517583.svg#tiktok"/></svg></a></li></ul>
 </div>
@@ -1293,8 +1293,19 @@
 <p class="menu__extra"><a href="/about/">About</a><a href="/advertise/">Advertise</a><a href="/rss.xml">RSS feed</a></p>
 </div>
 </dialog>
+<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search" hidden>
+<div class="search-backdrop" data-search-close></div>
+<div class="search-panel">
+<form class="search-form" action="/search/" method="get" role="search">
+<svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.7fec517583.svg#search"/></svg>
+<input type="search" name="q" id="search-input" placeholder="Search animals, plants, birds..." autocomplete="off" aria-label="Search the site">
+<button type="button" class="search-esc" data-search-close aria-label="Close search">Esc</button>
+</form>
+<div class="search-results" id="search-results" aria-live="polite"></div>
+</div>
+</div>
 <dialog class="player" id="player" aria-label="Video player"><button class="player__close" type="button" data-player-close aria-label="Close video"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.7fec517583.svg#close"/></svg></button><div class="player__frame"></div><div class="player__follow" hidden><p class="player__who"><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.7fec517583.svg#tiktok"/></svg><span><b>Wildlife Universe</b><small>@wildlifeuniverse on TikTok</small></span></p><a class="btn btn--solid player__follow-btn" href="https://www.tiktok.com/@wildlifeuniverse" target="_blank" rel="noopener" data-follow><svg class="icon " aria-hidden="true" focusable="false"><use href="/assets/icons.7fec517583.svg#tiktok"/></svg><span>Follow</span></a></div></dialog>
-<script src="/assets/site.b013323d3a.js" defer></script>
+<script src="/assets/site.88598be341.js" defer></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"892ded960095427ca4f023044bc6cf88"}'></script>
 </body>
 </html>

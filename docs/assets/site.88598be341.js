@@ -1555,6 +1555,97 @@ if (note) note.textContent = done;
 setTimeout(() => { b.setAttribute('aria-label', old); b.classList.remove('is-done'); if (note) note.textContent = ''; }, 2000);
 } catch (err) { /* dismissed share sheet or blocked clipboard: nothing to do */ }
 });
+(() => {
+const modal = $('#search-modal');
+if (!modal) return; // the /search/ page has its own box
+const input = $('#search-input'), results = $('#search-results');
+const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const reduced = () => reduceMotion.matches;
+let data = null, loading = null, opener = null, timer = 0, closeTimer = 0;
+const load = () => loading || (loading = fetch('/search-index.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+.then((rows) => { data = rows.map((r) => ({ r, title: norm(r[0]), sci: norm(r[1] || ''), cat: norm(r[2]), tags: norm(r[5] || '') })); return data; })
+.catch((e) => { loading = null; throw e; }));
+const rank = (q) => {
+const words = norm(q).split(/\s+/).filter(Boolean), hits = [];
+for (const d of data) {
+let score = 0;
+for (const w of words) {
+const s = d.title.startsWith(w) ? 12 : d.title.includes(' ' + w) ? 9 : d.title.includes(w) ? 7 : d.sci.includes(w) ? 6 : d.tags.includes(w) ? 3 : d.cat.includes(w) ? 2 : 0;
+if (!s) { score = 0; break; }
+score += s;
+}
+if (score) hits.push([score, d.r]);
+}
+return hits.sort((a, b) => b[0] - a[0] || a[1][0].length - b[1][0].length).map((h) => h[1]); // equal scores: the shorter title (the species itself) first
+};
+const mark = (text, q) => {
+const words = norm(q).split(/\s+/).filter(Boolean);
+if (!words.length) return esc(text);
+const flat = norm(text);
+if (flat.length !== text.length) return esc(text); // accents change the length: skip the highlight rather than mark the wrong letters
+const on = new Array(text.length).fill(false);
+for (const w of words) { let i = flat.indexOf(w); while (i > -1) { for (let k = i; k < i + w.length; k++) on[k] = true; i = flat.indexOf(w, i + w.length); } }
+let o = '', open = false;
+for (let i = 0; i < text.length; i++) { if (on[i] !== open) { o += open ? '</mark>' : '<mark>'; open = on[i]; } o += esc(text[i]); }
+return o + (open ? '</mark>' : '');
+};
+const draw = () => {
+const q = input.value.trim();
+results.scrollTop = 0;
+if (!data) { results.innerHTML = '<p class="search-hint">Loading...</p>'; return; }
+if (!q) { results.innerHTML = `<p class="search-hint">Start typing to search ${data.length} articles.</p>`; return; }
+const hits = rank(q), shown = hits.slice(0, 6);
+if (!shown.length) { results.innerHTML = `<p class="search-hint">Nothing found for \u201c${esc(q)}\u201d. Try a common name, a scientific name or a category.</p>`; return; }
+results.innerHTML = shown.map((r) => `<a class="result" href="${esc(r[3])}"><img src="${esc(r[6])}" alt="" width="56" height="56" loading="lazy" decoding="async"><span><strong>${mark(r[0], q)}</strong><small>${r[1] ? `<i>${mark(r[1], q)}</i> · ` : ''}${esc(r[2])}</small></span><span></span></a>`).join('')
++ `<a class="search-all" href="/search/?q=${encodeURIComponent(q)}">See all ${hits.length} result${hits.length === 1 ? '' : 's'} for \u201c${esc(q)}\u201d</a>`;
+};
+const open = (from) => {
+clearTimeout(closeTimer);
+modal.classList.remove('is-closing');
+opener = doc.activeElement;
+const was = modal.hidden;
+modal.hidden = false;
+root.classList.add('search-open');
+const panel = $('.search-panel', modal), fr = from && from.getBoundingClientRect ? from.getBoundingClientRect() : null;
+if (panel) panel.style.setProperty('--so', fr && fr.width ? `${fr.left + fr.width / 2 - panel.offsetLeft}px ${fr.top + fr.height / 2 - panel.offsetTop}px` : '50% 0');
+if (was && !reduced()) { modal.classList.remove('is-open'); void modal.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => modal.classList.add('is-open'))); } else modal.classList.add('is-open');
+setTimeout(() => input.focus({ preventScroll: true }), was && !reduced() ? 140 : 0);
+draw();
+load().then(draw).catch(() => { results.innerHTML = '<p class="search-hint">Search is not available right now. Try again in a moment.</p>'; });
+};
+const close = () => {
+if (modal.hidden || modal.classList.contains('is-closing')) return;
+modal.classList.remove('is-open'); modal.classList.add('is-closing');
+root.classList.remove('search-open');
+if (opener && opener.focus) opener.focus();
+closeTimer = setTimeout(() => { modal.hidden = true; modal.classList.remove('is-closing'); }, reduced() ? 0 : 300);
+};
+$$('[data-search-open]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); open(b); }));
+$$('[data-search-close]').forEach((b) => b.addEventListener('click', close));
+input.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(draw, 80); });
+$$('[data-search-open]').forEach((b) => ['pointerenter', 'focus'].forEach((ev) => b.addEventListener(ev, () => { load().catch(() => {}); }, { once: true })));
+modal.addEventListener('keydown', (e) => {
+if (e.key === 'Tab') {
+const f = $$('input, button, a[href]', modal).filter((n) => n.offsetParent !== null);
+if (!f.length) return;
+const first = f[0], last = f[f.length - 1];
+if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+} else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+const items = $$('.result, .search-all', results);
+if (!items.length) return;
+e.preventDefault();
+const i = items.indexOf(doc.activeElement);
+if (e.key === 'ArrowDown') items[(i + 1) % items.length].focus(); else if (i <= 0) input.focus(); else items[i - 1].focus();
+}
+});
+doc.addEventListener('keydown', (e) => {
+const a = doc.activeElement, typing = a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable);
+if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) { e.preventDefault(); if (modal.hidden) open(); else close(); }
+else if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); open(); }
+else if (e.key === 'Escape') close();
+});
+})();
 const out = $('#results');
 if (out) {
 const input = $('#q');
@@ -1587,7 +1678,7 @@ score += s;
 }
 if (score) hits.push([score, d.r]);
 }
-hits.sort((a, b) => b[0] - a[0]);
+hits.sort((a, b) => b[0] - a[0] || a[1][0].length - b[1][0].length);
 const shown = hits.slice(0, 60);
 count.textContent = hits.length ? `${hits.length} result${hits.length === 1 ? '' : 's'}${hits.length > shown.length ? `, showing the best ${shown.length}` : ''}` : '';
 out.innerHTML = shown.length

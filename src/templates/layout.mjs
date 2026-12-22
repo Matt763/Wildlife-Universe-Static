@@ -128,6 +128,17 @@ ${rail || home ? html`<div class="rail-host">${hero}${sideRail(home ? 'home' : c
 <main id="main">${main}</main>
 ${footer()}
 ${menu(home ? 'home' : current, path)}
+${path === '/search/' ? '' : raw(`<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search" hidden>
+<div class="search-backdrop" data-search-close></div>
+<div class="search-panel">
+<form class="search-form" action="/search/" method="get" role="search">
+<svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"/></svg>
+<input type="search" name="q" id="search-input" placeholder="Search animals, plants, birds..." autocomplete="off" aria-label="Search the site">
+<button type="button" class="search-esc" data-search-close aria-label="Close search">Esc</button>
+</form>
+<div class="search-results" id="search-results" aria-live="polite"></div>
+</div>
+</div>`)}
 ${after}
 <script src="__JS__" defer></script>
 ${site.analytics && site.analytics.token ? raw(`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(site.analytics.token)}"}'></script>`) : ''}

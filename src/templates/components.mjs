@@ -43,7 +43,7 @@ export function header(current = '', path = '', rail = false) {
     </div>
     <a class="logo" href="/" aria-label="${site.name}, home"><img src="/img/logo-white.webp" width="300" height="79" alt="${site.name}" fetchpriority="high"></a>
     <div class="site-header__right">
-      <a class="icon-btn" href="/search/" aria-label="Search">${icon('search')}</a>
+      <a class="icon-btn" href="/search/" data-search-open aria-haspopup="dialog" aria-label="Search">${icon('search')}</a>
       <button class="icon-btn theme-btn" type="button" data-theme-toggle data-mode="light" aria-label="Colour theme: light. Press to change.">${icon('sun', 'i-sun')}${icon('moon', 'i-moon')}</button>
       <ul class="social-list">${site.social.map((s) => html`<li><a href="${s.href}" rel="noopener" target="_blank" aria-label="${s.name}">${icon(s.icon, s.icon === 'instagram' || s.icon === 'youtube' ? '' : 'icon--fill')}</a></li>`)}</ul>
     </div>
