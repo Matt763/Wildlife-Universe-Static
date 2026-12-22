@@ -13,7 +13,7 @@ import { staticPages, notFoundPage } from './src/templates/static.mjs';
 import { esc } from './src/lib/html.mjs';
 
 const t0 = Date.now();
-const OUT = join(ROOT, 'docs');
+const OUT = process.env.BUILD_OUT ? join(ROOT, process.env.BUILD_OUT) : join(ROOT, 'docs');
 const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
 const write = (rel, data) => {
   const file = join(OUT, rel);
@@ -25,6 +25,11 @@ const write = (rel, data) => {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 cpSync(join(ROOT, 'static'), OUT, { recursive: true });
+// the icon sprite gets a content hash in its name, so it can be cached for a year like the CSS and JS
+const svgSrc = readFileSync(join(OUT, 'assets', 'icons.svg'));
+const svgName = `assets/icons.${createHash('sha256').update(svgSrc).digest('hex').slice(0, 10)}.svg`;
+writeFileSync(join(OUT, svgName), svgSrc);
+rmSync(join(OUT, 'assets', 'icons.svg'));
 
 // ---- CSS and JS bundles ----
 const minCss = (s) => s
@@ -54,7 +59,7 @@ const rjs = minJs(readFileSync(join(ROOT, 'src', 'js', 'reader.js'), 'utf8'));
 const rjsName = `assets/reader.${hash(rjs)}.js`;
 write(rjsName, rjs);
 // reactions and comments under an article (only articles load it, and only when site.json has an engage endpoint)
-const ejs = minJs(readFileSync(join(ROOT, 'src', 'js', 'engage.js'), 'utf8'));
+const ejs = minJs(readFileSync(join(ROOT, 'src', 'js', 'engage.js'), 'utf8')).replace('/assets/icons.svg', '/' + svgName);
 const ejsName = `assets/engage.${hash(ejs)}.js`;
 write(ejsName, ejs);
 
@@ -63,7 +68,7 @@ const minHtml = (s) => s
   .replace(/<!--[\s\S]*?-->/g, '')
   .split('\n').map((l) => l.trim()).filter(Boolean).join('\n')
   .replace(/href="http:\/\/(creativecommons\.org|commons\.wikimedia\.org|www\.flickr\.com|www\.inaturalist\.org)/g, 'href="https://$1')
-  .replace('__CSS__', '/' + cssName).replace('__JS__', '/' + jsName).replace('__RJS__', '/' + rjsName).replace('__EJS__', '/' + ejsName);
+  .replace(/\/assets\/icons\.svg/g, '/' + svgName).replace('__CSS__', '/' + cssName).replace('__JS__', '/' + jsName).replace('__RJS__', '/' + rjsName).replace('__EJS__', '/' + ejsName);
 
 const pages = [];
 const add = (p) => pages.push(p);
@@ -110,12 +115,18 @@ for (const p of pages) {
   seen.add(p.path);
   write(p.path.endsWith('/') ? join(p.path, 'index.html') : p.path, minHtml(p.html));
 }
-// Old addresses (content/redirects.json, written when a category is split): a small page that sends the reader to the new address.
-// GitHub Pages has no server rules, so this is a meta refresh plus a canonical link, which search engines treat as a permanent move.
+// Old addresses (content/redirects.json, written when a category is split) are answered with real 301s from docs/_redirects.
 for (const r of existsSync(join(ROOT, 'content', 'redirects.json')) ? JSON.parse(readFileSync(join(ROOT, 'content', 'redirects.json'), 'utf8')) : []) {
   if (seen.has(r.from)) continue;
   const to = absolute(r.to);
-  write(join(r.from, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>This page has moved</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="${esc(to)}"><meta http-equiv="refresh" content="0; url=${esc(r.to)}"></head><body><p>This page has moved to <a href="${esc(r.to)}">${esc(to)}</a>.</p></body></html>`);
+  // no notice page: Cloudflare answers with the 301 rules written to _redirects below
+}
+// Cloudflare reads docs/_redirects; a static file at the same path would win over the rule, so none is written.
+{
+  const rules = existsSync(join(ROOT, 'content', 'redirects.json')) ? JSON.parse(readFileSync(join(ROOT, 'content', 'redirects.json'), 'utf8')) : [];
+  const lines = [];
+  for (const r of rules) { if (seen.has(r.from)) continue; const from = r.from.replace(/\/$/, ''); lines.push(`${from}/ ${r.to} 301`, `${from} ${r.to} 301`); }
+  if (lines.length) write('_redirects', lines.join('\n') + '\n');
 }
 const nf = notFoundPage();
 write('404.html', minHtml(nf.html.replace(CREDIT_RE, '')));
@@ -140,7 +151,7 @@ const rssItems = posts.slice(0, 40).map((p) => `<item><title>${esc(p.title)}</ti
 write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>${esc(site.name)}</title><link>${esc(site.url)}/</link><description>${esc(site.description)}</description><language>en</language><lastBuildDate>${new Date(newest + 'T12:00:00Z').toUTCString()}</lastBuildDate><atom:link href="${esc(site.url)}/rss.xml" rel="self" type="application/rss+xml"/>${rssItems.join('')}</channel></rss>\n`);
 
 // service worker: the shell it precaches is the hashed CSS/JS, the fonts and the offline page
-const shell = ['/offline', '/img/favicon-48.png', '/assets/icons.svg', '/' + cssName, '/' + jsName, '/' + rjsName, ...readdirSync(join(ROOT, 'static', 'fonts')).filter((f) => f.endsWith('.woff2')).map((f) => '/fonts/' + f)];
+const shell = ['/offline', '/img/favicon-48.png', '/' + svgName, '/' + cssName, '/' + jsName, '/' + rjsName, ...readdirSync(join(ROOT, 'static', 'fonts')).filter((f) => f.endsWith('.woff2')).map((f) => '/fonts/' + f)];
 write('sw.js', readFileSync(join(ROOT, 'src', 'js', 'sw.js'), 'utf8').replace('__SHELL__', JSON.stringify(shell)));
 write('offline.html', `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png"><meta name="description" content="This page is shown when the network is unavailable."><title>Offline | ${esc(site.name)}</title><style>:root{color-scheme:light dark}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b120d;color:#f4f7f1}main{max-width:34rem}h1{font:600 1.75rem/1.2 system-ui,sans-serif;margin:0 0 12px}p{margin:0 0 16px;color:#b8c2b3}a{color:#8fdc7a}@media (prefers-color-scheme:light){body{background:#f5f5f3;color:#111827}p{color:#4b5563}a{color:#006400}}</style></head><body><main><h1>You are offline</h1><p>${esc(site.name)} could not reach the network. Pages you have already opened are still available.</p><p><a href="/">Back to the home page</a></p></main></body></html>\n`);
 

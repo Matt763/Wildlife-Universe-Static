@@ -7,3 +7,4 @@ node_modules/
 engage-worker/.wrangler/
 newsletter-worker/.wrangler/
 .wrangler/
+.build-test/

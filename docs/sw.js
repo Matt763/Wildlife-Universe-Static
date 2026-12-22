@@ -6,7 +6,7 @@
    Only same-origin GET requests are touched. Cross-origin images (Wikimedia) and video files are left to the browser. */
 const ASSETS = 'wu-assets-v1', IMGS = 'wu-img-v1', PAGES = 'wu-pages-v1', DATA = 'wu-data-v1';
 const KEEP = [ASSETS, IMGS, PAGES, DATA];
-const SHELL = ["/offline","/img/favicon-48.png","/assets/icons.svg","/assets/site.c64ff2a4c3.css","/assets/site.0fa9d42674.js","/assets/reader.1aada8c8a5.js","/fonts/anton-latin-400.woff2","/fonts/inter-latin-var.woff2","/fonts/libre-baskerville-latin-400.woff2","/fonts/montserrat-latin-var.woff2"];
+const SHELL = ["/offline","/img/favicon-48.png","/assets/icons.7fec517583.svg","/assets/site.8c5b0da711.css","/assets/site.b013323d3a.js","/assets/reader.1aada8c8a5.js","/fonts/anton-latin-400.woff2","/fonts/inter-latin-var.woff2","/fonts/libre-baskerville-latin-400.woff2","/fonts/montserrat-latin-var.woff2"];
 
 const trim = async (name, max) => {
   const c = await caches.open(name);

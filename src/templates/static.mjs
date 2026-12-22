@@ -2,6 +2,7 @@ import { html, raw, esc } from '../lib/html.mjs';
 import { site, absolute, posts, categories, photoCredits, booksData, images, hasStatus } from '../lib/data.mjs';
 import { hero, icon, crumbs, photoCreditLine, newsletterForm } from './components.mjs';
 import { page } from './layout.mjs';
+import { ID, at, graph, orgNode, teamNode, websiteNode, webPageNode, breadcrumbNode, itemListNode } from '../lib/jsonld.mjs';
 
 const UPDATED = '22 December 2026';
 const mail = (subject = '') => `mailto:${site.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
@@ -23,11 +24,15 @@ function staticPage({ path, kind, title, kicker, text, body, description, heroTi
   const slide = { id: kind, ...h, kicker, title: heroTitle || title, text, credit: photoCreditLine(h.image) };
   const main = html`<div class="crumbs-page">${crumbs([{ name: 'Home', href: '/' }, { name: title, href: path }])}</div>
     <div class="page wrap"><div class="prose">${showUpdated ? html`<p class="updated">Last updated ${UPDATED}</p>` : ''}${body}</div></div>`;
-  const type = path === '/about/' ? 'AboutPage' : path === '/contact/' ? 'ContactPage' : 'WebPage';
-  const jsonld = noindex ? [] : [
-    { '@context': 'https://schema.org', '@type': type, name: title, url: absolute(path), description, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: site.name, url: site.url } },
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Home', href: '/' }, { name: title, href: path }].map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: absolute(t.href) })) },
-  ];
+  const type = path === '/about/' ? 'AboutPage' : path === '/contact/' ? 'ContactPage' : path === '/team/' ? 'ProfilePage' : 'WebPage';
+  const fullOrg = path === '/about/' || path === '/contact/';
+  const isLegal = kind === 'legal';
+  const extra = { ...(fullOrg && { about: { '@id': ID.org } }), ...(path === '/team/' && { mainEntity: { '@id': ID.team } }), ...(isLegal && { dateModified: new Date(UPDATED + ' UTC').toISOString().slice(0, 10) }) };
+  const jsonld = noindex ? [] : [graph(
+    orgNode({ full: fullOrg }), ...(path === '/team/' ? [teamNode()] : []), websiteNode(),
+    webPageNode({ type, path, name: title, description, extra }),
+    breadcrumbNode(path, [{ name: 'Home', href: '/' }, { name: title, href: path }]),
+  )];
   return { path, html: page({ title, description, path, hero: hero({ slides: [slide], variant: 'page', compact: true }), main, preloadHero: h.image, noindex, jsonld }) };
 }
 

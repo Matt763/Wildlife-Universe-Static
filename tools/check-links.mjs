@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const DOCS = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
+const DOCS = join(dirname(fileURLToPath(import.meta.url)), '..', process.env.BUILD_OUT || 'docs');
 const files = [];
 (function walk(d) {
   for (const e of readdirSync(d, { withFileTypes: true })) {

@@ -192,8 +192,8 @@
 .rtags { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
 .rtags > span { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; color: var(--fg-soft); }
 .rtags .icon, .rtopics .icon, .rmod__eyebrow .icon { width: 1.05rem; height: 1.05rem; }
-.rtags a, .rchips a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--rd-line); border-radius: 999px; background: var(--rd-card); font-size: 0.95rem; font-weight: 600; color: var(--fg); transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
-.rtags a:hover, .rchips a:hover { background: var(--rd-a); border-color: var(--rd-a); color: var(--rd-on-a); }
+.rtags a, .rchips a, .rtags .tagbtn, .rchips .tagbtn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--rd-line); border-radius: 999px; background: var(--rd-card); font-size: 0.95rem; font-weight: 600; color: var(--fg); transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.rtags a:hover, .rchips a:hover, .rtags .tagbtn:hover, .rchips .tagbtn:hover { background: var(--rd-a); border-color: var(--rd-a); color: var(--rd-on-a); }
 .rshare--end { display: flex; width: 100%; padding: 0.9rem 1.1rem; border-radius: 20px; gap: 0.75rem 0.6rem; }
 .rshare--end .rshare__label { flex: 1 1 14rem; white-space: normal; font-size: 1.06rem; }
 .rshare--end .rshare__note { flex-basis: 100%; }
@@ -412,3 +412,5 @@ main:has(.reader) + .site-footer { margin-top: 0; }
   .reader__layout { display: block; }
   .reader { background: #fff; }
 }
+
+.tagbtn { font: inherit; cursor: pointer; }

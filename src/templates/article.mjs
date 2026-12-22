@@ -6,6 +6,7 @@ import { stripTags } from '../lib/sanitize.mjs';
 import { linkArticle } from '../lib/autolink.mjs';
 import { hero, icon, postCard, crumbs, coverCreditLine, sectionHead, iucnInfo, articleCut, mammalCut, plantCut, herpCut, commonName, plateFor, plateCreditLine, nameLines, imgPreload, fontPreload, cutSrcset, WILD_SIZES } from './components.mjs';
 import { page } from './layout.mjs';
+import { ID, at, graph, orgNode, teamNode, websiteNode, webPageNode, breadcrumbNode, imageNode } from '../lib/jsonld.mjs';
 import { readerArea } from './reader.mjs';
 
 const slugify = (s) => stripTags(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'section';
@@ -56,7 +57,7 @@ export function articlePage(p) {
 
   const metaLine = html`<span>By ${site.byline}</span><span class="sep">·</span><time datetime="${p.published}">${fmtDate(p.date)}</time><span class="sep">·</span><span>${p.minutes} min read</span>`;
   const kicker = `${cat.name}${label ? ` · ${label.name}` : ''}`;
-  const photo = { src: c.src(1920), srcset: c.srcset([960, 1280, 1920]), avif: c.avifSrcset ? c.avifSrcset([960, 1280, 1920]) : null, ratio: c.ratio };
+  const photo = { src: c.src(1920), srcset: c.srcset([800, 1280, 1920]), avif: c.avifSrcset ? c.avifSrcset([800, 1280, 1920]) : null, ratio: c.ratio };
   const alt = coverAlt(p);
   // Birds get the cut-out hero in the colours of the bird; photos that do not cut out cleanly keep the photograph on the same ground
   const isBird = p.category === 'birds';
@@ -130,20 +131,29 @@ export function articlePage(p) {
   // the reading area (src/templates/reader.mjs), coloured from this article's hero
   const main = readerArea({ p, body, toc, cat, label, url, status, updated, trail });
 
-  const ld = [
-    {
-      '@context': 'https://schema.org', '@type': 'Article', headline: p.title.slice(0, 110), description: p.description, image: [...new Set([c.og && absolute(c.og), c.local ? absolute(c.src(1280)) : c.src(1280)].filter(Boolean))],
-      datePublished: isoDate(p.published), dateModified: isoDate(p.updated || p.published), mainEntityOfPage: { '@type': 'WebPage', '@id': url }, articleSection: cat.name, inLanguage: 'en', isAccessibleForFree: true, wordCount: stripTags(body).split(/\s+/).filter(Boolean).length,
-      author: { '@type': 'Organization', name: site.byline, url: absolute('/team/') },
-      publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: absolute('/img/icon-512.png') } },
-      keywords: p.tags.join(', '),
-    },
-    {
-      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-      itemListElement: [{ name: 'Home', href: '/' }, { name: cat.name, href: cat.url }, ...(label ? [{ name: label.name, href: label.url }] : []), { name: p.title, href: p.url }].map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, item: absolute(t.href) })),
-    },
-  ];
-  if (p.faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: stripTags(f.a) } })) });
+const labelIndexable = label && postsIn(p.category, label.slug).length >= 3;   // label pages with fewer than 3 articles are noindex (listing.mjs)
+const ldTrail = [{ name: 'Home', href: '/' }, { name: cat.name, href: cat.url }, ...(labelIndexable ? [{ name: label.name, href: label.url }] : []), { name: p.title, href: p.url }];
+const imgs = [
+  imageNode({ id: at(p.url, 'primaryimage'), url: c.local ? absolute(c.src(1280)) : c.src(1280), caption: alt, credit: c.credit }),
+  c.og && imageNode({ id: at(p.url, 'ogimage'), url: absolute(c.og), width: 1200, height: 630, caption: alt, credit: c.credit }),
+].filter(Boolean);
+const title = p.metaTitle ? p.metaTitle.replace(/\s*\|\s*Wildlife Universe$/i, '') : p.title;   // the same string passed to page()
+const isBinomial = p.scientific && /^[A-Z][a-z-]+ [a-z-]+$/.test(p.scientific.trim());
+const ld = [graph(
+  orgNode(), teamNode(), websiteNode(),
+  webPageNode({ path: p.url, name: title, description: p.description || p.excerpt, primaryImage: imgs[0]['@id'], extra: { datePublished: isoDate(p.published), dateModified: isoDate(p.updated || p.published) } }),
+  {
+    '@type': 'Article', '@id': at(p.url, 'article'), mainEntityOfPage: { '@id': at(p.url, 'webpage') },
+    headline: p.title.slice(0, 110), description: p.description || p.excerpt,
+    image: imgs.map((i) => ({ '@id': i['@id'] })),
+    datePublished: isoDate(p.published), dateModified: isoDate(p.updated || p.published),
+    author: { '@id': ID.team }, publisher: { '@id': ID.org },
+    articleSection: cat.name, inLanguage: 'en', wordCount: stripTags(body).split(/\s+/).filter(Boolean).length,
+    ...(p.tags.length && { keywords: p.tags.join(', ') }),
+    ...(isBinomial && { about: { '@type': 'Taxon', name: p.scientific.trim(), taxonRank: 'species', alternateName: p.title } }),
+  },
+  breadcrumbNode(p.url, ldTrail), ...imgs,
+)];
 
   return {
     path: p.url,

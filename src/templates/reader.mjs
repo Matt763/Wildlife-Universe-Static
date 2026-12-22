@@ -128,7 +128,7 @@ export function readerArea({ p, body, toc, cat, label, url, status, updated, tra
         </article>
         <div class="reader__end">
           ${reactionsBlock(p)}
-          ${topics.length ? html`<div class="rtags"><span>${icon('tag')} Tags</span>${topics.map((t) => html`<a href="/search/?q=${encodeURIComponent(t)}">${t}</a>`)}</div>` : ''}
+          ${topics.length ? html`<div class="rtags"><span>${icon('tag')} Tags</span>${topics.map((t) => html`<button type="button" class="tagbtn" data-q="${t}">${t}</button>`)}</div>` : ''}
           ${shareBar(url, p.title, { label: 'Found this useful? Share it', end: true })}
           <div class="rauthor">
             <img src="/img/icon-192.png" width="72" height="72" alt="" loading="lazy" decoding="async">

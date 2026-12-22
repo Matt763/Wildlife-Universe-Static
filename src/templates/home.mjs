@@ -2,6 +2,7 @@ import { html, raw, esc, attr } from '../lib/html.mjs';
 import { site, absolute, redListUrl, posts, categories, catBySlug, postsIn, hasStatus, iucnGroups, IUCN_ORDER, videos, booksData, videoTitle, filmTitle, bySlug, cover, images, plainExcerpt } from '../lib/data.mjs';
 import { hero, icon, pager, postCard, circle, tallCard, avifCover, sectionHead, followTikTok, photoCreditLine, iucnInfo, cutFor, themeStyle, newsletterForm } from './components.mjs';
 import { page } from './layout.mjs';
+import { ID, at, graph, orgNode, teamNode, websiteNode, webPageNode, breadcrumbNode, itemListNode } from '../lib/jsonld.mjs';
 
 const latest = (list, n) => list.slice(0, n);
 
@@ -311,9 +312,6 @@ export function homePage() {
     hero: heroHtml,
     main,
     after,
-    jsonld: [
-      { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url + '/', potentialAction: { '@type': 'SearchAction', target: `${site.url}/search/?q={search_term_string}`, 'query-input': 'required name=search_term_string' } },
-      { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url + '/', logo: absolute('/img/icon-512.png'), sameAs: site.social.map((s) => s.href) },
-    ],
+    jsonld: [graph(orgNode({ full: true }), websiteNode({ full: true }), webPageNode({ path: '/', name: `${site.name}: animals, plants, birds, insects and invertebrates`, description: site.description, breadcrumb: false, extra: { about: { '@id': ID.org } } }))],
   });
 }

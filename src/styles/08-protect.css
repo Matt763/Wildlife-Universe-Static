@@ -1,0 +1,6 @@
+/* Content protection: no text selection, and photos cannot be dragged or saved from the long-press menu.
+   Form fields stay fully selectable so people can type, paste and edit. This deters casual copying only: screenshots, view-source and developer tools still work. */
+html, body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, select, [contenteditable="true"], .eng-field, .eng-c__edit { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+img, picture, svg, video { -webkit-user-drag: none; user-drag: none; -webkit-touch-callout: none; }
+img { -webkit-user-select: none; user-select: none; }

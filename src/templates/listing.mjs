@@ -2,6 +2,7 @@ import { html, raw, esc, attr } from '../lib/html.mjs';
 import { site, absolute, paginate, redListPlan, redListUrl, posts, categories, catBySlug, postsIn, iucnGroups, IUCN_ORDER, cover, covers, labelSlug, plainExcerpt, hasStatus, bySlug, mammalCutouts, mammalFloat, reptileCutouts, amphibianCutouts, herpHabitat, herpHabitatName, herpFloat, storyThemes, storyCovers, images } from '../lib/data.mjs';
 import { hero, icon, postCard, pager, crumbs, sectionHead, photoCreditLine, coverCreditLine, iucnInfo, mammalCut, herpCut, mirrorLines, plateFor, plateCreditLine, imgPreload, fontPreload, cutSrcset, WILD_SIZES } from './components.mjs';
 import { page, seoDescription } from './layout.mjs';
+import { ID, at, graph, orgNode, teamNode, websiteNode, webPageNode, breadcrumbNode, itemListNode } from '../lib/jsonld.mjs';
 
 export const PER_PAGE = 24;
 
@@ -66,10 +67,12 @@ function listingPage({ base, pageNo, list, heroSlide, title, description, curren
       rail,
       main,
       noindex: list.length < 3 && pageNo === 1 && base.split('/').filter(Boolean).length === 2,
-      jsonld: [
-        { '@context': 'https://schema.org', '@type': 'CollectionPage', name: t, url: absolute(pagePath(base, pageNo)), description: desc, inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: site.name, url: site.url }, mainEntity: { '@type': 'ItemList', numberOfItems: list.length, itemListElement: slice.map((p, i) => ({ '@type': 'ListItem', position: (pageNo - 1) * PER_PAGE + i + 1, url: absolute(p.url), name: p.title })) } },
-        { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: absolute(x.href) })) },
-      ],
+      jsonld: (list.length < 3 && pageNo === 1 && base.split('/').filter(Boolean).length === 2) ? [] : [graph(
+        orgNode(), websiteNode(),
+        webPageNode({ type: 'CollectionPage', path: pagePath(base, pageNo), name: t, description: desc, extra: { mainEntity: { '@id': at(pagePath(base, pageNo), 'itemlist') } } }),
+        itemListNode(pagePath(base, pageNo), { total: list.length, offset: from, items: slice.map((p) => ({ url: p.url, title: p.title })) }),
+        breadcrumbNode(pagePath(base, pageNo), trail),
+      )],
     }),
   };
 }
@@ -208,8 +211,7 @@ export function redListPages() {
     </div></section>`;
     const suffix = n > 1 ? ` Page ${n} of ${pages.length}.` : '';
     return { path, html: page({ title: n > 1 ? `IUCN Red List species, page ${n}` : 'IUCN Red List species', description: `${total} species profiles grouped by IUCN Red List status, from Critically Endangered to Least Concern.${suffix}`, path, hero: hero({ slides: [slide], variant: 'section' }), main, preloadHero: 'crane', jsonld: [
-      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'IUCN Red List species', url: absolute(path), inLanguage: 'en', isPartOf: { '@type': 'WebSite', name: site.name, url: site.url } },
-      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Home', href: '/' }, { name: 'Red List', href: '/redlist/' }].map((t, k) => ({ '@type': 'ListItem', position: k + 1, name: t.name, item: absolute(t.href) })) },
+      graph(orgNode(), websiteNode(), webPageNode({ type: 'CollectionPage', path, name: n > 1 ? `IUCN Red List species, page ${n}` : 'IUCN Red List species', description: `${total} species profiles grouped by IUCN Red List status, from Critically Endangered to Least Concern.` }), breadcrumbNode(path, [{ name: 'Home', href: '/' }, { name: 'Red List', href: '/redlist/' }])),
     ] }) };
   });
 }

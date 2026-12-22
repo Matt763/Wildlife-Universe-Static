@@ -160,7 +160,7 @@ function citeCard(p, updated) {
     <div class="rcite"><button type="button" class="rcite__copy" data-copy="${citation}" data-copy-done="Citation copied" aria-label="Copy citation">${icon('copy')}<span>Copy citation</span></button><span class="rcite__note" data-copy-note role="status" aria-live="polite"></span></div>`;
 }
 
-const topicsCard = (topics) => html`<h2 class="rmod__title rmod__title--sm" id="rc-topics">${icon('tag')} Topics</h2><div class="rchips">${topics.map(([n, h]) => html`<a href="${h}">${n}</a>`)}</div>`;
+const topicsCard = (topics) => html`<h2 class="rmod__title rmod__title--sm" id="rc-topics">${icon('tag')} Topics</h2><div class="rchips">${topics.map(([n, h]) => (h.startsWith('/search/') ? html`<button type="button" class="tagbtn" data-q="${n}">${n}</button>` : html`<a href="${h}">${n}</a>`))}</div>`;
 
 const followCard = () => html`<h2 class="rmod__title" id="rc-follow">Follow</h2>
     <a class="rfollow__rss" href="/rss.xml">${icon('rss')}<span>Follow with RSS<small>New articles in your feed reader</small></span></a>

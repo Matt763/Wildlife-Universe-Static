@@ -2,6 +2,15 @@
 (() => {
   'use strict';
   const doc = document;
+
+  // Content protection (deters casual copying; it cannot stop screenshots or developer tools). Typing fields are left alone.
+  const typing = (t) => t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]');
+  doc.addEventListener('contextmenu', (e) => { if (!typing(e.target) && e.target.closest && e.target.closest('img, picture, video')) e.preventDefault(); });
+  doc.addEventListener('dragstart', (e) => { if (!typing(e.target) && e.target.closest && e.target.closest('img, picture, a')) e.preventDefault(); });
+  doc.addEventListener('selectstart', (e) => { if (!typing(e.target)) e.preventDefault(); });
+  doc.addEventListener('copy', (e) => { if (!typing(e.target) && !typing(doc.activeElement)) e.preventDefault(); });
+  // topic chips are buttons, not links, so crawlers do not follow thousands of search URLs that robots.txt blocks
+  doc.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-q]'); if (b) location.href = '/search/?q=' + encodeURIComponent(b.dataset.q); });
   const root = doc.documentElement;
   const $ = (s, c = doc) => c.querySelector(s);
   const $$ = (s, c = doc) => [...c.querySelectorAll(s)];
