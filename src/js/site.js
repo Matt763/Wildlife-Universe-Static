@@ -1798,7 +1798,7 @@
     const input = $('#q');
     const count = $('#count');
     const IUCN = { EX: ['Extinct', '#111'], EW: ['Extinct in the Wild', '#542344'], CR: ['Critically Endangered', '#cc3333'], EN: ['Endangered', '#cc6633'], VU: ['Vulnerable', '#cc9900'], NT: ['Near Threatened', '#7a8a1a'], LC: ['Least Concern', '#2e7d32'], DD: ['Data Deficient', '#6b6b6b'], NE: ['Not Evaluated', '#6b6b6b'] };
-    let data = null, failed = false;
+    let data = null, failed = false, urlTimer = 0;
     // rows shaped like .result, shown while the index downloads and a query is waiting
     const skeletonRows = (n = 6) => Array.from({ length: n }, (_, i) => `<div class="result result--skel" aria-hidden="true"><i class="skel skel--circle"></i><span><b class="skel skel--line" style="width:${[46, 38, 52, 34, 44, 40][i % 6]}%"></b><b class="skel skel--line skel--sm" style="width:${[28, 34, 24, 30, 26, 32][i % 6]}%"></b></span><i class="skel skel--pill"></i></div>`).join('');
     const showPending = () => { out.setAttribute('aria-busy', 'true'); out.innerHTML = skeletonRows(); count.textContent = 'Loading articles'; };
@@ -1809,9 +1809,9 @@
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     const run = () => {
       const q = norm(input.value.trim());
-      const url = new URL(location.href);
-      q ? url.searchParams.set('q', input.value.trim()) : url.searchParams.delete('q');
-      history.replaceState(null, '', url);
+      // the address bar follows the box only when the person pauses, so each keystroke is not counted as a page view by the analytics
+      clearTimeout(urlTimer);
+      urlTimer = setTimeout(() => { const url = new URL(location.href); q ? url.searchParams.set('q', input.value.trim()) : url.searchParams.delete('q'); history.replaceState(null, '', url); }, 1500);
       if (!data) { if (q && !failed) showPending(); return; }
       out.removeAttribute('aria-busy');
       if (!q) { out.replaceChildren(); count.textContent = ''; return; }

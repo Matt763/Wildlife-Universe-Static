@@ -96,8 +96,8 @@ function commentsBlock(p) {
 
 // ---------- the whole area ----------
 // the hero of mammals, reptiles, amphibians and plants has no byline line, so the reading area states it
-// Questions and answers are shown only while site.json has "faq": true. They were written outside the rewrite and fact-check process, so they stay off until each answer is checked.
-const showFaq = (p) => site.faq === true && p.faq.length > 0;
+// Questions and answers show on an article only when it has "faqOk": true in posts.json (answers rewritten from the checked article text), or for every article when site.json has "faq": true.
+const showFaq = (p) => (site.faq === true || p.faqOk === true) && p.faq.length > 0;
 const needsByline = (p, label) => p.category === 'plants' || (p.category === 'animals' && ['mammals', 'reptiles', 'amphibians'].includes(label && label.slug));
 export function readerArea({ p, body, toc, cat, label, url, status, updated, trail }) {
   const theme = readerTheme(p);
