@@ -19,7 +19,8 @@
 .social-list a:hover { opacity: 1; color: var(--gold-soft); }
 .social-list .icon { width: 17px; height: 17px; }
 /* large screens: About / Advertise / RSS feed links; pages with the side rail (home, categories) hide the menu button (owner's request, 2026-12-08) */
-@media (min-width: 1080px) { .primary-nav { display: flex; margin-left: -10px; } .menu-btn--rail { display: none; } }
+@media (min-width: 1080px) { .menu-btn--rail { display: none; } }
+@media (min-width: 1280px) { .primary-nav { display: flex; margin-left: -10px; } }
 @media (min-width: 1280px) { .social-list { display: flex; margin-left: 6px; } }
 @media (max-width: 640px) { :root { --header: 60px; } .logo img { width: 124px; } }
 @media (max-width: 400px) { .site-header__bar { gap: 8px; } }
