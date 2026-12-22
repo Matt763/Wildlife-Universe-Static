@@ -42,7 +42,7 @@ function frame(env, { preheader, body, foot }) {
 
 const button = (href, label) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0;"><tr><td style="background:${GREEN};border-radius:999px;"><a href="${esc(href)}" style="display:inline-block;padding:13px 26px;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;">${esc(label)}</a></td></tr></table>`;
 
-const footFor = (env, unsub) => `You are getting this because you subscribed at ${esc(env.SITE_ORIGIN.replace('https://', ''))}. ${unsub ? `<a href="${esc(unsub)}" style="color:${MUTED};">Unsubscribe</a> at any time. ` : ''}Questions? Reply to this email.`;
+const footFor = (env, unsub) => `You are getting this because you subscribed at ${esc(env.SITE_ORIGIN.replace('https://', ''))}. ${unsub ? `<a href="${esc(unsub)}" style="color:${MUTED};text-decoration:underline;">Unsubscribe</a> at any time. ` : ''}Questions? Reply to this email.`;
 
 export function confirmMail(env, to, link) {
   const text = `Confirm your subscription to Wildlife Universe\n\nOpen this link to confirm that ${to} should get an email when new articles are published:\n${link}\n\nThe link works for 7 days. If you did not ask for this, ignore this email and nothing will be sent.\n`;
