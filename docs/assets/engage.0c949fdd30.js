@@ -11,7 +11,7 @@ var reactBox = $('[data-engage="react"]');
 var commentBox = $('[data-engage="comments"]');
 var EDIT_MIN = 30; // minutes a reader can edit; the Worker has the final say
 var KINDS = ['like', 'amazed', 'sad', 'angry'];
-var TS_KEY = parts[0].getAttribute('data-ts') || '';
+var TS_KEY = (commentBox && commentBox.getAttribute('data-ts')) || '';
 var tsApi = null;
 function tsLoad() {
 if (tsApi) return tsApi;
