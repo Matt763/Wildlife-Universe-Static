@@ -117,3 +117,7 @@ Limits: site under 1 GB, about 100 GB of traffic a month, deploys finish within 
 - Social links (site.json): Facebook, Instagram (`wildlifeuniiverse`), Threads (`@wildlifeuniiverse`), YouTube and TikTok. X was removed.
 - The site sets no cookies and runs no analytics. The only stored value is the light/dark choice.
 - Removed from the old site because a static host cannot run them: comments, reactions, admin, sign-in, view counts and the newsletter form.
+
+## Posts from the admin app
+
+The Mayobe Bros Admin app also writes for this site. A publish there is one commit with the post's text (`content/posts/<slug>.html`) and its facts (`content/cms/<slug>.json`); `content/posts.json` is never rewritten. The build lays `content/cms/` over `posts.json` (`src/lib/cms-overlay.mjs`, tests: `node --test tools/tests/cms-overlay.test.mjs`). `.github/workflows/deploy.yml` builds and deploys after every push to `main`; it needs the repository secret `CLOUDFLARE_API_TOKEN`. Before a deploy by hand, `git pull` first: a build without the latest `content/cms/` files would take posts published from the app off the site until the next push.

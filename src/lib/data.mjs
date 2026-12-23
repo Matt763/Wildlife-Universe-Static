@@ -4,6 +4,7 @@ import { cleanArtist } from './artist.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { stripTags } from './sanitize.mjs';
+import { cmsEntries, withCms } from './cms-overlay.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const read = (f) => JSON.parse(readFileSync(join(ROOT, 'content', f), 'utf8'));
@@ -49,7 +50,7 @@ const tidyArtists = (o) => {
 };
 tidyArtists(photoCredits); tidyArtists(images); tidyArtists(habitats);
 const rawCategories = read('categories.json');
-const rawPosts = read('posts.json');
+const rawPosts = withCms(read('posts.json'), cmsEntries(join(ROOT, 'content', 'cms'))); // posts written in the admin app lie over the list
 export const videos = read('videos.json');
 export const booksData = read('books.json'); // the Beat Wildlife Behaviours series for the home page shelf
 // A film's title for its player ("AFRICA WILDLIFE" -> "Africa Wildlife"), looked up by its YouTube id; '' when unknown.
