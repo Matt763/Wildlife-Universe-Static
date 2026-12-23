@@ -165,6 +165,10 @@ write('manifest.webmanifest', JSON.stringify({
   icons: [{ src: '/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }],
 }));
 write('.nojekyll', '');
+// Which commit this build is. Written only where the commit is given (the deploy workflow): the admin app reads it to say
+// when a published post is on the site. A build by hand leaves it out, so docs/ stays the same from one build to the next.
+const commit = process.env.BUILD_COMMIT || '';
+if (/^[0-9a-f]{40}$/.test(commit)) write('build.json', JSON.stringify({ commit, builtAt: new Date().toISOString() }) + '\n');
 
 // ---- report ----
 const size = (dir) => readdirSync(dir, { withFileTypes: true }).reduce((n, e) => n + (e.isDirectory() ? size(join(dir, e.name)) : statSync(join(dir, e.name)).size), 0);
