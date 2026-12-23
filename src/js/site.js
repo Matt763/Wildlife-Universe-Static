@@ -70,6 +70,25 @@
     });
   }
 
+  /* ---------- the lamp on the glass of site and legal pages (src/styles/05f-page-glass.css; article pages have theirs in reader.js) ---------- */
+  const pglass = document.querySelector('[data-pglass]');
+  if (pglass && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const lamps = [...pglass.querySelectorAll('.page .prose, .panel, .onpage')].map((panel) => { const l = document.createElement('i'); l.className = 'gl-light'; l.setAttribute('aria-hidden', 'true'); panel.append(l); return l; });   // appended: these pages style their first child
+    let lx = 0, ly = 0, lf = 0;
+    const lampMove = () => {
+      lf = 0;
+      const boxes = lamps.map((l) => l.getBoundingClientRect());
+      lamps.forEach((l, i) => {
+        const r = boxes[i], near = r.width > 0 && lx > r.left - 260 && lx < r.right + 260 && ly > r.top - 260 && ly < r.bottom + 260;
+        l.classList.toggle('is-near', near);
+        if (near) { l.style.setProperty('--lx', `${lx - r.left}px`); l.style.setProperty('--ly', `${ly - r.top}px`); }
+      });
+    };
+    addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; lx = e.clientX; ly = e.clientY; pglass.classList.add('is-lit'); if (!lf) lf = requestAnimationFrame(lampMove); }, { passive: true });
+    addEventListener('scroll', () => { if (pglass.classList.contains('is-lit') && !lf) lf = requestAnimationFrame(lampMove); }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => pglass.classList.remove('is-lit'));
+  }
+
   /* ---------- header turns solid after the first scroll ---------- */
   const header = $('[data-header]');
   const toTop = $('[data-to-top]');
@@ -1841,6 +1860,20 @@
     input.addEventListener('input', run);
     $('form.search').addEventListener('submit', (e) => { e.preventDefault(); run(); });
   }
+
+  // ---- the Follow along scene (home page): its panels rise in the first time it comes into view ----
+  // The panels are hidden only by a class this script sets, and only when it can also take it away again, so nothing stays hidden
+  // without the script, on lite connections, for reduced motion, or when the scene is already on screen.
+  (function () {
+    const scene = $('[data-follow-scene]');
+    if (!scene || lite || reduceMotion.matches || !('IntersectionObserver' in window)) return;
+    if (scene.getBoundingClientRect().top < innerHeight) return;
+    const show = () => { scene.classList.remove('is-waiting'); io.disconnect(); };
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) show(); }, { threshold: 0.15 });
+    scene.classList.add('is-waiting');
+    io.observe($('.follow__inner', scene) || scene);   // the panels themselves: on a phone they sit below the photograph
+    scene.addEventListener('focusin', show, { once: true });   // a keyboard can reach a field before the scene has scrolled far enough
+  })();
 
   // ---- newsletter: the sign-up form, and the /newsletter/ page that the links in our emails open ----
   // The Worker in newsletter-worker/ keeps the list and sends the emails; the site itself stays static.

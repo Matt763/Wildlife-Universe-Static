@@ -3,7 +3,7 @@
    ratio (--r) are set inline on the slide, so each bird gets a ground made from its own plumage.
    Layout: copy on the left, subject bleeding off the bottom right. */
 .slide--bird {
-  --b-bg: #0f3b40; --b-deep: #0a2d32; --b-glow: #1f6a71; --b-accent: #f2a23f; --b-ink: #f3f7f4;
+  --b-bg: #0f3b40; --b-deep: #0a2d32; --b-glow: #1f6a71; --b-accent: #5dc23a; --b-ink: #f3f7f4;
   --copy-w: clamp(420px, 42vw, 880px); --r: 1.338;
   /* height of the subject: as tall as the free width allows (never above 80%, never below 38% of the hero) */
   --bh: min(var(--maxh, 80%), max(38%, calc((100vw - var(--copy-w)) / var(--r))));
@@ -54,7 +54,7 @@
 
 /* no clean cut-out for this photograph: the photo keeps the same ground and fades into it on the left */
 .bird__photo { position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; width: 64%; isolation: isolate; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 46%); mask-image: linear-gradient(90deg, transparent 0, #000 46%); animation: bird-fade 1.2s var(--ease) both; }
-.bird__photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+/* the photograph inside is drawn by .fit (03h-hero-fit.css), which keeps the bird clear of the faded edge */
 .bird__photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(135deg, var(--b-glow), var(--b-deep)); mix-blend-mode: soft-light; opacity: 0.55; pointer-events: none; }
 .bird__photo::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(0deg, color-mix(in srgb, var(--b-deep) 80%, transparent) 0, transparent 34%); pointer-events: none; }
 @keyframes bird-fade { from { opacity: 0; } to { opacity: 1; } }
@@ -84,7 +84,7 @@
 @media (max-width: 899px), (max-aspect-ratio: 5/4) {
   .slide--bird { --fitw: 92vw; --bh: min(50%, calc(var(--fitw) / var(--r))); }
   .slide--bird-article { --fitw: 100vw; }
-  .slide--bird-article .bird__title { font-size: clamp(2.3rem, min(13vw, calc((100vw - var(--hg) * 2) / (var(--n, 8) * 0.62))), 5.2rem); }
+  .slide--bird-article .bird__title { font-size: clamp(1.6rem, min(13vw, calc((100vw - var(--hg) * 2) / (var(--n, 8) * 0.62))), 5.2rem); }
   .bird__photo { top: auto; left: 0; width: 100%; height: 52%; }
   .bird__photo { -webkit-mask-image: linear-gradient(0deg, #000 58%, transparent 100%); mask-image: linear-gradient(0deg, #000 58%, transparent 100%); }
   .bird__pic { right: calc(var(--bleed-s, 0px) * -1); }
@@ -100,7 +100,8 @@
 }
 /* landscape phones: keep copy and bird side by side, scale the type to the height */
 @media (max-height: 560px) and (min-aspect-ratio: 8/5) {
-  .slide--bird { --bh: min(84%, max(38%, calc((100vw - var(--copy-w)) / var(--r)))); }
+  .slide--bird { --copy-w: clamp(250px, 38vw, 880px); --bh: min(84%, max(38%, calc((100vw - var(--copy-w)) / var(--r)))); }
+  .slide--bird-article .bird__title { font-size: clamp(1.6rem, min(12svh, calc(var(--copy-w) / (var(--n, 8) * 0.68))), 4.4rem); }
   .bird__photo { top: 0; left: auto; width: 64%; height: auto; }
   .bird__photo { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 46%); mask-image: linear-gradient(90deg, transparent 0, #000 46%); }
   .bird__pic { right: calc(var(--bleed, 0px) * -1); }
@@ -119,4 +120,4 @@
 .slide-card--bird { background: radial-gradient(90% 64% at 66% 66%, var(--b-glow, #1f6a71) 0%, var(--b-bg, #0f3b40) 62%, var(--b-deep, #0a2d32) 100%); }
 .slide-card--bird img { inset: auto -34% 0 auto; width: auto; height: 74%; max-width: none; object-fit: contain; }
 .slide-card--bird::after { background: linear-gradient(to top, color-mix(in srgb, var(--b-deep, #0a2d32) 82%, transparent), transparent 46%); }
-.slide-card--bird small { color: var(--b-accent, #f6b55e); }
+.slide-card--bird small { color: var(--b-accent, #5dc23a); }

@@ -3,7 +3,7 @@
    the animal's fur (--w-lo, --w-hi); --r is the cut-out's width/height ratio, --n the longest headline line. */
 .slide--wild {
   --H: clamp(min(560px, 100svh), 100svh, 1180px);   /* never taller than the screen: a phone on its side is 375px high */
-  --w-lo: #d9772a; --w-hi: #ffc15a; --w-ink: #f5f2ea; --r: 1.4;
+  --w-lo: #080; --w-hi: #5dc23a; --w-ink: #f5f2ea; --r: 1.4;
   /* the animal: as tall as 90% of the hero, never wider than 60% of the screen */
   --bh: min(calc(var(--H) * 0.9), calc(60vw / var(--r)));
   --pw: calc(var(--bh) * var(--r));

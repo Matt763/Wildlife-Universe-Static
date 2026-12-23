@@ -1,0 +1,132 @@
+/* ---------- Follow along: the home page's closing scene ----------
+   One photograph from edge to edge (tools/follow-photo.mjs) with the animal on the right, and the section's contents in two
+   frosted panels on the left (owner, 2026-12-22: a wild animal photograph behind the section, a little glass on its contents).
+
+   The panels are tied to the picture by two numbers that home.mjs sets inline from the crop itself:
+     --fa  the wide crop's width / height
+     --fk  how far across that crop the panels may reach: the edge of the animal's coat, well short of its nose
+   The picture is anchored to the left edge and is never drawn narrower than --fw, so that line is never left of --fw * --fk;
+   the panels stop 2rem short of it. Under 1024px there is no room beside the face: it goes on top and the panels follow below.
+
+   The glass is light with dark ink by day, dark with pale ink in the dark theme and on phones (where the ground under it is dark).
+   light-dark() follows color-scheme, which the theme sets on the root and the phone layout sets on the section. */
+.follow {
+  --fa: 2; --fk: 0.4;
+  --fh: max(45rem, min(52vw, 88svh));
+  --fw: max(100vw, calc(var(--fh) * var(--fa)));
+  --fl: var(--hg);                                                              /* where the panels start */
+  --fc: min(32rem, calc(var(--fw) * var(--fk) - var(--fl) - 2rem));             /* how wide they are */
+  --gl: rgba(255, 255, 255, 0.72); --gl-solid: #f3f6f1; --gl-edge: rgba(255, 255, 255, 0.8);
+  --gl-ink: #14261c; --gl-soft: #2f3d34; --gl-rule: rgba(20, 38, 28, 0.16);
+  --gl-tile: rgba(255, 255, 255, 0.56); --gl-chip: rgba(20, 38, 28, 0.09); --gl-field: rgba(255, 255, 255, 0.86);
+  --gl-bad: #8c1d18; --gl-good: #0b4d1c; --gl-shade: transparent;
+  /* the newsletter form and the focus ring read the site's own names */
+  --fg: var(--gl-ink); --fg-soft: var(--gl-soft); --line: var(--gl-rule); --bg-card: var(--gl-field); --focus: var(--gl-ink);
+  position: relative; isolation: isolate; overflow: hidden; overflow: clip;
+  display: grid; align-content: center; min-height: var(--fh);
+  padding: clamp(2.5rem, 7svh, 4.5rem) var(--hg) clamp(2.5rem, 7svh, 4.5rem) var(--fl);
+  background: #707857; /* the picture's own average on this side, shown until it arrives */
+  color: var(--gl-ink);
+  content-visibility: auto; contain-intrinsic-size: auto 640px; /* its height without the padding, until it is first drawn */
+}
+@supports (color: light-dark(#000, #fff)) {
+  .follow {
+    --gl: light-dark(rgba(255, 255, 255, 0.72), rgba(10, 17, 12, 0.68)); --gl-solid: light-dark(#f3f6f1, #101a13);
+    --gl-edge: light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.2));
+    --gl-ink: light-dark(#14261c, #f4f7f1); --gl-soft: light-dark(#2f3d34, #c7d1c4); --gl-rule: light-dark(rgba(20, 38, 28, 0.16), rgba(255, 255, 255, 0.2));
+    --gl-tile: light-dark(rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.08)); --gl-chip: light-dark(rgba(20, 38, 28, 0.09), rgba(255, 255, 255, 0.12));
+    --gl-field: light-dark(rgba(255, 255, 255, 0.86), rgba(4, 8, 5, 0.52));
+    --gl-bad: light-dark(#8c1d18, #ffb4ab); --gl-good: light-dark(#0b4d1c, #9be28a);
+    --gl-shade: light-dark(transparent, rgba(4, 8, 5, 0.42));
+  }
+}
+/* the dark theme dims the picture a little, so it does not glare on a dark page */
+.follow::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--gl-shade); pointer-events: none; }
+
+.follow__bg { position: absolute; inset: 0; z-index: -2; }
+.follow__bg img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; transform-origin: 70% 45%; transition: transform 1.6s var(--ease); }
+
+.follow__inner { display: grid; gap: 0.875rem; width: var(--fc); }
+/* the home page's side menu stays on the left while the page scrolls (02-chrome.css): the panels start clear of it, like every other section */
+@media (min-width: 1080px) { .rail-host ~ main .follow { --fl: max(var(--hg), 108px); } }
+.follow__panel {
+  min-width: 0; padding: clamp(1.25rem, 3vw, 1.75rem); border-radius: 1.5rem;
+  background: var(--gl); border: 1px solid var(--gl-edge);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: 0 1.5rem 3rem -1.75rem rgba(6, 16, 9, 0.6);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.follow__panel + .follow__panel { transition-delay: 90ms; }
+
+.follow .eyebrow { color: var(--gl-soft); }
+.follow .section__title { margin-top: 0.625rem; }
+.follow__lead { margin-top: 0.625rem; max-width: 46ch; color: var(--gl-soft); }
+
+/* three chips to a row where each has room for its name (the longest, Instagram, needs 8rem), otherwise two */
+.follow__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.125rem, 1fr)); gap: 0.5rem; margin-top: 1.25rem; padding: 0; list-style: none; }
+.follow__list a {
+  display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.3125rem 0.625rem 0.3125rem 0.3125rem; border-radius: 999px;
+  background: var(--gl-tile); border: 1px solid var(--gl-rule); font: 600 0.8125rem/1.15 var(--display);
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s var(--ease);
+}
+.follow__list a:is(:hover, :focus-visible) { background: var(--gl-field); border-color: var(--gl-ink); }
+.follow__list a:active { transform: scale(0.97); }
+.follow__list a:focus-visible { border-radius: 999px; }
+.follow__ic { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--gl-chip); transition: background-color 0.25s, color 0.25s; }
+.follow__ic .icon { width: 1rem; height: 1rem; }
+.follow__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.follow__news { display: grid; gap: 0.5rem; }
+.follow__news h3 { font: 700 1.125rem/1.25 var(--font); letter-spacing: -0.01em; }
+.follow__sub { color: var(--gl-soft); font-size: 0.9375rem; line-height: 1.5; }
+.follow .nl { margin-top: 0.375rem; }
+.follow .nl__btn { background: var(--brand); color: #fff; transition: background-color 0.2s, transform 0.2s; }
+.follow .nl__btn:hover { opacity: 1; background: #006b00; }
+.follow .nl__btn:focus-visible { border-radius: 999px; }
+/* the status line takes no room until it has something to say, so no hole is left under the field */
+.follow .nl__msg { min-height: 0; color: var(--gl-soft); }
+.follow .nl[data-state="error"] .nl__msg { color: var(--gl-bad); }
+.follow .nl[data-state="sent"] .nl__msg { color: var(--gl-good); }
+.follow .nl__fine { color: var(--gl-soft); }
+.follow .nl__fine a { color: var(--gl-ink); text-decoration: underline; text-underline-offset: 3px; }
+
+/* what the picture is and whose it is: on the animal's dark coat in the corner, right of the panels and left of the back-to-top button */
+.follow__credit { --focus: #fff; position: absolute; left: calc(var(--fl) + var(--fc) + 1.5rem); right: 5.25rem; bottom: 0.875rem; width: fit-content; margin-left: auto; padding: 0.3125rem 0.625rem; border-radius: 0.5rem; background: rgba(4, 7, 5, 0.6); color: rgba(245, 247, 242, 0.9); font-size: 0.6875rem; line-height: 1.4; text-align: right; text-wrap: balance; }
+.follow__credit a { text-decoration: underline; text-underline-offset: 2px; }
+.follow__credit a:hover { color: #fff; }
+
+/* the first time the scene comes into view the panels rise in and the picture settles (site.js sets .is-waiting only when it can also remove it) */
+.js .follow.is-waiting .follow__panel { opacity: 0; transform: translate3d(0, 1.25rem, 0); }
+.js .follow.is-waiting .follow__bg img { transform: scale(1.04); }
+
+/* the footer starts where the picture ends */
+main:has(> .follow:last-child) + .site-footer { margin-top: 0; }
+
+/* ---- under 1024px: the face on top, fading into a dark ground, the panels below it ---- */
+@media (max-width: 1023px) {
+  .follow { --ph: min(100vw, 56svh); color-scheme: dark; display: block; min-height: 0; padding: calc(var(--ph) - 3rem) var(--gutter) 1.5rem; background: #0b100d; }
+  .follow::before { content: none; }
+  .follow__bg { bottom: auto; height: var(--ph); -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  .follow__bg img { object-position: 80% 70%; transform-origin: 50% 40%; }   /* in a wide, low band: the eyes down to the mouth */
+  .follow__inner { width: min(100%, 36rem); margin-inline: auto; }
+  .follow__credit { position: static; width: auto; max-width: 36rem; margin: 1rem auto 0; padding: 0; background: none; color: rgba(244, 247, 241, 0.72); text-align: left; }
+}
+/* phones held upright get their own crop: the face alone */
+@media (max-width: 599px) { .follow__bg img { object-position: 50% 0; } }
+@media (max-width: 479px) { .follow__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 319px) { .follow__list { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- where glass is not wanted or not possible: the same panels, solid ---- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .follow__panel { background: var(--gl-solid); } }
+@media (prefers-reduced-transparency: reduce) { .follow__panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gl-solid); } }
+.lite .follow__panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--gl-solid); box-shadow: none; }
+@media (forced-colors: active) {
+  .follow__panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: Canvas; border-color: CanvasText; }
+  .follow__list a, .follow__credit { background: Canvas; border-color: CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .follow__panel, .follow__bg img, .follow__list a, .follow__ic, .follow .nl__btn { transition: none; }
+  .js .follow.is-waiting .follow__panel { opacity: 1; transform: none; }
+  .js .follow.is-waiting .follow__bg img { transform: none; }
+}
+@media print { .follow__bg, .follow::before { display: none; } .follow { min-height: 0; background: none; } .follow__panel { box-shadow: none; } }

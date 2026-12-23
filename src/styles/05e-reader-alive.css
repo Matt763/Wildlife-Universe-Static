@@ -1,0 +1,54 @@
+/* What makes the glass reading area this site's own (owner, 2026-12-23: "make it unique"). Four things, all taken from the subject,
+   all switched off with the glass ("readerGlass": false in content/site.json) and for anyone who asks for less motion.
+
+   1. The habitat moves as you read. The backdrop is the article's own photograph; it drifts slowly upward over the length of the
+      page, as the ground does when you walk through a place. The scroll position drives it (animation-timeline), so it costs no
+      script and no work while the page is still. Browsers without scroll timelines show the backdrop at rest.
+   2. Arriving. Once, when the page opens, the backdrop settles from a wider view and the panels come up out of the mist in order:
+      the article first, then the cards beside it. Opacity only on the panels, because src/js/reader.js measures where they stand.
+   3. A lamp on the glass. On a screen with a mouse, the rims of the panels catch a light in the animal's own colour where the
+      pointer is, like a torch carried along the edge of a hide. Only the 1px rim is lit, never the surface, so the contrast worked
+      out in tools/check-glass.mjs is untouched. src/js/reader.js adds one .gl-light element per panel and moves the light.
+   4. The status light. In "At a glance" the Red List status dot wears a ring of its own colour, the one signal on the page that
+      is not decoration: green for Least Concern through red for Critically Endangered (the yellow of Vulnerable is the IUCN code). */
+
+@supports (color: light-dark(#000, #fff)) and (overflow: clip) {
+  .reader--glass, .pglass {
+    --gl-lamp: light-dark(oklch(0.56 0.17 var(--rd-h)), oklch(0.88 0.13 var(--rd-h)));
+  }
+
+  /* 3. the lamp: a ring the size of the panel's border, cut out with a mask, lit by a radial light at the pointer */
+  .reader--glass .reader__sheet, .reader--glass .reader__end { position: relative; }
+  .gl-light { position: absolute; inset: -1px; z-index: 2; padding: 1px; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.45s var(--ease, ease);
+    background: radial-gradient(var(--gl-lamp-size, 20rem) circle at var(--lx, 50%) var(--ly, 50%), var(--gl-lamp), transparent 72%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  .reader--glass.is-lit .gl-light.is-near, .pglass.is-lit .gl-light.is-near { opacity: 1; }
+  .reader--glass .rmod > .gl-light { --gl-lamp-size: 15rem; }
+
+  /* 4. the status light */
+  .reader--glass .rglance__status i { box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 24%, transparent); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* 2. arriving */
+    /* fill-mode backwards everywhere: once an arrival is over, the element's own rules apply again (the contents bar fades itself out at
+       the end of the article, the script hides cards) */
+    .reader--glass .reader__amb-pin { scale: 1.14; animation: gl-settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+    .reader--glass .reader__crumbs, .reader--glass .reader__toc, .reader--glass .reader__sheet, .reader--glass .rmod { animation: gl-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+    .reader--glass .reader__toc { animation-delay: 0.06s; }
+    .reader--glass .reader__sheet { animation-delay: 0.12s; }
+    .reader--glass .rmod { animation-delay: calc(0.2s + min(var(--i, 0), 5) * 0.07s); }
+    @keyframes gl-settle { from { opacity: 0; scale: 1.32; } }
+    @keyframes gl-rise { from { opacity: 0; } }
+
+    /* 1. the habitat moves: the scale above leaves 7% of spare picture on every side, the drift uses 5% */
+    @supports (animation-timeline: scroll()) {
+      .reader--glass .reader__amb-pin { animation: gl-settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) backwards, gl-drift linear both; animation-timeline: auto, scroll(root block); }
+      @keyframes gl-drift { from { translate: 0 5%; } to { translate: 0 -5%; } }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .gl-light { transition: none; } }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active), print {
+    .gl-light { display: none; }
+    .reader--glass .rglance__status i { box-shadow: none; }
+  }
+}

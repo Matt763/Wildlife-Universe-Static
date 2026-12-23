@@ -1,0 +1,67 @@
+/* The site pages (About, Team, Contact, Advertise, Photo credits, Site map) and the legal pages in the same glass as the article
+   pages (owner, 2026-12-23). src/templates/static.mjs wraps them in .pglass unless content/site.json has "readerGlass": false.
+   The colours, fills and fallbacks are the tokens of 05d-reader-glass.css, which names .pglass beside .reader--glass, so the contrast
+   worked out by tools/check-glass.mjs holds here too (the text colours of these pages are set to the reading area's below).
+   Behind the sheet lies the page's own header photograph, already soft (tools/ambient.py, page-<photo>.webp); the hue is the site's green. */
+
+.pglass__amb { display: none; }
+
+@supports (color: light-dark(#000, #fff)) and (overflow: clip) {
+  .pglass { position: relative; padding-bottom: clamp(3rem, 7vw, 6rem); --fg: light-dark(#1f1b16, #efe9de); color: var(--fg); --line: var(--gl-line); --bg-card: var(--gl-raise); }
+  main:has(> .pglass) + .site-footer { margin-top: 0; }   /* the glass runs to the footer: no strip of page colour between them */
+  .pglass > .pglass__amb { display: block; position: absolute; inset: 0; z-index: 0; overflow: clip; pointer-events: none; }
+  .pglass__pin { position: sticky; top: 0; height: 100vh; height: 100lvh; background: var(--rd-amb, none) center / cover no-repeat; }
+  :root[data-theme="dark"] .pglass__pin { background-image: var(--rd-amb-d, none); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pglass__pin { background-image: var(--rd-amb-d, none); } }
+  .pglass__pin::after { content: ""; position: absolute; inset: 0; background: url(/img/ambient-grain.png) 0 0 / 64px 64px, var(--gl-veil); }
+  .pglass > .crumbs-page, .pglass > .page { position: relative; z-index: 1; }
+
+  /* the breadcrumb: a small capsule, as on article pages */
+  .pglass .crumbs-page { width: min(100% - 2 * var(--gutter), 52rem); margin-inline: auto; padding-top: 1.25rem; }
+  .pglass .crumbs-page .crumbs { width: fit-content; max-width: 100%; margin: 0; padding: 0.3rem 1rem; border: 1px solid var(--gl-edge); border-radius: 14px; background: var(--gl-card); box-shadow: var(--gl-rim), var(--gl-drop); color: var(--fg); }
+
+  /* the sheet */
+  .pglass > .page { padding-top: 1rem; }
+  .pglass .page .prose { position: relative; max-width: 52rem; padding: var(--gl-pad); border: 1px solid var(--gl-edge); border-radius: var(--gl-r-sheet); background: var(--gl-sheet); box-shadow: var(--gl-rim), var(--gl-drop); }
+  .pglass .page .prose > :last-child, .pglass .page .prose > :has(+ .gl-light) { margin-bottom: 0; }
+  .pglass .page .prose > h2:first-child { margin-top: 0; }
+  .pglass .updated { color: var(--fg-soft); }
+
+  /* what lies on the sheet is a plain fill, never more glass */
+  .pglass .onpage, .pglass .panel { position: relative; border-color: var(--gl-line); background: var(--gl-raise); }
+  .pglass .callout { background: color-mix(in srgb, var(--brand) 8%, var(--gl-raise)); }
+  .pglass .panel p { color: var(--fg-soft); }
+  .pglass .prose > .gl-light { --gl-lamp-size: 22rem; }
+  .pglass .panel > .gl-light, .pglass .onpage > .gl-light { --gl-lamp-size: 13rem; }
+
+  /* Large screens: the sheet is 85% of the screen wide (owner, 2026-12-23; the article layout is 93%). The contents list takes the
+     extra room in more columns. */
+  @media (min-width: 1180px) {
+    .pglass > .page.wrap, .pglass .crumbs-page { width: 85%; max-width: none; }
+    .pglass .page .prose { max-width: none; }
+    .pglass .onpage ol { columns: 3; }
+  }
+  @media (min-width: 1700px) { .pglass .onpage ol { columns: 4; } }
+
+  @media (max-width: 699.98px) {
+    .pglass { --gl-pad: 1.25rem 1rem; }
+    .pglass > .page.wrap { width: min(100% - 1rem, 52rem); }
+    .pglass .crumbs-page { width: min(100% - 1rem, 52rem); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pglass__pin { scale: 1.14; animation: gl-settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+    .pglass .crumbs-page, .pglass .page .prose { animation: gl-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+    .pglass .page .prose { animation-delay: 0.1s; }
+    @supports (animation-timeline: scroll()) {
+      .pglass__pin { animation: gl-settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) backwards, gl-drift linear both; animation-timeline: auto, scroll(root block); }
+    }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { :root:root .pglass__pin { background-image: none; } }
+  @media (forced-colors: active) { .pglass > .pglass__amb { display: none; } }
+  @media print {
+    .pglass > .pglass__amb { display: none; }
+    .pglass { background: #fff; color-scheme: light; }
+    .pglass .page .prose, .pglass .crumbs-page .crumbs { padding: 0; border: 0; background: none; box-shadow: none; }
+  }
+}

@@ -63,7 +63,7 @@
   const setBar = (r, end) => {
     if (!tocBox) return;
     if (!r) { tocBox.classList.remove('is-stuck', 'is-past'); return; }
-    const under = HH + 8;
+    const under = parseFloat(getComputedStyle(tocBox).top) || HH + 8;   // where the bar sticks: the stylesheet decides
     tocBox.classList.toggle('is-stuck', r.top <= under + 1);
     const past = end < under + r.height + 40;
     tocBox.classList.toggle('is-past', past);
@@ -87,7 +87,6 @@
     const total = r.height - innerHeight * 0.6;
     const p = clamp((HH - r.top) / Math.max(total, 1), 0, 1);
     const pct = Math.round(p * 100);
-    $('.rring__dial', ring).style.setProperty('--p', pct);
     pctEl.textContent = `${pct}%`;
     leftEl.textContent = pct >= 98 ? 'Finished' : pct < 2 ? `${minutes} min read` : `${Math.max(1, Math.ceil(minutes * (1 - p)))} min left`;
   };
@@ -107,6 +106,29 @@
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', () => { measure(); queue(); }, { passive: true });
   addEventListener('load', () => { measure(); queue(); });
+
+  // The lamp on the glass (src/styles/05e-reader-alive.css): with a mouse, the rim of each panel near the pointer catches a light.
+  // One small element per panel carries it, so moving the light restyles those few elements and nothing inside the article.
+  if (reader.classList.contains('reader--glass') && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const lights = [...reader.querySelectorAll('.reader__sheet, .reader__end, [data-card]')].map((panel) => {
+      const l = doc.createElement('i'); l.className = 'gl-light'; l.setAttribute('aria-hidden', 'true'); panel.prepend(l); return l;
+    });
+    let px = 0, py = 0, lit = 0;
+    const REACH = 260;   // px: how far from a panel the pointer still lights its rim
+    const move = () => {
+      lit = 0;
+      const boxes = lights.map((l) => l.getBoundingClientRect());   // read everything first, then write
+      lights.forEach((l, i) => {
+        const r = boxes[i];
+        const near = r.width > 0 && px > r.left - REACH && px < r.right + REACH && py > r.top - REACH && py < r.bottom + REACH;
+        l.classList.toggle('is-near', near);
+        if (near) { l.style.setProperty('--lx', `${px - r.left}px`); l.style.setProperty('--ly', `${py - r.top}px`); }
+      });
+    };
+    addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; px = e.clientX; py = e.clientY; reader.classList.add('is-lit'); if (!lit) lit = requestAnimationFrame(move); }, { passive: true });
+    addEventListener('scroll', () => { if (reader.classList.contains('is-lit') && !lit) lit = requestAnimationFrame(move); }, { passive: true });
+    doc.documentElement.addEventListener('pointerleave', () => reader.classList.remove('is-lit'));
+  }
   measure();
   onScroll();
 
@@ -114,7 +136,8 @@
   // Each card knows which section it belongs to (data-anchor). From 1180px wide the cards are placed top-down, each one at the height of its
   // section (pushed down when the one above is still in the way), and every card gets a lane that runs to the next card. The lanes add up to
   // exactly the height of the article, so the panel is as tall as the post however long it is. A pinned card stays in view while its lane is
-  // on screen, then the next card takes over. Cards that cannot fit are left out (the core ones always come first in a short article).
+  // on screen, then the next card takes over. A card taller than the room under the contents bar is pinned higher, beside the bar, where the column is
+  // empty; one taller than the screen under the header is not pinned at all, because its foot would stay below the screen. Cards that cannot fit are left out (the core ones always come first in a short article).
   const stack = $('[data-cards]');
   const main = $('.reader__main');
   if (stack && main) {
@@ -143,6 +166,7 @@
       });
       // two neighbouring pinned cards share a lane when they fit on screen together, so the column is fuller and the lanes more even
       const avail = innerHeight - (HH + 88) - GAP;
+      const room = innerHeight - (HH + 16) - GAP;
       const units = [];
       for (const it of info) {
         const last = units[units.length - 1];
@@ -168,7 +192,9 @@
         lane.style.height = `${Math.max(nextT - (i === 0 ? 0 : u.t), u.h)}px`;
         if (i === 0 && u.t > 0) lane.style.paddingTop = `${u.t}px`;
         const holder = doc.createElement('div');
-        holder.className = u.pin && tall.matches && nextT - u.t > u.h + 2 * GAP ? 'rstick is-pinned' : 'rstick';
+        const pinned = u.pin && tall.matches && u.h <= room && nextT - u.t > u.h + 2 * GAP;
+        holder.className = pinned ? 'rstick is-pinned' : 'rstick';
+        if (pinned && u.h > avail) holder.style.top = `${innerHeight - u.h - GAP}px`;
         u.cards.forEach((it) => holder.append(it.c));
         lane.append(holder);
         frag.append(lane);

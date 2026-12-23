@@ -21,3 +21,12 @@
 :is(.footer__social, .rfollow__social, .rshare__btns) a[href*="threads.com"]:is(:hover, :focus-visible),
 :is(.footer__social, .rfollow__social, .rshare__btns) a[href*="tiktok.com"]:is(:hover, :focus-visible) { background: #000; border-color: rgba(255, 255, 255, 0.4); }
 :is(.footer__social, .rfollow__social, .rshare__btns) a[href*="tiktok.com"]:is(:hover, :focus-visible) .icon { filter: drop-shadow(-1px -1px 0 #25f4ee) drop-shadow(1px 1px 0 #fe2c55); }
+
+/* the chips of the home page's Follow along panel: the round icon takes the brand colour and a white logo; RSS takes the site's green */
+.follow__list a:is(:hover, :focus-visible) .follow__ic { color: #fff; background: var(--brand); }
+.follow__list a[href*="facebook.com"]:is(:hover, :focus-visible) .follow__ic { background: #1877f2; }
+.follow__list a[href*="instagram.com"]:is(:hover, :focus-visible) .follow__ic { background: linear-gradient(45deg, #f09433, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888); }
+.follow__list a[href*="youtube.com"]:is(:hover, :focus-visible) .follow__ic { background: #ff0000; }
+.follow__list a[href*="threads.com"]:is(:hover, :focus-visible) .follow__ic,
+.follow__list a[href*="tiktok.com"]:is(:hover, :focus-visible) .follow__ic { background: #000; }
+.follow__list a[href*="tiktok.com"]:is(:hover, :focus-visible) .icon { filter: drop-shadow(-1px -1px 0 #25f4ee) drop-shadow(1px 1px 0 #fe2c55); }

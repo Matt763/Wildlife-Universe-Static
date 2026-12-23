@@ -4,8 +4,41 @@ import { html, raw, esc, attr } from '../lib/html.mjs';
 // c is a cover() result, or any object with avifSrcset(widths); photo objects from heroes carry the finished string in .avif.
 export const avifCover = (c, widths, sizes, img) => (c.avifSrcset ? html`<picture><source type="image/avif" srcset="${c.avifSrcset(widths)}" sizes="${sizes}">${img}</picture>` : img);
 export const avifPhoto = (photo, sizes, img) => (photo.avif ? html`<picture><source type="image/avif" srcset="${photo.avif}" sizes="${sizes}">${img}</picture>` : img);
+
+// ---------- a photograph that keeps its animal in view (styles/03h-hero-fit.css) ----------
+// The hero sizes and places the photograph so the animal fits the part of the frame that text leaves free: on a phone a wide animal is
+// shown whole across the screen, not as the middle strip of a photograph that was scaled up to the screen's height.
+// photo: { src, srcset, avif, fog, ratio, subject: { cx, cy, cw, ch, top } | null, nw } from heroPhoto() in lib/data.mjs.
+// The numbers go to the stylesheet as custom properties: --ia width / height, --cx --cy centre of the animal, --cw --ch its size,
+// --ct its top edge (all fractions of the photograph), --nw the widest file, --fl the least share of the frame's width it may take,
+// --keep:1 when a hand-set box must be seen whole (the stylesheet's own value lets the lower part of a tall animal go under the text).
+const fitFloor = (ia) => (ia >= 1.3 ? 1 : ia >= 1 ? 0.72 : 0.5);   // a tall photograph may stand as a card in a wide frame, a wide one always spans it
+// How wide the browser will draw it, per shape of screen, so it fetches a file that is sharp at that width (100vw is far too little on
+// a phone, where the photograph is two to three screens wide). frame: the box the photograph lives in as a share of the screen,
+// { fw, fh } on a wide screen and { pfw, pfh } on a tall one.
+export function fitSizes(photo, { fw = 1, fh = 1, pfw = fw, pfh = fh } = {}) {
+  const ia = photo.ratio || 1.5, f = photo.subject;
+  const at = (hw, cap, w0, h0) => {
+    const cover = Math.max(100 * w0, hw * h0 * 100 * ia);
+    const w = f ? Math.max(100 * w0 * fitFloor(ia), Math.min(cover, (100 * w0) / f.cw)) : cover;
+    return `${Math.min(cap, Math.ceil(w / 5) * 5)}vw`;
+  };
+  // a phone at three device pixels per CSS pixel would otherwise ask for a file of 3,000 px and more: 170vw is about 2,000 px there
+  return `(max-aspect-ratio: 1/2) ${at(2.25, 170, pfw, pfh)}, (max-aspect-ratio: 2/3) ${at(2, 170, pfw, pfh)}, (max-aspect-ratio: 1/1) ${at(1.5, 170, pfw, pfh)}, (max-aspect-ratio: 3/2) ${at(1, 200, fw, fh)}, ${at(0.667, 200, fw, fh)}`;
+}
+// the frames of the three layouts whose photograph does not fill the whole hero
+export const FIT_FRAME = { bird: { fw: 0.64, fh: 1, pfw: 1, pfh: 0.56 }, mirror: { fw: 1, fh: 0.64, pfw: 1, pfh: 0.6 }, full: {} };
+export function fitPhoto(photo, { alt = '', cls = '', focus = null, fog = true, hidden = false, eager = true, frame = FIT_FRAME.full } = {}) {
+  const ia = photo.ratio || 1.5, f = photo.subject;
+  const style = `--ia:${Math.round(ia * 1000) / 1000};` + (f ? `--cx:${f.cx};--cy:${f.cy};--cw:${f.cw};--ch:${f.ch};--ct:${f.top};${f.whole ? '--keep:1;' : ''}` : focus != null ? `--cy:${focus};` : '')
+    + (photo.nw ? `--nw:${photo.nw};` : '') + `--fl:${fitFloor(ia)};`;
+  const sizes = fitSizes(photo, frame);
+  const img = html`<img class="fit__img" src="${photo.src}" srcset="${photo.srcset}" sizes="${sizes}" alt="${hidden ? '' : alt}"${hidden ? raw(' aria-hidden="true"') : ''} width="1920" height="${Math.round(1920 / ia)}" decoding="async"${raw(eager ? ' fetchpriority="high"' : ' loading="lazy"')}>`;
+  return html`<div class="fit${f ? ' fit--subject' : ''}${cls ? ` ${cls}` : ''}" style="${style}">${fog && photo.fog ? html`<img class="fit__fog" src="${photo.fog}" alt="" aria-hidden="true" width="480" height="${Math.round(480 / ia)}" decoding="async">` : ''}${photo.avif ? html`<picture><source type="image/avif" srcset="${photo.avif}" sizes="${sizes}">${img}</picture>` : img}</div>`;
+}
 import { site, images, cutouts, categories, cover, plainExcerpt, fmtDate, labelOf, catBySlug, hasStatus, redListUrl, mammalCutouts, plantCutouts, reptileCutouts, amphibianCutouts, habitats, mammalHabitat, storyThemes } from '../lib/data.mjs';
-import { titleWidth } from '../lib/titlewidth.mjs';
+import { titleWidth, boldWidth, widestLine } from '../lib/titlewidth.mjs';
+import { BRAND, BRAND_LIT, isGold, noGold, brandOn } from '../lib/palette.mjs';
 
 export const icon = (name, extra = '') => html`<svg class="icon ${extra}" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#${name}"/></svg>`;
 // The newsletter sign-up. site.js sends it to the Worker in newsletter-worker/ (data-endpoint); with no endpoint set it is shown switched off.
@@ -36,15 +69,17 @@ const HEADER_LINKS = [{ name: 'About', href: '/about/' }, { name: 'Advertise', h
 // Header menu on large screens: the four main sections first (clear site-wide links for search engines and readers), 
 const HEADER_NAV = [{ name: 'Animals', href: '/animals/' }, { name: 'Plants', href: '/plants/' }, { name: 'Birds', href: '/birds/' }, { name: 'Insects', href: '/insects/' }, { name: 'Invertebrates', href: '/invertebrates/' }, { name: 'Articles', href: '/posts/' }];
 
-export function header(current = '', path = '', rail = false, reading = false) {
+// ink: the hero under the header is a photograph in daylight (the field plate of mammals and the Animals pages), so until the page is
+// scrolled the header is set in dark ink and shows the logo drawn for light grounds
+export function header(current = '', path = '', rail = false, reading = false, ink = false) {
   const nav = (reading ? HEADER_NAV : HEADER_LINKS).map((l) => html`<a href="${l.href}"${attr('aria-current', reading ? (path.startsWith(l.href) ? (path === l.href ? 'page' : 'true') : '') : (path === l.href ? 'page' : ''))}>${l.name}</a>`);
-  return html`<header class="site-header" data-header>
+  return html`<header class="site-header${ink ? ' site-header--ink' : ''}" data-header>
   <div class="site-header__bar">
     <div class="site-header__left">
       <a class="icon-btn menu-btn${rail ? ' menu-btn--rail' : ''}${reading ? ' menu-btn--wide' : ''}" href="/sitemap/" data-menu aria-label="Open menu" aria-controls="menu" aria-haspopup="dialog">${icon('menu')}</a>
       <nav class="primary-nav${reading ? ' primary-nav--sections' : ''}" aria-label="Site">${nav}</nav>
     </div>
-    <a class="logo" href="/" aria-label="${site.name}, home"><img src="/img/logo-white.webp" width="300" height="79" alt="${site.name}" fetchpriority="high"></a>
+    <a class="logo" href="/" aria-label="${site.name}, home"><img class="logo__white" src="/img/logo-white.webp" width="300" height="79" alt="${site.name}" fetchpriority="high">${ink ? html`<img class="logo__ink" src="/img/logo-ink.webp" width="300" height="79" alt="" aria-hidden="true" fetchpriority="high">` : ''}</a>
     <div class="site-header__right">
       <a class="icon-btn" href="/search/" data-search-open aria-haspopup="dialog" aria-label="Search">${icon('search')}</a>
       <button class="icon-btn theme-btn" type="button" data-theme-toggle data-mode="light" aria-label="Colour theme: light. Press to change.">${icon('sun', 'i-sun')}${icon('moon', 'i-moon')}</button>
@@ -135,7 +170,8 @@ const photoCreditsFor = (key) => photoCredits[key] || null;
 export const coverCreditLine = (c, { note = '' } = {}) => {
   if (!c?.credit) return '';
   const cr = c.credit;
-  const what = note ? `Photo (${note})` : 'Photo';
+  const notes = [c.shows && `shows ${c.shows}`, note].filter(Boolean).join(', ');
+  const what = notes ? `Photo (${notes})` : 'Photo';
   if (cr.source === 'Wikimedia Commons') {
     return html`${what}: <a href="${cr.href}" rel="noopener" target="_blank">${cr.by || 'Wikimedia Commons'}</a>${cr.license ? html`, <a href="${cr.licenseUrl || cr.href}" rel="noopener" target="_blank">${cr.license}</a>` : ''} via Wikimedia Commons`;
   }
@@ -163,7 +199,8 @@ export function birdPicture(cut, { eager = false } = {}) {
   const k = cut.heights.reduce((best, h, i) => (Math.abs(h - 900) < Math.abs(cut.heights[best] - 900) ? i : best), 0);
   return html`<picture class="bird__pic"><img class="bird__img" src="${cut.url(cut.heights[k])}" srcset="${cutSrcset(cut)}" sizes="${BIRD_SIZES}" alt="${cut.alt}" width="${cut.widths[k]}" height="${cut.heights[k]}" decoding="async"${raw(eager ? ' fetchpriority="high"' : ' loading="lazy"')}></picture>`;
 }
-export const themeStyle = (t, ratio) => (t ? `--b-bg:${t.ground};--b-deep:${t.deep};--b-glow:${t.glow};--b-accent:${t.accent};` : '') + (ratio ? `--r:${ratio};` : '');
+// the accent sets the first line of the headline, the ring and the dot; a gold or yellow one from the photograph becomes the site green (lib/palette.mjs)
+export const themeStyle = (t, ratio) => (t ? `--b-bg:${t.ground};--b-deep:${t.deep};--b-glow:${t.glow};--b-accent:${noGold(t.accent, brandOn(t.ground))};` : '') + (ratio ? `--r:${ratio};` : '');
 
 
 // ---------- wild hero (mammals) and glass hero (plants) ----------
@@ -216,7 +253,8 @@ function wildSlide({ s, i, credit }) {
   const n = Math.round(antonUnits(lines) * 100) / 100;
   const cut = s.cut || null;
   const th = cut ? (s.theme || {}) : {};   // a full-bleed photo keeps the default warm headline
-  const grad = th.lo && th.hi ? `--w-lo:${th.lo};--w-hi:${th.hi};` : (s.plate?.accentLo ? `--w-lo:${s.plate.accentLo};--w-hi:${s.plate.accentHi};` : '');
+  const pair = th.lo && th.hi ? [th.lo, th.hi] : (s.plate?.accentLo ? [s.plate.accentLo, s.plate.accentHi] : null);
+  const grad = pair ? (isGold(pair[0]) || isGold(pair[1]) ? `--w-lo:${BRAND};--w-hi:${BRAND_LIT};` : `--w-lo:${pair[0]};--w-hi:${pair[1]};`) : '';
   const style = grad + (cut ? `--r:${cut.ratio};` : '') + `--n:${n};` + (s.pf || s.plate?.focus ? `--pf:${s.pf || s.plate.focus};` : '') + (s.bottom ? `--bottom:${s.bottom};` : '');
   const k = cut ? cut.heights.reduce((best, h, j) => (Math.abs(h - 900) < Math.abs(cut.heights[best] - 900) ? j : best), 0) : 0;
   const back = s.plate || s.photo;
@@ -243,52 +281,42 @@ function wildSlide({ s, i, credit }) {
   </section>`;
 }
 
-// Field Atlas hero (mammals): a full-bleed habitat photograph, the name in huge pale capitals across it, the animal stepping in front of the letters,
-// a lime button and a bar of quick facts along the bottom. Same data as the wild hero (cut-out, plate, theme), different composition.
-const ANTON_UP = { A: .485, B: .479, C: .474, D: .493, E: .412, F: .399, G: .485, H: .499, I: .227, J: .466, K: .472, L: .397, M: .746, N: .498, O: .486, P: .472, Q: .494, R: .477, S: .461, T: .396, U: .474, V: .469, W: .712, X: .484, Y: .446, Z: .41, '-': .311, "'": .214, ' ': .234, '.': .229 };
-const antonEm = (lines) => Math.max(...lines.map((l) => [...l.toUpperCase()].reduce((a, ch) => a + (ANTON_UP[ch] ?? 0.48) + 0.01, 0)), 1.2) * 1.03;
-
-// at a 1440 x 900 reference screen: how much to shrink the headline so the animal covers only the end of it (1 = no change)
-function atlasFit(cut, lines, u) {
-  if (!cut) return 1;
-  const W = 1440, H = 900, g = 40, ab = 126;
-  const bh = Math.min(0.66 * H, (0.56 * W) / cut.ratio), pw = bh * cut.ratio;
-  const al = Math.min(Math.max(0.3 * W, 0.66 * W - pw / 2), W - pw - 0.02 * W);
-  const top = H - ab - bh;
-  const fs0 = Math.min((W - 2 * g) / u, (0.36 * H) / lines.length);
-  if (135 + lines.length * 0.98 * fs0 < top + 0.06 * bh) return 1;
-  return Math.round(Math.max(0.5, Math.min(1, ((al + 0.1 * pw - g) / u) / fs0)) * 100) / 100;
+// advance widths of Libre Baskerville 400 capitals (em, measured in the browser at 1000px)
+const BASK_UP = { A: .772, B: .767, C: .802, D: .884, E: .726, F: .67, G: .87, H: .925, I: .415, J: .394, K: .779, L: .727, M: 1.09, N: .902, O: .946, P: .687, Q: .948, R: .788, S: .645, T: .803, U: .861, V: .784, W: 1.176, X: .818, Y: .733, Z: .77, ' ': .287, '-': .463, "'": .215, 0: .714, 1: .446, 2: .616, 3: .616, 4: .585, 5: .568, 6: .643, 7: .502, 8: .606, 9: .643 };
+const ATLAS_LS = 0.01;   // letter-spacing in em, the same value as .atlas__title
+const baskEm = (line) => [...String(line).toUpperCase()].reduce((a, ch) => a + (BASK_UP[ch] ?? 0.8) + ATLAS_LS, 0);
+// every letter is its own piece so the name can rise from behind the animal one letter after another (--i is its turn)
+function letterLines(lines) {
+  let n = 0;
+  return raw(lines.map((l) => `<span class="line">${String(l).split(' ').map((w) => `<span class="nb">${[...w].map((ch) => `<span class="ch" style="--i:${n++}">${esc(ch)}</span>`).join('')}</span>`).join(' ')}</span>`).join(' '));
 }
 
+// Field plate hero (mammals and the Animals pages): the habitat photograph in daylight, the animal standing in the middle of it, the Latin
+// name in small type and the common name in large serif capitals that rise from behind the animal, one pill button at the foot.
 function atlasSlide({ s, i, credit }) {
   const lines = (s.headline || nameLines(s.title)).filter(Boolean);
-  const u = Math.round(antonEm(lines) * 100) / 100;
+  const u = Math.round(Math.max(...lines.map(baskEm)) * 100) / 100;
   const cut = s.cut || null;
-  const style = (cut ? `--r:${cut.ratio};` : '') + `--u:${u};--L:${lines.length};--k:${atlasFit(cut, lines, u)};` + (s.pf || s.plate?.focus ? `--pf:${s.pf || s.plate.focus};` : '');
+  // a long, low animal (a hippopotamus, a tiger at full stretch) is as wide as its name, so the letters stand less deep behind it
+  const style = (cut ? `--r:${cut.ratio};` : '') + `--u:${u};--L:${lines.length};` + (cut && cut.ratio >= 1.7 ? '--sink:0.16;' : '') + (s.pf || s.plate?.focus ? `--pf:${s.pf || s.plate.focus};` : '');
   const k = cut ? cut.heights.reduce((best, h, j) => (Math.abs(h - 900) < Math.abs(cut.heights[best] - 900) ? j : best), 0) : 0;
   const back = s.plate || s.photo;
-  const backImg = back ? html`<div class="atlas__plate">${avifPhoto(back, '100vw', html`<img src="${back.src}" srcset="${back.srcset}" sizes="100vw" alt="${cut ? '' : (s.alt || '')}"${cut ? raw(' aria-hidden="true"') : ''} width="1920" height="${Math.round(1920 / (back.ratio || (back.w && back.h ? back.w / back.h : 1.5)))}" decoding="async" fetchpriority="high">`)}</div>` : '';
+  // with a cut-out the habitat plate fills the frame; without one the animal's own photograph does, placed so the animal stands under the name
+  const backImg = !back ? '' : !cut && s.photo ? fitPhoto(s.photo, { alt: s.alt || '', cls: 'atlas__photo' })
+    : html`<div class="atlas__plate">${avifPhoto(back, '100vw', html`<img src="${back.src}" srcset="${back.srcset}" sizes="100vw" alt="${cut ? '' : (s.alt || '')}"${cut ? raw(' aria-hidden="true"') : ''} width="1920" height="${Math.round(1920 / (back.ratio || (back.w && back.h ? back.w / back.h : 1.5)))}" decoding="async" fetchpriority="high">`)}</div>`;
   const pic = cut ? html`<picture class="atlas__pic"><img class="atlas__img" src="${cut.url(cut.heights[k])}" srcset="${cutSrcset(cut)}" sizes="${WILD_SIZES}" alt="${cut.alt}" width="${cut.widths[k]}" height="${cut.heights[k]}" decoding="async" fetchpriority="high"></picture>` : '';
-  const eyebrow = (s.eyebrow || []).filter(Boolean);
-  const cells = (s.stats || []).map((t) => html`<li class="atlas__cell"><span class="atlas__k">${t.k}</span><b class="atlas__v">${t.dot ? html`<i style="--c:${t.dot}"></i>` : ''}${t.v}</b></li>`);
-  const more = s.more ? html`<li class="atlas__cell atlas__cell--next"><a href="${s.more.href}"><span>${s.more.label}</span>${icon('arrow-right')}</a></li>` : '';
-  const cls = `slide slide--atlas${cut ? '' : ' slide--atlas-photo'}${s.float ? ' slide--atlas-float' : ''}${cells.length || more ? '' : ' slide--atlas-nobar'} is-active`;
+  const over = s.over || (s.sci ? html`<em>${s.sci}</em>` : '');
+  const cls = `slide slide--atlas${cut ? '' : ' slide--atlas-photo'}${s.float ? ' slide--atlas-float' : ''} is-active`;
   return html`<section class="${cls}" id="slide-${s.id}" style="${style}">
     ${backImg}
     <div class="atlas__grade" aria-hidden="true"></div>
-    <div class="atlas__rays" aria-hidden="true"></div>
     <div class="atlas__head">
-      ${eyebrow.length ? html`<p class="atlas__eyebrow">${raw(eyebrow.map((e) => `<span>${esc(e)}</span>`).join('<i>/</i>'))}</p>` : ''}
-      <h1 class="atlas__title">${lineSpans(lines)}</h1>
+      ${over ? html`<p class="atlas__over">${over}</p>` : ''}
+      <h1 class="atlas__title" aria-label="${lines.join(' ')}"><span aria-hidden="true">${letterLines(lines)}</span></h1>
     </div>
     ${cut ? html`<div class="atlas__shadow" aria-hidden="true"></div>` : ''}
     ${pic}
-    <div class="atlas__copy">
-      ${s.sci ? html`<p class="atlas__sub"><em>${s.sci}</em></p>` : ''}
-      ${s.text ? html`<p class="atlas__text">${s.text}</p>` : ''}
-      ${s.cta ? html`<a class="atlas__go" href="${s.cta.href}"><span>${s.cta.label}</span>${icon('arrow-right')}</a>` : ''}
-    </div>
-    ${cells.length || more ? html`<ul class="atlas__bar" aria-label="Quick facts">${cells}${more}</ul>` : ''}
+    ${s.cta ? html`<a class="atlas__go" href="${s.cta.href}"><i aria-hidden="true">${icon('arrow-right')}</i><span>${s.cta.label}</span></a>` : ''}
     ${credit ? html`<p class="hero__credit">${credit}</p>` : ''}
   </section>`;
 }
@@ -327,7 +355,8 @@ function mirrorSlide({ s, i, credit }) {
   const backW = back?.ratio || (back?.w && back?.h ? back.w / back.h : 1.5);
   // the scene is drawn twice: once upright, once upside down under the waterline as the reflection
   const scene = (ghost) => html`<div class="mirror__scene"${ghost ? raw(' aria-hidden="true"') : ''}>
-      ${back ? html`<div class="mirror__plate">${avifPhoto(back, '100vw', html`<img src="${back.src}" srcset="${back.srcset}" sizes="100vw" alt="${!ghost && !cut ? (s.alt || '') : ''}"${ghost || cut ? raw(' aria-hidden="true"') : ''} width="1920" height="${Math.round(1920 / backW)}" decoding="async"${ghost ? '' : raw(' fetchpriority="high"')}>`)}</div>` : ''}
+      ${!back ? '' : !cut && s.photo ? fitPhoto(s.photo, { alt: s.alt || '', cls: 'mirror__photo', hidden: ghost, eager: !ghost, frame: FIT_FRAME.mirror })
+        : html`<div class="mirror__plate">${avifPhoto(back, '100vw', html`<img src="${back.src}" srcset="${back.srcset}" sizes="100vw" alt="${!ghost && !cut ? (s.alt || '') : ''}"${ghost || cut ? raw(' aria-hidden="true"') : ''} width="1920" height="${Math.round(1920 / backW)}" decoding="async"${ghost ? '' : raw(' fetchpriority="high"')}>`)}</div>`}
       <div class="mirror__grade"></div>
       ${ghost ? html`<div class="mirror__title">${lineSpans(lines)}</div>` : html`<h1 class="mirror__title">${lineSpans(lines)}</h1>`}
       ${cut ? html`<picture class="mirror__pic"><img class="mirror__img" src="${cut.url(cut.heights[k])}" srcset="${cutSrcset(cut)}" sizes="${WILD_SIZES}" alt="${ghost ? '' : cut.alt}"${ghost ? raw(' aria-hidden="true"') : ''} width="${cut.widths[k]}" height="${cut.heights[k]}" decoding="async"${ghost ? '' : raw(' fetchpriority="high"')}></picture>` : ''}
@@ -357,7 +386,9 @@ function glassSlide({ s, i, credit }) {
   const n = Math.max(...lines.map((l) => l.length), 4);
   const cut = s.cut || null;
   const t = s.theme || {};
-  const style = (t.ground ? `--g-ground:${t.ground};--g-deep:${t.deep};--g-glow:${t.glow};--g-accent:${t.accent};` : '') + (cut ? `--r:${cut.ratio};` : '') + `--n:${n};`;
+  // --tw: the widest line of the title in em, with 3% to spare; the stylesheet divides the room it has by it
+  const tw = (Math.max(...lines.map(boldWidth), 2.4) * 1.03).toFixed(2);
+  const style = (t.ground ? `--g-ground:${t.ground};--g-deep:${t.deep};--g-glow:${t.glow};--g-accent:${noGold(t.accent, brandOn(t.ground))};` : '') + (cut ? `--r:${cut.ratio};` : '') + `--n:${n};--tw:${tw};`;
   const k = cut ? cut.heights.reduce((best, h, j) => (Math.abs(h - 900) < Math.abs(cut.heights[best] - 900) ? j : best), 0) : 0;
   const bg = s.bg ? html`<div class="glass__bg" aria-hidden="true"><img src="${s.bg}" alt="" width="960" height="640" decoding="async" fetchpriority="high"></div>` : '';
   const art = cut
@@ -398,19 +429,23 @@ const storyTitle = (t) => {
 };
 function storySlide({ s, i, credit }) {
   const t = s.theme || {};
-  const style = `--s-deep:${t.deep || '#0c241a'};--s-mid:${t.mid || '#15402c'};--s-accent:${t.accent || '#d4af37'};--s-ink:${t.ink || '#08150e'};--f:${s.focus ?? t.focus ?? 0.5};`;
+  // the accent fills the primary button and the chip's dot. A picture with no colour of its own, or a gold or yellow one, gets the site green with white text
+  const green = !t.accent || isGold(t.accent) || t.accent.toLowerCase() === BRAND;
+  const ink = t.ink || '#08150e';
+  const style = `--s-deep:${t.deep || '#0c241a'};--s-mid:${t.mid || '#15402c'};--s-accent:${green ? BRAND : t.accent};--s-ink:${ink};--s-on:${green ? '#fff' : ink};--f:${s.focus ?? t.focus ?? 0.5};`;
   const [lead, sub] = s.headline || storyTitle(s.title);
+  // --t3: the widest of the title's lines when it is set in three, in em and with 5% to spare (see .story__title)
+  const fit = `--t3:${Math.max(4, widestLine(lead, 3) * 1.05).toFixed(2)};`;
   let photo = '', fog = '';
   if (s.photo) {
-    const img = html`<img class="story__img" src="${s.photo.src}" srcset="${s.photo.srcset}" sizes="100vw" alt="${s.alt || ''}" width="1920" height="${Math.round(1920 / (s.photo.ratio || 1.5))}" decoding="async" fetchpriority="high">`;
-    photo = s.photo.avif ? html`<picture><source type="image/avif" srcset="${s.photo.avif}" sizes="100vw">${img}</picture>` : img;
+    photo = fitPhoto(s.photo, { alt: s.alt || '', cls: 'story__fit', focus: s.focus ?? t.focus ?? null, fog: false });
     fog = html`<img src="${s.photo.fog || s.photo.src}" alt="" width="640" height="${Math.round(640 / (s.photo.ratio || 1.5))}" decoding="async" aria-hidden="true">`;
   } else if (s.image) {
     photo = localPictures(s.image, s.alt || '', { eager: true }).bg;
     fog = html`<img src="/img/${s.image}-1280.webp" alt="" width="640" height="400" decoding="async" aria-hidden="true">`;
   }
   const h = (s.level || 'h1');
-  return html`<section class="slide slide--story is-active" id="slide-${s.id}" style="${style}">
+  return html`<section class="slide slide--story is-active" id="slide-${s.id}" style="${style}${fit}">
     <div class="story__photo">${photo}</div>
     <div class="story__fog" aria-hidden="true">${fog}</div>
     <div class="story__grad" aria-hidden="true"></div>
@@ -452,7 +487,7 @@ function birdSlide({ s, i, slides, slider, variant, credit }) {
     art = slider && !eager ? html`<template data-cut>${pic}</template>` : pic;
   } else if (s.photo) {
     // no clean cut-out for this photo: the photograph sits on the same ground and fades into it
-    art = html`<div class="bird__photo">${avifPhoto(s.photo, '(min-width: 1000px) 64vw, 100vw', html`<img src="${s.photo.src}" srcset="${s.photo.srcset}" sizes="(min-width: 1000px) 64vw, 100vw" alt="${s.alt || ''}" width="1600" height="${Math.round(1600 / (s.photo.ratio || 1.5))}" decoding="async" fetchpriority="high">`)}</div>`;
+    art = html`<div class="bird__photo">${fitPhoto(s.photo, { alt: s.alt || '', fog: false, frame: FIT_FRAME.bird })}</div>`;
   }
   // the longest line sets the type size (--n), and a hyphenated word never breaks across lines
   const style = themeStyle(s.theme || cut?.theme, cut?.ratio) + (cut?.bleed ? `--bleed:${cut.bleed};` : '') + (cut?.bleedS ? `--bleed-s:${cut.bleedS};` : '') + (cut?.bottom ? `--bottom:${cut.bottom};` : '') + (cut?.maxh ? `--maxh:${cut.maxh};` : '') + `--n:${Math.max(lead.length, rest.length)};`;
@@ -504,7 +539,7 @@ export function hero({ slides, variant = 'section', label = '', compact = false 
       cut = layout === 'poster' ? pics.cut : '';
       lazyTemplates = slider && !eager;
     } else {
-      bg = avifPhoto(s.photo, '100vw', html`<img class="hero__bg" src="${s.photo.src}" srcset="${s.photo.srcset}" sizes="100vw" alt="${s.alt || ''}" width="1600" height="${Math.round(1600 / (s.photo.ratio || 1.5))}" decoding="async" fetchpriority="high">`);
+      bg = fitPhoto(s.photo, { alt: s.alt || '', cls: 'hero__fit', focus: s.focus ?? null });
     }
     const credit = s.credit ? html`<p class="hero__credit">${s.credit}</p>` : '';
     const lockup = html`<div class="hero__lockup">

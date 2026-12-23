@@ -194,10 +194,10 @@ def theme_of(im):
     deep = hexc(hls(h_low, 0.075, s_deep))
     mid = hexc(hls(h_low, 0.17, min(0.6, s_deep + 0.08)))
     ink = hexc(hls(h_low, 0.045, min(0.5, s_deep)))
-    # accent: the brightest saturated hue of the upper half, kept luminous but not neon; gold when the picture has no colour
+    # accent: the brightest saturated hue of the upper half, kept luminous but not neon; the site green when the picture has no colour
     h_up, c_up = dominant(0.0, 0.55, 0.35)
     if c_up < 0.07:
-        accent = '#d4af37'
+        accent = '#008800'
     else:
         accent = hexc(hls(h_up, 0.64, 0.72))
     # where the detail sits vertically: keeps the subject out of the gradient when the photograph is cropped

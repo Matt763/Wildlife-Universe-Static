@@ -1,7 +1,8 @@
 import { html, raw, esc, attr } from '../lib/html.mjs';
-import { site, absolute, paginate, redListPlan, redListUrl, posts, categories, catBySlug, postsIn, iucnGroups, IUCN_ORDER, cover, covers, labelSlug, plainExcerpt, hasStatus, bySlug, mammalCutouts, mammalFloat, reptileCutouts, amphibianCutouts, herpHabitat, herpHabitatName, herpFloat, storyThemes, storyCovers, images } from '../lib/data.mjs';
-import { hero, icon, postCard, pager, crumbs, sectionHead, photoCreditLine, coverCreditLine, iucnInfo, mammalCut, herpCut, mirrorLines, plateFor, plateCreditLine, imgPreload, fontPreload, cutSrcset, WILD_SIZES } from './components.mjs';
+import { site, absolute, paginate, redListPlan, redListUrl, posts, categories, catBySlug, postsIn, iucnGroups, IUCN_ORDER, cover, heroPhoto, covers, labelSlug, plainExcerpt, hasStatus, bySlug, mammalCutouts, mammalFloat, reptileCutouts, amphibianCutouts, herpHabitat, herpHabitatName, herpFloat, storyThemes, storyCovers, images } from '../lib/data.mjs';
+import { hero, fitSizes, icon, commonName, postCard, pager, crumbs, sectionHead, photoCreditLine, coverCreditLine, iucnInfo, mammalCut, herpCut, mirrorLines, plateFor, plateCreditLine, imgPreload, fontPreload, cutSrcset, WILD_SIZES } from './components.mjs';
 import { page, seoDescription } from './layout.mjs';
+import { noGold } from '../lib/palette.mjs';
 import { ID, at, graph, orgNode, teamNode, websiteNode, webPageNode, breadcrumbNode, itemListNode } from '../lib/jsonld.mjs';
 
 export const PER_PAGE = 24;
@@ -21,11 +22,11 @@ function storyFeature(slug, { title, text, kicker = 'Stories' }) {
   const c = p && cover(p);
   if (!c?.local) return null;
   const widths = [960, 1920, 2560, 3840];
-  const photo = { src: c.src(1920), srcset: c.srcset(widths), avif: c.avifSrcset(widths), fog: c.src(480), ratio: c.ratio };
+  const photo = heroPhoto(c, widths);
   const th = storyThemes[slug] || null;
   return {
     slide: { layout: 'story', headline: [title, ''], photo, alt: p.coverCaption || p.title, theme: th, focus: th?.focus, kicker, text, cta: { label: 'Browse stories', href: '#articles' }, credit: coverCreditLine(c), imageForOg: c.og || c.src(1280) },
-    preload: imgPreload({ srcset: photo.avif, sizes: '100vw', type: 'image/avif' }),
+    preload: imgPreload({ srcset: photo.avif, sizes: fitSizes(photo), type: 'image/avif' }),
   };
 }
 
@@ -91,7 +92,7 @@ function labelTiles(cat) {
   const tiles = cat.labels.map((l) => ({ l, img: labelTileImage(l) })).filter((t) => t.img);
   if (tiles.length < 2) return '';
   const tileVw = tiles.length === 5 ? 50 : Math.round(100 / Math.min(tiles.length, 4));   // the widest a tile gets, for the browser's choice of file
-  return html`<div class="ltiles ltiles--${tiles.length}" role="list" aria-label="${cat.name} sections with photographs">${tiles.map(({ l, img }) => html`<a class="cat-card ltile" role="listitem" href="${l.url}" style="--accent-c:${cat.info.accent}"><picture><img src="${img.src}" srcset="${img.srcset}" sizes="(min-width: 1000px) ${tileVw}vw, (min-width: 640px) 46vw, 94vw" alt="" width="800" height="500" loading="lazy" decoding="async"></picture><span class="cat-card__body"><span class="cat-card__name">${l.name}</span><span class="cat-card__count">${l.count} ${l.count === 1 ? 'article' : 'articles'}</span></span></a>`)}</div>`;
+  return html`<div class="ltiles ltiles--${tiles.length}" role="list" aria-label="${cat.name} sections with photographs">${tiles.map(({ l, img }) => html`<a class="cat-card ltile" role="listitem" href="${l.url}" style="--accent-c:${noGold(cat.info.accent)}"><picture><img src="${img.src}" srcset="${img.srcset}" sizes="(min-width: 1000px) ${tileVw}vw, (min-width: 640px) 46vw, 94vw" alt="" width="800" height="500" loading="lazy" decoding="async"></picture><span class="cat-card__body"><span class="cat-card__name">${l.name}</span><span class="cat-card__count">${l.count} ${l.count === 1 ? 'article' : 'articles'}</span></span></a>`)}</div>`;
 }
 
 export function categoryPages(cat) {
@@ -109,11 +110,25 @@ export function categoryPages(cat) {
     if (info.cutout) Object.assign(slide, { cutout: info.cutout, headline: info.headline });
     const sf = info.feature ? storyFeature(info.feature, { title: cat.name, text: info.text, kicker: info.kicker }) : null;
     if (sf) Object.assign(slide, sf.slide);
+    // a category can be headed like its mammals (content/site.json "atlas": a species slug): that animal standing in its habitat, the
+    // category's name in capitals behind it
+    const af = info.atlas && bySlug[info.atlas];
+    const acut = af && mammalCut(af.slug, `${commonName(af.title)}, cut out`);
+    const aplate = acut && plateFor(af.slug);
+    let atlasPreload = '';
+    if (acut) {
+      delete slide.cutout;
+      Object.assign(slide, {
+        layout: 'atlas', headline: [cat.name, ''], cut: acut, plate: aplate, float: mammalFloat.has(af.slug), alt: '', over: info.kicker,
+        credit: html`${coverCreditLine(cover(af), { note: `${commonName(af.title)}, cut out` })}${aplate ? html`. ${plateCreditLine(aplate)}` : ''}`,
+      });
+      atlasPreload = html`${fontPreload('libre-baskerville-latin-400')}${aplate ? imgPreload({ srcset: aplate.avif, sizes: '100vw', type: 'image/avif' }) : ''}${imgPreload({ srcset: cutSrcset(acut), sizes: WILD_SIZES })}`;
+    }
     out.push(listingPage({
-      base: cat.url, pageNo: n, list, heroSlide: slide, preloadExtra: sf ? sf.preload : '', title: cat.seoTitle?.replace(/\s*\|\s*Wildlife Universe$/, '') || cat.name,
+      base: cat.url, pageNo: n, list, heroSlide: slide, preloadExtra: acut ? atlasPreload : sf ? sf.preload : '', title: cat.seoTitle?.replace(/\s*\|\s*Wildlife Universe$/, '') || cat.name,
       description: cat.seoDescription || info.text, current: cat.slug,
       trail: [{ name: 'Home', href: '/' }, { name: cat.name, href: cat.url }],
-      chips, tiles: labelTiles(cat), intro: raw(cat.description), rail: true, preloadHero: info.cutout || sf ? '' : info.image, preloadBird: info.cutout || '',
+      chips, tiles: labelTiles(cat), intro: raw(cat.description), rail: true, preloadHero: acut || info.cutout || sf ? '' : info.image, preloadBird: acut ? '' : info.cutout || '',
     }));
   }
   return out;
@@ -147,9 +162,9 @@ export function labelPages(cat, label) {
     } else if (fcut) {
       Object.assign(slide, {
         layout: 'atlas', title: label.name, headline: [label.name, ''], cut: fcut, plate: fplate, theme: mammalCutouts[feat.slug], float: mammalFloat.has(feat.slug), alt: '',
-        eyebrow: [cat.name, fplate?.name], sci: feat.scientific, text: info.text || '', cta: { label: 'Browse articles', href: '#articles' }, credit: html`${coverCreditLine(cover(feat), { note: `${feat.title}, cut out` })}${fplate ? html`. ${plateCreditLine(fplate)}` : ''}`,
+        over: cat.name, cta: { label: 'Browse articles', href: '#articles' }, credit: html`${coverCreditLine(cover(feat), { note: `${feat.title}, cut out` })}${fplate ? html`. ${plateCreditLine(fplate)}` : ''}`,
       });
-      extra = html`${fontPreload('anton-latin-400')}${fplate ? imgPreload({ srcset: fplate.avif, sizes: '100vw', type: 'image/avif' }) : ''}${imgPreload({ srcset: cutSrcset(fcut), sizes: WILD_SIZES })}`;
+      extra = html`${fontPreload('libre-baskerville-latin-400')}${fplate ? imgPreload({ srcset: fplate.avif, sizes: '100vw', type: 'image/avif' }) : ''}${imgPreload({ srcset: cutSrcset(fcut), sizes: WILD_SIZES })}`;
     }
     // stories: the section is headed with one of its own covers
     else if (sf) { Object.assign(slide, sf.slide); extra = sf.preload; }
@@ -161,7 +176,7 @@ export function labelPages(cat, label) {
     }
     // a section with no photograph of its own yet falls back to the category's cut-out hero, headed with the section name
     else if (cat.info.cutout) Object.assign(slide, { layout: 'bird', cutout: cat.info.cutout, headline: [label.name, ''], kicker: `${cat.name} section`, credit: photoCreditLine(cat.info.cutout) });
-    else if (found) Object.assign(slide, { photo: { src: found.c.src(1920), srcset: found.c.srcset([960, 1280, 1920]), avif: found.c.avifSrcset ? found.c.avifSrcset([960, 1280, 1920]) : null, ratio: found.c.ratio }, alt: found.p.title, credit: coverCreditLine(found.c) });
+    else if (found) Object.assign(slide, { photo: heroPhoto(found.c, [960, 1280, 1920]), alt: found.p.title, credit: coverCreditLine(found.c) });
     else Object.assign(slide, { image: cat.info.image, alt: cat.info.alt, credit: photoCreditLine(cat.info.image) });
     out.push(listingPage({
       base: label.url, pageNo: n, list, heroSlide: slide, title: `${label.name}: ${cat.name}`,

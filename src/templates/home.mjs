@@ -2,6 +2,7 @@ import { html, raw, esc, attr } from '../lib/html.mjs';
 import { site, absolute, redListUrl, posts, categories, catBySlug, postsIn, hasStatus, iucnGroups, IUCN_ORDER, videos, booksData, videoTitle, filmTitle, bySlug, cover, images, plainExcerpt } from '../lib/data.mjs';
 import { hero, icon, pager, postCard, circle, tallCard, avifCover, sectionHead, followTikTok, photoCreditLine, iucnInfo, cutFor, themeStyle, newsletterForm } from './components.mjs';
 import { page } from './layout.mjs';
+import { noGold } from '../lib/palette.mjs';
 import { ID, at, graph, orgNode, teamNode, websiteNode, webPageNode, breadcrumbNode, itemListNode } from '../lib/jsonld.mjs';
 
 const latest = (list, n) => list.slice(0, n);
@@ -76,7 +77,7 @@ function spotlight() {
         const c = cover(p);
         return html`<a class="spot__item${i === 0 ? ' is-active' : ''}" href="${p.url}" data-spot-item data-cat="${cat}"${on ? '' : raw(' hidden')} tabindex="-1" aria-hidden="${i === 0 ? 'false' : 'true'}">
           ${avifCover(c, [500, 960, 1280], '(min-width: 820px) 58vw, 94vw', html`<img src="${c.src(960)}"${attr('srcset', c.srcset([500, 960, 1280]))} sizes="(min-width: 820px) 58vw, 94vw" alt="" width="960" height="600" loading="lazy" decoding="async">`)}
-          <span class="spot__caption"><span class="eyebrow" style="color:var(--gold-soft)">${hasStatus(p) ? iucnInfo(p.iucn).name : 'Conservation'}</span><h3>${p.title}</h3><p>${plainExcerpt(p, 190)}</p></span>
+          <span class="spot__caption"><span class="eyebrow">${hasStatus(p) ? iucnInfo(p.iucn).name : 'Conservation'}</span><h3>${p.title}</h3><p>${plainExcerpt(p, 190)}</p></span>
         </a>`;
       })}<button class="spot__pause" type="button" data-spot-pause aria-label="Pause automatic species change">${icon('pause', 'i-pause')}${icon('play', 'i-play')}</button></div>
       <ol class="spot__list">${items.map(({ p, on }, i) => html`<li${on ? '' : raw(' hidden')}><a class="spot__row${i === 0 ? ' is-active' : ''}" href="${p.url}" data-spot-row${i === 0 ? ' aria-current="true"' : ''}><span class="spot__num">${String(i + 1).padStart(2, '0')}</span><span><strong>${p.title}</strong><small>${[p.scientific, hasStatus(p) ? iucnInfo(p.iucn).name : ''].filter(Boolean).join(' · ') || catBySlug[p.category].name}</small></span></a></li>`)}</ol>
@@ -208,14 +209,14 @@ export function booksSection() {
   return html`<section class="section section--dark books" id="books"><div class="wrap">
     ${sectionHead({ eyebrow: 'Library', title: series, lead: `A ten-volume field series on the wild animals and plants of East Africa, ${total} species in all. Each volume is a digital PDF at ${money}.` })}
   </div>
-  <div class="bflow" data-bflow data-start="${start}" role="region" aria-roledescription="carousel" aria-label="Books" tabindex="0" style="--glow: ${books[start].glow}">
+  <div class="bflow" data-bflow data-start="${start}" role="region" aria-roledescription="carousel" aria-label="Books" tabindex="0" style="--glow: ${noGold(books[start].glow)}">
     <button class="bflow__nav bflow__nav--prev" type="button" data-bflow-prev aria-label="Previous book">${icon('arrow-left')}</button>
     <ul class="bflow__track">${books.map((b, i) => {
       const label = `${series}, Volume ${b.volume}: ${b.name}`;
       const buy = b.buyUrl
         ? html`<a class="btn btn--solid bbtn" href="${b.buyUrl}" target="_blank" rel="noopener">Buy for ${money}</a>`
         : html`<button class="btn btn--light bbtn" type="button" disabled aria-disabled="true">Coming soon</button>`;
-      return html`<li class="bflow__item${i === start ? ' is-center' : ''}" data-bflow-item data-glow="${b.glow}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}">
+      return html`<li class="bflow__item${i === start ? ' is-center' : ''}" data-bflow-item data-glow="${noGold(b.glow)}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}">
       <div class="bcover" role="img" aria-label="Cover of ${label}">
         <img src="/img/books/${b.key}-480.webp" srcset="/img/books/${b.key}-480.webp 480w, /img/books/${b.key}-800.webp 800w" sizes="(min-width: 700px) 300px, 60vw" alt="" width="480" height="720" loading="lazy" decoding="async" draggable="false">
         <span class="bcover__top" aria-hidden="true"><i>East African species</i><b>Beat Wildlife<br>Behaviours</b><em>${tagline}</em></span>
@@ -236,18 +237,38 @@ export function booksSection() {
   <div class="wrap"><p class="books__note">${books.some((b) => !b.buyUrl) ? html`The books are not on sale yet. To hear when they are, write to <a href="mailto:${site.email}">${site.email}</a>.` : ''} Cover photographs are credited on the <a href="/credits/#book-covers">credits page</a>.</p></div></section>`;
 }
 
+// The page's closing scene: one photograph from edge to edge (tools/follow-photo.mjs) with the animal on the right, and the section's
+// contents in two frosted panels on the left. On phones the face goes on top and the panels follow underneath (src/styles/04e-follow.css).
+// --fa and --fk hand the crop's shape to the stylesheet, which keeps the panels clear of the face at every width.
 function followSection() {
-  return html`<section class="section"><div class="wrap follow">
-    <p class="eyebrow">Stay in touch</p><h2 class="section__title">Follow along</h2>
-    <p class="section__lead">Find us on social media, add the RSS feed to any feed reader, or get new articles by email.</p>
-    <div class="follow__list">${site.social.map((s) => html`<a href="${s.href}" rel="noopener" target="_blank">${icon(s.icon, s.icon === 'instagram' || s.icon === 'youtube' ? '' : 'icon--fill')}${s.name}</a>`)}<a href="/rss.xml">${icon('rss')}RSS</a></div>
-    <div class="follow__news">
+  const f = images.follow;
+  const set = (name, widths, ext) => widths.map((w) => `/img/follow/${name}-${w}.${ext} ${w}w`).join(', ');
+  // beside the panels the picture is drawn a little wider than the window; in the band above them on tablets, up to one and a half times
+  const sizes = '(max-width: 1023px) 150vw, 106vw';
+  const links = [...site.social.map((s) => ({ ...s, out: true, cls: s.icon === 'instagram' || s.icon === 'youtube' ? '' : 'icon--fill' })), { name: 'RSS', href: '/rss.xml', icon: 'rss', cls: '' }];
+  return html`<section class="follow" data-follow-scene aria-labelledby="follow-title" style="--fa:${Math.round((f.wide.w / f.wide.h) * 1000) / 1000};--fk:${f.clear}">
+  <picture class="follow__bg">
+    <source media="(max-width: 599px)" type="image/avif" srcset="${set('tall', f.tall.avif, 'avif')}" sizes="100vw">
+    <source media="(max-width: 599px)" type="image/webp" srcset="${set('tall', f.tall.webp, 'webp')}" sizes="100vw">
+    <source type="image/avif" srcset="${set('wide', f.wide.avif, 'avif')}" sizes="${sizes}">
+    <source type="image/webp" srcset="${set('wide', f.wide.webp, 'webp')}" sizes="${sizes}">
+    <img src="/img/follow/wide-1920.webp" alt="" width="${f.wide.w}" height="${f.wide.h}" loading="lazy" decoding="async">
+  </picture>
+  <div class="follow__inner">
+    <div class="follow__panel">
+      <p class="eyebrow">Stay in touch</p><h2 class="section__title" id="follow-title">Follow along</h2>
+      <p class="follow__lead">Find us on social media, add the RSS feed to any feed reader, or get new articles by email.</p>
+      <ul class="follow__list" role="list">${links.map((l) => html`<li><a href="${l.href}"${raw(l.out ? ' rel="noopener" target="_blank"' : '')}><span class="follow__ic">${icon(l.icon, l.cls)}</span><span class="follow__name">${l.name}</span></a></li>`)}</ul>
+    </div>
+    <div class="follow__panel follow__news">
       <h3>Get new articles by email</h3>
-      <p>One email when new articles are published, at most once a day. Unsubscribe whenever you like.</p>
+      <p class="follow__sub">One email when new articles are published, at most once a day. Unsubscribe whenever you like.</p>
       ${newsletterForm('nl-home')}
       <p class="nl__fine">We use your address only for this email. <a href="/legal/privacy/#newsletter">Privacy</a></p>
     </div>
-  </div></section>`;
+  </div>
+  <p class="follow__credit">${f.caption}. ${photoCreditLine('follow')}</p>
+</section>`;
 }
 
 export function homePage() {
@@ -289,7 +310,7 @@ export function homePage() {
   ${railSection({ id: 'birds', eyebrow: 'Avian kingdom', title: 'Explore latest birds', items: mixed(postsIn('birds'), 14), link: { href: '/birds/', label: 'All birds' }, alt: true })}
   <section class="section" id="categories"><div class="wrap">
     ${sectionHead({ eyebrow: 'Browse', title: 'Explore our categories' })}
-    <div class="cat-grid">${categories.map((c) => html`<a class="cat-card" href="${c.url}" style="--accent-c:${c.info.accent}"><picture><img src="/img/${c.info.image}-card-800.webp" srcset="/img/${c.info.image}-card-480.webp 480w, /img/${c.info.image}-card-800.webp 800w" sizes="(min-width: 1000px) 33vw, 94vw" alt="" width="800" height="500" loading="lazy" decoding="async"></picture><span class="cat-card__body"><span class="cat-card__name">${c.name}</span><span class="cat-card__text">${c.info.cardText}</span><span class="cat-card__count">${c.count} articles</span></span></a>`)}</div>
+    <div class="cat-grid">${categories.map((c) => html`<a class="cat-card" href="${c.url}" style="--accent-c:${noGold(c.info.accent)}"><picture><img src="/img/${c.info.image}-card-800.webp" srcset="/img/${c.info.image}-card-480.webp 480w, /img/${c.info.image}-card-800.webp 800w" sizes="(min-width: 1000px) 33vw, 94vw" alt="" width="800" height="500" loading="lazy" decoding="async"></picture><span class="cat-card__body"><span class="cat-card__name">${c.name}</span><span class="cat-card__text">${c.info.cardText}</span><span class="cat-card__count">${c.count} articles</span></span></a>`)}</div>
   </div></section>
   ${howWhy.length >= 3 ? cardSection({ id: 'insights', eyebrow: 'Insights', title: 'Why & how', items: latest(howWhy, 4), alt: true, link: { href: '/posts/why-questions/', label: 'All questions' } }) : ''}
   ${railSection({ id: 'invertebrates', eyebrow: 'Invertebrate realm', title: 'Explore latest invertebrates', items: mixed(invertebratePosts, 14), link: { href: '/invertebrates/', label: 'All invertebrates' }, alt: true })}

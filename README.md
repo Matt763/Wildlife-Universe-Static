@@ -12,6 +12,8 @@ node build.mjs                 # content/ + src/ + static/  ->  docs/
 node serve.mjs                 # preview at http://127.0.0.1:4173/  (behaves like GitHub Pages, 404 page included)
 node tools/check-links.mjs     # every internal link, image and asset in docs/ must resolve
 node tools/check-pictures.mjs  # no two category or label pages may show the same picture
+node tools/check-gold.mjs      # no gold colour anywhere in the built CSS, pages or emails (the accent is #080)
+node tools/check-glass.mjs     # glass reading area: text contrast in the worst case, for every article colour and backdrop
 ```
 
 `NO_SPEC=1 node build.mjs` leaves out the prerender hints, which is handy while editing.
@@ -37,12 +39,33 @@ Every hero has the same height as the home hero (`100svh`, 560 to 1180 px). `src
 | Where | Layout (`layout:`) | Look | Styles |
 | --- | --- | --- | --- |
 | Birds slide, `/birds/`, every bird article, category pages that have a cut-out | `bird` | the bird on a deep ground made from its own plumage, serif headline | `src/styles/03b-hero-bird.css` |
-| Every mammal article and the Mammals section page | `atlas` | a full-bleed habitat photograph under a teal grade, the name in huge pale capitals, the animal stepping in front of the letters, a lime button and a bar of facts taken from the profile (habitat, IUCN status, genus, reading time) | `src/styles/03f-hero-atlas.css` |
+| Every mammal article, the Mammals section page and the Animals page (`content/site.json` `categoryInfo.animals.atlas` names the species) | `atlas` | the habitat photograph in daylight, the animal standing in the middle, the Latin name in small type, the common name in large Libre Baskerville capitals that rise letter by letter from behind the animal, one pill button at the foot; the header is set in dark ink (`logo-ink.webp`) until the page is scrolled | `src/styles/03f-hero-atlas.css` |
 | Every reptile and amphibian article and their section pages | `mirror` | a dark habitat, the name in wide translucent capitals behind the animal, the animal on the bank and the whole scene repeated upside down in still water (SVG ripple filter, no extra images) | `src/styles/03g-hero-mirror.css` |
 | Every plant article | `glass` | the plant in front of a frosted glass panel over a darkened, out-of-focus copy of its own photo | `src/styles/03d-hero-glass.css` |
-| Every article in Posts (conservation, tourism, why questions), `/posts/` and its sections | `story` | a wide photograph over a gradient floor taken from that photograph, chip, two-part title, text, gold or tinted buttons | `src/styles/03e-hero-story.css` |
+| Every article in Posts (conservation, tourism, why questions), `/posts/` and its sections | `story` | a wide photograph over a gradient floor taken from that photograph, chip, two-part title, text, green or tinted buttons | `src/styles/03e-hero-story.css` |
 
 A photograph that does not cut out cleanly (herds, several animals, a subject cut by the frame, a subject too small, an illustration) keeps the same layout with the photograph itself: full bleed for mammals, reptiles, amphibians and birds, in a rounded frame for plants. `wildSlide` and `src/styles/03c-hero-wild.css` are the old mammal hero and are no longer used.
+
+**Keeping the animal in view.** A hero that shows the photograph itself (the fallback above, every `caption` and `story` hero) knows where the animal stands. `tools/cover-subjects.py` measures each cover and story photograph and writes `content/cover-subjects.json` (`box`, `core`, `area`, `ok`; the file's own header explains them). `fitPhoto()` in `src/templates/components.mjs` prints the measurement on the `.fit` block as `--cx --cy --cw --ch --ct`, and `src/styles/03h-hero-fit.css` places and sizes the photograph with container units so the subject fills the part of the hero that the title leaves free, on a phone as on a wide screen. Each layout names its free area with `--st --sb --sl --sr`. `--nw` is the widest stored file: a small photograph is never enlarged past what it can carry and stands as a card over a blurred copy of itself (`.fit__fog`). A photograph with no clear subject (`ok: false`) fills the frame from its middle as before. When the measurement misses the subject (a shark in open water, a person in a wide landscape), write the box by hand: `"stories/serengeti": { "box": [left, top, right, bottom], "by": "hand" }`, in fractions of the photograph. The tool never measures a hand-set entry again, not even with `--force`. A hero shows a tall animal from its top and may let the lower part run under the text; add `"whole": true` to a hand-set entry when all of the box has to stay clear of the text (the sea nettle swims downwards, so its bell is at the foot of the picture).
+
+```bash
+.venv/bin/python -I tools/cover-subjects.py            # measure the covers that have no entry yet (after adding covers)
+.venv/bin/python -I tools/cover-subjects.py tiger      # measure these slugs again (after replacing a cover)
+.venv/bin/python -I tools/cover-subjects.py --sheet DIR  # contact sheets with the boxes drawn, to check by eye
+```
+
+**Replacing a cover.** A hero needs a photograph at least 1920 pixels wide (1280 for plants) to stay sharp on a large screen; a smaller one is shown as a card over a blurred copy of itself. To change one: put the Commons file address (`https://upload.wikimedia.org/wikipedia/commons/a/ab/Name.jpg`) in the article's `cover` in `content/posts.json`, then
+
+```bash
+node tools/fetch-credits.mjs                       # author, licence and size of the new file -> content/covers.json
+node tools/self-host-covers.mjs --force tiger      # download it and write the AVIF, WebP and share image
+.venv/bin/python -I tools/cover-subjects.py tiger  # find the animal in the new photograph
+node build.mjs && node tools/check-pictures.mjs    # rebuild; no two section pages may show the same picture
+```
+
+Use only files under CC0, public domain, CC BY or CC BY-SA, taken from the species' own category on Commons, and look at the page afterwards on a phone and on a wide screen.
+
+Three optional fields in `content/posts.json` belong to a cover: `coverAlt` (the alt text, when the title is not what the picture shows), `coverShows` (which animal is in the picture when it is a relative of the species: printed as a note at the start of the article and in the credit on `/credits/`) and, in `content/cover-crops.json`, the share of a downloaded file to cut away before it is stored (a label band, a border).
 
 Posts covers are self-hosted at up to 3840 px (`static/img/stories/<slug>-<w>.webp|avif`, credits in `content/story-covers.json`, colours in `content/story-themes.json`). `tools/story-covers.py` finds candidates on Wikimedia Commons (`search`), makes contact sheets (`alts <slug>…`), records a choice (`pick <slug> <n>`) and builds the files (`build [slug…]`); queries are in `tools/story-queries.json`. Only CC0, CC BY, CC BY-SA and public-domain photographs are used, and each page shows the author, licence and source.
 
@@ -85,13 +108,60 @@ Mammals, reptiles and amphibians: `content/mammal-habitats.json`, `reptile-habit
 
 A cut-out is an adaptation of the photograph and keeps its licence: CC BY-SA photographs stay CC BY-SA. The credit line says "cut out", and the habitat plate is credited next to it.
 
+## The glass reading area
+
+Article pages are drawn as glass panels over a soft copy of the article's own photograph. One setting turns it on and off:
+
+```json
+"readerGlass": true
+```
+
+in `content/site.json`. Set it to `false` and run `node build.mjs` to get the plain paper reading area back. Nothing else has to change, because the older styles in `src/styles/05b-reader.css` and `05c-engage.css` were left as they were.
+
+| Part | Where |
+|---|---|
+| Every glass rule | `src/styles/05d-reader-glass.css` (its opening comment lists the rules it follows) |
+| The backdrop layer and the sheet around the article | `src/templates/reader.mjs` (`GLASS`, `ambientOf`, `sheet`) |
+| The backdrop pictures | `static/img/ambient/<slug>.webp` for the light theme and `<slug>-d.webp` for the dark theme, about 1 KB each |
+
+How it is put together:
+
+- **The article text sits on a nearly solid sheet** (86% opaque in the light theme, 84% in the dark one). Apple's and Microsoft's design guidance puts glass on navigation and controls and not under long text, and the Nielsen Norman Group's tests found text over busy see-through panels hard to read. So the true glass is kept for the small things that float: the contents bar, the listening bar, the back-to-top button and the caption plates on photographs. The side cards are translucent but not blurred.
+- **The backdrop is made once, not blurred in the browser.** `tools/ambient.py` shrinks each article's cover, blurs it and writes a light and a dark version. Blurring the whole screen live would cost a phone work on every scroll. The script also drains the gold band, so a photograph of dry grass or a lion does not tint the page gold.
+- **Lightness is held in a known band** (`LIGHT_BAND` and `DARK_BAND` in `tools/ambient.py`). That is what lets `tools/check-glass.mjs` work out the lowest contrast any reader can meet: it reads the bands from that script and the fills from the stylesheet, and fails if body text falls under 7:1 or small text and accent links under 4.5:1.
+- **Readers who ask for less transparency or more contrast get solid panels** (`prefers-reduced-transparency`, `prefers-contrast: more`, Windows high contrast), and so does a browser without `backdrop-filter`. Print uses plain paper.
+
+What makes it this site's own is in `src/styles/05e-reader-alive.css` (its opening comment explains each part):
+
+- The backdrop drifts slowly as the page scrolls, driven by the scroll position in CSS, with no script.
+- When the page opens, the backdrop settles and the panels fade in, the article first.
+- With a mouse, the rim of each panel near the pointer catches a light in the article's own colour (`.gl-light`, added and moved by `src/js/reader.js`). Only the 1px rim is lit, so text contrast does not change.
+- The Red List status dot in "At a glance" wears a ring of its status colour.
+
+The site pages (About, Team, Contact, Advertise, Photo credits, Site map) and the legal pages wear the same glass: `src/styles/05f-page-glass.css`, wrapped by `staticPage()` in `src/templates/static.mjs`, with the page's own header photograph behind the sheet (`static/img/ambient/page-<photo>.webp`, list `PAGE_PHOTOS` in `tools/ambient.py`) and the lamp in `src/js/site.js`. The same switch turns it off.
+
+All of it stops for readers who ask for less motion, and goes with the glass when the switch is off. A fine grain (`static/img/ambient-grain.png`) lies over the backdrop to hide the steps a 1 KB picture shows when stretched.
+
+After adding or replacing covers:
+
+```bash
+.venv/bin/python -I tools/ambient.py            # backdrops that are missing or older than their cover
+.venv/bin/python -I tools/ambient.py tiger olm  # only these articles
+.venv/bin/python -I tools/ambient.py --force    # all of them again (after changing the bands or the blur)
+node tools/check-glass.mjs                      # after changing a band or any fill in the stylesheet
+```
+
+An article whose cover is not self-hosted has no backdrop and shows a flat tint of its own colour.
+
 ## Speed, images and search engines
 
 How the site stays fast on slow connections, and the commands that keep it that way. Nothing here runs during `node build.mjs` except the service worker and offline page it writes.
 
 - **Covers** are self-hosted as AVIF (preferred, about half the bytes) with a WebP fallback, plus a 1200x630 JPEG share image: `static/img/covers/<slug>-<w>.avif|webp` and `<slug>-og.jpg`, listed in `content/local-covers.json`. A cover not in that file falls back to its Commons thumbnail, so the site works at any stage.
-  `node tools/self-host-covers.mjs` fetches and converts every Commons cover that has no local copy (resumable, one request at a time, needs ffmpeg with libwebp and libaom). `--reencode` rebuilds the files from the cached originals without the network, `--force` redoes everything. `node tools/story-og.mjs` makes the share images for the post covers.
+  `node tools/self-host-covers.mjs` fetches and converts every Commons cover that has no local copy (resumable, one request at a time, needs ffmpeg with libwebp and libaom). `--reencode` rebuilds the files from the cached originals without the network, `--force` redoes everything, and `--upgrade` fetches again only the covers that are stored smaller than their photograph allows. Commons limits downloads of original files: about fourteen to nineteen go through, then it answers HTTP 429 for ten minutes, and a longer pause between files (`--pause=45000`) does not prevent that. The run stops by itself on a 429, so start it again after ten minutes; it carries on where it stopped. Photographs wide enough for a standard thumbnail (1280 or 1920 pixels) are not limited this way. Run `tools/cover-subjects.py` afterwards only for covers whose picture changed, not for a sharper copy of the same picture. `node tools/story-og.mjs` makes the share images for the post covers.
 - **Habitat plates** have an AVIF next to each WebP (`static/img/habitats/`); the heroes and their preloads use AVIF.
+- **Follow along photograph** (home page): `node tools/follow-photo.mjs` downloads the Commons original once into `.cache/follow/` (checked against its SHA-1), crops it and writes `static/img/follow/`: a 2:1 crop for wide screens from 1280 to 7680 px and a tall crop for phones, AVIF with WebP up to 2560 px. It also records the sizes in `content/images.json` (`follow`) and the credit in `content/photo-credits.json`. The browser picks the size that fits the screen, so the 7680 px file reaches only very large, high-density screens. To use another photograph, change `PHOTO` at the top of the tool (file, address, SHA-1, credit, crops) and run it again; `--small` writes only the sizes up to 2560 px, for trying a crop. The section's layout and glass panels are in `src/styles/04e-follow.css`.
+- **Scrollbars** (`src/styles/02b-scrollbars.css`): the thumb is the site green `#080` on every scroller in both themes, on the track colour of the surface it sits on. Firefox and touch devices take `scrollbar-color`; Chromium and Safari with a mouse get a slim pill from the `::-webkit-scrollbar` parts. The colour has its own variable, `--sb-thumb`, because article pages give `--brand` the colour of the animal. A new scroller that sets `scrollbar-width: thin` must name `scrollbar-color: var(--sb-thumb) transparent` itself.
 - **Credits**: `src/lib/artist.mjs` turns Commons author strings into plain names when the data loads. Strings it cannot untangle go in `content/artist-fixes.json` (keyed by Commons file name). `node tools/fetch-credits.mjs --artists` re-reads the full author for entries that look cut off or still carry wiki markup.
 - **Service worker** (`src/js/sw.js` -> `docs/sw.js`): hashed CSS, JS and fonts are cache-first, photographs cache-first (newest 220 kept), pages network-first with 1.5 seconds of patience and then the copy from the last visit (refreshed in the background), `docs/offline.html` when there is nothing. It only touches same-origin GET requests. If you replace an image under the same file name, bump the cache names at the top of `sw.js` so returning visitors get the new file.
 - **Weak connections**: a head script adds `class="lite"` to `<html>` under Save-Data or a 2G link. Then the hero slider does not autoplay or fetch the next slide, speculative prerendering is off, and blur, motion and heavy shadows are removed (`src/styles/07-perf.css`).
@@ -113,7 +183,8 @@ Limits: site under 1 GB, about 100 GB of traffic a month, deploys finish within 
 
 ## Notes
 
-- Article cover photos are hot-linked from Wikimedia Commons, Flickr and iNaturalist with their credits shown, except the Posts covers and every cut-out or habitat plate, which are self-hosted. The home, section and search heroes are self-hosted (see `content/photo-credits.json`).
+- Article cover photos are self-hosted copies of Wikimedia Commons photographs, credited on `/credits/`. Seventeen covers (sixteen sponge and coral pages and the variegated tinamou) still load from iNaturalist's open-data store. The home, section and search heroes are self-hosted (see `content/photo-credits.json`).
 - Social links (site.json): Facebook, Instagram (`wildlifeuniiverse`), Threads (`@wildlifeuniiverse`), YouTube and TikTok. X was removed.
-- The site sets no cookies and runs no analytics. The only stored value is the light/dark choice.
-- Removed from the old site because a static host cannot run them: comments, reactions, admin, sign-in, view counts and the newsletter form.
+- The site sets no cookies. Visits are counted with Cloudflare Web Analytics (cookieless beacon). The browser stores `wu-theme`, `wu-listen-rate`, and, once a reader reacts or comments, `wu_cid`, `wu_name` and `wu_mine`, plus the service worker's caches.
+- **The legal pages state facts about the code.** `src/templates/static.mjs` holds About, Team, Contact, Advertise and the five pages under `/legal/`. When any of the following changes, change the page text and the `UPDATED` date with it: the stored values above and the cache names (`src/js/site.js`, `reader.js`, `engage.js`, `sw.js`); the outside hosts a page contacts (Cloudflare Web Analytics, Turnstile, YouTube stills and player, iNaturalist covers); what the newsletter worker keeps and for how long (`newsletter-worker/`: address, status, dates; unconfirmed sign-ups deleted after 7 days; sign-up counters deleted within two days; mail through Resend, no tracking); what the comment worker keeps (`engage-worker/`: name, text, time, random browser code, daily hashed network code, hashed edit secret, earlier text of an edited comment; 30-minute edit window; limits per network); the comment length limits; and the reply time promised on the contact box. The pages name no legal entity, country or governing law because none is recorded in `content/site.json`.
+- Comments, reactions and the newsletter form run on two small Cloudflare Workers (`engage-worker/`, `newsletter-worker/`), each with its own D1 database. Sign-in and view counts from the old site were not carried over.

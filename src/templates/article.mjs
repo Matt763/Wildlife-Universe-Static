@@ -1,10 +1,10 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { html, raw, esc, attr } from '../lib/html.mjs';
-import { ROOT, site, absolute, posts, postsIn, catBySlug, labelOf, cover, fmtDate, bySlug, hasStatus, birdCutouts, mammalCutouts, plantCutouts, mammalFloat, reptileCutouts, amphibianCutouts, herpHabitat, herpHabitatName, herpFloat, coverFocus, heroText, storyThemes, habitats, mammalHabitat } from '../lib/data.mjs';
+import { ROOT, site, absolute, posts, postsIn, catBySlug, labelOf, cover, heroPhoto, fmtDate, bySlug, hasStatus, birdCutouts, mammalCutouts, plantCutouts, mammalFloat, reptileCutouts, amphibianCutouts, herpHabitat, herpHabitatName, herpFloat, coverFocus, heroText, storyThemes, habitats, mammalHabitat } from '../lib/data.mjs';
 import { stripTags } from '../lib/sanitize.mjs';
 import { linkArticle } from '../lib/autolink.mjs';
-import { hero, icon, postCard, crumbs, coverCreditLine, sectionHead, iucnInfo, articleCut, mammalCut, plantCut, herpCut, commonName, plateFor, plateCreditLine, nameLines, imgPreload, fontPreload, cutSrcset, WILD_SIZES } from './components.mjs';
+import { hero, fitSizes, FIT_FRAME, icon, postCard, crumbs, coverCreditLine, sectionHead, iucnInfo, articleCut, mammalCut, plantCut, herpCut, commonName, plateFor, plateCreditLine, nameLines, imgPreload, fontPreload, cutSrcset, WILD_SIZES } from './components.mjs';
 import { page } from './layout.mjs';
 import { enhanceSources } from '../lib/sources.mjs';
 import { ID, at, graph, orgNode, teamNode, websiteNode, webPageNode, breadcrumbNode, imageNode } from '../lib/jsonld.mjs';
@@ -38,6 +38,7 @@ const splitName = (t) => { const w = t.trim().split(/\s+/); return w.length < 2 
 
 // Descriptive alt text for the cover: "Common midwife toad (Alytes obstetricans)", not the source label stored in coverCaption.
 function coverAlt(p) {
+  if (p.coverAlt) return p.coverAlt;   // the photograph shows something other than the article's own species
   const m = /^Wikipedia\/Wikimedia Commons\s+\u2014\s+\u201c([^\u201d]+)\u201d$/.exec(p.coverCaption || '');
   const name = m ? m[1].trim() : p.title.replace(/\s*\([^)]*\)\s*$/, '');
   return p.scientific && !name.toLowerCase().includes(p.scientific.toLowerCase()) ? `${name} (${p.scientific})` : name;
@@ -59,7 +60,7 @@ export function articlePage(p) {
 
   const metaLine = html`<span>By ${site.byline}</span><span class="sep">·</span><time datetime="${p.published}">${fmtDate(p.date)}</time><span class="sep">·</span><span>${p.minutes} min read</span>`;
   const kicker = `${cat.name}${label ? ` · ${label.name}` : ''}`;
-  const photo = { src: c.src(1920), srcset: c.srcset([800, 1280, 1920]), avif: c.avifSrcset ? c.avifSrcset([800, 1280, 1920]) : null, ratio: c.ratio };
+  const photo = heroPhoto(c);
   const alt = coverAlt(p);
   // Birds get the cut-out hero in the colours of the bird; photos that do not cut out cleanly keep the photograph on the same ground
   const isBird = p.category === 'birds';
@@ -87,13 +88,10 @@ export function articlePage(p) {
       cta: { label: 'Read the profile', href: '#profile' }, credit: coverCreditLine(c, cut ? { note: 'cut out' } : {}),
     };
   } else if (isMammal) {
-    const habName = plate?.name || habitats[mammalHabitat[p.slug]]?.name || '';
-    const genus = String(p.scientific || '').trim().split(/\s+/)[0];
+    // the field plate hero: the animal in its habitat, the Latin name, the common name in capitals behind it, one button
     slide = {
       id: 'article', layout: 'atlas', title: p.title, headline: nameLines(p.title), cut: mcut, plate, photo: mcut ? null : photo, alt, theme: mammalCutouts[p.slug] || null,
-      sci: p.scientific, text: heroText(p, 200), float: mammalFloat.has(p.slug), eyebrow: ['Mammals', habName],
-      stats: [habName && { k: 'Habitat', v: habName }, status && { k: 'IUCN status', v: status.name, dot: status.color }, genus && { k: 'Genus', v: html`<em>${genus}</em>` }, p.minutes && { k: 'Reading time', v: `${p.minutes} min` }].filter(Boolean),
-      more: { label: 'All mammals', href: label.url },
+      sci: p.scientific, float: mammalFloat.has(p.slug),
       cta: { label: 'Read the profile', href: '#profile' }, credit: mcut ? html`${cutCredit}${plate ? html`. ${plateCreditLine(plate)}` : ''}` : coverCreditLine(c),
     };
   } else if (isHerp) {
@@ -115,7 +113,7 @@ export function articlePage(p) {
   } else if (p.category === 'posts') {
     slide = {
       id: 'article', layout: 'story', title: p.title, alt,
-      photo: c.local ? { src: c.src(1920), srcset: c.srcset([960, 1920, 2560, 3840]), avif: c.avifSrcset([960, 1920, 2560, 3840]), fog: c.src(480), ratio: c.ratio } : photo, theme: storyThemes[p.slug] || null, focus: storyThemes[p.slug]?.focus,
+      photo: c.local ? heroPhoto(c, [960, 1920, 2560, 3840]) : photo, theme: storyThemes[p.slug] || null, focus: storyThemes[p.slug]?.focus,
       tag: label ? { label: label.name, href: label.url } : null, kicker, text: heroText(p, 190), meta: metaLine,
       cta: { label: 'Read the story', href: '#profile' }, ghost: label ? { label: `More ${label.name.toLowerCase()} stories`, href: label.url } : { label: 'All stories', href: cat.url },
       credit: coverCreditLine(c),
@@ -127,7 +125,7 @@ export function articlePage(p) {
     };
   }
   const usedCut = cut || mcut || pcut;
-  const extraPreload = html`${isMammal ? fontPreload('anton-latin-400') : ''}${isMammal && plate ? imgPreload({ srcset: plate.avif, sizes: '100vw', type: 'image/avif' }) : ''}${isMammal && mcut ? imgPreload({ srcset: cutSrcset(mcut), sizes: WILD_SIZES }) : ''}${isPlant && pTheme ? imgPreload({ srcset: `/img/cutouts/plants/${p.slug}-bg.webp 960w`, sizes: '100vw' }) : ''}${isPlant && pcut ? imgPreload({ srcset: cutSrcset(pcut), sizes: '(min-width: 900px) 42vw, 80vw' }) : ''}${isPlant ? fontPreload('libre-baskerville-latin-400') : ''}`;
+  const extraPreload = html`${isMammal ? fontPreload('libre-baskerville-latin-400') : ''}${isMammal && plate ? imgPreload({ srcset: plate.avif, sizes: '100vw', type: 'image/avif' }) : ''}${isMammal && mcut ? imgPreload({ srcset: cutSrcset(mcut), sizes: WILD_SIZES }) : ''}${isPlant && pTheme ? imgPreload({ srcset: `/img/cutouts/plants/${p.slug}-bg.webp 960w`, sizes: '100vw' }) : ''}${isPlant && pcut ? imgPreload({ srcset: cutSrcset(pcut), sizes: '(min-width: 900px) 42vw, 80vw' }) : ''}${isPlant ? fontPreload('libre-baskerville-latin-400') : ''}`;
 
   const trail = [{ name: 'Home', href: '/' }, { name: cat.name, href: cat.url }, ...(label ? [{ name: label.name, href: label.url }] : []), { name: slide.title, href: p.url }];
   // the reading area (src/templates/reader.mjs), coloured from this article's hero
@@ -162,7 +160,7 @@ const ld = [graph(
     html: page({
       title: p.metaTitle ? p.metaTitle.replace(/\s*\|\s*Wildlife Universe$/i, '') : p.title,
       description: p.description || p.excerpt, path: p.url, image: c.og || (c.local || /wikimedia/.test(c.src(1280)) ? c.src(1280) : '/img/og-default.jpg'), imageAlt: alt, imageRatio: c.og ? 0 : c.ratio, ogType: 'article', published: isoDate(p.published), modified: isoDate(p.updated || p.published), section: cat.name, tags: p.tags, current: p.category,
-      hero: hero({ slides: [slide], variant: 'article' }), main, after: raw(`<script src="__RJS__" defer></script>${site.engage && site.engage.endpoint ? '<script src="__EJS__" defer></script>' : ''}`), jsonld: ld, preloadBird: isBird ? (cut || true) : '', preloadExtra: extraPreload, preloadImg: usedCut || isPlant ? null : c.local && p.category === 'posts' ? { srcset: c.avifSrcset([960, 1920, 2560, 3840]), type: 'image/avif' } : photo.avif ? { srcset: photo.avif, type: 'image/avif' } : { srcset: photo.srcset }, preconnect: c.local ? [] : [new URL(c.src(1280)).origin],
+      hero: hero({ slides: [slide], variant: 'article' }), main, after: raw(`<script src="__RJS__" defer></script>${site.engage && site.engage.endpoint ? '<script src="__EJS__" defer></script>' : ''}`), jsonld: ld, preloadBird: isBird ? (cut || true) : '', preloadExtra: extraPreload, preloadImg: usedCut || isPlant || !slide.photo ? null : { srcset: slide.photo.avif || slide.photo.srcset, type: slide.photo.avif ? 'image/avif' : '', sizes: fitSizes(slide.photo, isBird ? FIT_FRAME.bird : isHerp ? FIT_FRAME.mirror : FIT_FRAME.full) }, preconnect: c.local ? [] : [new URL(c.src(1280)).origin],
     }),
   };
 }

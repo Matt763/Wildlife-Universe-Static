@@ -2,7 +2,9 @@
 // Ported from the owner's other site (Mayobe Bros), without e-mail addresses, reply e-mails, Turnstile and stats.
 //
 //   GET  /v1/stats?slugs=a,b,c              counts for many articles at once (browser-cached 10 s)
-//   GET  /v1/posts/:slug[?offset=N&cid=ID]  approved comments (newest conversation first, 20 conversations a page: `more` + `next` when another page exists)
+//   GET  /v1/posts/:slug[?before=CURSOR&rl=N&cid=ID]  approved comments (newest conversation first, 20 conversations a page with up to N replies each;
+//                                           `more` + `cursor` when another page exists; ?offset=N still works for older pages)
+//   GET  /v1/comments/:id/replies[?after=CURSOR]  the replies of one conversation, oldest first, 20 a page
 //                                           + counts + `liked` (ids of comments this visitor liked) + `mine` (their reaction), both only with a valid cid
 //   POST /v1/posts/:slug/react              { cid, type: "like"|"amazed"|"sad"|"angry"|null }
 //   POST /v1/posts/:slug/comments           { name, body, parent?, cid, website (honeypot), ts } -> { ok, status, comment, id, token }
@@ -25,6 +27,8 @@ import { humanOk } from './turnstile.js';
 export const REACTIONS = ['like', 'amazed', 'sad', 'angry'];
 const COL = { like: 'r_like', amazed: 'r_amazed', sad: 'r_sad', angry: 'r_angry' };
 const COMMENT_PAGE = 20; // conversations per GET /v1/posts/:slug
+const REPLY_PAGE = 20;   // replies per GET /v1/comments/:id/replies, and the most a page may ask for with each conversation (?rl=)
+const REPLY_MAX = 200;   // replies sent with a conversation when the page does not say how many it wants
 const LINK_RE = /(https?:\/\/|www\.|\b[a-z0-9-]+\.(?:com|net|org|info|biz|xyz|top|click|link|ru|cn|tk|ml|ga|cf|gq|io|app|site|online|shop|store)\b|t\.me\/|bit\.ly)/i;
 // Words the visitor sees. One neutral wording per class of problem, so an answer never says which check failed or whether anything exists.
 const NOT_FOUND = 'Comment not found.'; // a wrong token, a missing comment, a team comment: all the same, so nothing can be probed
@@ -142,6 +146,15 @@ function screenReasons(env, name, body) {
   return reasons;
 }
 
+// What the public may see of a comment. A deleted comment that still has replies stays as a blank tombstone (its text and name were
+// erased when it was deleted).
+const COLS = 'id, parent_id, name, body, created, team, likes, edited_at, status';
+const pub = (c) => c.status === 'deleted'
+  ? { id: c.id, name: '', body: 'This comment was deleted.', at: c.created, deleted: true, likes: 0 }
+  : { id: c.id, name: c.name, body: c.body, at: c.created, likes: c.likes || 0, ...(c.edited_at ? { edited: c.edited_at } : {}), ...(c.team ? { team: true } : {}) };
+// "<created>.<id>" names one comment as the place a page starts after; anything else is refused
+const cursorOf = (v) => { const m = /^(\d{1,16})\.(\d{1,15})$/.exec(v); return m ? [Number(m[1]), Number(m[2])] : null; };
+
 /* ------------------------------------------------------------------ routes */
 async function handle(request, env, ctx) {
   const cors = corsFor(request, env);
@@ -170,25 +183,49 @@ async function handle(request, env, ctx) {
     return reply(out, 200, cors, 'public, max-age=10');
   }
 
+  // GET /v1/comments/:id/replies[?after=<created>.<id>]  the replies of one conversation, oldest first, REPLY_PAGE at a time
+  if ((m = path.match(/^\/v1\/comments\/(\d{1,15})\/replies$/)) && method === 'GET') {
+    const id = Number(m[1]);
+    const after = url.searchParams.get('after');
+    const at = after === null ? [0, 0] : cursorOf(after);
+    if (!at) return fail('That page of replies does not exist.', 400, cors);
+    const top = await env.DB.prepare("SELECT slug FROM comments WHERE id = ? AND parent_id IS NULL AND status IN ('approved', 'deleted')").bind(id).first();
+    if (!top) return fail('Comment not found.', 404, cors);
+    const rows = ((await env.DB.prepare(`SELECT ${COLS} FROM comments WHERE parent_id = ? AND status IN ('approved', 'deleted') AND (created > ? OR (created = ? AND id > ?)) ORDER BY created ASC, id ASC LIMIT ?`).bind(id, at[0], at[0], at[1], REPLY_PAGE + 1).all()).results || []);
+    const more = rows.length > REPLY_PAGE, page = rows.slice(0, REPLY_PAGE), last = page[page.length - 1];
+    return reply({ replies: page.map(pub), ...(more ? { more: true, cursor: `${last.created}.${last.id}` } : {}) }, 200, cors, 'no-cache');
+  }
+
   if ((m = path.match(/^\/v1\/posts\/([^/]+)$/)) && method === 'GET') {
     const slug = m[1];
     if (!(await slugKnown(env, slug))) return fail('Article not found.', 404, cors);
-    // Conversations (a comment with its replies) come newest first, COMMENT_PAGE at a time: ?offset=N asks for the next page.
-    const offset = Math.min(100000, Math.max(0, Math.floor(Number(url.searchParams.get('offset'))) || 0));
-    const COLS = 'id, parent_id, name, body, created, team, likes, edited_at, status';
-    const topRows = ((await env.DB.prepare(`SELECT ${COLS} FROM comments WHERE slug = ? AND parent_id IS NULL AND status IN ('approved', 'deleted') ORDER BY created DESC, id DESC LIMIT ? OFFSET ?`).bind(slug, COMMENT_PAGE + 1, offset).all()).results || []);
+    // Conversations (a comment with its replies) come newest first, COMMENT_PAGE at a time.
+    //   ?before=<created>.<id>  the next page, from the `cursor` of the page before. It names the last conversation shown, so the database
+    //                           goes straight there by index however deep the page is, and a comment posted meanwhile cannot shift the pages.
+    //   ?offset=N               the older way to ask (pages already open in a browser still use it); slow far down and limited to 100,000.
+    //   ?rl=N                   at most N replies with each conversation (1 to 20); the rest come from /v1/comments/:id/replies.
+    //                           Without it a conversation carries up to REPLY_MAX replies. `replyCount` is always the true number.
+    const before = url.searchParams.get('before');
+    const at = before === null ? null : cursorOf(before);
+    if (before !== null && !at) return fail('That page of comments does not exist.', 400, cors);
+    const offset = at ? 0 : Math.min(100000, Math.max(0, Math.floor(Number(url.searchParams.get('offset'))) || 0));
+    const rl = Math.floor(Number(url.searchParams.get('rl')));
+    const perTop = rl >= 1 ? Math.min(REPLY_PAGE, rl) : REPLY_MAX;
+    const TOPS = `SELECT ${COLS} FROM comments WHERE slug = ? AND parent_id IS NULL AND status IN ('approved', 'deleted')`;
+    const topRows = ((at
+      ? await env.DB.prepare(`${TOPS} AND (created < ? OR (created = ? AND id < ?)) ORDER BY created DESC, id DESC LIMIT ?`).bind(slug, at[0], at[0], at[1], COMMENT_PAGE + 1).all()
+      : await env.DB.prepare(`${TOPS} ORDER BY created DESC, id DESC LIMIT ? OFFSET ?`).bind(slug, COMMENT_PAGE + 1, offset).all()).results || []);
     const more = topRows.length > COMMENT_PAGE;
     const pageRows = topRows.slice(0, COMMENT_PAGE);
+    // the first replies of each conversation on this page, and how many each has: numbered per conversation, so one very long
+    // conversation cannot use up the room of the others
     const replyRows = pageRows.length
-      ? ((await env.DB.prepare(`SELECT ${COLS} FROM comments WHERE slug = ? AND parent_id IN (${pageRows.map(() => '?').join(',')}) AND status IN ('approved', 'deleted') ORDER BY created ASC, id ASC LIMIT 1000`).bind(slug, ...pageRows.map((c) => c.id)).all()).results || [])
+      ? ((await env.DB.prepare(`SELECT * FROM (SELECT ${COLS}, ROW_NUMBER() OVER (PARTITION BY parent_id ORDER BY created ASC, id ASC) AS rn, COUNT(*) OVER (PARTITION BY parent_id) AS total FROM comments WHERE slug = ? AND parent_id IN (${pageRows.map(() => '?').join(',')}) AND status IN ('approved', 'deleted')) WHERE rn <= ? ORDER BY created ASC, id ASC`).bind(slug, ...pageRows.map((c) => c.id), perTop).all()).results || [])
       : [];
-    // a deleted comment that still has replies stays as a blank tombstone (its text and name were erased when it was deleted)
-    const pub = (c) => c.status === 'deleted'
-      ? { id: c.id, name: '', body: 'This comment was deleted.', at: c.created, deleted: true, likes: 0 }
-      : { id: c.id, name: c.name, body: c.body, at: c.created, likes: c.likes || 0, ...(c.edited_at ? { edited: c.edited_at } : {}), ...(c.team ? { team: true } : {}) };
-    const tops = pageRows.map((c) => ({ ...pub(c), replies: [] }));
+    const tops = pageRows.map((c) => ({ ...pub(c), replies: [], replyCount: 0 }));
     const byId = Object.fromEntries(tops.map((c) => [c.id, c]));
-    for (const c of replyRows) if (byId[c.parent_id]) byId[c.parent_id].replies.push(pub(c));
+    for (const c of replyRows) if (byId[c.parent_id]) { byId[c.parent_id].replies.push(pub(c)); byId[c.parent_id].replyCount = c.total; }
+    const last = pageRows[pageRows.length - 1];
     const cid = url.searchParams.get('cid') || '';
     const liked = CID_RE.test(cid)
       ? ((await env.DB.prepare("SELECT l.comment_id AS id FROM comment_likes l JOIN comments c ON c.id = l.comment_id WHERE l.voter = ? AND c.slug = ? AND c.status = 'approved'").bind(cid, slug).all()).results || []).map((r) => r.id)
@@ -196,7 +233,7 @@ async function handle(request, env, ctx) {
     // this visitor's own reaction (null = none); the key is absent without a valid visitor id
     const mine = CID_RE.test(cid) ? ((await env.DB.prepare('SELECT type FROM reactions WHERE slug = ? AND cid = ?').bind(slug, cid).first())?.type || null) : undefined;
     // always revalidate: a visitor who just reacted or whose comment was just approved must see it on reload
-    return reply({ stats: await getStats(env, slug), comments: tops, ...(more ? { more: true, next: offset + pageRows.length } : {}), ...(liked ? { liked } : {}), ...(mine !== undefined ? { mine } : {}) }, 200, cors, 'no-cache');
+    return reply({ stats: await getStats(env, slug), comments: tops, ...(more ? { more: true, next: offset + pageRows.length, cursor: `${last.created}.${last.id}` } : {}), ...(liked ? { liked } : {}), ...(mine !== undefined ? { mine } : {}) }, 200, cors, 'no-cache');
   }
 
   if ((m = path.match(/^\/v1\/posts\/([^/]+)\/react$/)) && method === 'POST') {

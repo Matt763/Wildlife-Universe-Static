@@ -113,7 +113,7 @@ ${ogType === 'article' ? html`${published ? html`<meta property="article:publish
 <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 ${preloadHero ? heroPreload(preloadHero) : ''}
 ${preloadBird ? birdPreload(preloadBird) : ''}
-${preloadImg ? html`<link rel="preload" as="image"${preloadImg.type ? raw(` type="${preloadImg.type}"`) : ''} imagesrcset="${preloadImg.srcset}" imagesizes="100vw" fetchpriority="high">` : ''}
+${preloadImg ? html`<link rel="preload" as="image"${preloadImg.type ? raw(` type="${preloadImg.type}"`) : ''} imagesrcset="${preloadImg.srcset}" imagesizes="${preloadImg.sizes || '100vw'}" fetchpriority="high">` : ''}
 ${preloadExtra}
 <script>document.documentElement.className="js";try{var t=localStorage.getItem("wu-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}try{var n=navigator.connection;if(n&&(n.saveData||/(^|-)2g$/.test(n.effectiveType||"")))document.documentElement.classList.add("lite")}catch(e){}</script>
 ${preconnect.map((h) => html`<link rel="preconnect" href="${h}">`)}
@@ -123,7 +123,7 @@ ${jsonld.map(ldJson)}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${header(home ? 'home' : current, path, rail || home, ogType === 'article')}
+${header(home ? 'home' : current, path, rail || home, ogType === 'article', String(hero).includes('slide--atlas'))}
 ${rail || home ? html`<div class="rail-host">${hero}${sideRail(home ? 'home' : current, path)}</div>` : hero}
 <main id="main">${main}</main>
 ${footer()}

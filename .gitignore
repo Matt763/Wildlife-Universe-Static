@@ -8,3 +8,4 @@ engage-worker/.wrangler/
 newsletter-worker/.wrangler/
 .wrangler/
 .build-test/
+sb/

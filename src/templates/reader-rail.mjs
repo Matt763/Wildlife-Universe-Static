@@ -9,6 +9,8 @@ import { icon, plateFor } from './components.mjs';
 
 export const NBSP = ' ';
 const SOCIAL_FILL = new Set(['facebook', 'threads', 'whatsapp', 'tiktok']);
+// how many articles a list in the panel shows at most (the owner asked for six on 2026-12-23)
+export const LIST = 6;
 const hashOf = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 // ---------- pictures for the cards ----------
@@ -91,7 +93,7 @@ function glance(p, cat, label, status, updated) {
   return html`<p class="rmod__eyebrow">${icon('leaf')} ${isStory ? 'About this story' : 'At a glance'}</p>
     <h2 class="rmod__title" id="rc-glance">${p.title}</h2>
     <dl>${rows.map((r) => html`<div><dt>${r.k}</dt><dd>${r.v}</dd></div>`)}</dl>
-    <a class="rglance__more" href="${(label || cat).url}">All ${(label || cat).name.toLowerCase()}${icon('arrow-right')}</a>`;
+    <a class="rglance__more" href="${(label || cat).url}">All ${(label || cat).name.replace(/\b[A-Z][a-z]+\b/g, (w) => w.toLowerCase())}${icon('arrow-right')}</a>`;
 }
 
 const listItems = (items) => html`<ul class="rul">${items.map((x) => html`<li><a href="${x.url}">${mini(x)}<span><b>${x.title}</b><em>${x.minutes}${NBSP}min${NBSP}read</em></span></a></li>`)}</ul>`;
@@ -173,12 +175,19 @@ export function railArea({ p, body, items, cat, label, status, updated, pool, ur
   const find = (re) => items.findIndex((t) => re.test(t.text));
   const slot = (re, frac) => { const i = re ? find(re) : -1; return i >= 0 ? i : Math.round(frac * Math.max(n - 1, 0)); };
   const group = (label || cat).name;
-  const pick = (list, k) => [...list].sort((a, b) => hashOf(p.slug + a.slug) - hashOf(p.slug + b.slug)).slice(0, k);
+  const byHash = (a, b) => hashOf(p.slug + a.slug) - hashOf(p.slug + b.slug);
+  const pick = (list, k) => [...list].sort(byHash).slice(0, k);
+  // the lists share one panel, so an article already listed goes to the back of the queue for the lists that come after
+  const seen = new Set();
+  const note = (list) => { list.forEach((x) => seen.add(x.slug)); return list; };
+  const fresh = (list, k) => note([...list].sort((a, b) => seen.has(a.slug) - seen.has(b.slug) || byHash(a, b)).slice(0, k));
   const cards = [];
   // kind, section it belongs to (-1 = the top of the panel), rank (1 = also shown under the article on phones and tablets), pin (stays in view), content
   const add = (kind, at, rank, pin, inner, cls = '') => cards.push({ kind, at, rank, pin, cls, inner });
 
+  // the pool, best first: 0 is Read next, then More like this, three for the row under the article (reader.mjs), Meet more and Keep exploring
   const next = pool[0];
+  if (next) seen.add(next.slug);
   if (next) add('next', -1, 1, 0, html`<a href="${next.url}">${thumb(next)}<span class="rnext__shade" aria-hidden="true"></span><span class="rnext__body"><span class="rnext__kicker" id="rc-next">${icon('arrow-right')} Read next</span><strong>${next.title}</strong><span class="rnext__meta">${group} · ${next.minutes}${NBSP}min${NBSP}read</span></span></a>`, 'rnext');
   add('glance', -1, 1, 0, glance(p, cat, label, status, updated), 'rglance');
 
@@ -187,12 +196,14 @@ export function railArea({ p, body, items, cat, label, status, updated, pool, ur
   const kin = genus ? pick(posts.filter((x) => x.slug !== p.slug && (x.scientific || '').split(' ')[0] === genus), 3) : [];
   if (ranks.length >= 4) add('taxonomy', slot(/classification/i, 0.08), 2, 1, ladder(ranks, kin), 'rtaxcard');
 
-  const more = pool.slice(1, 5);
+  const more = note(pool.slice(1, 1 + LIST));
+  const more2 = note(pool.slice(4 + LIST, 4 + 2 * LIST));
+  const more3 = note(pool.slice(4 + 2 * LIST, 4 + 3 * LIST));
   if (more.length) add('more', slot(null, 0.14), 1, 1, html`<h2 class="rmod__title rmod__title--sm" id="rc-more">More like this</h2>${listItems(more)}`, 'rlist');
 
   const hkey = mammalHabitat[p.slug] || herpHabitat[p.slug];
   if (hkey && habitats[hkey]) {
-    const mates = pick(posts.filter((x) => x.slug !== p.slug && (mammalHabitat[x.slug] || herpHabitat[x.slug]) === hkey), 3);
+    const mates = fresh(posts.filter((x) => x.slug !== p.slug && (mammalHabitat[x.slug] || herpHabitat[x.slug]) === hkey), LIST);
     add('habitat', slot(/habitat|distribution/i, 0.2), 2, 1, habitatCard(p, hkey, mates), 'rhab');
   }
 
@@ -201,15 +212,15 @@ export function railArea({ p, body, items, cat, label, status, updated, pool, ur
   const away = (s, fallback) => { const i = secIndex(s); return i < 0 ? fallback : i >= 4 ? i - 3 : Math.min(n - 2, i + 4); };
   const facts = funFacts(body);
   if (facts[0]) add('fact1', Math.max(1, away(facts[0].sec, slot(null, 0.27))), 2, 1, factCard(facts[0], 'rc-fact1'), 'rfact');
-  if (pool.length > 8) add('more2', slot(null, 0.36), 2, 1, html`<h2 class="rmod__title rmod__title--sm" id="rc-more2">Meet more ${group.toLowerCase()}</h2>${listItems(pool.slice(8, 11))}`, 'rlist');
+  if (more2.length) add('more2', slot(null, 0.36), 2, 1, html`<h2 class="rmod__title rmod__title--sm" id="rc-more2">Meet more ${group.toLowerCase()}</h2>${listItems(more2)}`, 'rlist');
   const qs = quotes(body);
   if (qs[0]) add('quote', Math.max(1, away(qs[0].sec, slot(null, 0.44))), 2, 1, quoteCard(qs[0]), 'rquotecard');
   if (facts[1]) add('fact2', Math.max(1, away(facts[1].sec, slot(null, 0.52))), 2, 1, factCard(facts[1], 'rc-fact2'), 'rfact');
-  if (pool.length > 12) add('more3', slot(null, 0.6), 2, 1, html`<h2 class="rmod__title rmod__title--sm" id="rc-more3">Keep exploring</h2>${listItems(pool.slice(12, 15))}`, 'rlist');
+  if (more3.length) add('more3', slot(null, 0.6), 2, 1, html`<h2 class="rmod__title rmod__title--sm" id="rc-more3">Keep exploring</h2>${listItems(more3)}`, 'rlist');
 
   if (status) add('status', slot(/threat|conserv/i, 0.68), 1, 1, scale(p, status), 'rstatus');
   if (status) {
-    const same = pick(posts.filter((x) => hasStatus(x) && x.iucn === p.iucn && x.category === p.category && x.slug !== p.slug), 3);
+    const same = fresh(posts.filter((x) => hasStatus(x) && x.iucn === p.iucn && x.category === p.category && x.slug !== p.slug), LIST);
     if (same.length) add('same', slot(/red list/i, 0.75), 2, 1, html`<h2 class="rmod__title rmod__title--sm" id="rc-same">Also ${status.name.toLowerCase()}</h2>${listItems(same)}<a class="rcard__more" href="/redlist/#${p.iucn.toLowerCase()}">All ${status.name.toLowerCase()} species${icon('arrow-right')}</a>`, 'rlist');
   }
   add('help', slot(/human|relationship/i, 0.82), 2, 1, helpCard(p), 'rhelpcard');
@@ -226,6 +237,6 @@ export function railArea({ p, body, items, cat, label, status, updated, pool, ur
   // document order = section order (the order the browser lines them up in); ties keep the order above
   const ordered = cards.map((c, i) => ({ ...c, i })).sort((a, b) => a.at - b.at || a.i - b.i);
   return html`<aside class="reader__rail" aria-label="More from ${site.name}" data-rail>
-    <div class="rcards" data-cards>${ordered.map((c) => html`<section class="rmod rcard${c.cls ? ' ' + c.cls : ''}" data-card data-kind="${c.kind}" data-rank="${c.rank}" data-pin="${c.pin}"${attr('data-anchor', c.at >= 0 ? items[Math.min(c.at, n - 1)]?.id : '')} aria-labelledby="rc-${c.kind}">${c.inner}</section>`)}</div>
+    <div class="rcards" data-cards>${ordered.map((c, i) => html`<section class="rmod rcard${c.cls ? ' ' + c.cls : ''}" style="--i:${i}" data-card data-kind="${c.kind}" data-rank="${c.rank}" data-pin="${c.pin}"${attr('data-anchor', c.at >= 0 ? items[Math.min(c.at, n - 1)]?.id : '')} aria-labelledby="rc-${c.kind}">${c.inner}</section>`)}</div>
   </aside>`;
 }

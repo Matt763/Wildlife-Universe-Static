@@ -5,17 +5,23 @@
 //   node tools/self-host-covers.mjs slug ...   # only these articles
 //   node tools/self-host-covers.mjs --force    # redo existing ones too
 //   node tools/self-host-covers.mjs --reencode # rebuild the image files of finished covers from the cached sources, no network
+//   node tools/self-host-covers.mjs --upgrade  # fetch again only the covers that are stored smaller than their photograph allows
+//                                              # (one at a time, 5 s apart: --pause=8000 for longer; stops when Commons answers 429)
 //
 // Reads    content/posts.json, content/covers.json (author, licence, size, thumbnail address of each file)
-// Downloads the largest standard Commons thumbnail we need (1280 px, 1920 px for full-bleed heroes) into .cache/covers/
+//          content/cover-crops.json (optional): slug -> { top, bottom, left, right }, the fractions of a photograph to cut away before it is
+//          stored, for a file that carries a label band or a border. The cut is made once, on the downloaded file in .cache/covers/.
+// Downloads the largest standard Commons thumbnail we need (1280 px, 1920 px for full-bleed heroes) into .cache/covers/;
+// a photograph that is smaller than that is downloaded as the original file, so none of its detail is thrown away
 // Writes   static/img/covers/<slug>-<width>.avif   same widths; about half the bytes of the WebP at the same look (libaom, crf 37)
-//          static/img/covers/<slug>-<width>.webp   widths 480, 800, 1280 (and 1920 for animals, birds, insects), never above the original; fallback for browsers without AVIF
+//          static/img/covers/<slug>-<width>.webp   widths 480, 800, 1280 (and 1920 for animals, birds, insects, invertebrates, posts), never above the original,
+//                                                   plus the photograph's own width when it lies between two steps; fallback for browsers without AVIF
 //          static/img/covers/<slug>-og.jpg          1200x630 crop for og:image / twitter:image
 //          content/local-covers.json                slug -> { w, h, ratio, widths, og }   (read by cover() in src/lib/data.mjs)
 import net from 'node:net';
 import dns from 'node:dns';
 import { spawn } from 'node:child_process';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, rmSync, renameSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,16 +34,20 @@ const CACHE = join(ROOT, '.cache', 'covers');
 const OUT = join(ROOT, 'static', 'img', 'covers');
 const MANIFEST = join(ROOT, 'content', 'local-covers.json');
 mkdirSync(CACHE, { recursive: true });
+const CROPS = existsSync(join(ROOT, 'content', 'cover-crops.json')) ? JSON.parse(readFileSync(join(ROOT, 'content', 'cover-crops.json'), 'utf8')) : {};
 mkdirSync(OUT, { recursive: true });
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');
 const reencode = args.includes('--reencode');
+const upgrade = args.includes('--upgrade');
 const only = new Set(args.filter((a) => !a.startsWith('--')));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const posts = JSON.parse(readFileSync(join(ROOT, 'content', 'posts.json'), 'utf8'));
 const covers = JSON.parse(readFileSync(join(ROOT, 'content', 'covers.json'), 'utf8'));
 const manifest = existsSync(MANIFEST) ? JSON.parse(readFileSync(MANIFEST, 'utf8')) : {};
+const STORIES = join(ROOT, 'content', 'story-covers.json');
+const stories = existsSync(STORIES) ? JSON.parse(readFileSync(STORIES, 'utf8')) : {};
 
 const commonsName = (url) => {
   const u = new URL(url);
@@ -55,6 +65,7 @@ const run = (cmd, a) => new Promise((resolve, reject) => {
   p.on('close', (c) => (c === 0 ? resolve(out) : reject(new Error(`${cmd} exit ${c}: ${err.slice(-300)}`))));
 });
 
+let limited = 0, stop = false;   // answers of "429 too many requests" so far; set when the run should end early
 async function download(url, file) {
   for (let i = 0; i < 6; i++) {
     try {
@@ -65,7 +76,14 @@ async function download(url, file) {
         writeFileSync(file, buf);
         return true;
       }
-      const wait = r.status === 429 ? (Number(r.headers.get('retry-after')) || 30 * (i + 1)) : 8 * (i + 1);
+      if (r.status === 429) {
+        const ask = Number(r.headers.get('retry-after')) || 30 * (i + 1);
+        if (ask > 120 || ++limited >= 3) { console.log(`  HTTP 429 (retry after ${ask}s): Commons is limiting requests, stopping; run again later`); stop = true; return false; }
+        console.log(`  HTTP 429, waiting ${ask}s`);
+        await sleep(ask * 1000);
+        continue;
+      }
+      const wait = 8 * (i + 1);
       console.log(`  HTTP ${r.status}, waiting ${wait}s`);
       if (r.status === 404 || r.status === 400) return false;
       await sleep(wait * 1000);
@@ -97,11 +115,29 @@ if (reencode) {
   process.exit(0);
 }
 
+// What to fetch for a cover: the standard Commons thumbnail of the width the page needs or, when the photograph is smaller than that,
+// the original file (JPEG and PNG only: an SVG or a TIFF is always taken as a thumbnail).
+const HERO = ['animals', 'birds', 'insects', 'invertebrates', 'posts'];
+function plan(p, meta) {
+  const need = HERO.includes(p.category) ? 1920 : 1280;
+  const std = [1920, 1280, 960, 500, 330].find((s) => s <= need && s <= meta.w);
+  const raster = /\.(jpe?g|png)$/i.test(commonsName(p.cover) || '');
+  const whole = raster && meta.original && meta.w < need && meta.w > (std || 0) * 1.12;   // worth more than the next thumbnail down
+  return { url: whole || !std || !meta.thumb ? meta.original : meta.thumb.replace('{w}', std), width: whole ? meta.w : (std || meta.w) };
+}
+// 480, 800, 1280, 1920 up to the photograph's width, and that width itself when it is clearly above the last step
+const widthsFor = (w) => {
+  const list = [480, 800, 1280, 1920].filter((x) => x <= w);
+  if (!list.length || w > list[list.length - 1] * 1.12) list.push(w);
+  return list;
+};
+
 const todo = posts.filter((p) => {
   if (only.size && !only.has(p.slug)) return false;
   const name = commonsName(p.cover);
   const meta = name && covers[name];
   if (!meta || meta.missing || !meta.w) return false;
+  if (upgrade) return manifest[p.slug]?.w > 0 && !(p.category === 'posts' && stories[p.slug]?.widths?.length) && plan(p, meta).width > manifest[p.slug].w * 1.12;   // a story post shows its own photograph (tools/story-covers.py)
   if (!force && manifest[p.slug]?.og && manifest[p.slug]?.widths?.length) return false;
   if (!force && manifest[p.slug]?.widths?.length && !only.size) return false;
   return true;
@@ -126,40 +162,53 @@ async function encode(src, slug, widths, { webp = true, og = true } = {}) {
   ].filter(Boolean)));
 }
 
+// Cuts the listed edges off a freshly downloaded photograph (a label band, a border) and keeps the result as the cached source.
+async function cropSource(src, { top = 0, bottom = 0, left = 0, right = 0 }) {
+  const [w, h] = (await run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', src])).trim().split(',').map(Number);
+  const x = Math.round(w * left), y = Math.round(h * top);
+  const cw = Math.round(w * (1 - left - right)), ch = Math.round(h * (1 - top - bottom));
+  if (!(cw > 100 && ch > 100)) throw new Error('crop leaves nothing');
+  const tmp = `${src}.crop.jpg`;
+  await run('ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', `crop=${cw}:${ch}:${x}:${y}`, '-frames:v', '1', '-q:v', '1', '-pix_fmt', 'yuvj444p', tmp]);
+  renameSync(tmp, src);
+}
+
 async function one(p) {
   const name = commonsName(p.cover);
   const meta = covers[name];
-  const wantHero = ['animals', 'birds', 'insects', 'invertebrates'].includes(p.category);
-  const need = wantHero && meta.w >= 1920 ? 1920 : 1280;
-  const std = [1920, 1280, 960, 500, 330].find((s) => s <= need && s <= meta.w);
-  const url = std && meta.thumb ? meta.thumb.replace('{w}', std) : meta.original;
+  const { url } = plan(p, meta);
   const src = join(CACHE, `${p.slug}.src`);
-  if (!existsSync(src) || statSync(src).size < 2000 || force) {
+  if (!existsSync(src) || statSync(src).size < 2000 || force || upgrade) {
     if (!(await download(url, src))) { console.log(`FAILED ${p.slug} ${url}`); failed.push(p.slug); return; }
+    if (CROPS[p.slug]) await cropSource(src, CROPS[p.slug]);
   }
   try {
     const probe = (await run('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', src])).trim().split(',').map(Number);
     const [w, h] = probe;
-    const widths = [480, 800, 1280, 1920].filter((x) => x <= w);
-    if (!widths.length) widths.push(w);
+    const widths = widthsFor(w);
+    const before = manifest[p.slug]?.widths || [];
     await encode(src, p.slug, widths);
-    manifest[p.slug] = { w, h, ratio: Math.round((w / h) * 10000) / 10000, widths, og: true, avif: true };
+    for (const x of before) if (!widths.includes(x)) for (const ext of ['webp', 'avif']) rmSync(join(OUT, `${p.slug}-${x}.${ext}`), { force: true });   // a width the cover no longer has
+    manifest[p.slug] = { w, h, ratio: Math.round((w / h) * 10000) / 10000, widths, og: true, avif: true, ogq7: true };
     done++;
-    if (done % 5 === 0) { save(); console.log(`${done}/${todo.length} (${p.slug})`); }
+    save();
+    if (done % 5 === 0) console.log(`${done}/${todo.length} (${p.slug})`);
   } catch (e) {
     console.log(`CONVERT FAILED ${p.slug}: ${e.message}`);
     failed.push(p.slug);
   }
 }
 
-// two requests at a time, a short pause between them
+// two requests at a time, a short pause between them; an upgrade run fetches original files, which Commons limits much harder
+// than thumbnails, so it goes one at a time with a long pause
+const pause = Number((args.find((a) => a.startsWith('--pause=')) || '').slice(8)) || (upgrade ? 5000 : 800);
 async function worker() {
-  while (started < todo.length) {
+  while (started < todo.length && !stop) {
     const p = todo[started++];
     try { await one(p); } catch (e) { console.log(`ERROR ${p.slug}: ${e.message}`); failed.push(p.slug); }
-    await sleep(800);
+    await sleep(pause);
   }
 }
-await Promise.all([worker(), worker()]);
+await Promise.all(upgrade ? [worker()] : [worker(), worker()]);
 save();
 console.log(`done: ${done} self-hosted, ${failed.length} failed`, failed.slice(0, 40).join(' '));

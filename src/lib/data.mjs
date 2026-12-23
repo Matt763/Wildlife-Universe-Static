@@ -159,17 +159,42 @@ export function commonsName(url) {
   } catch { return null; }
 }
 
+// A cover as a hero needs it: the files, a small copy for the blurred backdrop, and where its animal stands (see fitPhoto in components.mjs)
+export const heroPhoto = (c, widths = [800, 1280, 1920]) => ({ src: c.src(1920), srcset: c.srcset(widths), avif: c.avifSrcset ? c.avifSrcset(widths) : null, fog: c.local ? c.src(480) : null, ratio: c.ratio, subject: c.subject || null, nw: c.width || 0 });
+
 // Returns { src(w), srcset(widths), credit } for a post's cover.
 // Self-hosted covers (static/img/covers/<slug>-<width>.webp) with their own credit; used instead of a hot-linked Commons thumbnail.
 const localCovers = optional('local-covers.json', {});
+// where the animal stands in each photograph (tools/cover-subjects.py), as the box a hero must keep in view:
+// halfway between the body ("core") and everything the model found ("box"), so a snout stays in and a long tail may run off the screen
+const coverSubjects = optional('cover-subjects.json', {});
+export function subjectOf(key) {
+  const e = coverSubjects[key];
+  const hand = e?.by === 'hand' && e.box?.length === 4;      // a box set after looking at the photograph (see tools/cover-subjects.py)
+  if (!hand && (!e?.ok || !(e.area >= 0.02))) return null;
+  const [x0, y0, x1, y1] = hand ? e.box : e.core.map((v, i) => v + (e.box[i] - v) * 0.5);
+  const r = (v) => Math.round(v * 1000) / 1000;
+  // the top is the subject's real top, not the trimmed one: what stands above the bulk of an animal is nearly always its head
+  // (a tinamou's on its thin neck), and a hero that puts "the top" under its text band must not leave the head inside the band
+  // `whole` on a hand-set box: all of the box must fit the clear part of the screen, not only its upper part. For the animal whose
+  // head is not at the top of what the photograph shows of it (a jellyfish swimming down, its bell under its trailing arms)
+  return { cx: r((x0 + x1) / 2), cy: r((y0 + y1) / 2), cw: r(Math.max(0.18, x1 - x0)), ch: r(Math.max(0.18, y1 - y0)), top: r(hand ? y0 : Math.min(y0, e.box[1])), ...(hand && e.whole ? { whole: true } : {}) };
+}
+// A few covers show a relative because no free photograph of the species exists: `coverShows` says which animal is in the picture,
+// and it is printed in the credit under the hero.
 export function cover(p) {
+  const c = coverOf(p);
+  if (p.coverShows) c.shows = p.coverShows;
+  return c;
+}
+function coverOf(p) {
   const lc = localCovers[p.slug];
   if (lc?.widths?.length && !(p.category === 'posts' && storyCovers[p.slug]?.widths?.length)) {
     const pick = (w) => lc.widths.find((s) => s >= w) ?? lc.widths[lc.widths.length - 1];
     const file = (s) => `/img/covers/${p.slug}-${s}.webp`;
     const cm = covers[commonsName(p.cover) || ''];
     const credit = lc.credit || (cm && !cm.missing ? { by: cm.artist, license: cm.license, licenseUrl: cm.licenseUrl, href: cm.page, source: 'Wikimedia Commons' } : null);
-    return { src: (w) => file(pick(w)), srcset: (widths) => [...new Set(widths.map(pick))].map((s) => `${file(s)} ${s}w`).join(', '), ratio: lc.ratio, credit, local: true, og: lc.og ? `/img/covers/${p.slug}-og.jpg` : null, width: lc.w, height: lc.h,
+    return { src: (w) => file(pick(w)), srcset: (widths) => [...new Set(widths.map(pick))].map((s) => `${file(s)} ${s}w`).join(', '), ratio: lc.ratio, credit, local: true, og: lc.og ? `/img/covers/${p.slug}-og.jpg` : null, width: lc.w, height: lc.h, subject: subjectOf(`covers/${p.slug}`),
       avifSrcset: lc.avif ? (widths) => [...new Set(widths.map(pick))].map((s) => `/img/covers/${p.slug}-${s}.avif ${s}w`).join(', ') : null };
   }
   // Story posts: a curated, self-hosted high-resolution photo (tools/story-covers.py) with its own credit.
@@ -181,7 +206,7 @@ export function cover(p) {
     const at = (w, ext) => (ext === 'webp' ? Math.min(pick(w), 1920) : pick(w));
     const file = (w, ext) => `/img/stories/${p.slug}-${at(w, ext)}.${ext}`;
     const set = (widths, ext) => [...new Set(widths.map((w) => at(w, ext)))].map((s) => `/img/stories/${p.slug}-${s}.${ext} ${s}w`).join(', ');
-    return { src: (w) => file(w, 'webp'), srcset: (widths) => set(widths, 'webp'), avifSrcset: (widths) => set(widths, 'avif'), ratio: sc.ratio, credit: sc.credit, local: true, og: `/img/stories/${p.slug}-og.jpg` };
+    return { src: (w) => file(w, 'webp'), srcset: (widths) => set(widths, 'webp'), avifSrcset: (widths) => set(widths, 'avif'), ratio: sc.ratio, credit: sc.credit, local: true, og: `/img/stories/${p.slug}-og.jpg`, width: sizes[sizes.length - 1], subject: subjectOf(`stories/${p.slug}`) };
   }
   const url = p.cover;
   const name = commonsName(url);

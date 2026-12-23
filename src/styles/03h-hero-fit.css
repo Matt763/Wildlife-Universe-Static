@@ -1,0 +1,156 @@
+/* A hero photograph that keeps its animal in view on every screen (markup: fitPhoto() in templates/components.mjs).
+
+   The old way filled the frame from the photograph's middle. On a phone that scales a wide photograph up to the screen's height and
+   shows its middle third: a tiger's stripes, a rhino's flank, never the animal. Here the photograph knows where its animal stands
+   (content/cover-subjects.json) and is sized so the animal fits the part of the frame that text leaves free:
+
+     width  = the smallest of  "fills the frame",  "the animal fits the free width",  "most of the animal fits the free height",
+              never under the floor (--fl of the frame's width; three tenths of its height, unless that would cut a long animal
+              such as a fish at both ends) and never more than --up CSS pixels for each pixel the file has, so a small
+              photograph is shown smaller and sharp, not stretched and blurred
+     place  = the animal's centre on the centre of the free area; when the animal is taller than the free area its head goes to the top.
+              The photograph normally reaches the foot of the frame. A layout whose lower part is copy on a dark floor lets it
+              rise by --lift, so an animal that stands low in its photograph comes up into the clear part of the screen
+
+   Where the photograph ends inside the frame its edge is feathered into a blurred copy of itself (.fit__fog).
+   Set by the template on .fit: --ia width / height, --cx --cy --cw --ch --ct the animal (fractions of the photograph), --nw widest file,
+                                --keep: 1 for a hand-set box marked "whole" (all of it must fit the free area, not most of it).
+   Set by each layout on .fit:  --st --sb --sl --sr the bands of the frame that text covers (top, bottom, left, right);
+                                --ot --ob a band at the top or foot that is painted solid, so the photograph need not reach under it;
+                                --lift how far above the foot band the photograph's lower edge may rise (it is feathered there). */
+.fit { position: absolute; inset: 0; overflow: hidden; container-type: size;
+  --ia: 1.5; --cx: 0.5; --cy: 0.5; --cw: 0.01; --ch: 0.01; --ct: 9; --nw: 4000; --fl: 1;   /* no animal found: fill the frame from the middle */
+  --st: 0px; --sb: 0px; --sl: 0px; --sr: 0px; --ot: 0px; --ob: 0px; --lift: 0px;
+  --up: 1.6;        /* CSS pixels drawn for each pixel of the file, at most */
+  --keep: 0.62; }   /* this much of the animal's height must fit the free area before the photograph is made smaller for it */
+.fit picture { display: contents; }
+.fit__fog { position: absolute; inset: -8%; width: 116%; height: 116%; max-width: none; object-fit: cover; filter: blur(30px) saturate(1.15) brightness(0.6); }
+.lite .fit__fog { filter: brightness(0.35); }
+/* browsers without container units: fill the frame, centred on the animal */
+.fit__img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: calc(var(--cx) * 100%) calc(var(--cy) * 100%); }
+@supports (width: 1cqw) {
+  .fit__img {
+    --W: 100cqw; --H: 100cqh;
+    --SW: calc(var(--W) - var(--sl) - var(--sr)); --SH: calc(var(--H) - var(--st) - var(--sb));
+    --iw: min(calc(var(--nw) * var(--up) * 1px),
+              max(calc(var(--W) * var(--fl)), min(calc(var(--H) * 0.3 * var(--ia)), calc(var(--SW) / var(--cw))),
+                  min(max(var(--W), calc(var(--H) * var(--ia))), calc(var(--SW) / var(--cw)), calc(var(--SH) * var(--ia) / (var(--ch) * var(--keep))))));
+    --ih: calc(var(--iw) / var(--ia));
+    /* feather only an edge that lies inside the frame */
+    --fx: clamp(0px, calc((var(--W) - var(--iw)) * 99), 7%);
+    --top: clamp(min(var(--ot), calc(var(--H) - var(--ob) - var(--lift) - var(--ih))), max(calc(var(--st) + var(--SH) / 2 - var(--cy) * var(--ih)), calc(var(--st) - var(--ct) * var(--ih))), max(var(--ot), calc(var(--H) - var(--ob) - var(--ih))));
+    --ft: clamp(0px, calc((var(--top) - var(--ot)) * 99), 9%);                                  /* the upper edge shows below the top band */
+    --fb: clamp(0px, calc((var(--H) - var(--ob) - var(--top) - var(--ih)) * 99), 9%);           /* the lower edge shows above the foot band */
+    inset: auto; object-fit: fill;
+    width: var(--iw); height: var(--ih);
+    left: clamp(min(0px, calc(var(--W) - var(--iw))), calc(var(--sl) + var(--SW) / 2 - var(--cx) * var(--iw)), max(0px, calc(var(--W) - var(--iw))));
+    top: var(--top);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fx), #000 calc(100% - var(--fx)), transparent 100%), linear-gradient(180deg, transparent 0, #000 var(--ft), #000 calc(100% - var(--fb)), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--fx), #000 calc(100% - var(--fx)), transparent 100%), linear-gradient(180deg, transparent 0, #000 var(--ft), #000 calc(100% - var(--fb)), transparent 100%);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+}
+@media (forced-colors: active) { .fit__fog { display: none; } }
+@media print { .fit__fog { display: none; } }
+
+/* ---- photo heroes with the title at the foot (fish, Red List species, invertebrates, section pages) ---- */
+.hero__fit { background: #0b120d; --st: calc(var(--header) + 10px); --sb: 36cqh; }
+.hero--compact .hero__fit { --sb: 30cqh; }
+/* the title block is the lower third of a phone screen; an animal that stands low in its photograph may come up out of it (--lift) */
+@media (max-aspect-ratio: 1/1) { .hero__fit { --sb: 34cqh; --lift: 18cqh; } }
+/* low and wide (a phone on its side), article pages: the name keeps the left of the screen and the photograph the right,
+   so the name is no longer set across the animal. The photograph's left edge fades into the dark floor. */
+@media (max-height: 560px) and (min-aspect-ratio: 8/5) {
+  .hero--article .slide--caption { --fs: clamp(1.5rem, min(4.2vw, 10.5svh), 3rem); }
+  .hero--article .slide--caption .hero__fit, .hero--article .slide--caption .hero__bg { left: 40%; width: 60%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%); mask-image: linear-gradient(90deg, transparent 0, #000 24%); }
+  .hero--article .slide--caption .hero__fit { --st: calc(var(--header) + 6px); --sb: 8px; --sl: 10cqw; --lift: 0px; }
+  .hero--article .slide--caption .hero__shade { background: linear-gradient(to bottom, rgba(0, 0, 0, 0.34) 0, transparent 30%); }
+  .hero--article .slide--caption .hero__stack { justify-content: center; padding-top: var(--header); }
+  .hero--article .slide--caption .hero__lockup { width: 44%; padding: 0 0 0 var(--hg); }
+  .hero--article .slide--caption .hero__meta { margin-top: 12px; gap: 4px 16px; }
+  .hero--article .slide--caption .hero__meta .sep { display: none; }   /* the line breaks do their work in a narrow column */
+}
+
+/* ---- story hero (Posts): the copy and the gradient own the lower part ----
+   The floor is solid at the foot (--ob) and nearly so for some way above it: the photograph may rise that far (--lift). */
+.story__fit { --st: calc(var(--header) + 12px); --sb: 44cqh; --ob: 10cqh; --lift: 16cqh; }
+.story__fit .fit__img { animation: story-photo 1.6s var(--ease) both; }
+@media (max-width: 1099px), (max-aspect-ratio: 5/4) { .story__fit { --sb: 56cqh; --ob: 20cqh; --lift: 26cqh; } }
+@media (max-width: 560px) { .story__fit { --sb: 51cqh; --ob: 16cqh; --lift: 26cqh; } }   /* the copy stands lower on a phone: 03e-hero-story.css */
+/* low and wide: the photograph has the right part of the screen to itself (03e-hero-story.css), its left edge fades into the floor */
+@media (max-height: 560px) and (min-aspect-ratio: 8/5) { .story__fit { --st: calc(var(--header) + 4px); --sb: 4cqh; --sl: 12cqw; --ob: 0px; --lift: 0px; } }
+
+/* ---- mammals without a cut-out: the name on pale paper at the top, the animal's own photograph under it ----
+   --tb is where the name ends. The paper is solid behind the name and gone 44px below it; the animal starts just under that. */
+.slide--atlas-photo {
+  --afs: min(calc(62vw / var(--u, 6)), calc(17svh / var(--L, 1)), 9rem);
+  --head-top: calc(var(--header) + clamp(16px, 3.4svh, 36px));
+  --tb: calc(var(--head-top) + 1.35rem + clamp(8px, 1.6svh, 16px) + var(--afs) * 0.9 * var(--L, 1));
+  background: #1a221c; }
+.atlas__photo { z-index: 0; --st: calc(var(--tb) + 46px); --ot: calc(var(--tb) - 10px); --sb: calc(clamp(46px, 7.4svh, 78px) + 64px); }
+.atlas__photo .fit__img { animation: atlas-fade 1s var(--ease) both; }
+.atlas__photo .fit__fog { filter: blur(30px) saturate(1.1) brightness(0.9); }   /* daylight, like the cut-out heroes */
+.slide--atlas-photo .atlas__head { bottom: auto; top: var(--head-top); }
+.slide--atlas-photo .atlas__grade { background:
+    linear-gradient(180deg, #ecf0ea 0, #ecf0ea calc(var(--tb) - 8px), rgba(236, 240, 234, 0.45) calc(var(--tb) + 16px), rgba(236, 240, 234, 0) calc(var(--tb) + 44px)),
+    linear-gradient(0deg, rgba(9, 16, 12, 0.66) 0, rgba(9, 16, 12, 0.24) 11%, rgba(9, 16, 12, 0) 24%); }
+@media (max-width: 899px), (max-aspect-ratio: 5/4) {
+  .slide--atlas-photo { --afs: min(calc((100vw - var(--hg) * 2) / var(--u, 6)), calc(15svh / var(--L, 1)), 22vw); }
+  .atlas__photo { --sb: calc(clamp(74px, 11svh, 120px) + 60px); }
+}
+/* low and wide (a phone on its side): the name on its paper at the left, the photograph at the right under the header's band of paper */
+@media (max-height: 560px) and (min-aspect-ratio: 8/5) {
+  .slide--atlas-photo { --afs: min(calc((40vw - var(--hg)) / var(--u, 6)), calc(34svh / var(--L, 1)), 5rem); background: #ecf0ea; }
+  .atlas__photo { left: 42%; --ot: var(--header); --st: calc(var(--header) + 12px); --sb: 10px; --sl: 6cqw;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%); mask-image: linear-gradient(90deg, transparent 0, #000 16%); }
+  .slide--atlas-photo .atlas__head { top: var(--header); bottom: 78px; left: var(--hg); right: 58%; justify-content: center; align-items: flex-start; text-align: left; }
+  .slide--atlas-photo .atlas__grade { background: linear-gradient(180deg, #ecf0ea 0, #ecf0ea var(--header), rgba(236, 240, 234, 0) calc(var(--header) + 16px)); }
+  .slide--atlas-photo .atlas__go { left: var(--hg); translate: none; bottom: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .atlas__photo .fit__img, .story__fit .fit__img { animation: none; } }
+
+/* ---- reptiles and amphibians without a cut-out: the photograph is the scene above the water, the name a band at the waterline ---- */
+.slide--mirror-photo { --mfs: min(calc((100vw - var(--hg) * 2) / var(--u, 6)), calc(var(--wy) * 0.17 / (0.92 * var(--L, 1))), 7.5rem); }
+.mirror__photo { --st: calc(var(--header) + 34px); --sb: calc(var(--mfs) * 0.92 * var(--L, 1) + var(--wy) * 0.05 + 14px); }
+.mirror__photo .fit__img { filter: brightness(0.92) saturate(0.96); }
+.mirror__photo .fit__fog { filter: blur(30px) saturate(1.1) brightness(0.42); }
+.slide--mirror-photo .mirror__grade { background:
+    linear-gradient(180deg, rgba(2, 12, 15, 0.8) 0, rgba(2, 12, 15, 0.24) 18%, rgba(2, 12, 15, 0) 34%, rgba(2, 12, 15, 0) 62%, rgba(2, 10, 12, 0.78) 100%),
+    radial-gradient(130% 100% at 50% 50%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.42) 100%); }
+.slide--mirror-photo .mirror__title { bottom: calc(var(--wy) * 0.05); background-image: linear-gradient(180deg, rgba(248, 252, 253, 0.96) 0%, rgba(226, 238, 241, 0.82) 100%); }
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) { .slide--mirror-photo .mirror__title { right: 0; } }
+/* a tall screen shows a wide photograph exactly frame-high, so it cannot move: an animal whose head is low in the picture (a frog
+   looking up at the camera) would have the name across its face. The photograph may rise until its lower edge is behind the name. */
+@media (max-width: 899px), (max-aspect-ratio: 5/4) { .mirror__photo { --lift: calc(var(--sb) * 0.8); } }
+/* a phone on its side: the name keeps the left (03g-hero-mirror.css), the photograph the right, its left edge fading into the dark */
+@media (max-width: 899px) and (max-height: 560px) and (min-aspect-ratio: 8/5) {
+  .mirror__photo { left: 42%; --st: calc(var(--header) + 6px); --sb: calc(var(--wy) * 0.04); --sl: 10cqw;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%); mask-image: linear-gradient(90deg, transparent 0, #000 24%); }
+  .slide--mirror-photo { --mfs: min(calc((56vw - var(--hg) * 2) / var(--u, 6)), calc(var(--wy) * 0.2 / (0.92 * var(--L, 1))), 4rem); }
+  /* the name stands clear of the scientific name and the button under it */
+  .slide--mirror-photo .mirror__title { bottom: calc(var(--wy) * 0.2); }
+  .slide--mirror-photo .mirror__sub { font-size: 1rem; white-space: nowrap; }
+}
+
+/* ---- birds without a cut-out: the photograph in its box (right on a wide screen, the lower half on a tall one), clear of the faded edge ---- */
+.bird__photo .fit { --st: calc(var(--header) + 12px); --sb: 6cqh; --sl: 34cqw; --sr: 2cqw; }
+@media (max-width: 899px), (max-aspect-ratio: 5/4) {
+  .bird__photo { height: 58%; }
+  .bird__photo .fit { --st: 22cqh; --sb: 9cqh; --sl: 0px; --sr: 0px; }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 8/5) {
+  .bird__photo { height: auto; }
+  .bird__photo .fit { --st: calc(var(--header) + 8px); --sb: 6cqh; --sl: 34cqw; --sr: 2cqw; }
+}
+/* a phone on its side: the box is small, so the fade at its left is shorter and the bird has more of it */
+@media (max-width: 899px) and (max-height: 560px) and (min-aspect-ratio: 8/5) {
+  .bird__photo { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%); mask-image: linear-gradient(90deg, transparent 0, #000 30%); }
+  .bird__photo .fit { --sl: 24cqw; }
+}
+
+/* Site and legal pages (variant "page", src/templates/static.mjs): the title, the small line over it and the sentence under it sit on
+   the centre line of the photograph (owner, 2026-12-23). The title stays low in the picture, so the animal is not covered. */
+.hero--page .slide--caption .hero__lockup { text-align: center; }
+.hero--page .hero__foot { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+.hero--page .hero__text { grid-row: auto; grid-column: 1; max-width: 46ch; margin-inline: auto; text-wrap: balance; }   /* the margin centres it where the foot is a flex row (narrow or tall screens) */

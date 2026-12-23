@@ -2,14 +2,14 @@
  "black-footed-ferret-2": {
   "deep": "#19120d",
   "mid": "#3c291b",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#0f0b08",
   "focus": 0.49
  },
  "mountain-gorilla-5": {
   "deep": "#141a0d",
   "mid": "#2e3d19",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#0c0f08",
   "focus": 0.49
  },
@@ -51,7 +51,7 @@
  "ecotourism-benefits": {
   "deep": "#1a180d",
   "mid": "#3d3a19",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#0f0f08",
   "focus": 0.52
  },
@@ -72,21 +72,21 @@
  "wildlife-protection-laws": {
   "deep": "#1a140d",
   "mid": "#3d2e19",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#0f0c08",
   "focus": 0.5
  },
  "pesticides-and-wildlife": {
   "deep": "#121b0b",
   "mid": "#284016",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#0b1007",
   "focus": 0.52
  },
  "wildlife-corridors": {
   "deep": "#18140e",
   "mid": "#3b2e1c",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#0f0c08",
   "focus": 0.52
  },
@@ -128,7 +128,7 @@
  "habitat-loss-and-wildlife": {
   "deep": "#1a1b0b",
   "mid": "#3d4116",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#0f1007",
   "focus": 0.46
  },
@@ -142,14 +142,14 @@
  "poaching-crisis": {
   "deep": "#18190d",
   "mid": "#3a3d1a",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#0f0f08",
   "focus": 0.52
  },
  "climate-change-effects-on-wildlife": {
   "deep": "#0d1917",
   "mid": "#1a3d36",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#080f0e",
   "focus": 0.42
  },
@@ -170,7 +170,7 @@
  "capybara-3": {
   "deep": "#171a0c",
   "mid": "#353f17",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#0e1007",
   "focus": 0.52
  },
@@ -191,7 +191,7 @@
  "blue-footed-booby": {
   "deep": "#18110e",
   "mid": "#3a241c",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#0f0a08",
   "focus": 0.52
  },
@@ -268,7 +268,7 @@
  "grizzly-bear-3": {
   "deep": "#0d1917",
   "mid": "#1a3d36",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#080f0e",
   "focus": 0.46
  },
@@ -310,7 +310,7 @@
  "lemur-trekking-madagascar": {
   "deep": "#19120e",
   "mid": "#3b291c",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#0f0b08",
   "focus": 0.43
  },
@@ -345,7 +345,7 @@
  "polar-bear-3": {
   "deep": "#19160d",
   "mid": "#3c341b",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#0f0d08",
   "focus": 0.45
  },
@@ -380,7 +380,7 @@
  "tiger-reserves-in-india": {
   "deep": "#1c150a",
   "mid": "#432f13",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#110c06",
   "focus": 0.52
  },
@@ -443,7 +443,7 @@
  "hippopotamus-3": {
   "deep": "#0d1917",
   "mid": "#1a3d36",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#080f0e",
   "focus": 0.52
  },
@@ -457,7 +457,7 @@
  "whale-watching-destinations": {
   "deep": "#19120e",
   "mid": "#3b291c",
-  "accent": "#d4af37",
+  "accent": "#008800",
   "ink": "#0f0b08",
   "focus": 0.52
  },

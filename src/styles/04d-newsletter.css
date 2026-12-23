@@ -1,11 +1,7 @@
-/* newsletter sign-up (Stay in touch section and the /newsletter/ page) */
-.follow { grid-template-columns: minmax(0, 1fr); }
-.follow__news, .nl { min-width: 0; box-sizing: border-box; }
+/* newsletter sign-up form (the home page's Follow along scene, styled in 04e-follow.css, and the /newsletter/ page) */
+.nl { min-width: 0; box-sizing: border-box; }
 .nl { grid-template-columns: minmax(0, 1fr); }
 .nl__input { width: 100%; }
-.follow__news { display: grid; gap: 10px; justify-items: center; width: min(100%, 520px); margin-top: 14px; padding-top: 26px; border-top: 1px solid var(--line); }
-.follow__news h3 { font-size: 1.15rem; margin: 0; }
-.follow__news p { margin: 0; color: var(--fg-soft); font-size: 0.95rem; }
 .nl { width: 100%; display: grid; gap: 8px; }
 .nl__field { display: flex; align-items: center; gap: 6px; padding: 5px 5px 5px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-card); transition: border-color 0.2s, box-shadow 0.2s; }
 .nl__field:focus-within { border-color: var(--fg); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 14%, transparent); }

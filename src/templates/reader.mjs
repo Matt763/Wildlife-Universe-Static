@@ -2,11 +2,13 @@
 // Layout after the Mayobe Bros post page: breadcrumbs, a contents card on the left that follows you down the page, the article in the middle with
 // a Share + Listen row, a side panel on the right, then tags, share, author, previous / next and more to read.
 // Colours come from the animal's hero (src/lib/palette.mjs); see 05b-reader.css.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { html, raw, attr } from '../lib/html.mjs';
-import { site, postsIn, bySlug, fmtDate } from '../lib/data.mjs';
+import { site, postsIn, bySlug, fmtDate, ROOT } from '../lib/data.mjs';
 import { icon, postCard, sectionHead } from './components.mjs';
 import { readerTheme } from '../lib/palette.mjs';
-import { railArea, thumb, NBSP } from './reader-rail.mjs';
+import { railArea, thumb, NBSP, LIST } from './reader-rail.mjs';
 
 // ---------- share ----------
 function shareBar(url, title, { label = 'Share', end = false } = {}) {
@@ -99,6 +101,15 @@ function commentsBlock(p) {
 // Questions and answers show on an article only when it has "faqOk": true in posts.json (answers rewritten from the checked article text), or for every article when site.json has "faq": true.
 const showFaq = (p) => (site.faq === true || p.faqOk === true) && p.faq.length > 0;
 const needsByline = (p, label) => p.category === 'plants' || (p.category === 'animals' && ['mammals', 'reptiles', 'amphibians'].includes(label && label.slug));
+// ---------- the glass reading area ----------
+// The reading area is set in frosted glass over a soft copy of the article's own photograph (owner, 2026-12-23): styles in
+// src/styles/05d-reader-glass.css, backdrops made by tools/ambient.py. Everything it adds hangs on the class reader--glass, so
+// "readerGlass": false in content/site.json brings back the plain paper reading area exactly as it was, with no other change.
+const GLASS = site.readerGlass !== false;
+const ambientOf = (p) => (GLASS && ['', '-d'].every((v) => existsSync(join(ROOT, 'static', 'img', 'ambient', `${p.slug}${v}.webp`))) ? `--rd-amb:url(/img/ambient/${p.slug}.webp);--rd-amb-d:url(/img/ambient/${p.slug}-d.webp);` : '');
+// the article and what belongs to it (byline, share and listen, notes) lie on one sheet; reactions, author and comments on the next
+const sheet = (inner) => (GLASS ? html`<div class="reader__sheet">${inner}</div>` : inner);
+
 export function readerArea({ p, body, toc, cat, label, url, status, updated, trail }) {
   const theme = readerTheme(p);
   const pool = readingPool(p, label);
@@ -106,18 +117,20 @@ export function readerArea({ p, body, toc, cat, label, url, status, updated, tra
   const at = group.findIndex((x) => x.slug === p.slug);
   const older = at > 0 ? group[at - 1] : null;
   const newer = at >= 0 && at < group.length - 1 ? group[at + 1] : null;
-  const keep = pool.slice(5, 8).length === 3 ? pool.slice(5, 8) : pool.slice(0, 3);
+  // the three under the article come after the side panel's first list, so they are not the same articles
+  const keep = pool.slice(1 + LIST, 4 + LIST).length === 3 ? pool.slice(1 + LIST, 4 + LIST) : pool.slice(0, 3);
   const items = [...toc, ...(showFaq(p) ? [{ id: 'faq-h', text: 'Frequently asked questions' }] : [])];
   const hasToc = items.length >= 3;
   const topics = p.tags.slice(0, 8);
 
-  return html`<div class="reader${hasToc ? '' : ' reader--no-toc'}" data-reader style="${theme.style}">
+  return html`<div class="reader${GLASS ? ' reader--glass' : ''}${hasToc ? '' : ' reader--no-toc'}" data-reader style="${theme.style}${ambientOf(p)}">
+    ${GLASS ? html`<div class="reader__amb" aria-hidden="true"><div class="reader__amb-pin"></div></div>` : ''}
     <div id="profile" class="profile-anchor"></div>
     <nav class="wrap reader__crumbs" aria-label="Breadcrumb"><ol>${trail.map((t, i) => html`<li>${i < trail.length - 1 ? html`<a href="${t.href}">${t.name}</a>` : html`<span aria-current="page">${t.name}</span>`}</li>`)}</ol></nav>
   ${hasToc ? html`<aside class="reader__toc" aria-label="Contents">
     <nav class="rtoc">
       <details class="rtoc__box" data-toc-details open>
-        <summary><span class="rtoc__ico">${icon('list')}</span><span class="rtoc__text"><span class="rtoc__label">In this article</span><span class="rtoc__now" data-toc-now aria-hidden="true" hidden></span></span><span class="rtoc__prog" data-ring aria-hidden="true"><span class="rtoc__left" data-ring-left>${p.minutes}${NBSP}min read</span><span class="rring__dial" style="--p:0"></span><span class="rtoc__pct" data-ring-pct>0%</span></span></summary>
+        <summary><span class="rtoc__ico">${icon('list')}</span><span class="rtoc__text"><span class="rtoc__label">In this article</span><span class="rtoc__now" data-toc-now aria-hidden="true" hidden></span></span><span class="rtoc__prog" data-ring aria-hidden="true"><span class="rtoc__left" data-ring-left>${p.minutes}${NBSP}min read</span><span class="rtoc__pct" data-ring-pct>0%</span></span></summary>
         <ol>${items.map((t) => html`<li><a href="#${t.id}">${t.text}</a></li>`)}</ol>
       </details>
     </nav>
@@ -125,13 +138,14 @@ export function readerArea({ p, body, toc, cat, label, url, status, updated, tra
   </aside>` : ''}
     <div class="wrap reader__layout">
       <div class="reader__main">
-        ${needsByline(p, label) ? html`<p class="rmeta">By <a href="/team/">${site.byline}</a><span class="sep" aria-hidden="true">·</span>Published <time datetime="${p.published}">${fmtDate(p.date)}</time>${updated ? html`<span class="sep" aria-hidden="true">·</span>Updated <time datetime="${p.updated}">${fmtDate(new Date(p.updated))}</time>` : ''}</p>` : ''}
+        ${sheet(html`${needsByline(p, label) ? html`<p class="rmeta">By <a href="/team/">${site.byline}</a><span class="sep" aria-hidden="true">·</span>Published <time datetime="${p.published}">${fmtDate(p.date)}</time>${updated ? html`<span class="sep" aria-hidden="true">·</span>Updated <time datetime="${p.updated}">${fmtDate(new Date(p.updated))}</time>` : ''}</p>` : ''}
         <div class="reader__tools">${shareBar(url, p.title)}${listenButton()}</div>
+        ${p.coverShows ? html`<p class="rnote rnote--photo">The photograph at the top of this page shows ${p.coverShows}. Its photographer and licence are on the <a href="/credits/">credits page</a>.</p>` : ''}
         <article class="article" data-reader-body>
           <div class="prose" id="article">${raw(body)}</div>
           ${showFaq(p) ? html`<section class="faq prose" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2>${p.faq.map((f) => html`<details><summary>${f.q}</summary><p>${raw(f.a)}</p></details>`)}</section>` : ''}
         </article>
-        ${p.category === 'plants' ? html`<p class="rnote">What this article says about how people use a plant is general information, not medical advice. Ask a doctor or pharmacist before using any plant or plant product for your health, and never eat a wild plant you have not identified for certain. See our <a href="/legal/terms/">terms</a>.</p>` : ''}
+        ${p.category === 'plants' ? html`<p class="rnote">What this article says about how people use a plant is general information, not medical advice. Ask a doctor or pharmacist before using any plant or plant product for your health, and never eat a wild plant you have not identified for certain. See our <a href="/legal/terms/">terms</a>.</p>` : ''}`)}
         <div class="reader__end">
           ${reactionsBlock(p)}
           ${topics.length ? html`<div class="rtags"><span>${icon('tag')} Tags</span>${topics.map((t) => html`<button type="button" class="tagbtn" data-q="${t}">${t}</button>`)}</div>` : ''}

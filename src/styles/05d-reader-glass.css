@@ -1,0 +1,170 @@
+/* The reading area in glass (owner, 2026-12-23). Everything here hangs on .reader--glass, which src/templates/reader.mjs adds unless
+   content/site.json has "readerGlass": false; switch that off and the plain paper reading area of 05b-reader.css is back, untouched.
+
+   How it is built, and why (the rules come from Apple's and Microsoft's material guidelines, NN/g, WCAG 2.2, web.dev and MDN):
+   1. Behind everything lies a soft copy of the article's own photograph (tools/ambient.py writes it already blurred, about 1 KB,
+      a light version and a dark one, each with its lightness held in a known band). It is pinned to the screen with position: sticky, so scrolling moves the
+      panels over it. Nothing blurs it in the browser: a blur over the whole screen is work a phone repeats on every scrolled frame.
+   2. The article lies on a sheet that is nearly solid (--gl-sheet). The guidelines point the same way: long text needs a steady
+      surface, and glass belongs to the controls around it. The sheet lets a trace of the photograph's colour through and no shapes.
+   3. Side cards, the breadcrumb and the tiles are translucent fills (--gl-card). The picture behind them is already soft, so they
+      need no blur of their own.
+   4. Real backdrop blur is kept for the few small things that float over sharp content: the contents bar, the listening bar, the
+      back-to-top button and the caption plates on photographs. Never glass inside glass: a blurred element cannot see through a
+      blurred parent, so whatever lies on a panel (buttons, boxes, rows) is a plain fill (--gl-raise, --gl-well).
+   5. Contrast is worked out for the worst case, not the typical one. tools/check-glass.mjs takes the darkest and the lightest colour
+      a backdrop can hold (the bands in tools/ambient.py), lays the veil and each fill of this file over them, and fails
+      if body text falls under 7:1 or small grey text and accent links under 4.5:1, in either theme, for any article colour.
+   6. People who ask their system for less transparency or more contrast, forced colours, print and browsers without the features
+      used here all get solid surfaces (see the end of this file). */
+
+.reader__amb { display: none; }
+
+@supports (color: light-dark(#000, #fff)) and (overflow: clip) {
+  .reader--glass, .pglass {
+    /* what lies behind: the ground shows only where an article has no backdrop picture; the veil is laid over the picture and carries
+       the article's own hue (--rd-h, never gold), so a photograph of grey rock or dry grass still gives the page a colour of its own */
+    --gl-ground: light-dark(oklch(0.88 0.035 var(--rd-h)), oklch(0.3 0.035 var(--rd-h)));
+    --gl-veil: light-dark(oklch(0.94 0.06 var(--rd-h) / 0.3), oklch(0.17 0.05 var(--rd-h) / 0.35));
+    /* surfaces, from the steadiest to the clearest */
+    --gl-sheet: light-dark(rgba(255, 255, 255, 0.86), rgba(17, 21, 18, 0.84));    /* the article and the end sheet */
+    --gl-menu: light-dark(#ffffff, #151a16);     /* a list that drops over text: solid, or the article shows through as dirt */
+    --gl-bar: light-dark(rgba(255, 255, 255, 0.76), rgba(22, 28, 24, 0.82));     /* floats over text and over photographs in the article, with real blur */
+    --gl-card: light-dark(rgba(255, 255, 255, 0.58), rgba(22, 28, 24, 0.52));     /* side cards, tiles, the breadcrumb */
+    /* what lies on a surface: never glass, only a lighter or a darker fill */
+    --gl-raise: light-dark(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.07));
+    --gl-raise-hi: light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.13));
+    --gl-well: light-dark(rgba(24, 46, 32, 0.055), rgba(255, 255, 255, 0.06));
+    --gl-well2: light-dark(rgba(24, 46, 32, 0.1), rgba(255, 255, 255, 0.11));
+    /* edges and depth: one lit rim, one hairline, one soft neutral shadow */
+    --gl-edge: light-dark(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.13));
+    --gl-line: light-dark(rgba(24, 34, 28, 0.11), rgba(236, 240, 232, 0.12));
+    --gl-rim: inset 0 1px 0 light-dark(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.1));
+    --gl-drop: 0 0 0 1px light-dark(rgba(20, 34, 26, 0.05), rgba(0, 0, 0, 0.35)), 0 18px 40px -26px light-dark(rgba(20, 34, 26, 0.38), rgba(0, 0, 0, 0.8));
+    --gl-float: 0 0 0 1px light-dark(rgba(20, 34, 26, 0.06), rgba(0, 0, 0, 0.4)), 0 14px 32px -14px light-dark(rgba(20, 34, 26, 0.3), rgba(0, 0, 0, 0.75));
+    --gl-blur: blur(16px) saturate(1.6);
+    --gl-plate-blur: blur(18px) saturate(1.1);   /* caption plates: more saturation turns them olive over warm photographs */
+    --gl-r-sheet: clamp(18px, 2vw, 28px);
+    --gl-r-card: 20px;
+    --gl-pad: clamp(1rem, 3.2vw, 3.25rem);
+
+    /* the reading area's own tokens (05b-reader.css) now name fills that lie on glass */
+    --rd-bg: var(--gl-raise-hi);
+    --rd-card: var(--gl-raise);
+    --rd-soft: var(--gl-well);
+    --rd-soft2: var(--gl-well2);
+    --rd-line: var(--gl-line);
+    /* small grey text and accent links are a step stronger than on paper, because a card is not as light as paper at its darkest */
+    --fg-soft: light-dark(#554d43, #b6afa4);
+    --rd-link: light-dark(oklch(0.41 var(--rd-c) var(--rd-h)), oklch(0.82 var(--rd-c) var(--rd-h)));
+    background: var(--gl-ground);
+  }
+
+  /* ---------- the backdrop ---------- */
+  .reader--glass > .reader__amb { display: block; position: absolute; inset: 0; z-index: 0; overflow: clip; pointer-events: none; }
+  .reader--glass .reader__amb-pin { position: sticky; top: 0; height: 100vh; height: 100lvh; background: var(--rd-amb, none) center / cover no-repeat; }
+  :root[data-theme="dark"] .reader--glass .reader__amb-pin { background-image: var(--rd-amb-d, none); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .reader--glass .reader__amb-pin { background-image: var(--rd-amb-d, none); } }
+  /* the grain (64px tile, specks at most 5% strong) hides the steps a 1 KB picture shows when it is stretched over a whole screen */
+  .reader--glass .reader__amb-pin::after { content: ""; position: absolute; inset: 0; background: url(/img/ambient-grain.png) 0 0 / 64px 64px, var(--gl-veil); }
+  /* the content is lifted over it. The fixed parts (progress line, back to top, listening bar) and the sticky contents bar already
+     have their own place in front, so they are not named here: naming them would undo their position. */
+  .reader--glass > .reader__crumbs, .reader--glass > .reader__layout, .reader--glass > .reader__more { position: relative; z-index: 1; }
+  html:not(.js) .reader--glass > .reader__toc { position: relative; z-index: 2; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  /* lite mode (Save-Data, slow connections): no live blur */
+  .lite .reader--glass, .lite .pglass { --gl-blur: none; --gl-plate-blur: none; --gl-bar: light-dark(rgba(255, 255, 255, 0.95), rgba(22, 28, 24, 0.95)); }
+
+  /* ---------- breadcrumb: a small tile ---------- */
+  .reader--glass .reader__crumbs ol { width: fit-content; max-width: 100%; padding: 0 1rem; border: 1px solid var(--gl-edge); border-radius: 14px; background: var(--gl-card); box-shadow: var(--gl-rim), var(--gl-drop); }
+
+  /* ---------- contents bar: real glass, it floats over the text ---------- */
+  /* The blur is on the sticky element itself. A blurred child inside a sticky parent glitches in Safari 26 (WebKit bug 298709), and
+     the list that drops from the bar cannot blur what is under it for the same reason glass cannot sit in glass, so it is nearly solid. */
+  .reader--glass .reader__toc { width: calc(var(--rd-w) - var(--rd-side)); margin-inline: calc((100% - var(--rd-w)) / 2) auto; border: 1px solid var(--gl-edge); border-radius: 16px; background: var(--gl-bar); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); box-shadow: var(--gl-rim), var(--gl-drop); }
+  /* Stuck, the bar docks under the header: its top corners square off and it hangs there like a shelf. Left floating 8px below, a
+     clipped line of text showed in the slit between the two; docked, the text goes from under the header straight under the glass. */
+  .js .reader--glass .reader__toc { top: var(--header); transition: opacity 0.2s, transform 0.25s var(--ease), visibility 0.25s, border-radius 0.25s var(--ease); }
+  .js .reader--glass .reader__toc.is-stuck { border-top-color: transparent; border-radius: 0 0 16px 16px; box-shadow: var(--gl-float); }
+  .js .reader--glass .reader__toc.is-stuck .rtoc__box, .js .reader--glass .reader__toc.is-stuck .rtoc__box > summary { border-radius: 0 0 15px 15px; }
+  .reader--glass .rtoc__box { max-width: none; border: 0; border-radius: 15px; background: none; box-shadow: none; }
+  .js .reader--glass .reader__toc.is-stuck .rtoc__box { box-shadow: none; }
+  .js .reader--glass .rtoc__box::before { content: none; }
+  .reader--glass .rtoc__box > summary { border-radius: 15px; }
+  .reader--glass .reader__toc .rtoc__listen { right: 0.6rem; border-radius: 10px; }
+  .js .reader--glass .rtoc__box > ol { top: calc(100% + 0.5rem); left: -1px; right: -1px; border-color: var(--gl-edge); border-radius: 16px; background: var(--gl-menu); box-shadow: var(--gl-rim), var(--gl-float); }
+
+  /* ---------- the two sheets: the article, then what follows it ---------- */
+  .reader--glass .reader__layout { padding-top: 1rem; }
+  .reader--glass .reader__sheet, .reader--glass .reader__end { padding: var(--gl-pad); border: 1px solid var(--gl-edge); border-radius: var(--gl-r-sheet); background: var(--gl-sheet); box-shadow: var(--gl-rim), var(--gl-drop); }
+  .reader--glass .reader__end { margin-top: 1.25rem; }
+  .reader--glass .reader__sheet > :last-child { margin-bottom: 0; }
+  .reader--glass .reader__sheet > .rnote:last-child { margin-top: 2rem; }
+  .reader--glass .prose .is-reading, .reader--glass .is-reading { --hl: color-mix(in srgb, var(--rd-a) 16%, transparent); }
+  .reader--glass .prose .inline-figure img { border-radius: 16px; }
+  .reader--glass .prose blockquote.wu-funfact, .reader--glass .prose blockquote.wu-story, .reader--glass .table-wrap, .reader--glass .faq details, .reader--glass .faq summary { border-radius: 16px; }
+  .reader--glass .rauthor, .reader--glass .eng-react, .reader--glass .eng-form { border-radius: 18px; }
+  .reader--glass .eng-c { border-radius: 16px; }
+  .reader--glass .eng-c--reply { border-radius: 0; }
+
+  /* ---------- side cards: translucent tiles over the backdrop ---------- */
+  .reader--glass .rmod { border-radius: var(--gl-r-card); }
+  .reader--glass .rglance, .reader--glass .rlist, .reader--glass .rtopics, .reader--glass .rfollow, .reader--glass .rtaxcard, .reader--glass .rstatus, .reader--glass .rhab, .reader--glass .rfact, .reader--glass .rquotecard, .reader--glass .rhelpcard, .reader--glass .rcitecard { border-color: var(--gl-edge); background: var(--gl-card); box-shadow: var(--gl-rim), var(--gl-drop); }
+  .reader--glass .rul a { border-radius: 12px; }
+  .reader--glass .rul img { border-radius: 8px; }
+  .reader--glass .rfollow__rss, .reader--glass .rcite__text { border-radius: 12px; }
+
+  /* ---------- photographs with words on them: the caption is a plate of dark glass, the photograph stays clear ---------- */
+  /* white on the plate over the brightest photograph: 5.4:1 with the blur, and the same without it, because the fill alone carries it */
+  .reader--glass .rnext a, .reader--glass .rpn { border-radius: var(--gl-r-card); box-shadow: var(--gl-drop); }
+  .reader--glass .rnext__shade, .reader--glass .rpn__shade { display: none; }
+  .reader--glass .rnext__body, .reader--glass .rpn__body { width: auto; flex: 1 1 auto; margin: 0.5rem; padding: 0.65rem 0.9rem; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: calc(var(--gl-r-card) - 0.5rem); background: rgba(10, 16, 12, 0.66); -webkit-backdrop-filter: var(--gl-plate-blur); backdrop-filter: var(--gl-plate-blur); }
+
+  /* ---------- the listening bar and the back-to-top button: real glass, they float over the text ---------- */
+  .reader--glass .rplayer { border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 20px; background: color-mix(in srgb, var(--rd-deep) 80%, transparent); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); box-shadow: 0 14px 32px -14px rgba(0, 0, 0, 0.5); }
+  .reader--glass .to-top { border-color: var(--gl-edge); background: var(--gl-bar); -webkit-backdrop-filter: var(--gl-blur); backdrop-filter: var(--gl-blur); box-shadow: var(--gl-rim), var(--gl-float); }
+
+  /* ---------- more to read: a steady band across the page ---------- */
+  .reader--glass .reader__more { border-top-color: var(--gl-edge); background: var(--gl-sheet); box-shadow: var(--gl-rim); }
+  .reader--glass .reader__more .card__media { border-radius: var(--gl-r-card); }
+
+  /* ---------- phones: the sheet takes almost the whole width, so the text column stays as wide as it was on paper ---------- */
+  @media (max-width: 699.98px) {
+    .reader--glass { --rd-w: min(100% - 1rem, 50rem); --gl-pad: 1.1rem 0.9rem; --gl-r-card: 18px; }
+    .reader--glass .reader__crumbs ol { padding-inline: 0.8rem; }
+  }
+
+  /* ---------- a browser without backdrop blur: the floating parts are filled in ---------- */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .reader--glass, .pglass { --gl-bar: light-dark(rgba(255, 255, 255, 0.95), rgba(22, 28, 24, 0.95)); }
+    .reader--glass .rnext__body, .reader--glass .rpn__body { background: rgba(10, 16, 12, 0.8); }
+    .reader--glass .rplayer { background: var(--rd-deep); }
+  }
+
+  /* ---------- less transparency or more contrast asked for: solid surfaces, no picture ---------- */
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .reader--glass, .pglass {
+      --gl-ground: light-dark(#f1efe9, #121110); --gl-veil: var(--gl-ground);
+      --gl-sheet: light-dark(#fdfcf9, #1c1a18); --gl-menu: var(--gl-sheet); --gl-bar: var(--gl-sheet); --gl-card: var(--gl-sheet);
+      --gl-raise: light-dark(#ffffff, #262421); --gl-raise-hi: light-dark(#ffffff, #302d29);
+      --gl-well: light-dark(#f1ede5, #262421); --gl-well2: light-dark(#e8e3d9, #302d29);
+      --gl-edge: light-dark(rgba(31, 27, 22, 0.16), rgba(239, 233, 222, 0.18)); --gl-rim: 0 0 transparent; --gl-blur: none; --gl-plate-blur: none;
+    }
+    :root:root .reader--glass .reader__amb-pin { background-image: none; }
+    .reader--glass .rnext__body, .reader--glass .rpn__body { background: rgba(10, 16, 12, 0.9); }
+    .reader--glass .rplayer { background: var(--rd-deep); }
+  }
+  @media (prefers-contrast: more) {
+    .reader--glass, .pglass { --gl-edge: light-dark(rgba(31, 27, 22, 0.55), rgba(239, 233, 222, 0.55)); --gl-line: var(--gl-edge); }
+  }
+  @media (forced-colors: active) {
+    .reader--glass > .reader__amb { display: none; }
+    .reader--glass, .pglass { --gl-bar: Canvas; --gl-menu: Canvas; --gl-sheet: Canvas; --gl-card: Canvas; }
+    .reader--glass .rplayer, .reader--glass .rnext__body, .reader--glass .rpn__body { background: Canvas; }
+    .reader--glass .reader__toc, .reader--glass .rnext__body, .reader--glass .rpn__body, .reader--glass .rplayer, .reader--glass .to-top { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  @media print {
+    .reader--glass > .reader__amb { display: none; }
+    .reader--glass { background: #fff; }
+    .reader--glass .reader__sheet, .reader--glass .reader__end { padding: 0; border: 0; background: none; box-shadow: none; }
+  }
+}

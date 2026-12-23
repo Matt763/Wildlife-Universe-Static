@@ -45,6 +45,23 @@ export const oklchToHex = (L, C, h) => '#' + oklchToRgb(L, C, h).map((v) => v.to
 export const luminance = (rgb) => { const [r, g, b] = rgb.map((v) => toLin(v / 255)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 export const contrast = (a, b) => { const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
 
+// ---------- no gold ----------
+// The site carries no gold (owner, 2026-12-22). The cut-out and story tools read a colour from each photograph, and many photographs
+// give ochre, amber, gold or golden yellow (HSL hue about 30 to 58); the old fallback for a colourless picture was the gold #d4af37 itself.
+// Whatever lands in that band (OKLCH hue 60 to 108, with enough chroma to read as a colour) is replaced by the site's accent green,
+// here and in the hero builders (src/templates/components.mjs). Peach and orange (hue below 60, such as #f59c5c) and lime (above 108,
+// such as #dae561) are left alone, and so are the very dark browns and olives of a hero's floor (lightness under 0.4), which are earth, not gold.
+// To widen or narrow what counts as gold, change GOLD_BAND; tools/check-gold.mjs reads the same values.
+export const BRAND = '#008800';
+export const GOLD_BAND = { from: 60, to: 108, minChroma: 0.05, minLight: 0.4 };
+export const isGold = (hex) => { const o = hexToOklch(hex); return !!o && o.L >= GOLD_BAND.minLight && o.C >= GOLD_BAND.minChroma && Math.round(o.h) >= GOLD_BAND.from && Math.round(o.h) <= GOLD_BAND.to; };
+export const noGold = (hex, alt = BRAND) => (isGold(hex) ? alt : hex);
+// The lit companion of the accent green: the site's own leaf green for dark surfaces (--accent in dark mode, the Animals colour).
+// A headline set in #080 on a hero's dark ground can fall under 3:1, the least WCAG allows for large type; then the lit green is used.
+export const BRAND_LIT = '#5dc23a';
+const rgbOf = (hex) => { const n = parseInt(String(hex).replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+export const brandOn = (ground) => (/^#[0-9a-f]{6}$/i.test(ground || '') && contrast(rgbOf(BRAND), rgbOf(ground)) < 3 ? BRAND_LIT : BRAND);
+
 // ---------- the colours of an article's hero ----------
 // returns { a: accent hex, d: ground hex | null, from: where it came from }
 export function heroColours(p) {
@@ -67,9 +84,14 @@ const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 // -> { style: 'inline custom properties', from }
 export function readerTheme(p) {
   const hc = heroColours(p) || DEFAULT;
-  const ac = hexToOklch(hc.a) || hexToOklch(DEFAULT.a);
-  // a nearly grey source still gets a readable tint; a very vivid one is calmed so long pages stay easy on the eyes
-  const c = hc.grey || ac.C < 0.035 ? 0.045 : clamp(ac.C, 0.07, 0.15);
+  const src = hexToOklch(hc.a) || hexToOklch(DEFAULT.a);
+  // no gold in the reading area either. Every tint is drawn with at least some chroma, so here the hue alone decides:
+  // a khaki or sand photograph would otherwise give mustard links and, in dark mode, pale gold ones
+  const golden = Math.round(src.h) >= GOLD_BAND.from && Math.round(src.h) <= GOLD_BAND.to;
+  const ac = golden ? hexToOklch(BRAND) : src;
+  // a nearly grey source still gets a readable tint; a very vivid one is calmed so long pages stay easy on the eyes.
+  // The accent green keeps its full strength (0.2), which draws the fills at #107f04, the nearest AA-safe step to #080
+  const c = golden ? 0.2 : hc.grey || ac.C < 0.035 ? 0.045 : clamp(ac.C, 0.07, 0.15);
   const h = Math.round(ac.h);
   const dk = hc.d ? hexToOklch(hc.d) : null;
   // a hero designed with its own ground (bird, plant, story) keeps that ground's hue; a photograph's dark half is often sand, soil or shadow
@@ -77,5 +99,5 @@ export function readerTheme(p) {
   const designed = /theme$/.test(hc.from);
   const dh = designed && dk && dk.C > 0.012 ? Math.round(dk.h) : h;
   const deep = oklchToHex(clamp(dk ? dk.L : 0.2, 0.17, 0.25), clamp(dk ? dk.C : 0.04, 0.02, 0.06), dh);
-  return { style: `--rd-h:${h};--rd-c:${c.toFixed(3)};--rd-deep:${deep};`, h, c, deep, from: hc.from };
+  return { style: `--rd-h:${h};--rd-c:${c.toFixed(3)};--rd-deep:${deep};`, h, c, deep, from: golden ? `${hc.from}, gold replaced` : hc.from };
 }

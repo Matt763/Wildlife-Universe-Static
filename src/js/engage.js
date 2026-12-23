@@ -104,6 +104,17 @@
   }
   function post(path, body) { return call(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  // Big numbers. full(128406) is "128,406" in the reader's own number style; short(1284061) is "1.2M", for places with little room
+  // (a reaction button on a phone is 60px wide). short() rounds down, so it never shows more than there is.
+  var NF = null; try { NF = new Intl.NumberFormat(); } catch (e) {}
+  function full(n) { n = Number(n) || 0; return NF ? NF.format(n) : String(n); }
+  function short(n) {
+    n = Number(n) || 0;
+    if (n < 10000) return full(n);
+    var u = n < 1e6 ? [1e3, 'K'] : n < 1e9 ? [1e6, 'M'] : [1e9, 'B'], v = n / u[0];
+    return String(v < 100 ? Math.floor(v * 10) / 10 : Math.floor(v)) + u[1];
+  }
+  function count(n, one, many) { return full(n) + ' ' + (n === 1 ? one : many); }
   function ago(ts) {
     var s = Math.max(0, Math.round((Date.now() - ts) / 1000));
     if (s < 60) return 'just now';
@@ -116,14 +127,22 @@
   function dateText(ts) { try { return new Date(ts).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return new Date(ts).toISOString(); } }
 
   /* ---------- state ---------- */
-  var S = { stats: { c: 0, r: { like: 0, amazed: 0, sad: 0, angry: 0 } }, comments: [], liked: {}, reaction: null, more: false, next: 0, loaded: false };
+  var S = { stats: { c: 0, r: { like: 0, amazed: 0, sad: 0, angry: 0 } }, comments: [], liked: {}, reaction: null, more: false, next: 0, cursor: '', loaded: false };
   var loading = null;
+  // The address of a page of conversations. rl: how many replies come with each one (the rest are fetched when a reader opens them).
+  // before: the cursor of the page before; a Worker that sends no cursor is asked by offset, as before.
+  function pageUrl(next) {
+    var q = ['rl=' + REPLIES_FIRST], c = cidIfAny();
+    if (next) q.push(S.cursor ? 'before=' + encodeURIComponent(S.cursor) : 'offset=' + S.next);
+    if (c) q.push('cid=' + encodeURIComponent(c));
+    return '/posts/' + encodeURIComponent(SLUG) + '?' + q.join('&');
+  }
+  function takePage(j) { S.more = !!j.more; S.next = j.next || S.next; S.cursor = j.cursor || ''; }
 
   function load() {
     if (loading) return loading;
-    var c = cidIfAny();
-    loading = call('/posts/' + encodeURIComponent(SLUG) + (c ? '?cid=' + encodeURIComponent(c) : ''), { headers: { Accept: 'application/json' } }).then(function (j) {
-      S.stats = j.stats || S.stats; S.comments = j.comments || []; S.more = !!j.more; S.next = j.next || 0; S.reaction = j.mine || null;
+    loading = call(pageUrl(false), { headers: { Accept: 'application/json' } }).then(function (j) {
+      S.stats = j.stats || S.stats; S.comments = j.comments || []; S.next = 0; takePage(j); S.reaction = j.mine || null;
       S.liked = {}; (j.liked || []).forEach(function (id) { S.liked[id] = true; });
       S.loaded = true;
       pruneMine();
@@ -156,10 +175,11 @@
     KINDS.forEach(function (k) {
       var b = $('[data-r="' + k + '"]', reactBox);
       b.setAttribute('aria-pressed', S.reaction === k ? 'true' : 'false');
-      $('[data-n]', b).textContent = String(S.stats.r[k]);
+      var n = S.stats.r[k], num = $('[data-n]', b);
+      num.textContent = short(n); num.title = n >= 10000 ? full(n) : '';
     });
     var t = totalReactions();
-    $('[data-total]', reactBox).textContent = t ? plural(t, 'reaction', 'reactions') : 'Be the first to react';
+    $('[data-total]', reactBox).textContent = t ? count(t, 'reaction', 'reactions') : 'Be the first to react';
     if (note && !note.textContent) note.textContent = '';
   }
   function react(kind) {
@@ -205,9 +225,22 @@
     commentBox.hidden = false;
     renderList();
   }
+  // A busy article can hold more comments than a page should ever draw at once, so:
+  //   - conversations come 20 at a time and "Show more" only adds the new ones (it used to redraw the whole list on every press);
+  //   - a conversation shows its first REPLIES_FIRST replies, and the rest REPLIES_STEP at a time when asked;
+  //   - a conversation that slipped onto the next page because someone posted meanwhile is not drawn twice.
+  var REPLIES_FIRST = 3, REPLIES_STEP = 20;
+  var openReplies = {};   // conversation id -> how many replies the reader has opened
+  var shownEl = null;
+  function paintCount() {
+    countEl.textContent = '(' + full(S.stats.c) + ')';
+    if (!shownEl) { shownEl = el('p', 'eng-comments__shown'); shownEl.setAttribute('role', 'status'); moreBtn.parentNode.insertBefore(shownEl, moreBtn); }
+    shownEl.textContent = S.more ? 'Showing the newest ' + count(S.comments.length, 'conversation', 'conversations') : '';
+    shownEl.hidden = !S.more;
+    moreBtn.hidden = !S.more;
+  }
   function renderList() {
-    var shown = S.stats.c;
-    countEl.textContent = '(' + shown + ')';
+    paintCount();
     list.textContent = '';
     // comments of this browser that are still waiting for review: only the writer sees them
     Object.keys(mine).filter(function (id) { return mine[id].s === SLUG && mine[id].st === 'pending'; }).sort(function (a, b) { return mine[b].at - mine[a].at; }).forEach(function (id) {
@@ -215,7 +248,6 @@
     });
     S.comments.forEach(function (c) { list.appendChild(commentEl(c, false)); });
     if (!S.comments.length && !list.children.length) list.appendChild(el('p', 'eng-list__empty', 'No comments yet. Be the first to share what you think.'));
-    moreBtn.hidden = !S.more;
   }
   function pendingEl(id, m) {
     var li = el('article', 'eng-c eng-c--pending'); li.dataset.id = id;
@@ -231,7 +263,7 @@
     return li;
   }
   function commentEl(c, isReply) {
-    var li = el('article', 'eng-c' + (isReply ? ' eng-c--reply' : '') + (c.deleted ? ' eng-c--gone' : '') + (c.team ? ' eng-c--team' : '')); li.dataset.id = c.id; li.id = 'comment-' + c.id;
+    var li = el('article', 'eng-c' + (isReply ? ' eng-c--reply' : '') + (isReply && c.own ? ' eng-c--fresh' : '') + (c.deleted ? ' eng-c--gone' : '') + (c.team ? ' eng-c--team' : '')); li.dataset.id = c.id; li.id = 'comment-' + c.id;
     var own = mine[c.id] && mine[c.id].s === SLUG && !c.deleted;
     li.appendChild(el('div', 'eng-c__avatar', c.deleted ? '·' : (c.name || '?').slice(0, 1).toUpperCase()));
     var main = el('div', 'eng-c__main');
@@ -247,7 +279,7 @@
     main.appendChild(el('p', 'eng-c__body', c.body));
     if (!c.deleted) {
       var act = el('div', 'eng-c__actions');
-      var lk = btn('eng-c__act eng-c__act--like', 'heart', String(c.likes || 0)); lk.dataset.act = 'like'; lk.setAttribute('aria-pressed', S.liked[c.id] ? 'true' : 'false'); lk.setAttribute('aria-label', 'Like this comment (' + (c.likes || 0) + ')');
+      var lk = btn('eng-c__act eng-c__act--like', 'heart', short(c.likes || 0)); lk.dataset.act = 'like'; lk.setAttribute('aria-pressed', S.liked[c.id] ? 'true' : 'false'); lk.setAttribute('aria-label', 'Like this comment (' + full(c.likes || 0) + ')');
       act.appendChild(lk);
       if (!isReply) { var rp = btn('eng-c__act', 'reply', 'Reply'); rp.dataset.act = 'reply'; act.appendChild(rp); }
       if (own) {
@@ -260,11 +292,52 @@
     if (!isReply) {
       main.appendChild(el('div', 'eng-c__slot'));
       var ul = el('div', 'eng-c__replies');
-      (c.replies || []).forEach(function (r) { ul.appendChild(commentEl(r, true)); });
+      var all = c.replies || [], open = Math.min(all.length, Math.max(REPLIES_FIRST, openReplies[c.id] || 0));
+      all.slice(0, open).forEach(function (r) { ul.appendChild(commentEl(r, true)); });
+      if (replyTotal(c) > open) ul.appendChild(moreRepliesBtn(replyTotal(c) - open));
       if (ul.children.length) main.appendChild(ul);
     }
     li.appendChild(main);
     return li;
+  }
+
+  function moreRepliesBtn(left) {
+    var b = btn('eng-c__act eng-c__morereplies', 'reply', 'Show ' + (left > REPLIES_STEP ? full(REPLIES_STEP) + ' more replies (' + full(left) + ' left)' : count(left, 'more reply', 'more replies')));
+    b.dataset.act = 'replies';
+    return b;
+  }
+  // how many replies a conversation has: the Worker's count, or what is here when an older Worker sent them all
+  function replyTotal(c) { return Math.max(c.replyCount || 0, (c.replies || []).length); }
+  // Opens the next REPLIES_STEP replies of one conversation in place and puts the keyboard on the first new one. Replies that are not
+  // in the page yet are fetched from the Worker first, starting after the last one it sent (top.last). A reply the reader has just
+  // posted (own, class eng-c--fresh) stays at the end where they saw it: older replies are put in before it.
+  function showReplies(b, id) {
+    var f = find(id); if (!f) return;
+    var top = f.top, ul = b.parentNode;
+    var from = ul.querySelectorAll('.eng-c--reply:not(.eng-c--fresh)').length;
+    function split() { var all = top.replies || []; return { rest: all.filter(function (r) { return !r.own; }), own: all.filter(function (r) { return r.own; }) }; }
+    function reveal() {
+      var p = split(), to = Math.min(p.rest.length, from + REPLIES_STEP), first = null, anchor = ul.querySelector('.eng-c--fresh');
+      openReplies[id] = to + p.own.length;
+      b.remove();
+      p.rest.slice(from, to).forEach(function (r) { var n = commentEl(r, true); if (!first) first = n; ul.insertBefore(n, anchor); });
+      var left = replyTotal(top) - p.own.length - to;
+      if (left > 0) ul.insertBefore(moreRepliesBtn(left), anchor);
+      if (first) { var t = first.querySelector('button'); if (t) t.focus({ preventScroll: true }); }
+    }
+    if (split().rest.length >= from + REPLIES_STEP || replyTotal(top) <= (top.replies || []).length) return reveal();
+    b.disabled = true;
+    if (!top.last) { var l = split().rest.pop(); top.last = l ? l.at + '.' + l.id : ''; }
+    call('/comments/' + id + '/replies' + (top.last ? '?after=' + encodeURIComponent(top.last) : ''), {}).then(function (j) {
+      var p = split(), got = {}; p.rest.forEach(function (r) { got[r.id] = true; });
+      var fresh = (j.replies || []).filter(function (r) { return !got[r.id]; });
+      // the Worker also sends the reply this reader posted a moment ago; the copy already on screen (own) is the one that stays
+      var mine = {}; p.own.forEach(function (r) { mine[r.id] = true; });
+      top.replies = p.rest.concat(fresh.filter(function (r) { return !mine[r.id]; }), p.own);
+      if (j.cursor) top.last = j.cursor;
+      if (!j.more) top.replyCount = top.replies.length;
+      reveal();
+    }, function (e) { b.disabled = false; setStatus(e.message, true); });
   }
 
   function find(id) {
@@ -279,7 +352,8 @@
     var b = e.target.closest('[data-act]');
     if (!b) return;
     var li = b.closest('.eng-c'); var id = Number(li.dataset.id); var act = b.getAttribute('data-act');
-    if (act === 'like') like(b, id);
+    if (act === 'replies') showReplies(b, id);
+    else if (act === 'like') like(b, id);
     else if (act === 'reply') setReply(id, li);
     else if (act === 'edit') startEdit(li, id);
     else if (act === 'delete') confirmDelete(b, id);
@@ -300,8 +374,8 @@
   }
   function paintLike(b, c) {
     b.setAttribute('aria-pressed', S.liked[c.id] ? 'true' : 'false');
-    b.setAttribute('aria-label', 'Like this comment (' + (c.likes || 0) + ')');
-    b.lastChild.textContent = String(c.likes || 0);
+    b.setAttribute('aria-label', 'Like this comment (' + full(c.likes || 0) + ')');
+    b.lastChild.textContent = short(c.likes || 0);
   }
 
   // the one form moves under the comment being answered
@@ -336,7 +410,7 @@
       bodyIn.value = ''; charsEl.textContent = '0 / 1500';
       if (j.status === 'approved' && j.comment) {
         var c = { id: j.comment.id, name: j.comment.name, body: j.comment.body, at: j.comment.at, likes: 0, replies: [] };
-        if (parent) { var f = find(parent); if (f) f.top.replies = (f.top.replies || []).concat([c]); } else S.comments.unshift(c);
+        if (parent) { var f = find(parent); if (f) { var had = replyTotal(f.top); c.own = true; f.top.replies = (f.top.replies || []).concat([c]); f.top.replyCount = had + 1; openReplies[f.top.id] = f.top.replies.length; } } else S.comments.unshift(c);
         S.stats.c += 1;
         setReply(null); renderList(); setStatus('Thank you. Your comment is published.');
         var fresh = doc.getElementById('comment-' + c.id); if (fresh) fresh.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -384,8 +458,8 @@
     var m = mine[id];
     post('/comments/' + id + '/delete', { token: m ? m.t : '' }).then(function () {
       delete mine[id]; saveMine(mine); setStatus('Your comment was deleted.');
-      return call('/posts/' + encodeURIComponent(SLUG) + (cidIfAny() ? '?cid=' + encodeURIComponent(cidIfAny()) : ''), {}).then(function (j) {
-        S.stats = j.stats; S.comments = j.comments || []; S.more = !!j.more; S.next = j.next || 0; renderList();
+      return call(pageUrl(false), {}).then(function (j) {
+        S.stats = j.stats; S.comments = j.comments || []; S.next = 0; takePage(j); renderList();
       });
     }).catch(function (e) {
       if (e.status === 404) { delete mine[id]; saveMine(mine); renderList(); } // already gone
@@ -395,11 +469,17 @@
 
   function more() {
     moreBtn.disabled = true;
-    var c = cidIfAny();
-    call('/posts/' + encodeURIComponent(SLUG) + '?offset=' + S.next + (c ? '&cid=' + encodeURIComponent(c) : ''), {}).then(function (j) {
-      S.comments = S.comments.concat(j.comments || []); S.more = !!j.more; S.next = j.next || S.next;
+    call(pageUrl(true), {}).then(function (j) {
+      var have = {}; S.comments.forEach(function (x) { have[x.id] = true; });
+      var fresh = (j.comments || []).filter(function (x) { return !have[x.id]; });
+      S.comments = S.comments.concat(fresh); takePage(j);
+      if (j.stats) S.stats = j.stats;
       (j.liked || []).forEach(function (id) { S.liked[id] = true; });
-      renderList();
+      var first = null;
+      fresh.forEach(function (x) { var n = commentEl(x, false); if (!first) first = n; list.appendChild(n); });
+      paintCount();
+      // the button has moved down the page: leave the keyboard on the first new comment, not on a button that is no longer where it was
+      if (first && doc.activeElement === moreBtn) { first.tabIndex = -1; first.focus({ preventScroll: true }); }
     }, function (e) { setStatus(e.message, true); }).then(function () { moreBtn.disabled = false; });
   }
 

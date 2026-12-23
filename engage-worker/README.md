@@ -48,7 +48,7 @@ Fix a false alarm by adding the word to `wordlists/exclude.json`, a miss to `wor
 ## Tests and local trial
 
 ```bash
-node --no-warnings --test engage-worker/test/engage.test.mjs     # runs the real Worker against a SQLite copy of D1 (17 tests)
+node --no-warnings --test engage-worker/test/engage.test.mjs     # runs the real Worker against a SQLite copy of D1 (21 tests)
 node engage-worker/dev/server.mjs 8789                           # the Worker on this computer with a pretend database (and a pretend Resend)
 ```
 
@@ -58,3 +58,14 @@ node engage-worker/dev/server.mjs 8789                           # the Worker on
 - A name with letters outside the Latin alphabet (Cyrillic, Arabic, CJK) is held for review, because look-alike letters are a way to pass for the team.
 - Not tried on Cloudflare itself yet: the tests prove the logic on a local SQLite copy of D1. After the first deploy, post one comment, edit it, hide it with `tools/comments.mjs spam`, and check the count.
 - Reaction counts are not shown on the article cards of the category pages (the Worker has `GET /v1/stats?slugs=` ready for that).
+
+## Very busy articles
+
+An article can hold far more comments than a page should draw, so the listing is built to stay the same speed at any size:
+
+- `GET /v1/posts/:slug?rl=3` sends 20 conversations with at most 3 replies each, plus `replyCount`. The next page is asked for with `?before=<cursor>`, which names the last conversation shown, so page 5,000 costs the same as page 1 and a comment posted meanwhile cannot repeat or hide one. `?offset=N` still works for pages already open in a browser.
+- `GET /v1/comments/:id/replies?after=<cursor>` sends the rest of one conversation, 20 replies at a time.
+- `migrations/0002_busy_articles.sql` adds the two indexes these listings walk. Apply it before deploying this version: `npx wrangler d1 migrations apply wildlife-engage --remote`.
+- The page side is in `src/js/engage.js`: it adds only the new conversations when "Show more comments" is pressed, folds replies, shortens large numbers, and still works with a Worker that sends whole conversations.
+
+Tried locally with 128,406 comments in the SQLite copy (100,500 conversations, one with 640 replies): no answer was larger than 5 KB, and the deepest page took the same time as the first. Not tried on Cloudflare's D1 itself.

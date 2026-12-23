@@ -17,7 +17,7 @@
 .ltiles .ltile.cat-card { grid-column: auto; }
 .ltile .cat-card__name { font-size: clamp(1.25rem, 2vw, 1.6rem); }
 .ltile .cat-card__count { color: #fff; }
-.ltile .cat-card__count::before { background: var(--accent-c, var(--gold-soft)); }
+.ltile .cat-card__count::before { background: var(--accent-c, var(--brand)); }
 .ltile::after { background: linear-gradient(to top, rgba(0, 0, 0, 0.84), rgba(0, 0, 0, 0.12) 52%, rgba(0, 0, 0, 0)); }
 /* two columns on a tablet: an odd count would leave the last tile alone, so it takes the whole row */
 @media (min-width: 640px) and (max-width: 999px) {
@@ -78,11 +78,11 @@ a.page-num:active, a.page-btn:active { transform: scale(0.97); }
 .prose { font-size: 1.0625rem; line-height: 1.78; min-width: 0; overflow-wrap: break-word; }
 .prose > *:first-child { margin-top: 0; }
 .prose h2 { font: 800 clamp(1.5rem, 2.6vw, 1.85rem)/1.2 var(--font); letter-spacing: -0.022em; margin: 2.5em 0 0.7em; text-wrap: balance; }
-.prose h2::before { content: ""; display: block; width: 36px; height: 3px; background: var(--gold); margin-bottom: 14px; }
+.prose h2::before { content: ""; display: block; width: 36px; height: 3px; background: var(--brand); margin-bottom: 14px; }
 .prose h3 { font: 700 1.2rem/1.3 var(--font); letter-spacing: -0.012em; margin: 1.9em 0 0.5em; }
 .prose h4 { font: 700 1.05rem/1.3 var(--font); margin: 1.6em 0 0.4em; }
 .prose p { margin: 0 0 1.15em; }
-.prose a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose a { color: #080; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .prose a:hover { text-decoration-thickness: 2px; }
 .prose ul, .prose ol { margin: 0 0 1.25em; padding-left: 1.4em; }
 .prose ul { list-style: disc; }
@@ -94,7 +94,7 @@ a.page-num:active, a.page-btn:active { transform: scale(0.97); }
 .prose blockquote { margin: 2em 0; padding: 1.1em 1.4em; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; border-left: 4px solid var(--green); background: var(--bg-card); }
 .prose blockquote p { margin: 0; }
 .prose blockquote p + p, .prose blockquote p + cite { margin-top: 0.6em; }
-.prose blockquote.wu-funfact { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 13%, var(--bg-card)); }
+.prose blockquote.wu-funfact { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 9%, var(--bg-card)); }
 .prose blockquote.wu-funfact::before { content: "Did you know?"; display: block; font: 700 0.66rem/1 var(--display); letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .prose blockquote.wu-inspiration { font-size: 1.12em; font-style: italic; background: transparent; padding-block: 0.4em; }
 .prose blockquote.wu-story { border: 1px solid var(--line); border-left: 4px solid var(--green); }
@@ -161,11 +161,19 @@ a.page-num:active, a.page-btn:active { transform: scale(0.97); }
 .crumbs-page .crumbs { width: min(100% - 2 * var(--gutter), 740px); }
 .page .prose h2:first-child::before { display: none; }
 .updated { font-size: 0.84rem; color: var(--fg-soft); margin-bottom: 1.6em; }
+/* the list of sections that opens a long legal page */
+.onpage { margin: 0 0 2.4em; padding: 20px 24px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-card); font-size: 0.96rem; line-height: 1.5; }
+.onpage__title { margin: 0 0 0.7em !important; font-weight: 700; }
+.onpage ol { margin: 0 0 0.6em; columns: 2; column-gap: 2.4em; }
+.onpage li { break-inside: avoid; margin-bottom: 0; padding-left: 0.1em; }
+.onpage a { display: block; width: fit-content; padding-block: 0.34em; }
+@media (max-width: 600px) { .onpage ol { columns: 1; } .onpage a { padding-block: 0.7em; } }
+.prose h3[id], .prose h2[id] { scroll-margin-top: 12px; }
 .panel-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin: 1.6em 0; }
 .panel { padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-card); }
 .panel h3 { margin: 0 0 8px !important; font: 700 1.05rem/1.3 var(--font); }
 .panel p { margin: 0 !important; font-size: 0.95rem; color: var(--fg-soft); }
-.callout { margin: 2.4em 0 0; padding: 22px 24px; border: 1px solid var(--gold); border-radius: var(--radius); background: color-mix(in srgb, var(--gold) 9%, var(--bg-card)); }
+.callout { margin: 2.4em 0 0; padding: 22px 24px; border: 1px solid var(--brand); border-radius: var(--radius); background: color-mix(in srgb, var(--brand) 7%, var(--bg-card)); }
 .callout b { display: block; margin-bottom: 6px; }
 .callout a { display: inline-block; padding-block: 0.4rem; margin-block: -0.4rem; overflow-wrap: anywhere; }
 .credits-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1em 0 2em; }
@@ -186,6 +194,20 @@ a.page-num:active, a.page-btn:active { transform: scale(0.97); }
   .credits-table td { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 8px; padding: 4px 0; border: 0; overflow-wrap: anywhere; }
   .credits-table td::before { content: attr(data-label); color: var(--fg-soft); font-size: 0.8125rem; }
   .credits-table td a { display: inline-block; padding-block: 0.5rem; margin-block: -0.5rem; }
+}
+
+/* a policy table on a phone: each row becomes a block, its first cell the title, the other cells under their column's name */
+.stack__label { display: none; }
+@media (max-width: 640px) {
+  .table-scroll:has(.stack) { border: 0; overflow: visible; }
+  .table-scroll table.stack { min-width: 0; font-size: 0.9375rem; }
+  table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; }
+  table.stack tr { padding: 14px 16px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-card); }
+  .prose table.stack tbody tr td { padding: 0; border: 0; background: none; overflow-wrap: anywhere; }
+  .prose table.stack tbody tr td + td { margin-top: 10px; }
+  table.stack td:first-child { font-weight: 700; }
+  .stack__label { display: block; margin-bottom: 1px; font-size: 0.8125rem; font-weight: 600; color: var(--fg-soft); }
 }
 
 /* touch, scroll and focus polish */
@@ -222,7 +244,7 @@ h1, h2, h3 { text-wrap: balance; }
 .search-esc { border: 1px solid var(--line); background: transparent; color: var(--fg-soft); border-radius: 8px; padding: 0.2rem 0.6rem; font: inherit; font-size: 0.875rem; cursor: pointer; }
 .search-results { overflow-y: auto; padding: 0.6rem; }
 .search-hint { padding: 1.25rem 1rem; text-align: center; color: var(--fg-soft); margin: 0; }
-.search-results .result mark { background: #ffe066; color: #111; border-radius: 3px; padding: 0 0.1em; }
+.search-results .result mark { background: color-mix(in srgb, var(--brand) 22%, transparent); color: inherit; border-radius: 3px; padding: 0 0.1em; }
 .search-all { display: block; text-align: center; padding: 0.9rem; font-weight: 700; color: var(--link); text-decoration: none; }
 .search-all { transition: color 0.25s; }
 .search-all:hover, .search-all:focus-visible { color: var(--hover-green); }

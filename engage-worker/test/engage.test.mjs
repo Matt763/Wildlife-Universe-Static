@@ -307,3 +307,66 @@ test('with Turnstile switched on, a comment needs a real token from one of our o
   assert.equal(good.status, 201);
   assert.equal(good.json.status, 'approved');
 });
+
+/* ---------- a very busy article: paging by cursor, replies capped and paged ---------- */
+// rows go straight into the database: the public route's speed limits would make a few thousand comments take minutes
+async function seed(env, slug, tops, repliesOf = {}) {
+  const st = [env.DB.prepare('INSERT OR IGNORE INTO post_stats(slug) VALUES(?)').bind(slug)];
+  for (let i = 0; i < tops; i++) st.push(env.DB.prepare("INSERT INTO comments(id, slug, parent_id, name, body, status, created) VALUES(?, ?, NULL, 'Amina', ?, 'approved', ?)").bind(i + 1, slug, `Top comment number ${i + 1}`, 1000 + Math.floor(i / 3)));   // three share each timestamp
+  let id = tops;
+  for (const [parent, n] of Object.entries(repliesOf)) for (let k = 0; k < n; k++) st.push(env.DB.prepare("INSERT INTO comments(id, slug, parent_id, name, body, status, created) VALUES(?, ?, ?, 'Sven', ?, 'approved', ?)").bind(++id, slug, Number(parent), `Reply ${k + 1} to ${parent}`, 5000 + Math.floor(k / 2)));
+  for (let i = 0; i < st.length; i += 50) await env.DB.batch(st.slice(i, i + 50));
+}
+
+test('a busy article pages by cursor: every conversation once, newest first, none lost when one is posted meanwhile', async () => {
+  const env = makeEnv(); const c = client(env);
+  await seed(env, SLUG, 95);
+  const seen = [];
+  let r = (await c.call('GET', `/v1/posts/${SLUG}?rl=3`)).json;
+  assert.equal(r.comments.length, 20); assert.ok(r.more); assert.match(r.cursor, /^\d+\.\d+$/);
+  seen.push(...r.comments.map((x) => x.id));
+  // someone posts while the reader is on page one: with ?offset the second page would repeat a comment, with the cursor it does not
+  await env.DB.prepare("INSERT INTO comments(id, slug, parent_id, name, body, status, created) VALUES(9000, ?, NULL, 'Late', 'Posted meanwhile', 'approved', 99999)").bind(SLUG).run();
+  let pages = 1;
+  while (r.more) { r = (await c.call('GET', `/v1/posts/${SLUG}?rl=3&before=${r.cursor}`)).json; seen.push(...r.comments.map((x) => x.id)); assert.ok(++pages < 10); }
+  assert.equal(pages, 5);
+  assert.equal(seen.length, 95); assert.equal(new Set(seen).size, 95);
+  assert.deepEqual(seen, Array.from({ length: 95 }, (_, i) => 95 - i));   // newest first, ties broken by id
+  assert.equal(r.cursor, undefined);
+  assert.equal((await c.call('GET', `/v1/posts/${SLUG}?before=nonsense`)).status, 400);
+});
+
+test('replies are capped per conversation and the rest come a page at a time', async () => {
+  const env = makeEnv(); const c = client(env);
+  await seed(env, SLUG, 25, { 25: 47, 24: 2, 3: 30 });
+  const page = (await c.call('GET', `/v1/posts/${SLUG}?rl=3`)).json;
+  const big = page.comments.find((x) => x.id === 25), small = page.comments.find((x) => x.id === 24), none = page.comments.find((x) => x.id === 23);
+  assert.equal(big.replies.length, 3); assert.equal(big.replyCount, 47);
+  assert.deepEqual(big.replies.map((x) => x.body), ['Reply 1 to 25', 'Reply 2 to 25', 'Reply 3 to 25']);
+  assert.equal(small.replies.length, 2); assert.equal(small.replyCount, 2);
+  assert.equal(none.replies.length, 0); assert.equal(none.replyCount, 0);
+  assert.ok(JSON.stringify(page).length < 12000);
+  // the rest of the big conversation, 20 at a time, oldest first, starting after the ones already shown
+  const got = big.replies.map((x) => x.id);
+  let r = (await c.call('GET', `/v1/comments/25/replies?after=${big.replies[2].at}.${big.replies[2].id}`)).json;
+  assert.equal(r.replies.length, 20); assert.ok(r.more);
+  got.push(...r.replies.map((x) => x.id));
+  r = (await c.call('GET', `/v1/comments/25/replies?after=${r.cursor}`)).json; got.push(...r.replies.map((x) => x.id));
+  r = (await c.call('GET', `/v1/comments/25/replies?after=${r.cursor}`)).json; got.push(...r.replies.map((x) => x.id));
+  assert.equal(r.more, undefined);
+  assert.equal(got.length, 47); assert.equal(new Set(got).size, 47);
+  assert.deepEqual(got, got.slice().sort((a, b) => a - b));
+  // a reply is not a conversation, and neither is a comment that does not exist
+  assert.equal((await c.call('GET', `/v1/comments/${got[0]}/replies`)).status, 404);
+  assert.equal((await c.call('GET', '/v1/comments/77777/replies')).status, 404);
+  assert.equal((await c.call('GET', '/v1/comments/25/replies?after=x')).status, 400);
+});
+
+test('a page that does not ask for a reply limit still gets whole conversations, but never more than 200 replies each', async () => {
+  const env = makeEnv(); const c = client(env);
+  await seed(env, SLUG, 3, { 3: 260, 2: 4 });
+  const page = (await c.call('GET', `/v1/posts/${SLUG}`)).json;
+  assert.equal(page.comments.find((x) => x.id === 3).replies.length, 200);
+  assert.equal(page.comments.find((x) => x.id === 3).replyCount, 260);
+  assert.equal(page.comments.find((x) => x.id === 2).replies.length, 4);   // the big conversation no longer eats the others' share
+});

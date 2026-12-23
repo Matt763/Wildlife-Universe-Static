@@ -970,5 +970,40 @@
   "card": true,
   "og": true,
   "f": 0.42
+ },
+ "follow": {
+  "caption": "Mountain gorilla in Bwindi Impenetrable Forest, Uganda",
+  "clear": 0.42,
+  "wide": {
+   "w": 7756,
+   "h": 3878,
+   "avif": [
+    1280,
+    1920,
+    2560,
+    3840,
+    5120,
+    7680
+   ],
+   "webp": [
+    1280,
+    1920,
+    2560
+   ]
+  },
+  "tall": {
+   "w": 4720,
+   "h": 4496,
+   "avif": [
+    720,
+    1080,
+    1440,
+    2160
+   ],
+   "webp": [
+    720,
+    1080
+   ]
+  }
  }
 }

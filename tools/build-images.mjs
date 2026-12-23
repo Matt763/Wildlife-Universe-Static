@@ -249,12 +249,25 @@ function logos() {
   const [w, h] = size(file);
   const raw = decode(file, 'null', 'rgba');
   encode(raw, w, h, 'rgba', null, [...WEBP(92), '-pix_fmt', 'yuva420p'], join(OUT, 'logo.webp'));
+  // The logo for dark grounds (the header and the footer): the rule and the word "Wildlife" in white, the word "Universe" in the
+  // site's accent green #080 (owner, 2026-12-22). In media-src/logo.png the emblem ends at column 81 of 300, the rule sits at 92 to 98,
+  // the words start at 107; "Wildlife" fills rows 3 to 38 of 79 and "Universe" rows 41 to 75, with rows 39 and 40 empty between them.
+  // Only the colour is replaced; the alpha channel keeps the letters' own edges.
   const white = Buffer.from(raw);
+  const wordsFrom = Math.round(w * 0.345), universeFrom = Math.round(h * 0.5);
   for (let y = 0; y < h; y++) for (let x = Math.round(w * 0.3); x < w; x++) {
     const i = (y * w + x) * 4;
-    white[i] = white[i + 1] = white[i + 2] = 255;
+    if (x >= wordsFrom && y >= universeFrom) { white[i] = 0; white[i + 1] = 0x88; white[i + 2] = 0; }
+    else white[i] = white[i + 1] = white[i + 2] = 255;
   }
   encode(white, w, h, 'rgba', null, [...WEBP(92), '-pix_fmt', 'yuva420p'], join(OUT, 'logo-white.webp'));
+  // the same logo for light grounds (the header over a daylight hero): the rule and "Wildlife" in the dark ink #14261c, "Universe" in #080
+  const ink = Buffer.from(white);
+  for (let y = 0; y < h; y++) for (let x = Math.round(w * 0.3); x < w; x++) {
+    const i = (y * w + x) * 4;
+    if (!(x >= wordsFrom && y >= universeFrom)) { ink[i] = 0x14; ink[i + 1] = 0x26; ink[i + 2] = 0x1c; }
+  }
+  encode(ink, w, h, 'rgba', null, [...WEBP(92), '-pix_fmt', 'yuva420p'], join(OUT, 'logo-ink.webp'));
   const fav = join(SRC, 'favicon.png');
   for (const [s, name] of [[48, 'favicon-48.png'], [180, 'apple-touch-icon.png'], [192, 'icon-192.png'], [512, 'icon-512.png']]) {
     run(['-i', fav, '-vf', `scale=${s}:${s}:flags=lanczos`, '-frames:v', '1', '-pix_fmt', 'rgba', join(OUT, name)]);
@@ -264,8 +277,8 @@ function logos() {
 }
 
 const only = process.argv.slice(2);
-// start clean, but keep what the Python tools in tools/ make (cutouts/, habitats/, stories/, sections/); this script does not
-if (!only.length && existsSync(OUT)) for (const f of readdirSync(OUT)) if (!['cutouts', 'habitats', 'stories', 'sections'].includes(f)) rmSync(join(OUT, f), { recursive: true, force: true });
+// start clean, but keep what the other tools in tools/ make (cutouts/, habitats/, stories/, sections/, follow/); this script does not
+if (!only.length && existsSync(OUT)) for (const f of readdirSync(OUT)) if (!['cutouts', 'habitats', 'stories', 'sections', 'follow'].includes(f)) rmSync(join(OUT, f), { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 mkdirSync(join(ROOT, 'content'), { recursive: true });
 let manifest = {};

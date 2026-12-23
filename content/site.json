@@ -189,6 +189,7 @@
       "accent": "#5dc23a",
       "image": "lions",
       "layout": "bird",
+      "atlas": "lion",
       "cutout": "animals-lion",
       "headline": [
         "Animals",
@@ -226,7 +227,7 @@
       "kicker": "Insect field guide",
       "text": "Beetles, butterflies, bees, flies, dragonflies and more, grouped by insect order.",
       "cardText": "Beetles, butterflies, bees & more",
-      "accent": "#c88020",
+      "accent": "#008800",
       "image": "butterfly",
       "layout": "caption",
       "focus": 0.5,
@@ -433,5 +434,6 @@
       "desc": "Not Evaluated species have not yet been assessed against the IUCN Red List criteria. Their conservation status is unknown - they may be common and secure, or they may be at risk. Formal assessment is the prerequisite for prioritisation, funding, and protection."
     }
   },
-  "faq": false
+  "faq": false,
+  "readerGlass": true
 }

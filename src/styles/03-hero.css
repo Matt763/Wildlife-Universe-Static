@@ -48,7 +48,7 @@
 /* slider */
 .hero__dots { display: none; }
 .hero--slider { touch-action: pan-y pinch-zoom; }
-/* utility pages (search, about, credits, legal): a shorter photo header, so the search box and the first lines of text show on the first screen */
+/* search and the newsletter page: a shorter photo header, so the search box and the first lines show on the first screen (the site and legal pages have the full-screen hero) */
 .hero--compact { height: clamp(min(340px, 100svh), 52svh, 540px); min-height: 0; }
 @media (max-height: 560px) and (min-aspect-ratio: 8/5) { .hero--compact { height: max(250px, 62svh); } }   /* a sideways swipe changes the slide, a vertical one still scrolls the page */
 .js .hero--slider .slide { opacity: 0; visibility: hidden; transition: opacity 1.1s ease, visibility 0s linear 1.1s; }
@@ -110,14 +110,14 @@
 .is-resizing .fcard { transition: none; }
 .fcard::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; opacity: var(--ov, 0); transition: opacity 0.4s; pointer-events: none; }
 .fcard::after { inset: auto 0 0 0; height: 65%; background: linear-gradient(to top, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.45) 50%, transparent); }
-.fcard.is-active { cursor: default; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--gold) 55%, transparent), 0 16px 28px -16px rgba(0, 0, 0, 0.5); }
+.fcard.is-active { cursor: default; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--brand) 70%, transparent), 0 16px 28px -16px rgba(0, 0, 0, 0.5); }
 .fcard.is-active:hover img { transform: none; }
 .fcard__text { position: absolute; z-index: 2; inset: auto 0 0 0; display: flex; flex-direction: column; align-items: center; padding: 0 10px 14px; text-align: center; }
 .fcard b { font-size: max(12px, calc(var(--cw) * 0.056)); line-height: 1.15; color: rgba(255, 255, 255, 0.58); text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .fcard small, .fcard__cta { display: none; }
 .fcard.is-active b { font-size: max(17px, calc(var(--cw) * 0.085)); color: #fff; -webkit-line-clamp: unset; line-clamp: unset; }
 .fcard.is-active small { display: block; margin-top: 4px; font-size: max(12.5px, calc(var(--cw) * 0.048)); color: rgba(255, 255, 255, 0.82); }
-.fcard.is-active .fcard__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 40px; max-width: 100%; padding: 8px 18px; border-radius: 99px; background: var(--gold); color: #1a1208; font: 700 0.8125rem/1.15 var(--display); letter-spacing: 0.01em; text-align: center; transition: filter 0.2s, transform 0.2s; }
+.fcard.is-active .fcard__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; min-height: 40px; max-width: 100%; padding: 8px 18px; border-radius: 99px; background: var(--brand); color: #fff; font: 700 0.8125rem/1.15 var(--display); letter-spacing: 0.01em; text-align: center; transition: filter 0.2s, transform 0.2s; }
 .fcard__cta::after { content: "\2192"; }
 .is-narrow .fcard.is-active .fcard__cta { padding-inline: 12px; }
 .is-narrow .fcard__cta::after { display: none; }
@@ -134,6 +134,6 @@
 .flow__dots button { display: grid; place-items: center; width: 28px; height: 28px; }
 .flow__dots button::before { content: ""; width: 8px; height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--fg) 28%, transparent); transition: width 0.4s var(--ease), background-color 0.3s; }
 @media (hover: hover) { .flow__dots button:hover::before { background: color-mix(in srgb, var(--fg) 55%, transparent); } }
-.flow__dots button[aria-current]::before { width: 28px; background: var(--gold); }
+.flow__dots button[aria-current]::before { width: 28px; background: var(--brand); }
 @media (prefers-reduced-motion: reduce) { .fcard, .fcard::before, .flow__arrow, .flow__dots button::before { transition: none; } }
 @media (max-width: 640px) { .hero__meta { gap: 4px 14px; } .hero__meta .sep { display: none; } }

@@ -26,7 +26,7 @@
    "name": "Snakes",
    "strap": "The ones that kill, the cobras and mambas, the vipers and the harmless majority",
    "species": 68,
-   "glow": "#8a6a3a",
+   "glow": "#008800",
    "buyUrl": "",
    "photo": {
     "artist": "Bernard DUPONT from FRANCE",
@@ -71,7 +71,7 @@
    "name": "Birds",
    "strap": "The eyes of the bush, and how a guide learns to borrow them",
    "species": 167,
-   "glow": "#c9852a",
+   "glow": "#008800",
    "buyUrl": "",
    "photo": {
     "artist": "Chitrapa",
@@ -86,7 +86,7 @@
    "name": "Fish",
    "strap": "The Rift lakes, the rivers and the reef",
    "species": 85,
-   "glow": "#c9a800",
+   "glow": "#008800",
    "buyUrl": "",
    "photo": {
     "artist": "Ged 02 (English Wikipedia)",
@@ -125,7 +125,7 @@
    "name": "Insects",
    "strap": "The bees, the ants, the vectors and the recyclers",
    "species": 94,
-   "glow": "#b8741a",
+   "glow": "#008800",
    "buyUrl": "",
    "photo": {
     "artist": "Scott Bauer, USDA Agricultural Research Service",

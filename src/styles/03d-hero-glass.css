@@ -40,7 +40,8 @@
   transform: translate3d(calc(var(--px, 0) * 5px), calc(var(--py, 0) * 3px), 0); transition: transform 0.9s var(--ease);
 }
 .glass__eyebrow { margin: 0; font: 500 clamp(0.8125rem, 0.9vw, 0.9375rem) / 1.2 var(--display); letter-spacing: 0.02em; color: rgba(243, 247, 241, 0.84); }
-.glass__title { align-self: center; justify-self: end; margin: 0; text-align: right; font: 700 min(5.6vw, 11svh, calc((100vw - var(--px-in) * 2 - max(var(--pw), 36%) - 14vw) / (var(--n, 8) * 0.56))) / 1.02 var(--display); letter-spacing: -0.02em; text-wrap: balance; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35); }
+/* the name starts on the same left edge as the label, the Latin name and the text, and sits directly above the Latin name */
+.glass__title { align-self: end; justify-self: start; margin: 0 0 clamp(10px, 2svh, 20px); text-align: left; font: 700 min(4.6vw, 9.5svh, calc((100vw - var(--px-in) * 2 - max(var(--pw), 36%) - 14vw) / var(--tw, 4.5))) / 1.02 var(--display); letter-spacing: -0.02em; text-wrap: balance; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35); }
 .glass__title .line { display: block; }
 .glass__title .nb { white-space: nowrap; }
 .glass__name { margin: 0; font: italic 400 clamp(1.15rem, min(2vw, 3.8svh), 1.9rem) / 1.2 var(--serif); color: var(--g-ink); }
@@ -72,7 +73,7 @@
   .glass__photo { left: calc(var(--px-in) + 12px); right: calc(var(--px-in) + 12px); width: auto; top: calc(var(--pt) + 12px); bottom: auto; height: calc(var(--ph) * 0.4); }
   .glass__copy { left: calc(var(--px-in) + 18px); right: calc(var(--px-in) + 18px); top: calc(var(--pt) + var(--ph) * 0.5); bottom: var(--pb); padding: 6px 0 14px; grid-template-rows: auto auto auto 1fr auto; align-content: start; }
   .glass__eyebrow { display: none; }
-  .glass__title { grid-row: 1; align-self: start; justify-self: start; text-align: left; font-size: min(14vw, 8.6svh, calc((100vw - var(--px-in) * 2 - 36px) / (var(--n, 8) * 0.6))); }
+  .glass__title { grid-row: 1; align-self: start; justify-self: start; margin: 0; text-align: left; font-size: min(14vw, 8.6svh, calc((100vw - var(--px-in) * 2 - 36px) / var(--tw, 4.8))); }
   .glass__name { grid-row: 2; margin-top: 6px; font-size: clamp(1rem, 4.4vw, 1.3rem); }
   .glass__rule, .glass__text { display: none; }
   .glass__pills { grid-row: 5; align-self: end; margin-top: 10px; gap: 8px; }
@@ -85,7 +86,7 @@
   .glass__photo { left: calc(var(--px-in) + 10px); right: auto; width: 34%; top: calc(var(--pt) + 10px); bottom: calc(var(--pb) + 10px); height: auto; }
   .glass__copy { left: calc(var(--px-in) + max(var(--pw), 34%) + 20px); right: calc(var(--px-in) + 20px); top: var(--pt); bottom: var(--pb); padding: 10px 0; grid-template-rows: auto 1fr auto; }
   .glass__eyebrow, .glass__rule, .glass__text { display: none; }
-  .glass__title { grid-row: 1; align-self: start; justify-self: end; text-align: right; font-size: min(5.4vw, 17svh); }
+  .glass__title { grid-row: 1; align-self: start; justify-self: start; margin: 0; text-align: left; font-size: min(5.4vw, 17svh); }
   .glass__name { grid-row: 2; align-self: end; }
   .glass__pills { grid-row: 3; margin-top: 8px; }
   .glass__pills a { min-height: 44px; padding: 0 14px; }

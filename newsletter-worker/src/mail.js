@@ -25,7 +25,9 @@ export async function sendBatch(env, mails, key) {
   return r.ok;
 }
 
-const INK = '#16231a', MUTED = '#5b6b60', GREEN = '#1f7a3a', GOLD = '#d9a93a', BG = '#eef2ec';
+// The site's colours (2026-12-22): the accent green #080 for buttons, links and labels, the warm paper and ink of the reading area,
+// the dark ink of the header. No gold.
+const INK = '#1f1b16', SOFT = '#3d362e', MUTED = '#5e554a', BRAND = '#008800', BG = '#f1ede5', CARD = '#fdfcf9', LINE = '#e8e3d9', HEAD = '#14261c';
 
 function frame(env, { preheader, body, foot }) {
   const site = env.SITE_ORIGIN;
@@ -33,14 +35,14 @@ function frame(env, { preheader, body, foot }) {
 <body style="margin:0;padding:0;background:${BG};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${BG};">${esc(preheader)}&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${BG};"><tr><td align="center" style="padding:24px 12px;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:14px;overflow:hidden;font-family:Helvetica,Arial,sans-serif;color:${INK};">
-<tr><td style="background:#0f1d14;padding:18px 24px;"><a href="${site}/" style="text-decoration:none;"><img src="${site}/img/icon-192.png" width="36" height="36" alt="" style="vertical-align:middle;border:0;border-radius:50%;"><span style="vertical-align:middle;margin-left:10px;font-family:Georgia,serif;font-size:20px;font-weight:bold;color:${GOLD};">Wildlife Universe</span></a></td></tr>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${CARD};border-radius:14px;overflow:hidden;font-family:Helvetica,Arial,sans-serif;color:${INK};">
+<tr><td style="background:${HEAD};padding:18px 24px;"><a href="${site}/" style="text-decoration:none;"><img src="${site}/img/icon-192.png" width="36" height="36" alt="" style="vertical-align:middle;border:0;border-radius:50%;"><span style="vertical-align:middle;margin-left:10px;font-family:Georgia,serif;font-size:20px;font-weight:bold;color:#ffffff;">Wildlife <span style="color:${BRAND};">Universe</span></span></a></td></tr>
 <tr><td style="padding:28px 24px 8px 24px;font-size:16px;line-height:1.55;">${body}</td></tr>
-<tr><td style="padding:20px 24px 26px 24px;font-size:12.5px;line-height:1.5;color:${MUTED};border-top:1px solid #e3e9e1;">${foot}</td></tr>
+<tr><td style="padding:20px 24px 26px 24px;font-size:12.5px;line-height:1.5;color:${MUTED};border-top:1px solid ${LINE};">${foot}</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
-const button = (href, label) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0;"><tr><td style="background:${GREEN};border-radius:999px;"><a href="${esc(href)}" style="display:inline-block;padding:13px 26px;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;">${esc(label)}</a></td></tr></table>`;
+const button = (href, label) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0;"><tr><td style="background:${BRAND};border-radius:999px;"><a href="${esc(href)}" style="display:inline-block;padding:13px 26px;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;">${esc(label)}</a></td></tr></table>`;
 
 const footFor = (env, unsub) => `You are getting this because you subscribed at ${esc(env.SITE_ORIGIN.replace('https://', ''))}. ${unsub ? `<a href="${esc(unsub)}" style="color:${MUTED};text-decoration:underline;">Unsubscribe</a> at any time. ` : ''}Questions? Reply to this email.`;
 
@@ -70,10 +72,10 @@ export function digestMail(env, to, unsub, items, extra) {
   const subject = n === 1 ? `New on Wildlife Universe: ${items[0].title}` : `New on Wildlife Universe: ${items[0].title} and ${n - 1} more`;
   const cards = items.map((it) => `<tr><td style="padding:0 0 26px 0;">
 ${it.image ? `<a href="${esc(it.link)}"><img src="${esc(it.image)}" width="512" alt="" style="display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:10px;"></a>` : ''}
-${it.category ? `<p style="margin:12px 0 2px 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:${GREEN};font-weight:bold;">${esc(it.category)}</p>` : ''}
+${it.category ? `<p style="margin:12px 0 2px 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:${BRAND};font-weight:bold;">${esc(it.category)}</p>` : ''}
 <h2 style="margin:${it.category ? 0 : 12}px 0 6px 0;font-family:Georgia,serif;font-size:21px;line-height:1.25;"><a href="${esc(it.link)}" style="color:${INK};text-decoration:none;">${esc(it.title)}</a></h2>
-<p style="margin:0 0 8px 0;font-size:15px;color:#2f3f35;">${esc(it.description)}</p>
-<a href="${esc(it.link)}" style="font-size:14px;font-weight:bold;color:${GREEN};text-decoration:none;">Read the article &rarr;</a></td></tr>`).join('');
+<p style="margin:0 0 8px 0;font-size:15px;color:${SOFT};">${esc(it.description)}</p>
+<a href="${esc(it.link)}" style="font-size:14px;font-weight:bold;color:${BRAND};text-decoration:none;">Read the article &rarr;</a></td></tr>`).join('');
   const more = extra > 0 ? `<p style="margin:0 0 4px 0;">And ${extra} more new ${extra === 1 ? 'article' : 'articles'} on the site.</p>${button(`${env.SITE_ORIGIN}/latest/`, 'See everything new')}` : '';
   const body = `<h1 style="margin:0 0 18px 0;font-family:Georgia,serif;font-size:24px;line-height:1.25;">${n === 1 ? 'A new article is up' : `${n} new articles are up`}</h1><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${cards}</table>${more}`;
   const text = `${n === 1 ? 'A new article is up' : `${n} new articles are up`} on Wildlife Universe\n\n${items.map((it) => `${it.title}\n${it.description}\n${it.link}\n`).join('\n')}${extra > 0 ? `\nAnd ${extra} more: ${env.SITE_ORIGIN}/latest/\n` : ''}\nUnsubscribe: ${unsub}\n`;

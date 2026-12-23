@@ -1,0 +1,48 @@
+/* Wildlife Universe: scrollbars
+   The track takes the surface it sits on and the thumb (the indicator) is the site green #080, in both themes (owner, 2026-12-23).
+   - Firefox, and phones and tablets: the two standard properties. A phone draws its own thin bar only while a finger scrolls;
+     where its browser lets the bar be coloured, it is green.
+   - Chromium and Safari with a mouse or trackpad: a slim pill drawn with the ::-webkit-scrollbar parts. A browser ignores those
+     parts as soon as scrollbar-color is set, so the second block switches the standard property off before it styles them.
+   The colours are written out (not var()) inside the ::-webkit-scrollbar parts because older Safari does not resolve custom properties there.
+   Carousels that hide their bar on purpose keep it hidden: their own rules are more specific than anything here. */
+/* --sb-thumb is its own name on purpose: article pages give --brand the colour of the animal, and the bar must stay green there too */
+:root { --sb-thumb: #080; --sb-track: #e9e9e6; }
+:root[data-theme="dark"] { --sb-track: #141a14; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sb-track: #141a14; } }
+
+html { scrollbar-color: var(--sb-thumb) var(--sb-track); }
+body { scrollbar-color: var(--sb-thumb) transparent; }   /* inherited by every scroller inside the page, whatever surface it is on */
+
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  @supports selector(::-webkit-scrollbar) {
+    html, body { scrollbar-color: auto; }
+    ::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    html::-webkit-scrollbar-track { background: #e9e9e6; }
+    html[data-theme="dark"]::-webkit-scrollbar-track { background: #141a14; }
+    ::-webkit-scrollbar-thumb { background: #080 padding-box; border: 3px solid transparent; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:vertical { min-height: 48px; }
+    ::-webkit-scrollbar-thumb:horizontal { min-width: 48px; }
+    ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background-color: #006b00; }
+    html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover, html[data-theme="dark"] ::-webkit-scrollbar-thumb:active,
+    html[data-theme="dark"]::-webkit-scrollbar-thumb:hover, html[data-theme="dark"]::-webkit-scrollbar-thumb:active { background-color: #0a0; }
+    ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+    ::-webkit-scrollbar-corner { background: transparent; }
+  }
+  @media (prefers-color-scheme: dark) {
+    @supports selector(::-webkit-scrollbar) {
+      html:not([data-theme="light"])::-webkit-scrollbar-track { background: #141a14; }
+    }
+  }
+}
+
+/* scrollers that ask for a thin bar take the standard path in every browser, so they name the green themselves */
+.js .rtoc__box > ol { scrollbar-color: var(--sb-thumb) transparent; }
+/* the rows of the home and section pages (the wildlife circles, the cards under the hero, the carousels) show no bar, in every
+   engine (owner, 2026-12-23): they are moved by swipe, trackpad, shift + wheel, the arrow keys or their own arrows */
+.rail, .cards-row__list, .srow__track, .bflow__track, .dflow__track { scrollbar-width: none; -ms-overflow-style: none; }
+.rail::-webkit-scrollbar, .cards-row__list::-webkit-scrollbar, .srow__track::-webkit-scrollbar, .bflow__track::-webkit-scrollbar, .dflow__track::-webkit-scrollbar { display: none; }
+
+@media (forced-colors: active) { html, body, .js .rtoc__box > ol { scrollbar-color: auto; } }
+@media print { html { scrollbar-color: auto; } }
