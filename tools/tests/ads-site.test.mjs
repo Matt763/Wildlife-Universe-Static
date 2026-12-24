@@ -1,0 +1,274 @@
+// The ads manager on this site's pages: nothing at all while it is off, the right slots per page kind when it is on,
+// the cookie notice, the legal text that stays true, paging and the service worker.
+//   node --no-warnings --test tools/tests/ads-site.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+import { site, posts, categories, ROOT } from '../../src/lib/data.mjs';
+import { homePage } from '../../src/templates/home.mjs';
+import { categoryPages, labelPages, latestPages, redListPages, searchPage } from '../../src/templates/listing.mjs';
+import { articlePage } from '../../src/templates/article.mjs';
+import { staticPages, notFoundPage, newsletterPage } from '../../src/templates/static.mjs';
+import { adsDefaults, checkAds, PAGE_KINDS } from '../../src/lib/ads-config.mjs';
+import { inTextCount, topBlocks } from '../../src/lib/ads-render.mjs';
+import { CONSENT_KEY } from '../../src/lib/ads.mjs';
+import { fullSetting, KEY, HOST } from './fixtures/ads-setting.mjs';
+
+const COMMITTED = JSON.parse(readFileSync(join(ROOT, 'content', 'site.json'), 'utf8')).ads;
+const cat = categories.find((c) => c.count > 30);
+const labelled = categories.find((c) => c.labels.some((l) => l.count > 3));
+const label = labelled.labels.find((l) => l.count > 3);
+const words = (p) => readFileSync(join(ROOT, 'content', 'posts', `${p.slug}.html`), 'utf8').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+const longPost = posts.find((p) => words(p) > 1200);
+const KIND = { home: 'home', post: 'post', category: 'listing', categoryPage2: 'listing', label: 'listing', latest: 'listing', about: 'page', team: 'page', credits: 'page', privacy: 'legal', cookies: 'legal', terms: 'legal' };
+const NEVER = ['search', 'notFound', 'newsletter', 'contact', 'advertise', 'sitemap', 'redlist'];
+
+// one page of every kind the site builds, with the given setting
+function sample(ads) {
+  const before = site.ads;
+  if (ads === undefined) delete site.ads; else site.ads = ads;
+  try {
+    const st = Object.fromEntries(staticPages().map((p) => [p.path, p.html]));
+    const cats = categoryPages(cat);
+    return {
+      home: homePage(), post: articlePage(longPost).html, category: cats[0].html, categoryPage2: cats[1].html, label: labelPages(labelled, label)[0].html, latest: latestPages()[0].html,
+      about: st['/about/'], team: st['/team/'], credits: st['/credits/'], privacy: st['/legal/privacy/'], cookies: st['/legal/cookies/'], terms: st['/legal/terms/'],
+      search: searchPage().html, notFound: notFoundPage().html, newsletter: newsletterPage().html, contact: st['/contact/'], advertise: st['/advertise/'], sitemap: st['/sitemap/'], redlist: redListPages()[0].html,
+    };
+  } finally { if (before === undefined) delete site.ads; else site.ads = before; }
+}
+// what build.mjs does to a page before it writes it (blank lines and indentation go)
+const built = (h) => h.split('\n').map((l) => l.trim()).filter(Boolean).join('\n');
+const slotsOf = (h) => [...h.matchAll(/data-ads-slot="([A-Za-z]+)"/g)].map((m) => m[1]);
+const SLOT = /<div class="ad-slot[^>]*hidden><span class="ad-slot__label">Advertisements<\/span><div class="ad-slot__box"><\/div><\/div>/g;
+const LINK = '<link rel="stylesheet" href="__ADSCSS__">';
+const SCRIPT = /<script src="__ADSJS__" defer data-consent-key="wu-cookie-consent" data-notice data-cookie-href="\/legal\/cookies\/" data-privacy-href="\/legal\/privacy\/"[^>]*><\/script>/;
+const NO_AD = /Adsterra|Adcash|ad-slot|__ADS|data-ads-slot|data-cookie-choices|wu-cookie-consent|highperformanceformat|acscdn/;
+
+const OFF = sample(undefined);
+const ON = sample(fullSetting());
+
+test('the committed setting is valid and has everything off', () => {
+  assert.deepEqual(COMMITTED, adsDefaults());
+  assert.equal(checkAds(COMMITTED).ok, true);
+});
+
+test('off: every page is byte for byte what it is without the ads manager, whatever is stored under the switches', () => {
+  const masterOff = fullSetting(); masterOff.on = false;
+  const pagesOff = fullSetting(); for (const k of PAGE_KINDS) pagesOff.pages[k] = false;
+  const nothingSet = adsDefaults(); nothingSet.on = true; for (const k of PAGE_KINDS) nothingSet.pages[k] = true;
+  const broken = fullSetting(); broken.units.postTop.phone.host = 'evil.example/"><script>';
+  for (const [name, setting] of Object.entries({ committed: COMMITTED, masterOff, pagesOff, nothingSet, broken, garbage: 'on', nothing: null })) {
+    const got = sample(setting);
+    for (const k of Object.keys(OFF)) assert.equal(built(got[k]), built(OFF[k]), `${name}: ${k}`);
+  }
+  for (const k of Object.keys(OFF)) assert.doesNotMatch(OFF[k], NO_AD, k);
+});
+
+test('on: each kind of page carries its own slots and nothing else changes on it but one stylesheet, one script and honest text', () => {
+  const want = {
+    home: ['homeTop', 'homeMid', 'homeMid'], category: ['listTop', 'listEnd'], categoryPage2: ['listTop', 'listEnd'], label: ['listTop', 'listEnd'], latest: ['listTop', 'listEnd'],
+    about: ['pageEnd'], team: ['pageEnd'], credits: ['pageEnd'], privacy: ['legalEnd'], cookies: ['legalEnd'], terms: ['legalEnd'],
+  };
+  for (const [k, names] of Object.entries(want)) assert.deepEqual(slotsOf(ON[k]), names, k);
+  const post = slotsOf(ON.post);
+  assert.equal(post[0], 'postTop');
+  assert.equal(post[post.length - 1], 'postEnd');
+  const inText = post.slice(1, -1);
+  assert.ok(inText.length >= 5 && inText.length <= 8 && inText.every((n) => n === 'postText'), `a long article carries five to eight in-text ads, got ${inText.length}`);
+  assert.equal(post.includes('postSide'), false, 'the side panel is laid out by reader.js: no slot there on this site');
+  assert.ok(slotsOf(ON.home).length <= 3, 'at most three on the home page');
+  // with the slots, the stylesheet link, the script and the footer link taken away, a page without legal wording is the off page
+  const strip = (h) => built(h.replace(SLOT, '').replace(LINK, '').replace(SCRIPT, '').replace('<li><a href="/legal/cookies/#choice" data-cookie-choices>Cookie choices</a></li>', ''));
+  for (const k of ['home', 'post', 'category', 'categoryPage2', 'label', 'latest', 'team', 'credits', 'terms']) assert.equal(strip(ON[k]), built(OFF[k]), k);
+  for (const k of Object.keys(KIND)) {
+    assert.equal(ON[k].split(LINK).length, 2, `${k}: the stylesheet once`);
+    assert.equal(ON[k].match(new RegExp(SCRIPT.source, 'g')).length, 1, `${k}: the script once`);
+    assert.ok(ON[k].indexOf('__ADSJS__') > ON[k].indexOf('src="__JS__"'), `${k}: after the site's own script`);
+    assert.doesNotMatch(ON[k].replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''), /<script(?![^>]*\bsrc=)[^>]*>[^<]*(?:atOptions|aclib|invoke\.js)/, `${k}: no network code is printed into the page`);
+  }
+});
+
+test('on: the pages that never carry ads hold no slot, no script and no automatic format', () => {
+  for (const k of NEVER) {
+    assert.deepEqual(slotsOf(ON[k]), [], k);
+    assert.doesNotMatch(ON[k], /__ADSJS__|__ADSCSS__|data-auto-|Adsterra|highperformanceformat|acscdn/, k);
+    // all that differs from the off page is the footer's link to the cookie choice (and, on the Advertise page, its two sentences)
+    if (k !== 'advertise') assert.equal(built(ON[k].replace('<li><a href="/legal/cookies/#choice" data-cookie-choices>Cookie choices</a></li>', '')), built(OFF[k]), k);
+  }
+});
+
+test('each page switch works alone, and the master switch rules them all', () => {
+  for (const kind of PAGE_KINDS) {
+    const s = fullSetting();
+    for (const k of PAGE_KINDS) s.pages[k] = k === kind;
+    const got = sample(s);
+    for (const [k, pageKind] of Object.entries(KIND)) {
+      if (pageKind === kind) assert.ok(slotsOf(got[k]).length > 0, `${kind} on: ${k} has slots`);
+      else assert.deepEqual(slotsOf(got[k]), [], `${kind} on: ${k} has none`);
+      const notice = k === 'privacy' || k === 'cookies';
+      assert.equal(got[k].includes('__ADSJS__'), pageKind === kind || notice, `${kind} on: ${k} script`);
+    }
+  }
+});
+
+test('the phone unit and the desktop unit both travel with the slot; a placement with nothing set prints nothing', () => {
+  const top = /<div class="ad-slot ad-slot--postTop" data-ads-slot="postTop" data-phone="([^"]+)" data-desktop="([^"]+)" data-no-listen hidden>/.exec(ON.post);
+  assert.deepEqual([top[1], top[2]], [`adsterra:banner:${HOST}:${KEY}:320x50`, `adsterra:banner:${HOST}:${KEY}:728x90`]);
+  const s = fullSetting();
+  s.units.postTop = { phone: null, desktop: null };
+  s.units.postEnd.desktop = null;
+  s.units.listEnd = { phone: null, desktop: null };
+  const got = sample(s);
+  assert.equal(slotsOf(got.post).includes('postTop'), false);
+  assert.match(got.post, /data-ads-slot="postEnd" data-phone="adsterra:native:[^"]+" data-no-listen hidden>/);
+  assert.deepEqual(slotsOf(got.category), ['listTop']);
+});
+
+test('in-text ads stand between paragraphs of the article, never inside or beside a list, table, figure or heading, and never last', () => {
+  const body = /<div class="prose" id="article">([\s\S]*?)<\/div>\s*(?:<section class="faq|<\/article>)/.exec(ON.post)[1];
+  const blocks = topBlocks(body);
+  const isAd = (b) => body.slice(b.start, b.end).startsWith('<div class="ad-slot');
+  const ads = blocks.map((b, i) => (isAd(b) ? i : -1)).filter((i) => i >= 0);
+  assert.equal(ads.length, slotsOf(ON.post).length - 2);
+  assert.equal(ads.length, Math.min(8, inTextCount(blocks.filter((b) => !isAd(b)).reduce((n, b) => n + b.words, 0))), 'as many as the length of the text allows');
+  for (const i of ads) {
+    assert.equal(blocks[i - 1].kind, 'p', 'a paragraph before');
+    assert.ok(blocks[i + 1], 'never the last thing in the article');
+    assert.equal(blocks[i + 1].kind, 'p', 'a paragraph after');
+  }
+  for (let k = 1; k < ads.length; k++) assert.ok(ads[k] - ads[k - 1] >= 3, 'at least two paragraphs between two ads');
+  assert.ok(ads[0] >= 2, 'the first one comes after the second paragraph at the earliest');
+  // the stored article is untouched: the slots are added when the page is made
+  assert.doesNotMatch(readFileSync(join(ROOT, 'content', 'posts', `${longPost.slug}.html`), 'utf8'), /ad-slot/);
+});
+
+test('listings: the slots stand outside the grid that paging swaps, and the paging code still finds its grid', () => {
+  for (const k of ['category', 'categoryPage2', 'label', 'latest']) {
+    const h = ON[k];
+    const grid = h.indexOf('data-paged'), nav = h.indexOf('<nav class="pagination"'), top = h.indexOf('data-ads-slot="listTop"'), end = h.indexOf('data-ads-slot="listEnd"');
+    assert.ok(top > 0 && top < h.indexOf('<section class="section section--tight" id="articles">'), `${k}: listTop above the list`);
+    assert.ok(end > grid, `${k}: listEnd after the cards`);
+    if (nav > 0) assert.ok(end < nav, `${k}: and before the page numbers`);
+    const gridHtml = /<div class="grid grid--3" data-paged[^>]*>([\s\S]*?)<\/div><div class="ad-slot ad-slot--listEnd"/.exec(h);
+    assert.ok(gridHtml, `${k}: the slot is the grid's next sibling`);
+    assert.doesNotMatch(gridHtml[1], /ad-slot/, `${k}: no slot among the cards`);
+  }
+  // src/js/site.js: both places that look for the grid before the page numbers skip one ad slot (read from the source, not run)
+  const js = readFileSync(join(ROOT, 'src', 'js', 'site.js'), 'utf8');
+  assert.match(js, /const beforeNav = \(nav\) => \{ const el = nav && nav\.previousElementSibling; return el && el\.hasAttribute\('data-ads-slot'\) \? el\.previousElementSibling : el; \};/);
+  assert.match(js, /const pgGrid = pgNav && beforeNav\(pgNav\) && beforeNav\(pgNav\)\.hasAttribute\('data-paged'\) \? beforeNav\(pgNav\) : null;/);
+  assert.match(js, /const grid = beforeNav\(nav\);\n\s*return nav && grid && grid\.hasAttribute\('data-paged'\)/);
+  assert.doesNotMatch(js, /pgNav\.previousElementSibling/);
+});
+
+test('automatic formats run only where a page of that kind may: never on a policy, the search page or the 404', () => {
+  const auto = (h) => (/<script src="__ADSJS__"[^>]*>/.exec(h) || [''])[0].match(/data-auto-[a-z]+="[^"]+"/g) || [];
+  for (const k of ['home', 'post', 'category', 'about']) assert.equal(auto(ON[k]).length, 3, k);
+  for (const k of ['privacy', 'cookies', 'terms', ...NEVER]) assert.deepEqual(auto(ON[k]), [], k);
+  const s = fullSetting();
+  s.auto.popunder.on = false; s.auto.socialBar.on = false;
+  assert.deepEqual(auto(sample(s).post), ['data-auto-autotag="adcash:autotag:abc1defg23"']);
+  // only automatic formats, no banners: the page still loads the script, and holds no slot
+  const only = adsDefaults(); only.on = true; only.pages.post = true; only.auto.autotag = { on: true, tag: fullSetting().auto.autotag.tag };
+  const got = sample(only);
+  assert.deepEqual(slotsOf(got.post), []);
+  assert.equal(auto(got.post).length, 1);
+  assert.equal(got.home.includes('__ADSJS__'), false);
+});
+
+test('the cookie notice: one storage key, the script asks only where ads are, and the footer offers the choice on every page', () => {
+  assert.equal(CONSENT_KEY, 'wu-cookie-consent');
+  const link = '<li><a href="/legal/cookies/#choice" data-cookie-choices>Cookie choices</a></li>';
+  for (const k of Object.keys(ON)) assert.equal(ON[k].split(link).length, 2, `${k}: the footer link`);
+  for (const k of Object.keys(OFF)) assert.equal(OFF[k].includes('data-cookie-choices'), false, k);
+  assert.match(ON.cookies, /<h2 id="choice">\d+\. The cookie notice and your choice<\/h2>/, 'the link has somewhere to land without JavaScript');
+  // the notice is built by ads.js (tools/tests/ads-client.test.mjs); these pages give it its two links
+  assert.match(ON.post, SCRIPT);
+  assert.ok(ON.cookies.includes('__ADSJS__') && ON.privacy.includes('__ADSJS__'), 'the choice can be changed where it is explained');
+  const noLegal = fullSetting(); noLegal.pages.legal = false;
+  const got = sample(noLegal);
+  assert.deepEqual(slotsOf(got.cookies), []);
+  assert.match(got.cookies, SCRIPT, 'also when the policies carry no ads');
+  assert.equal(got.terms.includes('__ADSJS__'), false);
+});
+
+test('legal text: with ads on, no page says the site has no advertising network, and the policies say what really happens', () => {
+  const untrue = [/uses no advertising network/, /No ad networks/, /no third-party ad cookies/, /runs no advertising or cross-site tracking/, /Why there is no cookie banner/, /does not interrupt you with a consent banner/, /None of it is used for advertising/, /Nothing is stored for statistics or advertising/];
+  for (const re of untrue) {
+    assert.ok(Object.values(OFF).some((h) => re.test(h)), `${re}: printed today`);
+    for (const [k, h] of Object.entries(ON)) assert.doesNotMatch(h, re, `${k}: ${re}`);
+  }
+  const text = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const privacy = text(ON.privacy), cookies = text(ON.cookies);
+  for (const [name, t] of [['privacy', privacy], ['cookies', cookies]]) {
+    assert.match(t, /Adsterra and Adcash/, `${name}: names the networks`);
+    assert.match(t, /Accept/, `${name}: only after Accept`);
+    assert.match(t, /Cookie choices/, `${name}: how to change the choice`);
+  }
+  assert.match(ON.privacy, /<h2 id="ads">\d+\. Advertising<\/h2>/);
+  assert.match(privacy, /loaded only after you choose Accept in the cookie notice/);
+  for (const what of [/IP address/, /an identifier that does not name you/, /type, its language, the size of the screen/, /cookies or similar data in your browser's local storage/, /on other sites/, /We do not receive that data/]) assert.match(privacy, what);
+  assert.match(privacy, /open in a new tab/, 'automatic formats are on: said so');
+  assert.match(ON.privacy, /href="https:\/\/adsterra\.com\/privacy-policy\/"[^>]*>Adsterra's privacy policy<\/a> and <a href="https:\/\/adcash\.com\/privacy-policy\/"/);
+  assert.match(privacy, /Showing network advertisements Legal ground Your consent, given in the cookie notice/);
+  assert.match(cookies, /wu-cookie-consent Kind Local storage What it holds Your answer to the cookie notice: accepted or rejected/);
+  assert.match(cookies, /Nothing is loaded from an advertising network before you press Accept/);
+  assert.match(text(ON.about), /shows advertisements supplied by the advertising networks Adsterra and Adcash, and only to readers who accept them/);
+  assert.match(text(ON.advertise), /separate from the network advertisements described in the privacy policy/);
+
+  // one network only, no automatic format: the text names that one and says nothing of new tabs
+  const one = fullSetting();
+  one.auto = adsDefaults().auto;
+  for (const u of Object.values(one.units)) for (const d of ['phone', 'desktop']) if (u[d] && u[d].network === 'adcash') u[d] = null;
+  const single = sample(one);
+  assert.match(text(single.privacy), /from the advertising network Adsterra\./);
+  assert.doesNotMatch(single.privacy + single.cookies + single.about, /Adcash|open in a new tab/);
+
+  // off: the old wording is printed, untouched
+  assert.match(OFF.cookies, /<h2 id="banner">\d+\. Why there is no cookie banner<\/h2>/);
+  assert.doesNotMatch(OFF.privacy, /id="ads"/);
+});
+
+test('nothing printed for an ad can break out of its attribute: the page carries checked fields only', () => {
+  for (const [k, h] of Object.entries(ON)) {
+    for (const m of h.matchAll(/data-(?:phone|desktop|auto-[a-z]+)="([^"]*)"/g)) assert.match(m[1], /^[a-z0-9:.\/x-]+$/, `${k}: ${m[1]}`);
+    assert.doesNotMatch(h, /<script[^>]+src="(?:https?:)?\/\/(?!static\.cloudflareinsights\.com)/, `${k}: no network script tag is printed, ads.js adds them after Accept`);
+  }
+});
+
+test('the service worker: the page cache is named after the ads setting, so a change of it drops the saved pages', () => {
+  const sw = readFileSync(join(ROOT, 'src', 'js', 'sw.js'), 'utf8');
+  assert.match(sw, /PAGES = 'wu-pages-v1__PAGES_TAG__'/);
+  assert.match(sw, /for \(const k of await caches\.keys\(\)\) if \(!KEEP\.includes\(k\)\) await caches\.delete\(k\);/);
+  const build = readFileSync(join(ROOT, 'build.mjs'), 'utf8');
+  assert.match(build, /\.replace\('__PAGES_TAG__', ADS_ON \? '-ads-' \+ hash\(JSON\.stringify\(site\.ads\)\) : ''\)/);
+  // ads are never started in a page that is only prerendered (site.js asks the browser to prerender on hover): ads.js waits
+  const ads = readFileSync(join(ROOT, 'src', 'js', 'ads.js'), 'utf8');
+  assert.match(ads, /doc\.prerendering/);
+  assert.match(ads, /prerenderingchange/);
+});
+
+test('the response headers are not loosened for ads', () => {
+  const headers = readFileSync(join(ROOT, 'static', '_headers'), 'utf8');
+  assert.doesNotMatch(headers, /adsterra|adcash|acscdn|highperformanceformat|unsafe-eval/i);
+});
+
+test('the stylesheet: hidden slots take no room, banners are centred, the notice follows the theme, print hides both', () => {
+  const css = readFileSync(join(ROOT, 'src', 'ads.css'), 'utf8');
+  assert.match(css, /\.ad-slot\[hidden\] \{ display: none; \}/);
+  assert.match(css, /\.ad-slot\.is-armed \{ position: absolute;/);
+  assert.match(css, /\.ad-slot \{[^}]*align-items: center/);
+  assert.match(css, /@media print \{ \.ad-slot, \.ads-consent \{ display: none !important; \} \}/);
+  assert.match(css, /\.ads-consent__card \{[^}]*background: var\(--bg-card\); color: var\(--fg\)/);
+  assert.match(css, /\.ads-consent__actions \{ display: grid; grid-template-columns: 1fr 1fr;/, 'Accept and Decline are the same size');
+  assert.doesNotMatch(css, /url\(|@import|#c9a|gold/i);
+});
+
+test('the shared files are the pinned ones (the Mayobe Bros copies must be the same bytes)', () => {
+  const sha = (f) => createHash('sha256').update(readFileSync(join(ROOT, f))).digest('hex');
+  const pins = JSON.parse(readFileSync(join(ROOT, 'tools', 'tests', 'ads-shared.json'), 'utf8'));
+  assert.deepEqual({ 'ads-config.mjs': sha('src/lib/ads-config.mjs'), 'ads-render.mjs': sha('src/lib/ads-render.mjs'), 'ads.js': sha('src/js/ads.js') }, pins, 'a shared file changed: copy it to the other site and update both pin files');
+});

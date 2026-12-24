@@ -2,6 +2,7 @@ import { html, raw, esc, attr } from '../lib/html.mjs';
 import { site, absolute, redListUrl, posts, categories, catBySlug, postsIn, hasStatus, iucnGroups, IUCN_ORDER, videos, booksData, videoTitle, filmTitle, bySlug, cover, images, plainExcerpt } from '../lib/data.mjs';
 import { hero, icon, pager, postCard, circle, tallCard, avifCover, sectionHead, followTikTok, photoCreditLine, iucnInfo, cutFor, themeStyle, newsletterForm } from './components.mjs';
 import { page } from './layout.mjs';
+import { adsFor, adSlot } from '../lib/ads.mjs';
 import { noGold } from '../lib/palette.mjs';
 import { ID, at, graph, orgNode, teamNode, websiteNode, webPageNode, breadcrumbNode, itemListNode } from '../lib/jsonld.mjs';
 
@@ -278,6 +279,8 @@ export function homePage() {
   const heroHtml = html`<h1 class="sr-only">${site.name}: animals, plants, birds, insects and invertebrates</h1>${hero({ slides, variant: 'slider' })}`;
   const howWhy = posts.filter((p) => /^(how|why)\b/i.test(p.title) || /^(how|why)/i.test(p.label));
 
+  // The ads manager: one banner under the collections and at most two further down, each between two sections.
+  const ad = adsFor('home');
   const main = html`
   <section class="cards-row" aria-label="Featured collections" data-flow><div class="flow">
     <div class="flow__track" data-flow-track>
@@ -295,12 +298,13 @@ export function homePage() {
     </div>
     <div class="flow__dots" data-flow-dots role="group" aria-label="Choose a collection" hidden>${site.slides.map((s, i) => html`<button type="button" data-flow-dot="${i}" aria-label="${s.title}"></button>`)}</div>
   </div></section>
-
+  ${adSlot(ad, 'homeTop')}
   ${latestSection()}
 
   ${railSection({ id: 'animals', eyebrow: 'Animal kingdom', title: 'Explore latest animals', items: mixed(postsIn('animals'), 14), link: { href: '/animals/', label: 'All animals' } })}
   ${popular()}
   ${spotlight()}
+  ${adSlot(ad, 'homeMid')}
   ${insectPosts.length ? railSection({ id: 'insects', eyebrow: 'Insect world', title: 'Explore latest insects', items: mixed(insectPosts, 14), link: { href: '/insects/', label: 'All insects' } }) : ''}
   <section class="section" id="plants"><div class="wrap">
     ${sectionHead({ eyebrow: 'Flora', title: 'Latest plants', link: { href: '/plants/', label: 'All plants' } })}
@@ -312,6 +316,7 @@ export function homePage() {
     ${sectionHead({ eyebrow: 'Browse', title: 'Explore our categories' })}
     <div class="cat-grid">${categories.map((c) => html`<a class="cat-card" href="${c.url}" style="--accent-c:${noGold(c.info.accent)}"><picture><img src="/img/${c.info.image}-card-800.webp" srcset="/img/${c.info.image}-card-480.webp 480w, /img/${c.info.image}-card-800.webp 800w" sizes="(min-width: 1000px) 33vw, 94vw" alt="" width="800" height="500" loading="lazy" decoding="async"></picture><span class="cat-card__body"><span class="cat-card__name">${c.name}</span><span class="cat-card__text">${c.info.cardText}</span><span class="cat-card__count">${c.count} articles</span></span></a>`)}</div>
   </div></section>
+  ${adSlot(ad, 'homeMid')}
   ${howWhy.length >= 3 ? cardSection({ id: 'insights', eyebrow: 'Insights', title: 'Why & how', items: latest(howWhy, 4), alt: true, link: { href: '/posts/why-questions/', label: 'All questions' } }) : ''}
   ${railSection({ id: 'invertebrates', eyebrow: 'Invertebrate realm', title: 'Explore latest invertebrates', items: mixed(invertebratePosts, 14), link: { href: '/invertebrates/', label: 'All invertebrates' }, alt: true })}
   ${shortsSection()}
@@ -323,6 +328,7 @@ export function homePage() {
 
   const after = html`<dialog class="player" id="player" aria-label="Video player"><button class="player__close" type="button" data-player-close aria-label="Close video">${icon('close')}</button><div class="player__frame"></div>${tiktokHandle() ? html`<div class="player__follow" hidden><p class="player__who">${icon('tiktok')}<span><b>${site.name}</b><small>@${tiktokHandle()} on TikTok</small></span></p>${followTikTok(tiktokHandle(), 'Follow', 'btn btn--solid player__follow-btn')}</div>` : ''}</dialog>`;
   return page({
+    ads: ad,
     home: true,
     title: `${site.name}: animals, plants, birds, insects and invertebrates`,
     description: site.description,

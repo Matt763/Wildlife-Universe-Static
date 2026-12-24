@@ -1504,7 +1504,9 @@
 
   /* ---------- pagination: numbered pages swap in place; without this script they are plain links that load the next page ---------- */
   const pgNav = $('nav.pagination');
-  const pgGrid = pgNav && pgNav.previousElementSibling && pgNav.previousElementSibling.hasAttribute('data-paged') ? pgNav.previousElementSibling : null;
+  // the ads manager may put one slot between the cards and the page numbers: look past it
+  const beforeNav = (nav) => { const el = nav && nav.previousElementSibling; return el && el.hasAttribute('data-ads-slot') ? el.previousElementSibling : el; };
+  const pgGrid = pgNav && beforeNav(pgNav) && beforeNav(pgNav).hasAttribute('data-paged') ? beforeNav(pgNav) : null;
   if (pgGrid && window.fetch && window.DOMParser && history.pushState) {
     const cache = new Map();
     const bare = (u) => { const x = new URL(u, location.href); x.hash = ''; return x.href; };
@@ -1519,7 +1521,7 @@
     };
     const partsOf = (d) => {
       const nav = d.querySelector('nav.pagination');
-      const grid = nav && nav.previousElementSibling;
+      const grid = beforeNav(nav);
       return nav && grid && grid.hasAttribute('data-paged') ? { nav, grid, heading: d.querySelector('#articles > .wrap > h2.sr-only') } : null;
     };
     const copy = (target, source) => target.replaceChildren(...Array.from(source.childNodes, (c) => doc.importNode(c, true)));

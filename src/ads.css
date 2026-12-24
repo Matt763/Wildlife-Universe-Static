@@ -1,0 +1,51 @@
+/* The ads manager (content/site.json "ads"; Adsterra and Adcash). build.mjs writes this file to assets/ads.<hash>.css only while
+   ads are on, and only pages with a slot, an automatic format or the cookie notice link it (src/lib/ads.mjs). It is kept outside
+   src/styles/ on purpose: the site's own stylesheet must not change by one byte when ads are turned on or off.
+
+   A slot is printed empty and hidden. src/js/ads.js shows it after the reader pressed Accept: first with the banner's own size
+   reserved (the page moves once, by the height of the ad, and never again), then with its label once the ad is there. A slot that
+   stays empty is removed. Banners are fixed sizes (the widest phone size is 320 px): they are centred and may reach into the page
+   gutters, so a 320 px banner fits a 320 px screen without a sideways scroll. */
+.ad-slot { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: clamp(24px, 3vw, 36px) auto; text-align: center; clear: both; min-width: 0; }
+.ad-slot[hidden] { display: none; }
+/* waiting for the reader to come near: takes no room and leaves no gap */
+.ad-slot.is-armed { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.ad-slot__label { font: 600 0.6875rem/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-soft); visibility: hidden; }
+.ad-slot.is-filled .ad-slot__label { visibility: visible; }
+.ad-slot__box { flex: none; max-width: 100vw; line-height: 0; }
+.ad-slot__box iframe, .ad-slot__box img { max-width: 100vw; }
+/* a native banner takes the width of its column */
+.ad-slot__box:not([style]) { width: 100%; line-height: normal; }
+
+/* where each one stands */
+.reader__main > .ad-slot--postTop { margin-block: 0 clamp(20px, 3vw, 28px); }
+.prose > .ad-slot { margin-block: 2em; }
+.reader__main > .ad-slot--postEnd { margin-block: clamp(28px, 4vw, 44px) 0; }
+main > .ad-slot { margin-block: clamp(24px, 4vw, 44px); padding-inline: 0; }
+.ad-slot--listTop { margin-bottom: 0; }
+.ad-slot--listEnd { margin-block: clamp(32px, 4vw, 48px) 0; }
+.page > .ad-slot { margin-block: clamp(32px, 4vw, 48px) 0; }
+
+/* The cookie notice (src/js/ads.js builds it; this site has no other). A small card at the foot of the window, in the site's own
+   paper, ink and green, light or dark with the theme. Accept and Decline are the same size and weight: neither is the easy one. */
+.ads-consent { position: fixed; z-index: 90; left: 16px; right: 16px; bottom: 16px; display: flex; justify-content: flex-start; pointer-events: none; }
+.ads-consent:focus { outline: none; }
+.ads-consent__card { pointer-events: auto; width: min(100%, 30rem); padding: 20px 22px 18px; background: var(--bg-card); color: var(--fg); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); font: 400 0.9375rem/1.55 var(--font); }
+.ads-consent:focus-visible .ads-consent__card { outline: 2px solid var(--focus, var(--green)); outline-offset: 3px; }
+.ads-consent__title { margin: 0 0 6px; font: 700 1.0625rem/1.25 var(--display); letter-spacing: -0.005em; color: var(--fg); }
+.ads-consent__text { margin: 0 0 16px; color: var(--fg-soft); }
+.ads-consent__text a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+.ads-consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ads-consent__btn { min-height: 46px; padding: 0 16px; font: 600 0.9375rem/1 var(--display); border-radius: 999px; border: 1.5px solid var(--green); cursor: pointer; transition: background-color 0.18s var(--ease), color 0.18s var(--ease), border-color 0.18s var(--ease); }
+.ads-consent__btn--no { background: transparent; color: var(--fg); border-color: var(--fg-soft); }
+.ads-consent__btn--no:hover { border-color: var(--fg); }
+.ads-consent__btn--yes { background: var(--green); color: #fff; }
+.ads-consent__btn--yes:hover { background: var(--green-deep); border-color: var(--green-deep); }
+.ads-consent__btn:focus-visible { outline: 2px solid var(--focus, var(--green)); outline-offset: 3px; }
+@media (max-width: 520px) { .ads-consent { left: 10px; right: 10px; bottom: 10px; } .ads-consent__card { width: 100%; padding: 16px 16px 14px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .ads-consent__card { animation: ads-consent-in 0.32s var(--ease) both; }
+  @keyframes ads-consent-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+}
+
+@media print { .ad-slot, .ads-consent { display: none !important; } }

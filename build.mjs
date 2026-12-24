@@ -11,8 +11,20 @@ import { categoryPages, labelPages, latestPages, redListPages, searchPage } from
 import { articlePage } from './src/templates/article.mjs';
 import { staticPages, notFoundPage } from './src/templates/static.mjs';
 import { esc } from './src/lib/html.mjs';
+import { checkAds } from './src/lib/ads-config.mjs';
+import { adsLive } from './src/lib/ads.mjs';
 
 const t0 = Date.now();
+// The ads manager's setting is written by the admin app. A value that is not exactly the shape ads-config.mjs allows stops the build:
+// nothing from it may reach a page unchecked.
+if (site.ads !== undefined) {
+  const adsCheck = checkAds(site.ads);
+  if (!adsCheck.ok) {
+    console.error('content/site.json: the "ads" setting is not valid, nothing was built.');
+    for (const [where, why] of Object.entries(adsCheck.errors)) console.error(`  ads.${where}: ${why}`);
+    process.exit(1);
+  }
+}
 const OUT = process.env.BUILD_OUT ? join(ROOT, process.env.BUILD_OUT) : join(ROOT, 'docs');
 const hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
 const write = (rel, data) => {
@@ -62,13 +74,27 @@ write(rjsName, rjs);
 const ejs = minJs(readFileSync(join(ROOT, 'src', 'js', 'engage.js'), 'utf8')).replace('/assets/icons.svg', '/' + svgName);
 const ejsName = `assets/engage.${hash(ejs)}.js`;
 write(ejsName, ejs);
+// The ads manager (content/site.json "ads"): its script and its stylesheet exist only while ads are on, and only pages with a slot,
+// an automatic format or the cookie notice link them (src/lib/ads.mjs). The stylesheet lives outside src/styles/ so the site's own
+// stylesheet keeps its bytes, and its name, whether ads are on or off.
+const ADS_ON = adsLive();
+let adsJsName = '', adsCssName = '';
+if (ADS_ON) {
+  const ajs = minJs(readFileSync(join(ROOT, 'src', 'js', 'ads.js'), 'utf8'));
+  adsJsName = `assets/ads.${hash(ajs)}.js`;
+  write(adsJsName, ajs);
+  const acss = minCss(readFileSync(join(ROOT, 'src', 'ads.css'), 'utf8'));
+  adsCssName = `assets/ads.${hash(acss)}.css`;
+  write(adsCssName, acss);
+}
 
 // ---- pages ----
 const minHtml = (s) => s
   .replace(/<!--[\s\S]*?-->/g, '')
   .split('\n').map((l) => l.trim()).filter(Boolean).join('\n')
   .replace(/href="http:\/\/(creativecommons\.org|commons\.wikimedia\.org|www\.flickr\.com|www\.inaturalist\.org)/g, 'href="https://$1')
-  .replace(/\/assets\/icons\.svg/g, '/' + svgName).replace('__CSS__', '/' + cssName).replace('__JS__', '/' + jsName).replace('__RJS__', '/' + rjsName).replace('__EJS__', '/' + ejsName);
+  .replace(/\/assets\/icons\.svg/g, '/' + svgName).replace('__CSS__', '/' + cssName).replace('__JS__', '/' + jsName).replace('__RJS__', '/' + rjsName).replace('__EJS__', '/' + ejsName)
+  .replace('__ADSCSS__', '/' + adsCssName).replace('__ADSJS__', '/' + adsJsName);
 
 const pages = [];
 const add = (p) => pages.push(p);
@@ -153,7 +179,9 @@ write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xml
 
 // service worker: the shell it precaches is the hashed CSS/JS, the fonts and the offline page
 const shell = ['/offline', '/img/favicon-48.png', '/' + svgName, '/' + cssName, '/' + jsName, '/' + rjsName, ...readdirSync(join(ROOT, 'static', 'fonts')).filter((f) => f.endsWith('.woff2')).map((f) => '/fonts/' + f)];
-write('sw.js', readFileSync(join(ROOT, 'src', 'js', 'sw.js'), 'utf8').replace('__SHELL__', JSON.stringify(shell)));
+write('sw.js', readFileSync(join(ROOT, 'src', 'js', 'sw.js'), 'utf8').replace('__SHELL__', JSON.stringify(shell))
+  // a change of the ads setting must not leave pages of the old setting in the page cache (see the note in src/js/sw.js)
+  .replace('__PAGES_TAG__', ADS_ON ? '-ads-' + hash(JSON.stringify(site.ads)) : ''));
 write('offline.html', `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/img/favicon-48.png" sizes="48x48" type="image/png"><meta name="description" content="This page is shown when the network is unavailable."><title>Offline | ${esc(site.name)}</title><style>:root{color-scheme:light dark}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0b120d;color:#f4f7f1}main{max-width:34rem}h1{font:600 1.75rem/1.2 system-ui,sans-serif;margin:0 0 12px}p{margin:0 0 16px;color:#b8c2b3}a{color:#8fdc7a}@media (prefers-color-scheme:light){body{background:#f5f5f3;color:#111827}p{color:#4b5563}a{color:#006400}}</style></head><body><main><h1>You are offline</h1><p>${esc(site.name)} could not reach the network. Pages you have already opened are still available.</p><p><a href="/">Back to the home page</a></p></main></body></html>\n`);
 
 // every article's slug: the comments Worker only accepts comments and reactions for articles that are listed here

@@ -1,6 +1,7 @@
 import { html, raw, esc, attr } from '../lib/html.mjs';
 import { site, absolute, images } from '../lib/data.mjs';
 import { sideRail, header, menu, footer, cutFor, cutSrcset, BIRD_SIZES } from './components.mjs';
+import { adsHead, adsScript } from '../lib/ads.mjs';
 
 export const assetPaths = { css: '/assets/site.css', js: '/assets/site.js' };
 
@@ -68,7 +69,7 @@ function ogSize(src, ratio) {
   return { w, h: Math.round(w / ratio) };
 }
 
-export function page({ title, description, path, image, imageAlt = '', imageRatio = 0, ogType = 'website', published = '', modified = '', section = '', tags = [], current = '', main, jsonld = [], preloadHero = '', preloadBird = '', noindex = false, hero = '', after = '', home = false, preloadImg = null, preconnect = [], preloadExtra = '', rail = false }) {
+export function page({ title, description, path, image, imageAlt = '', imageRatio = 0, ogType = 'website', published = '', modified = '', section = '', tags = [], current = '', main, jsonld = [], preloadHero = '', preloadBird = '', noindex = false, hero = '', after = '', home = false, preloadImg = null, preconnect = [], preloadExtra = '', rail = false, ads = null }) {
   const fullTitle = seoTitle(title, home);
   // very short descriptions (policy and utility pages) get one line of site context so every snippet says what the page belongs to
   const base = clean(description);
@@ -117,7 +118,7 @@ ${preloadImg ? html`<link rel="preload" as="image"${preloadImg.type ? raw(` type
 ${preloadExtra}
 <script>document.documentElement.className="js";try{var t=localStorage.getItem("wu-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}try{var n=navigator.connection;if(n&&(n.saveData||/(^|-)2g$/.test(n.effectiveType||"")))document.documentElement.classList.add("lite")}catch(e){}</script>
 ${preconnect.map((h) => html`<link rel="preconnect" href="${h}">`)}
-<link rel="stylesheet" href="__CSS__">
+<link rel="stylesheet" href="__CSS__">${adsHead(ads, path)}
 ${rail || home ? raw('<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script>addEventListener("pagereveal",function(e){if(e.viewTransition)document.documentElement.classList.add("vt-in")})</script>') : ''}
 ${jsonld.map(ldJson)}
 </head>
@@ -140,7 +141,7 @@ ${path === '/search/' ? '' : raw(`<div class="search-modal" id="search-modal" ro
 </div>
 </div>`)}
 ${after}
-<script src="__JS__" defer${site.engage && site.engage.endpoint ? raw(` data-here="${esc(site.engage.endpoint)}"`) : ''}></script>
+<script src="__JS__" defer${site.engage && site.engage.endpoint ? raw(` data-here="${esc(site.engage.endpoint)}"`) : ''}></script>${adsScript(ads, path)}
 ${site.analytics && site.analytics.token ? raw(`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(site.analytics.token)}"}'></script>`) : ''}
 </body>
 </html>

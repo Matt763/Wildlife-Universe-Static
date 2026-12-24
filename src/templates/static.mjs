@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { site, absolute, posts, categories, photoCredits, booksData, images, hasStatus, ROOT } from '../lib/data.mjs';
 import { hero, icon, crumbs, photoCreditLine, newsletterForm } from './components.mjs';
 import { page } from './layout.mjs';
+import { adsFor, adSlot, adNetworkNames, autoFormatsOn } from '../lib/ads.mjs';
 import { ID, at, graph, orgNode, teamNode, websiteNode, webPageNode, breadcrumbNode, itemListNode } from '../lib/jsonld.mjs';
 
 const UPDATED = '24 December 2026';
@@ -31,11 +32,15 @@ const HEROES = {
   error: { image: 'elephants', alt: 'Elephants walking through golden grass', layout: 'caption', focus: 0.43 },
 };
 
+// Pages that carry the ads manager's slot at the end of their text: the policies ('legal') and the reading pages ('page').
+// Contact, Advertise, the site map and everything that is not indexed carry none.
+const AD_PAGES = ['/about/', '/team/', '/credits/'];
 function staticPage({ path, kind, title, kicker, text, body, description, heroTitle, noindex = false, showUpdated = false }) {
   const h = HEROES[kind];
+  const ad = noindex ? null : kind === 'legal' ? adsFor('legal') : AD_PAGES.includes(path) ? adsFor('page') : null;
   const slide = { id: kind, ...h, kicker, title: heroTitle || title, text, credit: photoCreditLine(h.image) };
   const inner = html`<div class="crumbs-page">${crumbs([{ name: 'Home', href: '/' }, { name: title, href: path }])}</div>
-    <div class="page wrap"><div class="prose">${showUpdated ? html`<p class="updated">Last updated ${UPDATED}</p>` : ''}${body}</div></div>`;
+    <div class="page wrap"><div class="prose">${showUpdated ? html`<p class="updated">Last updated ${UPDATED}</p>` : ''}${body}</div>${adSlot(ad, kind === 'legal' ? 'legalEnd' : 'pageEnd')}</div>`;
   // The glass look of the article pages ("readerGlass" in content/site.json; src/styles/05f-page-glass.css): the page's own header
   // photograph, already soft (tools/ambient.py), lies behind a nearly solid sheet. The hue is the site's green.
   const glass = site.readerGlass !== false;
@@ -51,7 +56,7 @@ function staticPage({ path, kind, title, kicker, text, body, description, heroTi
     webPageNode({ type, path, name: title, description, extra }),
     breadcrumbNode(path, [{ name: 'Home', href: '/' }, { name: title, href: path }]),
   )];
-  return { path, html: page({ title, description, path, hero: hero({ slides: [slide], variant: 'page' }), main, preloadHero: h.image, noindex, jsonld }) };   // full-screen hero (owner, 2026-12-23)
+  return { path, html: page({ title, description, path, hero: hero({ slides: [slide], variant: 'page' }), main, preloadHero: h.image, noindex, jsonld, ads: ad }) };   // full-screen hero (owner, 2026-12-23)
 }
 
 const legal = (path, title, text, body) => staticPage({ path, kind: 'legal', title, heroTitle: title, kicker: 'Legal', text, description: text, body, showUpdated: true });
@@ -62,6 +67,15 @@ export function staticPages() {
   const withStatus = posts.filter((p) => hasStatus(p) && p.iucn !== 'NE').length;
   const booksOnSale = booksData.books.every((b) => b.buyUrl);
   const lower = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+  // The ads manager (content/site.json "ads"). While it is off, every sentence below that says the site has no advertising
+  // network is printed as it always was. Once it loads a network, those sentences would be untrue: the honest ones take their place.
+  const nets = adNetworkNames();
+  const adsLive = nets.length > 0;
+  const netNames = nets.join(' and ');
+  const netWord = nets.length > 1 ? 'networks' : 'network';
+  const NET_POLICY = { Adsterra: 'https://adsterra.com/privacy-policy/', Adcash: 'https://adcash.com/privacy-policy/' };
+  const netPolicies = listed(nets.map((n) => ext(NET_POLICY[n], `${n}'s privacy policy`)));
+  const choiceLink = html`<a href="/legal/cookies/#choice" data-cookie-choices>Cookie choices</a>`;
 
   out.push(staticPage({
     path: '/about/', kind: 'about', title: 'About', heroTitle: 'About', kicker: 'Who we are',
@@ -99,7 +113,7 @@ export function staticPages() {
       ${booksData.books.length ? html`<h2>Books</h2>
       <p>${booksData.series} is a series of ${booksData.books.length} books by ${booksData.author} about ${lower(booksData.tagline)}. The volumes are shown on the <a href="/#books">home page</a>.${booksOnSale ? '' : html` They are not on sale yet. Write to <a href="${mail('Books')}">${site.email}</a> if you would like to hear when they are.`}</p>` : ''}
       <h2>Independence</h2>
-      <p>Advertising does not decide what we cover. The site uses no advertising network, and a piece that a sponsor has paid for is labelled as sponsored where readers can see it. The <a href="/advertise/">advertising page</a> has the ground rules.</p>
+      <p>Advertising does not decide what we cover. ${adsLive ? html`The site shows advertisements supplied by the advertising ${netWord} ${netNames}, and only to readers who accept them in the cookie notice. We do not pick the individual advertisements, and no advertiser has a say in what we write. A piece that a sponsor has paid for is labelled as sponsored where readers can see it.` : html`The site uses no advertising network, and a piece that a sponsor has paid for is labelled as sponsored where readers can see it.`} The <a href="/advertise/">advertising page</a> has the ground rules.</p>
       <h2>Corrections</h2>
       <p>If something on the site is wrong, we want to hear about it. Each article ends with an “Email us a correction” link, and the <a href="/contact/">contact page</a> says what to include so that the claim can be checked.</p>
       ${contactBox}`,
@@ -160,7 +174,7 @@ export function staticPages() {
       <div class="panel-grid">
         <div class="panel"><h3>Sponsored series</h3><p>A multi-part series on a topic close to your mission, written and edited by our team and labelled Sponsored.</p></div>
         <div class="panel"><h3>Conservation partnerships</h3><p>Joint reporting projects with NGOs, foundations and protected-area authorities. We keep editorial control.</p></div>
-        <div class="panel"><h3>Direct placements</h3><p>Display placements sold directly to vetted partners. No ad networks, no behavioural retargeting.</p></div>
+        <div class="panel"><h3>Direct placements</h3><p>${adsLive ? html`Display placements sold directly to vetted partners. They are separate from the network advertisements described in the <a href="/legal/privacy/#ads">privacy policy</a>.` : html`Display placements sold directly to vetted partners. No ad networks, no behavioural retargeting.`}</p></div>
       </div>
       <h2>How sponsored work is made</h2>
       <p>A sponsor chooses a subject to support. Our team then writes and edits the piece the way it writes any other article, with the same sources, the same fact-checking and the same corrections policy. It is published with a Sponsored label that readers can see without scrolling to the end.</p>
@@ -170,7 +184,7 @@ export function staticPages() {
         <li>Sponsored content is labelled as sponsored, in plain view and not in a small “in partnership with” line at the bottom.</li>
         <li>Sponsorship of one piece has no bearing on what the rest of the site says about a subject.</li>
         <li>We can decline a placement that conflicts with our conservation coverage.</li>
-        <li>The site runs no tracking pixels and no third-party ad cookies. Its only measurement is the privacy-friendly visitor count described in the <a href="/legal/privacy/">privacy policy</a>.</li>
+        ${adsLive ? html`<li>A sponsored placement carries no tracking pixel. The network advertisements on the site are a different thing: they load only for readers who accept them, and the ${netWord} may then set cookies of their own, as the <a href="/legal/privacy/#ads">privacy policy</a> describes. Our own measurement is the visitor count described there, which uses no cookies.</li>` : html`<li>The site runs no tracking pixels and no third-party ad cookies. Its only measurement is the privacy-friendly visitor count described in the <a href="/legal/privacy/">privacy policy</a>.</li>`}
         <li>We do not pass readers' details to sponsors. The site has no reader accounts, and the newsletter list is not sold or shared.</li>
       </ul>
       <h2>What we can report</h2>
@@ -187,7 +201,7 @@ export function staticPages() {
       ['short', 'The short version', html`
         <ul>
           <li>You can read every page without an account and without giving us anything.</li>
-          <li>The site sets no cookies of its own and runs no advertising or cross-site tracking.</li>
+          ${adsLive ? html`<li>The site sets no cookies of its own. It shows advertisements from ${netNames} only if you accept them in the cookie notice. Until you do, no advertising code is loaded.</li>` : html`<li>The site sets no cookies of its own and runs no advertising or cross-site tracking.</li>`}
           <li>Visits are counted with Cloudflare Web Analytics, which works without cookies.</li>
           <li>We hold personal data in three cases: when you email us, when you subscribe to the newsletter, and when you comment or react.</li>
           <li>We do not sell personal data or pass it on for anyone else's marketing.</li>
@@ -241,6 +255,12 @@ export function staticPages() {
         <p>The service runs on Cloudflare with its own database. Cloudflare processes the data for us and for no other purpose.</p>`],
       ['check', 'The check that you are a person', html`
         <p>The newsletter form and the comment form are protected by Cloudflare Turnstile. It loads when you start to use one of those forms and plays no part in reading a page. Turnstile looks at technical signals from your browser, such as your IP address and browser details, and tells our service whether the form was sent by a person. Cloudflare describes what Turnstile collects and how long it is kept in the ${ext('https://www.cloudflare.com/turnstile-privacy-policy/', 'Turnstile privacy addendum')}.</p>`],
+      ...(adsLive ? [['ads', 'Advertising', html`
+        <p>The site is paid for in part by advertisements from the advertising ${netWord} ${netNames}. Their code is loaded only after you choose Accept in the cookie notice. If you choose Decline, or make no choice, nothing is loaded from them and nothing about you reaches them.</p>
+        <p>Once you accept, your browser fetches the advertisements straight from the ${netWord}. Each one then receives your IP address and the details a browser sends with every request, such as its type, its language, the size of the screen and the address of the page you are reading. It may store cookies or similar data in your browser's local storage, including an identifier that does not name you but lets it recognise your browser again, on this site and on other sites that show its advertisements. It uses these to choose advertisements, to limit how often you see the same one, to count views and clicks and to detect fraud.</p>
+        <p>We do not receive that data, and we send the ${netWord} nothing of our own about you: no name, no email address and no comment. What they do with what they collect is set out in ${netPolicies}.</p>
+        ${autoFormatsOn() ? html`<p>Some of these advertisements are not part of the page: they can appear over a corner of it or open in a new tab when you click. They follow the same rule and never load before you accept.</p>` : ''}
+        <p>You can change your mind at any time with the ${choiceLink} link at the foot of every page. A new choice applies from the next page you open. Cookies that a network has already stored stay in your browser until you clear them, and the <a href="/legal/cookies/#manage">cookie policy</a> explains how.</p>`]] : []),
       ['others', 'Content from other services', html`
         <ul>
           <li>Most photographs are served from this site. A small number of cover photographs, mainly on sponge pages, still load from iNaturalist's open-data store, which is hosted by Amazon Web Services. That host receives your IP address when your browser asks for the picture.</li>
@@ -258,6 +278,7 @@ export function staticPages() {
           ['Sending the newsletter', 'Your consent, given when you confirm your address. You can withdraw it at any time with the Unsubscribe link'],
           ['Publishing your comment or reaction', 'Your consent, given when you send it. You can withdraw it by deleting the comment or taking the reaction back'],
           ['The human check, the scrambled network code and comment screening', 'Our legitimate interest in keeping the forms free of spam and abuse'],
+          ...(adsLive ? [['Showing network advertisements', 'Your consent, given in the cookie notice. You can withdraw it with the Cookie choices link at the foot of every page']] : []),
         ])}`],
       ['recipients', 'Who receives the data', html`
         <p>Two companies help us run the site, and each handles data only on our instructions:</p>
@@ -265,7 +286,7 @@ export function staticPages() {
           <li>Cloudflare provides hosting and delivery, the visitor counts, the human check, and the servers and databases of the newsletter and comment services.</li>
           <li>Resend sends the newsletter emails and the notices that tell our editors a comment is waiting for review.</li>
         </ul>
-        <p>We do not sell personal data, and we do not give it to advertisers or data brokers. We would hand data to an authority only if the law required us to.</p>`],
+        ${adsLive ? html`<p>We do not sell personal data, and we do not give what we hold (emails, newsletter addresses, comments) to advertisers or data brokers. The advertising ${netWord} described <a href="#ads">above</a> collect their own data directly from your browser, and only if you accept. We would hand data to an authority only if the law required us to.</p>` : html`<p>We do not sell personal data, and we do not give it to advertisers or data brokers. We would hand data to an authority only if the law required us to.</p>`}`],
       ['transfers', 'Where the data is processed', html`
         <p>Cloudflare and Resend are based in the United States and run servers in many countries, so your data may be processed outside the country you live in. Both companies state that they take part in the EU-US Data Privacy Framework and offer the European Commission's standard contractual clauses for data that leaves Europe (${ext('https://www.cloudflare.com/gdpr/introduction/', 'Cloudflare and the GDPR')}, ${ext('https://resend.com/security/gdpr', 'Resend and the GDPR')}).</p>`],
       ['retention', 'How long we keep it', html`
@@ -373,7 +394,8 @@ export function staticPages() {
   out.push(legal('/legal/cookies/', 'Cookie policy', 'What this site stores on your device, and what it does not.', html`
     ${numbered([
       ['short', 'The short answer', html`
-        <p>${site.name} sets no cookies. A few features keep small pieces of information in your browser so that they work on your next visit, and the browser keeps copies of pages so that you can read them without a connection. None of it is used for advertising, and none of it follows you to other sites.</p>`],
+        ${adsLive ? html`<p>${site.name} sets no cookies of its own. A few features keep small pieces of information in your browser so that they work on your next visit, and the browser keeps copies of pages so that you can read them without a connection. None of that is used for advertising, and none of it follows you to other sites.</p>
+        <p>Advertisements are separate. If you accept them in the cookie notice, the advertising ${netWord} ${netNames} may store cookies and similar data of their own and can recognise your browser on other sites. If you decline, nothing of theirs is loaded.</p>` : html`<p>${site.name} sets no cookies. A few features keep small pieces of information in your browser so that they work on your next visit, and the browser keeps copies of pages so that you can read them without a connection. None of it is used for advertising, and none of it follows you to other sites.</p>`}`],
       ['terms', 'Cookies, local storage and cache storage', html`
         <p>A cookie is a small piece of text that a website places in your browser and that the browser sends back with every later request to that site. Local storage is a similar feature with one difference: what a site keeps there stays in the browser and is not sent with each request. Cache storage holds copies of files, such as pages and pictures, so that they do not have to be downloaded again.</p>`],
       ['stored', 'What this site stores on your device', html`
@@ -384,16 +406,20 @@ export function staticPages() {
           ['wu_cid', 'Local storage', 'A random code that tells the comment service which reactions and likes are yours. It holds nothing about you', 'The first time you react, like or comment'],
           ['wu_name', 'Local storage', 'The name you last used on a comment, so that you do not have to type it again', 'When you post a comment'],
           ['wu_mine', 'Local storage', 'The secret for each comment you wrote, which lets you edit or delete it', 'When you post a comment'],
+          ...(adsLive ? [['wu-cookie-consent', 'Local storage', 'Your answer to the cookie notice: accepted or rejected', 'When you press Accept or Decline']] : []),
           ['wu-assets, wu-pages, wu-img and wu-data, each followed by a version number', 'Cache storage', 'Copies of the site\'s files, the pages you opened, their pictures and the list of articles that search uses', 'As you browse'],
         ])}
-        <p>All of these stay until you clear them. The three comment values are sent to our comment service only when you react, like, comment, edit or delete, as the <a href="/legal/privacy/#comments">privacy policy</a> describes. The theme, the reading speed and the cached copies never leave your device.</p>`],
-      ['banner', 'Why there is no cookie banner', html`
+        <p>All of these stay until you clear them. The three comment values are sent to our comment service only when you react, like, comment, edit or delete, as the <a href="/legal/privacy/#comments">privacy policy</a> describes. ${adsLive ? 'The theme, the reading speed, your answer to the cookie notice' : 'The theme, the reading speed'} and the cached copies never leave your device.</p>`],
+      adsLive ? ['choice', 'The cookie notice and your choice', html`
+        <p>European rules ask a site for your consent before it stores anything on your device that is not needed for a service you asked for. Each item in the table belongs to a feature you used or a choice you made: a theme you picked, a speed you set, a comment you wrote, a page you opened. Our visitor counting keeps nothing on your device at all.</p>
+        <p>Advertising is different, so the site asks first. The first time you open a page that carries advertisements, a notice offers Accept and Decline. Nothing is loaded from an advertising network before you press Accept, and the site works the same if you decline. To change your answer, use the ${choiceLink} link here or at the foot of any page. The new answer applies from the next page you open.</p>`] : ['banner', 'Why there is no cookie banner', html`
         <p>European rules ask a site for your consent before it stores anything on your device that is not needed for a service you asked for. Each item in the table belongs to a feature you used: a theme you picked, a speed you set, a comment you wrote, a page you opened. Nothing is stored for statistics or advertising, and our visitor counting keeps nothing on your device at all. For that reason the site does not interrupt you with a consent banner.</p>`],
       ['others', 'Storage by other companies', html`
         <ul>
           <li>When you use the newsletter form or the comment form, a check from Cloudflare, called Turnstile, runs in a small frame to tell people from automated programs. Anything it stores while it runs belongs to Cloudflare and is described in the ${ext('https://www.cloudflare.com/turnstile-privacy-policy/', 'Turnstile privacy addendum')}.</li>
           <li>If you press play on a documentary, the player loads from YouTube's privacy-enhanced address (youtube-nocookie.com). YouTube may store its own data in your browser once the player runs. Nothing is loaded from the player before you press play.</li>
           <li>A few photographs load from iNaturalist's open-data store, and the documentary stills load from YouTube's image server. These are plain requests for a picture, and in our checks they set no cookies.</li>
+          ${adsLive ? html`<li>If you accepted advertisements, the advertising ${netWord} ${netNames} store cookies and similar data of their own when their advertisements load. We cannot read them, and we cannot list them here because the ${netWord} choose and change them. See ${netPolicies}.</li>` : ''}
         </ul>`],
       ['manage', 'Seeing and clearing what is stored', html`
         <p>Every browser lets you see and delete what a site has stored. Look in its settings under privacy or site data, choose ${HOST} and clear it. You can also block storage for the site, and the pages will still open.</p>
@@ -401,6 +427,7 @@ export function staticPages() {
         <ul>
           <li>the theme goes back to light and Listen goes back to normal speed;</li>
           <li>the offline copies are removed and are downloaded again as you browse;</li>
+          ${adsLive ? html`<li>the site asks you again whether you accept advertisements;</li>` : ''}
           <li>the page no longer knows which reactions and comments are yours, so you cannot edit or delete your earlier comments from that browser. Write to us with the article and the name you used, and we will remove them for you.</li>
         </ul>`],
       ['changes', 'Changes', html`

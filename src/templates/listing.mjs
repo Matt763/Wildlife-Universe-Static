@@ -2,6 +2,7 @@ import { html, raw, esc, attr } from '../lib/html.mjs';
 import { site, absolute, paginate, redListPlan, redListUrl, posts, categories, catBySlug, postsIn, iucnGroups, IUCN_ORDER, cover, heroPhoto, covers, labelSlug, plainExcerpt, hasStatus, bySlug, mammalCutouts, mammalFloat, reptileCutouts, amphibianCutouts, herpHabitat, herpHabitatName, herpFloat, storyThemes, storyCovers, images } from '../lib/data.mjs';
 import { hero, fitSizes, icon, commonName, postCard, pager, crumbs, sectionHead, photoCreditLine, coverCreditLine, iucnInfo, mammalCut, herpCut, mirrorLines, plateFor, plateCreditLine, imgPreload, fontPreload, cutSrcset, WILD_SIZES } from './components.mjs';
 import { page, seoDescription } from './layout.mjs';
+import { adsFor, adSlot } from '../lib/ads.mjs';
 import { noGold } from '../lib/palette.mjs';
 import { ID, at, graph, orgNode, teamNode, websiteNode, webPageNode, breadcrumbNode, itemListNode } from '../lib/jsonld.mjs';
 
@@ -36,14 +37,17 @@ function listingPage({ base, pageNo, list, heroSlide, title, description, curren
   const { pages, span } = paginate(list.length, PER_PAGE);
   const [from, to] = span(pageNo);
   const slice = list.slice(from, to);
+  // The ads manager's two slots stand outside the grid, so paging in place (src/js/site.js) keeps them: it swaps the cards only,
+  // and it looks past the slot between the cards and the page numbers.
+  const ad = adsFor('listing');
   const main = html`
-    ${crumbs(trail)}
+    ${crumbs(trail)}${adSlot(ad, 'listTop')}
     <section class="section section--tight" id="articles"><div class="wrap">
       <h2 class="sr-only">${title}: articles${pageNo > 1 ? `, page ${pageNo} of ${pages}` : ''}</h2>
       ${chips}
       ${pageNo === 1 ? tiles : ''}
       ${pageNo === 1 && intro ? html`<div class="intro" style="margin-top:28px">${intro}</div>` : ''}
-      <div class="grid grid--3" data-paged style="margin-top:${chips || intro ? '36px' : '0'}">${slice.map((p) => postCard(p))}</div>
+      <div class="grid grid--3" data-paged style="margin-top:${chips || intro ? '36px' : '0'}">${slice.map((p) => postCard(p))}</div>${adSlot(ad, 'listEnd')}
       ${pager({ page: pageNo, pages, href: (n) => `${pagePath(base, n)}#articles`, from: from + 1, to, total: list.length })}
     </div></section>`;
   const t = pageNo > 1 ? `${title}, page ${pageNo}` : title;
@@ -55,6 +59,7 @@ function listingPage({ base, pageNo, list, heroSlide, title, description, curren
     path: pagePath(base, pageNo),
     noindex: list.length < 3 && base.split('/').filter(Boolean).length === 2,
     html: page({
+      ads: ad,
       title: t,
       description: desc,
       path: pagePath(base, pageNo),

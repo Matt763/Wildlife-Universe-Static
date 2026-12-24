@@ -124,7 +124,7 @@ export function footer() {
     <nav class="footer__group" aria-label="Site"><h2>Site</h2><ul>
       <li><a href="/about/">About</a></li><li><a href="/team/">Editorial team</a></li><li><a href="/contact/">Contact</a></li><li><a href="/advertise/">Advertise</a></li><li><a href="/sitemap/">Site map</a></li><li><a href="/rss.xml">RSS feed</a></li></ul></nav>
     <nav class="footer__group" aria-label="Legal"><h2>Legal</h2><ul>
-      <li><a href="/legal/privacy/">Privacy policy</a></li><li><a href="/legal/terms/">Terms of service</a></li><li><a href="/legal/cookies/">Cookies</a></li><li><a href="/legal/eeat/">Editorial policy</a></li><li><a href="/legal/fact-checking/">Fact-checking</a></li><li><a href="/credits/">Photo credits</a></li></ul></nav>
+      <li><a href="/legal/privacy/">Privacy policy</a></li><li><a href="/legal/terms/">Terms of service</a></li><li><a href="/legal/cookies/">Cookies</a></li>${adsLive() ? html`<li><a href="/legal/cookies/#choice" data-cookie-choices>Cookie choices</a></li>` : ''}<li><a href="/legal/eeat/">Editorial policy</a></li><li><a href="/legal/fact-checking/">Fact-checking</a></li><li><a href="/credits/">Photo credits</a></li></ul></nav>
   </div>
   <div class="wrap footer__bar"><span>© ${new Date().getUTCFullYear()} ${site.name}. All rights reserved.</span><span>Photo credits are on the <a href="/credits/">credits page</a>.</span></div>
 </footer>
@@ -164,6 +164,7 @@ export const photoCreditLine = (key) => {
   if (!c) return '';
   return html`Photo${c.note ? ` (${c.note})` : ''}: <a href="${c.page}" rel="noopener" target="_blank">${c.artist}</a>, <a href="${c.licenseUrl || c.page}" rel="noopener" target="_blank">${c.license}</a> via Wikimedia Commons`;
 };
+import { adsLive } from '../lib/ads.mjs';
 import { photoCredits, birdCutouts, videoTitle } from '../lib/data.mjs';
 const photoCreditsFor = (key) => photoCredits[key] || null;
 

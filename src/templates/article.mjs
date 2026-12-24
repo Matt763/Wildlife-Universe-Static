@@ -9,6 +9,7 @@ import { page } from './layout.mjs';
 import { enhanceSources } from '../lib/sources.mjs';
 import { ID, at, graph, orgNode, teamNode, websiteNode, webPageNode, breadcrumbNode, imageNode } from '../lib/jsonld.mjs';
 import { readerArea } from './reader.mjs';
+import { adsFor } from '../lib/ads.mjs';
 
 const sourceLog = existsSync(join(ROOT, 'content', 'sources.json')) ? JSON.parse(readFileSync(join(ROOT, 'content', 'sources.json'), 'utf8')) : {};
 const slugify = (s) => stripTags(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'section';
@@ -129,7 +130,8 @@ export function articlePage(p) {
 
   const trail = [{ name: 'Home', href: '/' }, { name: cat.name, href: cat.url }, ...(label ? [{ name: label.name, href: label.url }] : []), { name: slide.title, href: p.url }];
   // the reading area (src/templates/reader.mjs), coloured from this article's hero
-  const main = readerArea({ p, body, toc, cat, label, url, status, updated, trail });
+  const ad = adsFor('post');
+  const main = readerArea({ p, body, toc, cat, label, url, status, updated, trail, ad });
 
 const labelIndexable = label && postsIn(p.category, label.slug).length >= 3;   // label pages with fewer than 3 articles are noindex (listing.mjs)
 const ldTrail = [{ name: 'Home', href: '/' }, { name: cat.name, href: cat.url }, ...(labelIndexable ? [{ name: label.name, href: label.url }] : []), { name: p.title, href: p.url }];
@@ -158,6 +160,7 @@ const ld = [graph(
   return {
     path: p.url,
     html: page({
+      ads: ad,
       title: p.metaTitle ? p.metaTitle.replace(/\s*\|\s*Wildlife Universe$/i, '') : p.title,
       description: p.description || p.excerpt, path: p.url, image: c.og || (c.local || /wikimedia/.test(c.src(1280)) ? c.src(1280) : '/img/og-default.jpg'), imageAlt: alt, imageRatio: c.og ? 0 : c.ratio, ogType: 'article', published: isoDate(p.published), modified: isoDate(p.updated || p.published), section: cat.name, tags: p.tags, current: p.category,
       hero: hero({ slides: [slide], variant: 'article' }), main, after: raw(`<script src="__RJS__" defer></script>${site.engage && site.engage.endpoint ? '<script src="__EJS__" defer></script>' : ''}`), jsonld: ld, preloadBird: isBird ? (cut || true) : '', preloadExtra: extraPreload, preloadImg: usedCut || isPlant || !slide.photo ? null : { srcset: slide.photo.avif || slide.photo.srcset, type: slide.photo.avif ? 'image/avif' : '', sizes: fitSizes(slide.photo, isBird ? FIT_FRAME.bird : isHerp ? FIT_FRAME.mirror : FIT_FRAME.full) }, preconnect: c.local ? [] : [new URL(c.src(1280)).origin],

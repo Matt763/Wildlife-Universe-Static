@@ -9,6 +9,7 @@ import { site, postsIn, bySlug, fmtDate, ROOT } from '../lib/data.mjs';
 import { icon, postCard, sectionHead } from './components.mjs';
 import { readerTheme } from '../lib/palette.mjs';
 import { railArea, thumb, NBSP, LIST } from './reader-rail.mjs';
+import { adSlot } from '../lib/ads.mjs';
 
 // ---------- share ----------
 function shareBar(url, title, { label = 'Share', end = false } = {}) {
@@ -110,7 +111,10 @@ const ambientOf = (p) => (GLASS && ['', '-d'].every((v) => existsSync(join(ROOT,
 // the article and what belongs to it (byline, share and listen, notes) lie on one sheet; reactions, author and comments on the next
 const sheet = (inner) => (GLASS ? html`<div class="reader__sheet">${inner}</div>` : inner);
 
-export function readerArea({ p, body, toc, cat, label, url, status, updated, trail }) {
+// `ad` is the article's plan from the ads manager (src/lib/ads.mjs), or nothing. Its slots: one above the article, some between
+// its paragraphs (placed when the page is made, never stored in the article), one under it. The side panel carries none: its cards
+// are laid out by reader.js against the sections of the text.
+export function readerArea({ p, body, toc, cat, label, url, status, updated, trail, ad = null }) {
   const theme = readerTheme(p);
   const pool = readingPool(p, label);
   const group = label ? postsIn(p.category, label.slug) : postsIn(p.category);
@@ -138,14 +142,14 @@ export function readerArea({ p, body, toc, cat, label, url, status, updated, tra
   </aside>` : ''}
     <div class="wrap reader__layout">
       <div class="reader__main">
-        ${sheet(html`${needsByline(p, label) ? html`<p class="rmeta">By <a href="/team/">${site.byline}</a><span class="sep" aria-hidden="true">·</span>Published <time datetime="${p.published}">${fmtDate(p.date)}</time>${updated ? html`<span class="sep" aria-hidden="true">·</span>Updated <time datetime="${p.updated}">${fmtDate(new Date(p.updated))}</time>` : ''}</p>` : ''}
+        ${adSlot(ad, 'postTop')}${sheet(html`${needsByline(p, label) ? html`<p class="rmeta">By <a href="/team/">${site.byline}</a><span class="sep" aria-hidden="true">·</span>Published <time datetime="${p.published}">${fmtDate(p.date)}</time>${updated ? html`<span class="sep" aria-hidden="true">·</span>Updated <time datetime="${p.updated}">${fmtDate(new Date(p.updated))}</time>` : ''}</p>` : ''}
         <div class="reader__tools">${shareBar(url, p.title)}${listenButton()}</div>
         ${p.coverShows ? html`<p class="rnote rnote--photo">The photograph at the top of this page shows ${p.coverShows}. Its photographer and licence are on the <a href="/credits/">credits page</a>.</p>` : ''}
         <article class="article" data-reader-body>
-          <div class="prose" id="article">${raw(body)}</div>
+          <div class="prose" id="article">${raw(ad ? ad.inText(body) : body)}</div>
           ${showFaq(p) ? html`<section class="faq prose" aria-labelledby="faq-h"><h2 id="faq-h">Frequently asked questions</h2>${p.faq.map((f) => html`<details><summary>${f.q}</summary><p>${raw(f.a)}</p></details>`)}</section>` : ''}
         </article>
-        ${p.category === 'plants' ? html`<p class="rnote">What this article says about how people use a plant is general information, not medical advice. Ask a doctor or pharmacist before using any plant or plant product for your health, and never eat a wild plant you have not identified for certain. See our <a href="/legal/terms/">terms</a>.</p>` : ''}`)}
+        ${p.category === 'plants' ? html`<p class="rnote">What this article says about how people use a plant is general information, not medical advice. Ask a doctor or pharmacist before using any plant or plant product for your health, and never eat a wild plant you have not identified for certain. See our <a href="/legal/terms/">terms</a>.</p>` : ''}`)}${adSlot(ad, 'postEnd')}
         <div class="reader__end">
           ${reactionsBlock(p)}
           ${topics.length ? html`<div class="rtags"><span>${icon('tag')} Tags</span>${topics.map((t) => html`<button type="button" class="tagbtn" data-q="${t}">${t}</button>`)}</div>` : ''}

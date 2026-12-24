@@ -4,7 +4,10 @@
    - pages: network first with 1.5 seconds of patience, then the copy from the last visit (refreshed in the background), then /offline
    - search index: stale while revalidate
    Only same-origin GET requests are touched. Cross-origin images (Wikimedia) and video files are left to the browser. */
-const ASSETS = 'wu-assets-v1', IMGS = 'wu-img-v1', PAGES = 'wu-pages-v1', DATA = 'wu-data-v1';
+// The name of the page cache ends in a tag of the ads manager's setting (build.mjs; empty while ads are off). A change of that setting
+// gives this file new bytes, so the browser installs it, and on activation the saved pages of the old setting are deleted with their cache:
+// a page with advertisements is not served from the cache after ads were turned off, nor the other way round.
+const ASSETS = 'wu-assets-v1', IMGS = 'wu-img-v1', PAGES = 'wu-pages-v1__PAGES_TAG__', DATA = 'wu-data-v1';
 const KEEP = [ASSETS, IMGS, PAGES, DATA];
 const SHELL = __SHELL__;
 

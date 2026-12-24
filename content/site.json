@@ -435,5 +435,26 @@
     }
   },
   "faq": false,
-  "readerGlass": true
+  "readerGlass": true,
+  "ads": {
+    "on": false,
+    "pages": { "post": false, "home": false, "listing": false, "page": false, "legal": false },
+    "units": {
+      "postTop": { "phone": null, "desktop": null },
+      "postText": { "phone": null, "desktop": null },
+      "postEnd": { "phone": null, "desktop": null },
+      "postSide": { "phone": null, "desktop": null },
+      "homeTop": { "phone": null, "desktop": null },
+      "homeMid": { "phone": null, "desktop": null },
+      "listTop": { "phone": null, "desktop": null },
+      "listEnd": { "phone": null, "desktop": null },
+      "pageEnd": { "phone": null, "desktop": null },
+      "legalEnd": { "phone": null, "desktop": null }
+    },
+    "auto": {
+      "socialBar": { "on": false, "tag": null },
+      "popunder": { "on": false, "tag": null },
+      "autotag": { "on": false, "tag": null }
+    }
+  }
 }
