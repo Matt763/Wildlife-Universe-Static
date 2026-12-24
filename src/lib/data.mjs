@@ -50,7 +50,9 @@ const tidyArtists = (o) => {
 };
 tidyArtists(photoCredits); tidyArtists(images); tidyArtists(habitats);
 const rawCategories = read('categories.json');
-const rawPosts = withCms(read('posts.json'), cmsEntries(join(ROOT, 'content', 'cms'))); // posts written in the admin app lie over the list
+const cmsFacts = cmsEntries(join(ROOT, 'content', 'cms'));
+const inCms = new Set(cmsFacts.map((e) => e.slug));
+const rawPosts = withCms(read('posts.json'), cmsFacts); // posts written in the admin app lie over the list
 export const videos = read('videos.json');
 export const booksData = read('books.json'); // the Beat Wildlife Behaviours series for the home page shelf
 // A film's title for its player ("AFRICA WILDLIFE" -> "Africa Wildlife"), looked up by its YouTube id; '' when unknown.
@@ -83,10 +85,11 @@ function readingMinutes(slug, fallback) {
   const words = body.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 230));
 }
-// date of the rewrite (content/sources.json, from the rewrite logs): the 'updated' date of a rewritten article, never earlier than its published date
+// date of the rewrite (content/sources.json, from the rewrite logs): the 'updated' date of a rewritten article, never earlier than its published date.
+// A post published again in the admin app after its rewrite keeps that later date.
 const sourceLog = optional('sources.json', {});
-const rewrittenAt = (p) => { const on = sourceLog[p.slug]?.on; if (!on) return p.updated; const t = `${on}T12:00:00.000Z`; return t > p.published ? t : p.updated; };
-export const posts = rawPosts.map((p) => ({ ...p, ...splitTitle(p), url: postUrl(p), date: new Date(p.published), updated: rewrittenAt(p), rewritten: Boolean(sourceLog[p.slug]), minutes: readingMinutes(p.slug, p.minutes) }));
+const rewrittenAt = (p) => { const on = sourceLog[p.slug]?.on; if (!on) return p.updated; const t = `${on}T12:00:00.000Z`; return t > p.published && !(p.updated > t) ? t : p.updated; };
+export const posts = rawPosts.map((p) => ({ ...p, ...splitTitle(p), url: postUrl(p), date: new Date(p.published), updated: rewrittenAt(p), rewritten: Boolean(sourceLog[p.slug]), fromCms: inCms.has(p.slug), minutes: readingMinutes(p.slug, p.minutes) }));
 export const bySlug = Object.fromEntries(posts.map((p) => [p.slug, p]));
 
 // Only labels that have articles are listed; empty ones stay out of menus and lists.
@@ -264,4 +267,10 @@ export function heroText(p, max = 240) {
   }
   return out || stripTags(p.description || '');
 }
-export const fmtDate = (d, opts = { day: 'numeric', month: 'short', year: 'numeric' }) => new Intl.DateTimeFormat('en-GB', { ...opts, timeZone: 'UTC' }).format(d);
+// Days are the days of Dar es Salaam, where the site is written: a post published at 01:00 there is that day's post, not yesterday's.
+// Moments before the admin app published here (24 Dec 2026) keep the UTC day their pages have always shown.
+const DAR_FROM = Date.parse('2026-12-23T21:00:00Z');
+const zoneOf = (at) => (new Date(at).getTime() >= DAR_FROM ? 'Africa/Dar_es_Salaam' : 'UTC');
+/** The day (YYYY-MM-DD) of a moment. */
+export const dayOf = (at) => new Date(new Date(at).getTime() + (zoneOf(at) === 'UTC' ? 0 : 3 * 3600e3)).toISOString().slice(0, 10); // UTC+3 all year
+export const fmtDate = (d, opts = { day: 'numeric', month: 'short', year: 'numeric' }) => new Intl.DateTimeFormat('en-GB', { ...opts, timeZone: zoneOf(d) }).format(d);

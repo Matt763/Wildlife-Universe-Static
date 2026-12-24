@@ -1,7 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { html, raw, esc, attr } from '../lib/html.mjs';
-import { ROOT, site, absolute, posts, postsIn, catBySlug, labelOf, cover, heroPhoto, fmtDate, bySlug, hasStatus, birdCutouts, mammalCutouts, plantCutouts, mammalFloat, reptileCutouts, amphibianCutouts, herpHabitat, herpHabitatName, herpFloat, coverFocus, heroText, storyThemes, habitats, mammalHabitat } from '../lib/data.mjs';
+import { ROOT, site, absolute, posts, postsIn, catBySlug, labelOf, cover, heroPhoto, fmtDate, dayOf, bySlug, hasStatus, birdCutouts, mammalCutouts, plantCutouts, mammalFloat, reptileCutouts, amphibianCutouts, herpHabitat, herpHabitatName, herpFloat, coverFocus, heroText, storyThemes, habitats, mammalHabitat } from '../lib/data.mjs';
 import { stripTags } from '../lib/sanitize.mjs';
 import { linkArticle } from '../lib/autolink.mjs';
 import { hero, fitSizes, FIT_FRAME, icon, postCard, crumbs, coverCreditLine, sectionHead, iucnInfo, articleCut, mammalCut, plantCut, herpCut, commonName, plateFor, plateCreditLine, nameLines, imgPreload, fontPreload, cutSrcset, WILD_SIZES } from './components.mjs';
@@ -56,7 +56,7 @@ export function articlePage(p) {
   const status = hasStatus(p) ? iucnInfo(p.iucn) : null;
   const same = (label ? postsIn(p.category, label.slug) : postsIn(p.category)).filter((x) => x.slug !== p.slug);
   const related = [...p.related.map((s) => bySlug[s]).filter(Boolean), ...same].filter((x, i, a) => x.slug !== p.slug && a.indexOf(x) === i).slice(0, 3);
-  const updated = p.updated && p.updated.slice(0, 10) !== p.published.slice(0, 10);
+  const updated = p.updated && dayOf(p.updated) > dayOf(p.published);
 
   const metaLine = html`<span>By ${site.byline}</span><span class="sep">·</span><time datetime="${p.published}">${fmtDate(p.date)}</time><span class="sep">·</span><span>${p.minutes} min read</span>`;
   const kicker = `${cat.name}${label ? ` · ${label.name}` : ''}`;

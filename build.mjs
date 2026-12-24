@@ -5,7 +5,7 @@ import { mkdirSync, rmSync, writeFileSync, readFileSync, readdirSync, cpSync, ex
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import vm from 'node:vm';
-import { site, absolute, posts, categories, searchIndex, plainExcerpt, ROOT } from './src/lib/data.mjs';
+import { site, absolute, posts, categories, searchIndex, plainExcerpt, ROOT, dayOf } from './src/lib/data.mjs';
 import { homePage } from './src/templates/home.mjs';
 import { categoryPages, labelPages, latestPages, redListPages, searchPage } from './src/templates/listing.mjs';
 import { articlePage } from './src/templates/article.mjs';
@@ -138,8 +138,8 @@ write('search-index.json', JSON.stringify(searchIndex()));
 // lastmod only moves when content does: articles use their own date, every other page the date of the newest article (not the build day)
 const newest = posts.reduce((m, p) => { const d = (p.updated || p.published).slice(0, 10); return d > m ? d : m; }, '1970-01-01');
 const noindex = new Set(['/search/']);
-// <lastmod> only for rewritten articles, whose date is the day the rewrite was written; the rest carry an import date that never changes, so it is left out
-const lastmodOf = new Map(posts.filter((p) => p.rewritten).map((p) => [p.url, p.updated.slice(0, 10)]));
+// <lastmod> only for rewritten articles, whose date is the day the rewrite was written, and posts published in the admin app; the rest carry an import date that never changes, so it is left out
+const lastmodOf = new Map(posts.filter((p) => p.rewritten || p.fromCms).map((p) => [p.url, dayOf(p.updated || p.published)]));
 const urls = pages.filter((p) => !noindex.has(p.path) && !p.noindex).map((p) => {
   return `<url><loc>${esc(absolute(p.path))}</loc>${lastmodOf.has(p.path) ? `<lastmod>${lastmodOf.get(p.path)}</lastmod>` : ''}</url>`;
 });

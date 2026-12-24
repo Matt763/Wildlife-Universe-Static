@@ -4,7 +4,7 @@
 // in the browser (src/js/reader.js), which gives every card a stretch of the column beside its section so that the panel is exactly
 // as tall as the article and each card stays in view while you read the part it belongs to.
 import { html, attr } from '../lib/html.mjs';
-import { site, cover, fmtDate, posts, hasStatus, habitats, mammalHabitat, herpHabitat, IUCN_ORDER } from '../lib/data.mjs';
+import { site, cover, fmtDate, dayOf, posts, hasStatus, habitats, mammalHabitat, herpHabitat, IUCN_ORDER } from '../lib/data.mjs';
 import { icon, plateFor } from './components.mjs';
 
 export const NBSP = ' ';
@@ -153,9 +153,10 @@ function helpCard(p) {
 }
 
 function citeCard(p, updated) {
-  const d = new Date(updated ? p.updated : p.published);
-  const month = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' }).format(d);
-  const citation = `${site.byline}. (${d.getUTCFullYear()}, ${month} ${d.getUTCDate()}). ${p.title}. ${site.name}. ${site.url}${p.url}`;
+  const at = updated ? p.updated : p.published;
+  const [year, , day] = dayOf(at).split('-');
+  const month = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' }).format(new Date(dayOf(at)));
+  const citation = `${site.byline}. (${year}, ${month} ${Number(day)}). ${p.title}. ${site.name}. ${site.url}${p.url}`;
   return html`<p class="rmod__eyebrow">${icon('quote')} Cite this article</p>
     <h2 class="sr-only" id="rc-cite">Cite this article</h2>
     <p class="rcite__text" translate="no">${citation}</p>
