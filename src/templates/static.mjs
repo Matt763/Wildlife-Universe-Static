@@ -199,6 +199,8 @@ export function staticPages() {
         <p>The pages are delivered by Cloudflare, the network that hosts the site. To send you a page and to block attacks, Cloudflare processes the address of the page you ask for, your IP address and the details your browser sends with every request, such as its type and language. ${ext('https://www.cloudflare.com/privacypolicy/', 'Cloudflare\'s privacy policy')} describes this. We look at totals, such as how many requests the site answered, and at reports of blocked attacks. We do not try to identify readers.</p>
         <h3>Visitor counts</h3>
         <p>We use Cloudflare Web Analytics to learn how many people visit and which pages they read. A small script on each page reports the address of the page, the page that linked to it, how long the page took to load, and the general type of browser, device and country. Cloudflare states that the service uses no cookies, stores nothing in your browser and does not fingerprint visitors or follow them from one site to another (${ext('https://www.cloudflare.com/web-analytics/', 'Cloudflare Web Analytics')}). We use the figures to decide what to write next and to find slow pages. If a content blocker stops the script, the site works as before.</p>
+        <h3>Readers on the site now</h3>
+        <p>To know how many people are reading, a page you are using tells our comment service its own address, after you have scrolled, touched, clicked or typed, and about every four minutes while you stay. We keep a scrambled code made from your network address and browser type that changes every day, not the address itself, and delete it after the day ends. Only the number of readers of each day is kept.</p>
         <h3>What stays on your device</h3>
         <p>A few features keep small pieces of information in your browser so that they work on your next visit: your light or dark choice, the reading speed you picked for Listen, and copies of pages for reading without a connection. None of it is sent to us. The <a href="/legal/cookies/">cookie policy</a> has the full list.</p>
         <h3>Search</h3>
@@ -249,7 +251,7 @@ export function staticPages() {
         <p>Where the General Data Protection Regulation of the EU or the UK applies, it asks us to name a legal ground for each use of personal data.</p>
         ${table(['Use', 'Legal ground'], [
           ['Delivering the site and protecting it from attacks', 'Our legitimate interest in running a working, secure website'],
-          ['Counting visits without cookies', 'Our legitimate interest in knowing what is read'],
+          ['Counting visits and readers without cookies', 'Our legitimate interest in knowing what is read'],
           ['Answering your email', 'Our legitimate interest in answering people who write to us'],
           ['Sending the newsletter', 'Your consent, given when you confirm your address. You can withdraw it at any time with the Unsubscribe link'],
           ['Publishing your comment or reaction', 'Your consent, given when you send it. You can withdraw it by deleting the comment or taking the reaction back'],
@@ -273,6 +275,7 @@ export function staticPages() {
           ['A comment, with its name and codes', 'Until you delete it, we remove it, or you ask us to remove it'],
           ['Reactions and likes', 'Until you take them back or ask us to remove them'],
           ['Counters that limit how often a network can comment or react', 'They expire within about a day and are cleared daily'],
+          ['The scrambled code of a reader on the site', 'Deleted after the day ends; only the number of readers is kept'],
           ['Technical logs of requests to the newsletter and comment services', 'Kept by Cloudflare for up to seven days'],
           ['Emails you send us', 'As long as we need them to deal with your request'],
           ['Anything stored on your own device', 'Until you clear it in your browser'],
@@ -374,6 +377,7 @@ export function staticPages() {
         ${table(['Name', 'Kind', 'What it holds', 'When it appears'], [
           ['wu-theme', 'Local storage', 'Your choice of the light or the dark theme', 'When you press the theme button'],
           ['wu-listen-rate', 'Local storage', 'The reading speed you chose for Listen', 'When you change the speed'],
+          ['wu-uncounted', 'Local storage', 'That this browser is left out of the reader count', 'Only when you open a page with #stats-off at the end of its address'],
           ['wu_cid', 'Local storage', 'A random code that tells the comment service which reactions and likes are yours. It holds nothing about you', 'The first time you react, like or comment'],
           ['wu_name', 'Local storage', 'The name you last used on a comment, so that you do not have to type it again', 'When you post a comment'],
           ['wu_mine', 'Local storage', 'The secret for each comment you wrote, which lets you edit or delete it', 'When you post a comment'],

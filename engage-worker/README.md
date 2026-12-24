@@ -54,9 +54,19 @@ Fix a false alarm by adding the word to `wordlists/exclude.json`, a miss to `wor
 ## Tests and local trial
 
 ```bash
-node --no-warnings --test engage-worker/test/engage.test.mjs     # runs the real Worker against a SQLite copy of D1 (42 tests)
+node --no-warnings --test engage-worker/test/*.test.mjs          # runs the real Worker against a SQLite copy of D1 (52 tests)
 node engage-worker/dev/server.mjs 8789                           # the Worker on this computer with a pretend database (and a pretend Resend)
 ```
+
+## Readers on the site now (added 2026-12-24)
+
+For the admin app: how many people are reading, on which pages, and how many real readers each finished day had (`src/presence.js`).
+
+- A page reports itself (`POST /v1/here`, its path only) after a person has touched, clicked, typed or scrolled on it for at least 5 seconds, and about every 4 minutes while they stay (`src/js/site.js`). Loading a page alone reports nothing, so most programs are never counted. Named crawlers, verified bots and server-rental networks are answered and ignored.
+- No address is stored: a hash of network, browser, `HASH_SALT` and the day. Rows go after the day ends; only the number per day is kept (400 days).
+- The team's own browsers: open any page with `#stats-off` at the end of its address (`#stats-on` counts it again).
+- To put it live, in this order: `npx wrangler d1 migrations apply wildlife-engage --remote` (adds `migrations/0003_presence.sql`), deploy this Worker, then deploy the site so pages carry the new script and the privacy text.
+- Free plan of D1: 100,000 written rows a day; one reader costs one row write per report.
 
 ## Known limits
 

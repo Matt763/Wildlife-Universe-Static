@@ -13,6 +13,30 @@ const $$ = (s, c = doc) => [...c.querySelectorAll(s)];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const lite = root.classList.contains('lite');
 const conn = navigator.connection || {};
+(() => {
+const api = doc.currentScript && doc.currentScript.dataset.here;
+let off = false;
+try {
+if (location.hash === '#stats-off') localStorage.setItem('wu-uncounted', '1');
+if (location.hash === '#stats-on') localStorage.removeItem('wu-uncounted');
+off = localStorage.getItem('wu-uncounted') === '1';
+} catch (e) {}
+const ua = navigator.userAgent;
+if (!api || off || navigator.webdriver || (/bot\b|crawl|spider|headless|\+https?:/i.test(ua) && !/cubot/i.test(ua))) return;
+const opened = Date.now();
+let used = 0, sent = 0, times = 0;
+const report = () => {
+const t = Date.now();
+if (!used || times > 7 || doc.visibilityState !== 'visible' || t - opened < 5000 || used < sent || (times && t - sent < 240000)) return;
+sent = t;
+times++;
+const body = JSON.stringify({ p: location.pathname });
+try { navigator.sendBeacon(api + '/v1/here', body); } catch (e) {}
+};
+const touched = (e) => { if (e.isTrusted !== false) { used = Date.now(); report(); } };
+for (const k of ['touchstart', 'pointerdown', 'keydown', 'wheel', 'mousemove']) doc.addEventListener(k, touched, { passive: true });
+setTimeout(report, 5100);
+})();
 if (!lite && window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {
 const rules = doc.createElement('script');
 rules.type = 'speculationrules';

@@ -19,6 +19,33 @@
   const lite = root.classList.contains('lite');
   const conn = navigator.connection || {};
 
+  /* ---------- "on the site now": a reader is reported only after a person has done something on the page ---------- */
+  (() => {
+    const api = doc.currentScript && doc.currentScript.dataset.here;
+    let off = false;
+    try {
+      // #stats-off leaves this browser out (the team's own visits); #stats-on counts it again
+      if (location.hash === '#stats-off') localStorage.setItem('wu-uncounted', '1');
+      if (location.hash === '#stats-on') localStorage.removeItem('wu-uncounted');
+      off = localStorage.getItem('wu-uncounted') === '1';
+    } catch (e) {}
+    const ua = navigator.userAgent;
+    if (!api || off || navigator.webdriver || (/bot\b|crawl|spider|headless|\+https?:/i.test(ua) && !/cubot/i.test(ua))) return;
+    const opened = Date.now();
+    let used = 0, sent = 0, times = 0;
+    const report = () => {
+      const t = Date.now();
+      if (!used || times > 7 || doc.visibilityState !== 'visible' || t - opened < 5000 || used < sent || (times && t - sent < 240000)) return;
+      sent = t;
+      times++;
+      const body = JSON.stringify({ p: location.pathname });
+      try { navigator.sendBeacon(api + '/v1/here', body); } catch (e) {}
+    };
+    const touched = (e) => { if (e.isTrusted !== false) { used = Date.now(); report(); } };
+    for (const k of ['touchstart', 'pointerdown', 'keydown', 'wheel', 'mousemove']) doc.addEventListener(k, touched, { passive: true });
+    setTimeout(report, 5100);
+  })();
+
   /* the URL wildcard is written \u002a so that no tool can mistake slash-star inside a string for a comment */
   /* ---------- speculative prerender on hover/tap; skipped on lite connections, gentler on 3G ---------- */
   if (!lite && window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('speculationrules')) {

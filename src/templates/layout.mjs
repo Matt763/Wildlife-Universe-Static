@@ -140,7 +140,7 @@ ${path === '/search/' ? '' : raw(`<div class="search-modal" id="search-modal" ro
 </div>
 </div>`)}
 ${after}
-<script src="__JS__" defer></script>
+<script src="__JS__" defer${site.engage && site.engage.endpoint ? raw(` data-here="${esc(site.engage.endpoint)}"`) : ''}></script>
 ${site.analytics && site.analytics.token ? raw(`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(site.analytics.token)}"}'></script>`) : ''}
 </body>
 </html>

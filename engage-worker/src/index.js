@@ -17,6 +17,7 @@
 //                                           { rows, latest, more, counts: { pending, needsReply } } (no `since` = a baseline with no rows)
 //   GET  /v1/admin/comments/inbox?view=pending|needs_reply|all&before=<id>&limit=<n>   the admin app's list, newest first:
 //                                           { view, rows, next, counts } (both in src/comment-feed.js)
+//   POST /v1/here, GET /v1/admin/live       who is reading now and the readers of each day (src/presence.js)
 //   GET  /v1/admin/post-stats?limit=<1..200>   the figures of the articles, for the admin app (default 100; another limit is a 400):
 //                                           { totals: { comments, like, amazed, sad, angry }, posts: [{ slug, comments, like, amazed, sad, angry }] }
 //                                           totals are of every article; posts are those with a reaction or a comment, most reactions first
@@ -31,6 +32,7 @@ import { screen, looksLikeTeam } from './moderation.js';
 import { SLUG_RE, TOKEN_RE, CID_RE, now, reply, fail, sha, ipHash, same, newToken, readJson, hit, hitCount, siteOrigin } from './util.js';
 import { humanOk } from './turnstile.js';
 import { commentFeed, commentInbox } from './comment-feed.js';
+import { hereRoute, liveNow, rollPresence } from './presence.js';
 
 export const REACTIONS = ['like', 'amazed', 'sad', 'angry'];
 const COL = { like: 'r_like', amazed: 'r_amazed', sad: 'r_sad', angry: 'r_angry' };
@@ -193,6 +195,8 @@ async function handle(request, env, ctx) {
     const o = request.headers.get('Origin');
     if (!o || !origins(env).includes(o)) return fail(NOT_SENT, 403, cors);
   }
+
+  if (method === 'POST' && path === '/v1/here') return hereRoute(request, env, cors);
 
   let m;
   if (method === 'GET' && path === '/v1/stats') {
@@ -434,6 +438,7 @@ async function handle(request, env, ctx) {
       const rows = await env.DB.prepare('SELECT id, slug, parent_id, name, body, prev_body, edited_at, status, created, flag FROM comments WHERE status = ? ORDER BY created DESC LIMIT ?').bind(status, limit).all();
       return reply({ comments: rows.results || [] }, 200, cors);
     }
+    if (method === 'GET' && path === '/v1/admin/live') return reply(await liveNow(env), 200, cors);
     if (method === 'GET' && path === '/v1/admin/comments/feed') return reply(await commentFeed(env, url), 200, cors);
     if (method === 'GET' && path === '/v1/admin/comments/inbox') return reply(await commentInbox(env, url), 200, cors);
     if (method === 'GET' && path === '/v1/admin/post-stats') {
@@ -501,8 +506,10 @@ export default {
       return fail('Something went wrong. Try again.', 500, cors);
     }
   },
-  // Cron Trigger (wrangler.jsonc "triggers"): once a day, forget the rate-limit counters (they are useless after an hour).
+  // Cron Trigger (wrangler.jsonc "triggers"): once a day, forget the rate-limit counters (they are useless after an hour) and
+  // turn yesterday's readers into one number (src/presence.js).
   scheduled(event, env, ctx) {
     ctx.waitUntil(env.DB.prepare('DELETE FROM hits WHERE expires < ?').bind(now()).run());
+    ctx.waitUntil(rollPresence(env));
   },
 };
