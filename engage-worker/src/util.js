@@ -74,5 +74,9 @@ export async function hit(env, ctx, key, limit, ttlSec) {
   if (Math.random() < 0.02 && ctx?.waitUntil) ctx.waitUntil(env.DB.prepare('DELETE FROM hits WHERE expires < ?').bind(now()).run());
   return (row?.n || 1) <= limit;
 }
+// How often a key has been counted so far (0 = never). It only reads, so a caller can be refused without being counted again.
+export async function hitCount(env, key) {
+  return (await env.DB.prepare('SELECT n FROM hits WHERE k = ?').bind(key).first())?.n || 0;
+}
 
 export const siteOrigin = (env) => String(env.SITE_ORIGIN || 'https://www.wildlifeuniverse.org').replace(/\/$/, '');

@@ -370,3 +370,325 @@ test('a page that does not ask for a reply limit still gets whole conversations,
   assert.equal(page.comments.find((x) => x.id === 3).replyCount, 260);
   assert.equal(page.comments.find((x) => x.id === 2).replies.length, 4);   // the big conversation no longer eats the others' share
 });
+
+/* ---------- the admin routes: who may call and how often ---------- */
+// The Worker reads the time from Date.now() (util.js). These tests set it, so none can straddle two ten-minute windows.
+async function atTime(start, fn) {
+  const real = Date.now; let t = start;
+  Date.now = () => t;
+  try { await fn((ms) => { t += ms; }); } finally { Date.now = real; }
+}
+const NOON = Date.UTC(2026, 0, 15, 12, 0, 0); // the first millisecond of a ten-minute window
+const guess = (c) => c.call('GET', '/v1/admin/comments', undefined, { origin: null, token: 'wrong-token-wrong-token' });
+
+test('the right admin token is not held back: seventy calls in a row all pass', async () => {
+  const env = makeEnv(); const a = admin(client(env, '198.51.100.7'));
+  await atTime(NOON, async () => {
+    for (let i = 1; i <= 70; i++) assert.equal((await a('GET', '/v1/admin/comments')).status, 200, `call ${i}`);
+  });
+});
+
+test('twenty wrong tokens shut that caller out for the rest of the ten minutes, the right token too; a new window starts clean', async () => {
+  const env = makeEnv(); const c = client(env, '198.51.100.8'); const a = admin(c);
+  await atTime(NOON, async (forward) => {
+    for (let i = 1; i <= 19; i++) assert.equal((await guess(c)).status, 401, `guess ${i}`);
+    assert.equal((await a('GET', '/v1/admin/comments')).status, 200, 'nineteen wrong guesses do not stop the right token');
+    assert.equal((await guess(c)).status, 401, 'guess 20');
+    assert.equal((await guess(c)).status, 429, 'guess 21 is not looked at');
+    assert.equal((await a('GET', '/v1/admin/comments')).status, 429, 'the right token, same caller, same window');
+    assert.equal((await a('POST', '/v1/admin/reply', { parent: 1, body: 'Hello' })).status, 429, 'every admin route');
+    assert.equal((await admin(client(env, '198.51.100.9'))('GET', '/v1/admin/comments')).status, 200, 'another caller is not affected');
+    assert.equal(env.DB.raw.prepare("SELECT n FROM hits WHERE k LIKE 'admx:%'").get().n, 20, 'a refused call is not counted again');
+    forward(600000);
+    assert.equal((await a('GET', '/v1/admin/comments')).status, 200, 'the next window');
+    assert.equal((await guess(c)).status, 401);
+  });
+});
+
+test('the right admin token has a ceiling of 600 calls per ten minutes, and the next window resets it', async () => {
+  const env = makeEnv(); const c = client(env, '198.51.100.10'); const a = admin(c);
+  await atTime(NOON, async (forward) => {
+    for (let i = 1; i <= 600; i++) assert.equal((await a('GET', '/v1/admin/comments')).status, 200, `call ${i}`);
+    assert.equal((await a('GET', '/v1/admin/comments')).status, 429, 'call 601');
+    assert.equal((await guess(c)).status, 401, 'calls with the right token are not counted as guesses');
+    forward(600000);
+    assert.equal((await a('GET', '/v1/admin/comments')).status, 200);
+  });
+});
+
+test('with no admin token set, or one shorter than 16 characters, every admin route answers 401 and nothing is counted', async () => {
+  for (const ADMIN_TOKEN of [undefined, '', 'short-token']) {
+    const env = makeEnv({ ADMIN_TOKEN }); const c = client(env, '198.51.100.11');
+    await atTime(NOON, async () => {
+      for (let i = 1; i <= 25; i++) assert.equal((await c.call('GET', '/v1/admin/comments/feed', undefined, { origin: null, token: ADMIN_TOKEN || 'anything-anything-12345' })).status, 401, `call ${i}`);
+      assert.equal((await c.call('POST', '/v1/admin/comments/1', { action: 'approve' }, { origin: null, token: ADMIN_TOKEN || 'anything-anything-12345' })).status, 401);
+    });
+    assert.equal(env.DB.raw.prepare('SELECT COUNT(*) AS n FROM hits').get().n, 0);
+  }
+});
+
+/* ---------- the comment feed and inbox the admin app reads (src/comment-feed.js) ---------- */
+// rows go straight into the database, each with a name, a network code and a visitor id that must never come back out
+let rowSeq = 0;
+function put(env, slug, body, { status = 'approved', team = 0, parent = null, flag = null } = {}) {
+  rowSeq += 1;
+  return Number(env.DB.raw.prepare('INSERT INTO comments(slug, parent_id, name, body, status, created, ip_hash, cid, flag, team) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .run(slug, parent, 'Asha Juma', body, status, 1_700_000_000_000 + rowSeq * 1000, 'iphash-secret', `cid-secret-${rowSeq}`, flag, team).lastInsertRowid);
+}
+
+test('feed and inbox need the admin token like every admin route', async () => {
+  const env = makeEnv(); const c = client(env);
+  for (const token of [undefined, 'wrong-token-wrong-token']) {
+    for (const p of ['/v1/admin/comments/feed?since=0', '/v1/admin/comments/inbox']) {
+      const r = await c.call('GET', p, undefined, { origin: null, token });
+      assert.equal(r.status, 401, p); assert.deepEqual(r.json, { error: 'Unauthorized.' });
+    }
+  }
+});
+
+test('feed: no since is a baseline with no rows, the latest id and the counts', async () => {
+  const env = makeEnv(); const a = admin(client(env));
+  put(env, SLUG, 'Nice article.');
+  const held = put(env, SLUG, 'Call me on 0712345678', { status: 'pending', flag: 'contact-details, shouting' });
+  put(env, SLUG, 'How far do monarchs fly?');
+  for (const q of ['', '?since=']) {
+    const r = await a('GET', `/v1/admin/comments/feed${q}`);
+    assert.equal(r.status, 200);
+    assert.deepEqual(r.json, { rows: [], latest: held + 1, more: false, counts: { pending: 1, needsReply: 1 } });
+  }
+});
+
+test('feed: rows after since, oldest first, with the reasons of a held comment and nothing about the commenter', async () => {
+  const env = makeEnv(); const a = admin(client(env));
+  const first = put(env, SLUG, 'Thanks, helpful.');
+  const held = put(env, SLUG, 'Call me on 0712345678', { status: 'pending', flag: 'contact-details, shouting' });
+  const q = put(env, OTHER, 'How long does a dragonfly live?\u0007');
+  const r = await a('GET', `/v1/admin/comments/feed?since=${first}`);
+  assert.deepEqual(r.json.rows.map((x) => x.id), [held, q]);
+  const [h, question] = r.json.rows;
+  assert.deepEqual(h, { id: held, slug: SLUG, status: 'pending', reasons: ['contact-details', 'shouting'], at: h.at, excerpt: 'Call me on 0712345678', isReply: false, isQuestion: false, needsReply: false });
+  assert.ok(Number.isInteger(h.at) && h.at > 1_700_000_000_000);
+  assert.equal(question.slug, OTHER); assert.equal(question.isQuestion, true); assert.equal(question.needsReply, true);
+  assert.equal(question.excerpt, 'How long does a dragonfly live?', 'control characters are removed');
+  assert.deepEqual(question.reasons, [], 'a published comment shows no reasons');
+  for (const secret of ['Asha', 'iphash-secret', 'cid-secret']) assert.ok(!JSON.stringify(r.json).includes(secret), `${secret} must never appear`);
+});
+
+test('feed: the excerpt is the first 160 characters', async () => {
+  const env = makeEnv(); const a = admin(client(env));
+  put(env, SLUG, 'x'.repeat(400));
+  assert.equal((await a('GET', '/v1/admin/comments/feed?since=0')).json.rows[0].excerpt.length, 160);
+});
+
+test('feed: paging by since, the limit is respected and `more` says another page exists', async () => {
+  const env = makeEnv(); const a = admin(client(env));
+  const ids = [];
+  for (let i = 0; i < 7; i++) ids.push(put(env, SLUG, `Comment number ${i}.`));
+  const p1 = await a('GET', '/v1/admin/comments/feed?since=0&limit=3');
+  assert.deepEqual(p1.json.rows.map((x) => x.id), ids.slice(0, 3)); assert.equal(p1.json.more, true); assert.equal(p1.json.latest, ids[6]);
+  const p2 = await a('GET', `/v1/admin/comments/feed?since=${ids[2]}&limit=3`);
+  assert.deepEqual(p2.json.rows.map((x) => x.id), ids.slice(3, 6));
+  const p3 = await a('GET', `/v1/admin/comments/feed?since=${ids[5]}&limit=3`);
+  assert.deepEqual(p3.json.rows.map((x) => x.id), ids.slice(6)); assert.equal(p3.json.more, false);
+  assert.equal((await a('GET', '/v1/admin/comments/feed?since=0&limit=9999')).json.rows.length, 7, 'the limit is capped at 50, not refused');
+  assert.equal((await a('GET', '/v1/admin/comments/feed?since=abc')).json.rows.length, 7, 'a bad since is read as 0');
+  for (let i = 0; i < 60; i++) put(env, SLUG, `More talk ${i}.`);
+  const full = await a('GET', '/v1/admin/comments/feed?since=0');
+  assert.equal(full.json.rows.length, 50); assert.equal(full.json.more, true);
+});
+
+test('feed: every status, but not the team\'s own replies or deleted tombstones', async () => {
+  const env = makeEnv(); const a = admin(client(env));
+  const ok = put(env, SLUG, 'Approved one.');
+  const held = put(env, SLUG, 'Held one.', { status: 'pending', flag: 'shouting' });
+  const spam = put(env, SLUG, 'Spam one.', { status: 'spam', flag: 'scam-line' });
+  put(env, SLUG, 'Team answer.', { team: 1, parent: ok });
+  env.DB.raw.prepare("INSERT INTO comments(slug, parent_id, name, body, status, created, team) VALUES(?, NULL, '', '', 'deleted', 5, 0)").run(SLUG);
+  const r = await a('GET', '/v1/admin/comments/feed?since=0');
+  assert.deepEqual(r.json.rows.map((x) => x.id), [ok, held, spam]);
+  assert.deepEqual(r.json.rows.map((x) => x.status), ['approved', 'pending', 'spam']);
+  assert.deepEqual(r.json.rows[2].reasons, ['scam-line'], 'a hidden comment keeps its reasons');
+});
+
+test('feed: needsReply is a published top-level question with no published Team reply', async () => {
+  const env = makeEnv(); const a = admin(client(env));
+  const q1 = put(env, SLUG, 'How do monarchs find their way?');
+  const q2 = put(env, SLUG, 'What do the caterpillars eat?');
+  const q3 = put(env, SLUG, 'Je, vipepeo hawa wanapatikana Tanzania');
+  put(env, SLUG, 'Thanks!');
+  put(env, SLUG, 'Milkweed, and nothing else.', { team: 1, parent: q2 });
+  put(env, SLUG, 'A draft answer that was hidden.', { team: 1, parent: q3, status: 'spam' });
+  const held = put(env, SLUG, 'Why is this page slow?', { status: 'pending', flag: 'shouting' });
+  const reply = put(env, SLUG, 'Is that so?', { parent: q1 }); // a reader's reply is not a question to answer
+  const r = await a('GET', '/v1/admin/comments/feed?since=0');
+  const by = Object.fromEntries(r.json.rows.map((x) => [x.id, x]));
+  assert.equal(by[q1].needsReply, true);
+  assert.equal(by[q2].needsReply, false, 'answered'); assert.equal(by[q2].isQuestion, true);
+  assert.equal(by[q3].needsReply, true, 'a Swahili question whose only Team reply is not published');
+  assert.equal(by[held].isQuestion, true); assert.equal(by[held].needsReply, false, 'not published yet');
+  assert.equal(by[reply].isReply, true); assert.equal(by[reply].isQuestion, false); assert.equal(by[reply].needsReply, false);
+  assert.deepEqual(r.json.counts, { pending: 1, needsReply: 2 });
+});
+
+test('inbox: pending, needs_reply and all, newest first, paged by before', async () => {
+  const env = makeEnv(); const a = admin(client(env));
+  const ok = put(env, SLUG, 'Fine article.');
+  const q = put(env, SLUG, 'How do monarchs find their way?');
+  const p1 = put(env, SLUG, 'Held A', { status: 'pending', flag: 'shouting' });
+  const p2 = put(env, OTHER, 'Held B', { status: 'pending', flag: 'contact-details' });
+  const sp = put(env, SLUG, 'Spam', { status: 'spam' });
+  put(env, SLUG, 'Team answer', { team: 1, parent: ok });
+  env.DB.raw.prepare("INSERT INTO comments(slug, parent_id, name, body, status, created, team) VALUES(?, NULL, '', '', 'deleted', 5, 0)").run(SLUG);
+  const inbox = async (qs) => (await a('GET', `/v1/admin/comments/inbox${qs}`)).json;
+  const first = await inbox('');
+  assert.equal(first.view, 'pending'); assert.deepEqual(first.rows.map((x) => x.id), [p2, p1], 'pending is the default view'); assert.equal(first.next, null);
+  assert.deepEqual(first.counts, { pending: 2, needsReply: 1 });
+  assert.deepEqual(Object.keys(first.rows[0]).sort(), ['at', 'excerpt', 'id', 'isQuestion', 'isReply', 'needsReply', 'reasons', 'slug', 'status']);
+  assert.deepEqual((await inbox('?view=needs_reply')).rows.map((x) => x.id), [q]);
+  assert.deepEqual((await inbox('?view=all')).rows.map((x) => x.id), [sp, p2, p1, q, ok], 'no team rows, no tombstones');
+  const page1 = await inbox('?view=all&limit=2');
+  assert.deepEqual(page1.rows.map((x) => x.id), [sp, p2]); assert.equal(page1.next, p2);
+  const page2 = await inbox(`?view=all&limit=2&before=${page1.next}`);
+  assert.deepEqual(page2.rows.map((x) => x.id), [p1, q]);
+  const last = await inbox(`?view=all&limit=2&before=${q}`);
+  assert.deepEqual(last.rows.map((x) => x.id), [ok]); assert.equal(last.next, null);
+  const bogus = await inbox('?view=bogus');
+  assert.equal(bogus.view, 'pending'); assert.deepEqual(bogus.rows.map((x) => x.id), [p2, p1], 'an unknown view is pending');
+  for (const secret of ['Asha', 'iphash-secret', 'cid-secret']) assert.ok(!JSON.stringify(await inbox('?view=all')).includes(secret), `${secret} must never appear`);
+});
+
+test('inbox: needs_reply pages through many comments that are not questions', async () => {
+  const env = makeEnv(); const a = admin(client(env));
+  const qs = [];
+  for (let i = 0; i < 3; i++) { qs.push(put(env, SLUG, `Why does it happen ${i}?`)); for (let j = 0; j < 90; j++) put(env, SLUG, `Thanks ${j}.`); }
+  const p1 = (await a('GET', '/v1/admin/comments/inbox?view=needs_reply&limit=2')).json;
+  assert.deepEqual(p1.rows.map((x) => x.id), [qs[2], qs[1]]); assert.ok(p1.next);
+  const p2 = (await a('GET', `/v1/admin/comments/inbox?view=needs_reply&limit=2&before=${p1.next}`)).json;
+  assert.deepEqual(p2.rows.map((x) => x.id), [qs[0]]); assert.equal(p2.next, null);
+});
+
+/* ---------- what the admin app relies on in the older admin routes ---------- */
+test('admin actions: approve, spam and delete answer 200 { ok: true }, 404 for an unknown id, 409 for a comment its author deleted', async () => {
+  const env = makeEnv(); const c = client(env); const a = admin(c);
+  const held = put(env, SLUG, 'Held for a look.', { status: 'pending', flag: 'shouting' });
+  await c.call('GET', `/v1/posts/${SLUG}`); // registers the article, so its count exists
+  for (const action of ['approve', 'spam', 'delete']) {
+    const r = await a('POST', `/v1/admin/comments/${held}`, { action });
+    assert.equal(r.status, 200, action); assert.equal(r.json.ok, true); assert.equal(typeof r.json.stats.c, 'number');
+  }
+  for (const action of ['approve', 'spam', 'delete']) assert.equal((await a('POST', `/v1/admin/comments/${held}`, { action })).status, 404, `${action} after it is gone`);
+  assert.equal((await a('POST', '/v1/admin/comments/987654', { action: 'approve' })).status, 404);
+  // the author deletes a comment that has a reply: it stays as a blank tombstone, which cannot be approved
+  const top = await say(client(env), SLUG, 'A comment its author will delete.');
+  await say(client(env), SLUG, 'A reply that keeps it in place.', { parent: top.json.id });
+  assert.equal((await c.call('POST', `/v1/comments/${top.json.id}/delete`, { token: top.json.token })).json.removed, 'tombstone');
+  const no = await a('POST', `/v1/admin/comments/${top.json.id}`, { action: 'approve' });
+  assert.equal(no.status, 409); assert.ok(no.json.error);
+  assert.equal((await a('POST', `/v1/admin/comments/${top.json.id}`, { action: 'dance' })).status, 400);
+  assert.equal((await a('GET', '/v1/admin/comments?status=approved')).json.comments.length, 1, 'the older list still answers');
+});
+
+test('admin reply: 201 with the new comment id; 400 unless the parent is a published top-level comment', async () => {
+  const env = makeEnv(); const a = admin(client(env));
+  const top = await say(client(env), SLUG, 'Where do monarchs spend the winter?');
+  const rep = await say(client(env), SLUG, 'I would like to know too.', { parent: top.json.id });
+  const held = put(env, SLUG, 'Held for a look.', { status: 'pending', flag: 'shouting' });
+  const r = await a('POST', '/v1/admin/reply', { parent: top.json.id, body: 'In the fir forests of central Mexico.' });
+  assert.equal(r.status, 201); assert.equal(r.json.ok, true);
+  assert.ok(Number.isInteger(r.json.comment.id) && r.json.comment.id > 0); assert.equal(r.json.comment.parent, top.json.id); assert.equal(r.json.comment.team, true);
+  for (const parent of [rep.json.id, held, r.json.comment.id, 987654, undefined, 'x']) assert.equal((await a('POST', '/v1/admin/reply', { parent, body: 'A reply that has no place.' })).status, 400, `parent ${parent}`);
+  assert.equal((await a('POST', '/v1/admin/reply', { parent: top.json.id, body: 'x' })).status, 400, 'too short');
+  const feed = await a('GET', '/v1/admin/comments/feed?since=0');
+  assert.equal(feed.json.rows.find((x) => x.id === top.json.id).needsReply, false, 'the question is answered now');
+  assert.equal(feed.json.rows.some((x) => x.id === r.json.comment.id), false, 'the team\'s reply is not in the feed');
+});
+
+test('the held-comment e-mail starts by pointing the owner to the admin app', async () => {
+  const env = makeEnv({ RESEND_API_KEY: 're_x', OWNER_EMAIL: 'owner@example.com', MAIL_FROM: 'Wildlife Universe <news@example.com>' });
+  sent = [];
+  const r = await say(client(env), SLUG, 'You are a stupid idiot and this article is crap');
+  assert.equal(r.json.status, 'pending'); assert.equal(sent.length, 1);
+  const lines = sent[0].text.split('\n');
+  assert.equal(lines[0], 'Open the admin app and choose Comments to approve, hide or delete it.');
+  assert.equal(lines[1], 'A comment is waiting for your review.');
+  assert.match(sent[0].text, new RegExp(`Approve it: {2}node tools/comments\\.mjs approve ${r.json.id}\\n`), 'the rest is kept');
+  assert.equal(sent[0].subject, `Comment held for review (#${r.json.id})`);
+});
+
+/* ---------- the reactions and comments figures the admin app reads: GET /v1/admin/post-stats ---------- */
+// counters go straight into post_stats, as [comments, like, amazed, sad, angry]
+const stat = (env, slug, n) => env.DB.raw.prepare('INSERT INTO post_stats(slug, comments, r_like, r_amazed, r_sad, r_angry) VALUES(?, ?, ?, ?, ?, ?)').run(slug, ...n);
+const ZERO = { comments: 0, like: 0, amazed: 0, sad: 0, angry: 0 };
+
+test('post-stats needs the admin token like every admin route', async () => {
+  const env = makeEnv(); const c = client(env);
+  for (const token of [undefined, 'wrong-token-wrong-token']) {
+    const r = await c.call('GET', '/v1/admin/post-stats', undefined, { origin: null, token });
+    assert.equal(r.status, 401); assert.deepEqual(r.json, { error: 'Unauthorized.' });
+  }
+  const noToken = makeEnv({ ADMIN_TOKEN: '' });
+  assert.equal((await client(noToken).call('GET', '/v1/admin/post-stats', undefined, { origin: null, token: 'anything-anything-12345' })).status, 401, 'no admin token set = no admin');
+  const ok = await c.call('GET', '/v1/admin/post-stats', undefined, { origin: ORIGIN, token: ADMIN });
+  assert.equal(ok.status, 200); assert.equal(ok.headers.get('Cache-Control'), 'no-store');
+});
+
+test('post-stats: an empty table gives zeros and an empty list', async () => {
+  const env = makeEnv(); const a = admin(client(env));
+  const r = await a('GET', '/v1/admin/post-stats');
+  assert.equal(r.status, 200); assert.deepEqual(r.json, { totals: ZERO, posts: [] });
+});
+
+test('post-stats: totals and rows follow what readers do through the public routes, and say nothing about the readers', async () => {
+  const env = makeEnv(); const c = client(env); const a = admin(c);
+  const react = (slug, type, cid = cidOf()) => c.call('POST', `/v1/posts/${slug}/react`, { cid, type });
+  const changer = cidOf();
+  await react(SLUG, 'like'); await react(SLUG, 'amazed'); await react(SLUG, 'angry', changer); await react(SLUG, 'sad', changer); // one reader changed their mind
+  await react(OTHER, 'like'); await react(OTHER, 'like'); await react(OTHER, 'like');
+  const gone = cidOf(); await react(OTHER, 'angry', gone); await react(OTHER, null, gone); // and one took theirs back
+  assert.equal((await say(c, OTHER, 'Dragonflies hunt on the wing over our pond.')).status, 201);
+  assert.equal((await say(c, OTHER, 'Their eyes cover most of the head.')).status, 201);
+  assert.equal((await say(c, SLUG, 'You are a stupid idiot and this article is crap')).json.status, 'pending', 'a held comment is not counted');
+  const r = await a('GET', '/v1/admin/post-stats');
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.json, {
+    totals: { comments: 2, like: 4, amazed: 1, sad: 1, angry: 0 },
+    posts: [
+      { slug: OTHER, comments: 2, like: 3, amazed: 0, sad: 0, angry: 0 },
+      { slug: SLUG, comments: 0, like: 1, amazed: 1, sad: 1, angry: 0 },
+    ],
+  }, 'three reactions each: the one with more comments comes first');
+  assert.doesNotMatch(JSON.stringify(r.json), /cid-|Amina|hash|ip/i, 'no visitor id, name or network code');
+});
+
+test('post-stats: most reactions first, then most comments, then the slug; rows with nothing are left out but still none are lost from the totals', async () => {
+  const env = makeEnv(); const a = admin(client(env));
+  stat(env, 'quiet-heron', [0, 0, 0, 0, 0]);
+  stat(env, 'b-tied', [2, 1, 1, 0, 0]);
+  stat(env, 'a-tied', [2, 0, 0, 1, 1]);
+  stat(env, 'talked-about', [9, 0, 0, 0, 0]);
+  stat(env, 'more-comments', [5, 2, 0, 0, 0]);
+  stat(env, 'loved', [0, 4, 3, 2, 1]);
+  const r = await a('GET', '/v1/admin/post-stats');
+  assert.deepEqual(r.json.posts.map((p) => p.slug), ['loved', 'more-comments', 'a-tied', 'b-tied', 'talked-about']);
+  assert.deepEqual(r.json.posts[0], { slug: 'loved', comments: 0, like: 4, amazed: 3, sad: 2, angry: 1 });
+  assert.deepEqual(r.json.totals, { comments: 18, like: 7, amazed: 4, sad: 3, angry: 2 });
+  for (const p of r.json.posts) assert.deepEqual(Object.keys(p), ['slug', 'comments', 'like', 'amazed', 'sad', 'angry']);
+  for (const n of [...Object.values(r.json.totals), ...r.json.posts.flatMap((p) => [p.comments, p.like, p.amazed, p.sad, p.angry])]) assert.ok(Number.isInteger(n) && n >= 0, `${n}`);
+});
+
+test('post-stats: the limit cuts the list (1 to 200, 100 when not given), never the totals; a bad limit is refused', async () => {
+  const env = makeEnv(); const a = admin(client(env));
+  for (let i = 1; i <= 205; i++) stat(env, `post-${String(i).padStart(3, '0')}`, [0, i, 0, 0, 0]);
+  const whole = { comments: 0, like: (205 * 206) / 2, amazed: 0, sad: 0, angry: 0 };
+  const all = await a('GET', '/v1/admin/post-stats');
+  assert.equal(all.json.posts.length, 100); assert.equal(all.json.posts[0].slug, 'post-205'); assert.deepEqual(all.json.totals, whole);
+  const two = await a('GET', '/v1/admin/post-stats?limit=2');
+  assert.deepEqual(two.json.posts.map((p) => p.slug), ['post-205', 'post-204']); assert.deepEqual(two.json.totals, whole);
+  assert.equal((await a('GET', '/v1/admin/post-stats?limit=1')).json.posts.length, 1);
+  assert.equal((await a('GET', '/v1/admin/post-stats?limit=200')).json.posts.length, 200);
+  for (const bad of ['0', '201', '-1', '1.5', 'abc', '', '1e2', ' 5', '0x10', '9999999999999999999']) {
+    const r = await a('GET', `/v1/admin/post-stats?limit=${encodeURIComponent(bad)}`);
+    assert.equal(r.status, 400, `limit "${bad}"`); assert.deepEqual(r.json, { error: 'The limit must be a whole number from 1 to 200.' });
+  }
+  assert.equal((await a('POST', '/v1/admin/post-stats', {})).status, 404, 'it only reads');
+});

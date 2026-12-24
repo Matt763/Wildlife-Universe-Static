@@ -44,7 +44,8 @@ function frame(env, { preheader, body, foot }) {
 
 const button = (href, label) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0;"><tr><td style="background:${BRAND};border-radius:999px;"><a href="${esc(href)}" style="display:inline-block;padding:13px 26px;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none;">${esc(label)}</a></td></tr></table>`;
 
-const footFor = (env, unsub) => `You are getting this because you subscribed at ${esc(env.SITE_ORIGIN.replace('https://', ''))}. ${unsub ? `<a href="${esc(unsub)}" style="color:${MUTED};text-decoration:underline;">Unsubscribe</a> at any time. ` : ''}Questions? Reply to this email.`;
+// byTeam: the reader did not sign up on the site, so the footer does not say they did
+const footFor = (env, unsub, byTeam = false) => `You are getting this because ${byTeam ? 'your address was added to the list of' : 'you subscribed at'} ${esc(env.SITE_ORIGIN.replace('https://', ''))}. ${unsub ? `<a href="${esc(unsub)}" style="color:${MUTED};text-decoration:underline;">Unsubscribe</a> at any time. ` : ''}Questions? Reply to this email.`;
 
 export function confirmMail(env, to, link) {
   const text = `Confirm your subscription to Wildlife Universe\n\nOpen this link to confirm that ${to} should get an email when new articles are published:\n${link}\n\nThe link works for 7 days. If you did not ask for this, ignore this email and nothing will be sent.\n`;
@@ -54,11 +55,14 @@ export function confirmMail(env, to, link) {
   return { to, subject: 'Confirm your Wildlife Universe subscription', html: frame(env, { preheader: 'One tap to confirm your subscription.', body, foot: footFor(env, '') }), text };
 }
 
-export function welcomeMail(env, to, unsub) {
-  const text = `You are subscribed\n\nThanks for confirming. We will email you when new articles go up on Wildlife Universe, at most once a day and only when there is something new.\n\nRead the latest: ${env.SITE_ORIGIN}/latest/\n\nUnsubscribe any time: ${unsub}\n`;
+// byTeam: the team put the address on the list by hand (the admin app) and its owner confirmed nothing, so the first sentence says that
+// instead of thanking for a confirmation. Everything else, the unsubscribe link and the one-click headers included, is the same email.
+export function welcomeMail(env, to, unsub, byTeam = false) {
+  const first = byTeam ? 'The Wildlife Universe team added this address to the list.' : 'Thanks for confirming.';
+  const text = `You are subscribed\n\n${first} We will email you when new articles go up on Wildlife Universe, at most once a day and only when there is something new.\n\nRead the latest: ${env.SITE_ORIGIN}/latest/\n\nUnsubscribe any time: ${unsub}\n`;
   const body = `<h1 style="margin:0 0 12px 0;font-family:Georgia,serif;font-size:24px;line-height:1.25;">You are subscribed</h1>
-<p style="margin:0 0 6px 0;">Thanks for confirming. We will email you when new articles go up on Wildlife Universe, at most once a day and only when there is something new.</p>${button(`${env.SITE_ORIGIN}/latest/`, 'Read the latest articles')}`;
-  return { to, subject: 'You are subscribed to Wildlife Universe', html: frame(env, { preheader: 'New articles will reach you by email.', body, foot: footFor(env, unsub) }), text, headers: listHeaders(env, unsub) };
+<p style="margin:0 0 6px 0;">${first} We will email you when new articles go up on Wildlife Universe, at most once a day and only when there is something new.</p>${button(`${env.SITE_ORIGIN}/latest/`, 'Read the latest articles')}`;
+  return { to, subject: 'You are subscribed to Wildlife Universe', html: frame(env, { preheader: 'New articles will reach you by email.', body, foot: footFor(env, unsub, byTeam) }), text, headers: listHeaders(env, unsub) };
 }
 
 export const listHeaders = (env, unsub) => {

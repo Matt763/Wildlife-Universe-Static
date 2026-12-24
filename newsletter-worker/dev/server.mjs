@@ -17,7 +17,7 @@ let emails = [];
 let rss = readFileSync(join(ROOT, 'docs', 'rss.xml'), 'utf8');
 const env = () => ({
   DB: db, ALLOWED_ORIGINS: 'http://localhost:4173,http://127.0.0.1:4173', SITE_ORIGIN: 'http://localhost:4173', MAIL_FROM: 'Wildlife Universe <news@example.test>',
-  REPLY_TO: 'mclean@example.test', API_ORIGIN: `http://localhost:${port}`, NEWSLETTER_SEND: 'true', DAILY_EMAIL_LIMIT: '90', RESEND_API_KEY: 're_test', TOKEN_SECRET: 'test-secret-test-secret-test-secret',
+  REPLY_TO: 'mclean@example.test', API_ORIGIN: `http://localhost:${port}`, NEWSLETTER_SEND: 'true', DAILY_EMAIL_LIMIT: '90', RESEND_API_KEY: 're_test', TOKEN_SECRET: 'test-secret-test-secret-test-secret', ADMIN_TOKEN: 'dev-admin-token-1234567',
 });
 
 const realFetch = globalThis.fetch;

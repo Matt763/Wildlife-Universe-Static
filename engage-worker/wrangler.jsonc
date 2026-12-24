@@ -22,7 +22,7 @@
     { "binding": "DB", "database_name": "wildlife-engage", "database_id": "3547c5c3-db97-4ed2-abea-0920cdd78461", "migrations_dir": "migrations" }
   ]
   // Secrets (set with `wrangler secret put`, never in this file):
-  //   ADMIN_TOKEN     16+ random characters: lets tools/comments.mjs approve, hide, delete and reply
+  //   ADMIN_TOKEN     16+ random characters: lets tools/comments.mjs and the admin app (its CMS Worker) list, approve, hide, delete and reply
   //   HASH_SALT       a long random string: salts the daily hash of a visitor's network (rate limits only)
   //   RESEND_API_KEY  optional, the same kind of key the newsletter uses: only for the "comment held" e-mail to you
 }

@@ -13,6 +13,13 @@
 //   POST /v1/comments/:id/delete            { token }             a comment with replies stays as "This comment was deleted."
 //   POST /v1/comments/:id/like              { cid, on: true|false }
 //   GET  /v1/admin/comments?status=pending  (Authorization: Bearer ADMIN_TOKEN)
+//   GET  /v1/admin/comments/feed?since=<id>&limit=<n>   for the admin app: comments newer than `since` of any status, no names:
+//                                           { rows, latest, more, counts: { pending, needsReply } } (no `since` = a baseline with no rows)
+//   GET  /v1/admin/comments/inbox?view=pending|needs_reply|all&before=<id>&limit=<n>   the admin app's list, newest first:
+//                                           { view, rows, next, counts } (both in src/comment-feed.js)
+//   GET  /v1/admin/post-stats?limit=<1..200>   the figures of the articles, for the admin app (default 100; another limit is a 400):
+//                                           { totals: { comments, like, amazed, sad, angry }, posts: [{ slug, comments, like, amazed, sad, angry }] }
+//                                           totals are of every article; posts are those with a reaction or a comment, most reactions first
 //   POST /v1/admin/comments/:id             { action: "approve" | "spam" | "delete" }
 //   POST /v1/admin/reply                    { parent, body, name? }  a published reply from the team (shows a Team badge)
 //
@@ -21,8 +28,9 @@
 // If RESEND_API_KEY, OWNER_EMAIL and MAIL_FROM are all set, the owner also gets a plain-text e-mail when a comment is held.
 
 import { screen, looksLikeTeam } from './moderation.js';
-import { SLUG_RE, TOKEN_RE, CID_RE, now, reply, fail, sha, ipHash, same, newToken, readJson, hit, siteOrigin } from './util.js';
+import { SLUG_RE, TOKEN_RE, CID_RE, now, reply, fail, sha, ipHash, same, newToken, readJson, hit, hitCount, siteOrigin } from './util.js';
 import { humanOk } from './turnstile.js';
+import { commentFeed, commentInbox } from './comment-feed.js';
 
 export const REACTIONS = ['like', 'amazed', 'sad', 'angry'];
 const COL = { like: 'r_like', amazed: 'r_amazed', sad: 'r_sad', angry: 'r_angry' };
@@ -82,11 +90,15 @@ function cleanComment(rawName, rawBody) {
   return { name, body };
 }
 
+// The Worker has an admin token only when the secret is set and long enough to be one.
+const adminSet = (env) => typeof env.ADMIN_TOKEN === 'string' && env.ADMIN_TOKEN.length >= 16;
 async function isAdmin(request, env) {
   const t = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
-  if (!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length < 16) return false;
+  if (!adminSet(env)) return false;
   return same(await sha(t), await sha(env.ADMIN_TOKEN));
 }
+const ADMIN_GUESSES = 20; // wrong tokens from one caller in ten minutes; after that nothing from it is looked at until the next window
+const ADMIN_CALLS = 600;  // calls with the right token from one caller in ten minutes: far more than the admin app or the command line make
 
 // Only articles that exist can get comments: the site publishes its slugs in /data/slugs.json on every build.
 async function slugKnown(env, slug) {
@@ -114,7 +126,7 @@ function alertOwner(env, ctx, c, reasons) {
   const job = (async () => {
     try {
       if (!(await hit(env, ctx, `alert:${new Date().toISOString().slice(0, 10)}`, 20, 90000))) return; // at most 20 a day
-      const text = [`A comment is waiting for your review.`, ``, `Article: ${siteOrigin(env)}/search/?q=${encodeURIComponent(c.slug)}`, `Name: ${c.name}`, `Held because: ${reasons.join(', ')}`, ``, c.body.slice(0, 800), ``, `Approve it:  node tools/comments.mjs approve ${c.id}`, `Hide it:     node tools/comments.mjs spam ${c.id}`].join('\n');
+      const text = [`Open the admin app and choose Comments to approve, hide or delete it.`, `A comment is waiting for your review.`, ``, `Article: ${siteOrigin(env)}/search/?q=${encodeURIComponent(c.slug)}`, `Name: ${c.name}`, `Held because: ${reasons.join(', ')}`, ``, c.body.slice(0, 800), ``, `Approve it:  node tools/comments.mjs approve ${c.id}`, `Hide it:     node tools/comments.mjs spam ${c.id}`].join('\n');
       await fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: env.MAIL_FROM, to: [env.OWNER_EMAIL], subject: `Comment held for review (#${c.id})`, text }) });
     } catch (err) { console.error('owner alert failed', err && err.message ? err.message : err); }
   })();
@@ -136,6 +148,17 @@ const statsOf = (r) => ({ c: r?.comments || 0, r: { like: r?.r_like || 0, amazed
 const STAT_COLS = 'slug, comments, r_like, r_amazed, r_sad, r_angry';
 async function getStats(env, slug) {
   return statsOf(await env.DB.prepare(`SELECT ${STAT_COLS} FROM post_stats WHERE slug = ?`).bind(slug).first());
+}
+
+// The figures the admin app shows: the sums of every article, and the articles with at least one reaction or comment (most reactions
+// first, then most comments, then by slug). Counters only: no table about readers is read.
+const figuresOf = (r) => ({ comments: Number(r?.comments) || 0, like: Number(r?.r_like) || 0, amazed: Number(r?.r_amazed) || 0, sad: Number(r?.r_sad) || 0, angry: Number(r?.r_angry) || 0 });
+async function postStats(env, limit) {
+  const [sums, rows] = await env.DB.batch([
+    env.DB.prepare('SELECT COALESCE(SUM(comments), 0) AS comments, COALESCE(SUM(r_like), 0) AS r_like, COALESCE(SUM(r_amazed), 0) AS r_amazed, COALESCE(SUM(r_sad), 0) AS r_sad, COALESCE(SUM(r_angry), 0) AS r_angry FROM post_stats'),
+    env.DB.prepare(`SELECT ${STAT_COLS} FROM post_stats WHERE comments + r_like + r_amazed + r_sad + r_angry > 0 ORDER BY r_like + r_amazed + r_sad + r_angry DESC, comments DESC, slug ASC LIMIT ?`).bind(limit),
+  ]);
+  return { totals: figuresOf(sums.results?.[0]), posts: (rows.results || []).map((r) => ({ slug: String(r.slug), ...figuresOf(r) })) };
 }
 
 // The held-for-review reasons of a new or edited comment (empty = publish at once).
@@ -393,14 +416,30 @@ async function handle(request, env, ctx) {
 
   /* ------------------------------------------------------------- moderation (owner only, Bearer ADMIN_TOKEN) */
   if (path.startsWith('/v1/admin/')) {
-    // 60 admin requests per 10 minutes per visitor: enough for the command line, too few to guess a token
-    if (!(await hit(env, ctx, `adm:${await ipHash(request, env)}`, 60, 600))) return fail(TRY_LATER, 429, cors);
-    if (!(await isAdmin(request, env))) return fail('Unauthorized.', 401, cors);
+    if (!adminSet(env)) return fail('Unauthorized.', 401, cors); // no admin token on the Worker = no admin at all, and nothing to count
+    // Two limits per caller, each counted in its own ten-minute window (the window is part of the key, so a new one starts from nothing).
+    // Wrong tokens are counted before the token is looked at: once a caller has ADMIN_GUESSES of them, even the right token waits for the
+    // next window. Calls with the right token only have a generous ceiling.
+    const ih = await ipHash(request, env);
+    const win = Math.floor(now() / 600000);
+    if ((await hitCount(env, `admx:${ih}:${win}`)) >= ADMIN_GUESSES) return fail(TRY_LATER, 429, cors);
+    if (!(await isAdmin(request, env))) {
+      await hit(env, ctx, `admx:${ih}:${win}`, ADMIN_GUESSES, 700);
+      return fail('Unauthorized.', 401, cors);
+    }
+    if (!(await hit(env, ctx, `adm:${ih}:${win}`, ADMIN_CALLS, 700))) return fail(TRY_LATER, 429, cors);
     if (method === 'GET' && path === '/v1/admin/comments') {
       const status = ['pending', 'approved', 'spam'].includes(url.searchParams.get('status')) ? url.searchParams.get('status') : 'pending';
       const limit = Math.min(200, Math.max(1, Number(url.searchParams.get('limit')) || 50));
       const rows = await env.DB.prepare('SELECT id, slug, parent_id, name, body, prev_body, edited_at, status, created, flag FROM comments WHERE status = ? ORDER BY created DESC LIMIT ?').bind(status, limit).all();
       return reply({ comments: rows.results || [] }, 200, cors);
+    }
+    if (method === 'GET' && path === '/v1/admin/comments/feed') return reply(await commentFeed(env, url), 200, cors);
+    if (method === 'GET' && path === '/v1/admin/comments/inbox') return reply(await commentInbox(env, url), 200, cors);
+    if (method === 'GET' && path === '/v1/admin/post-stats') {
+      const raw = url.searchParams.get('limit');
+      if (raw !== null && !(/^[1-9]\d{0,2}$/.test(raw) && Number(raw) <= 200)) return fail('The limit must be a whole number from 1 to 200.', 400, cors);
+      return reply(await postStats(env, raw === null ? 100 : Number(raw)), 200, cors);
     }
     if (method === 'POST' && path === '/v1/admin/reply') {
       const b = await readJson(request);

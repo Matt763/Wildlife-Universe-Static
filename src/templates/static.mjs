@@ -210,7 +210,7 @@ export function staticPages() {
       ['newsletter', 'The email newsletter', html`
         <p>The newsletter is optional. If you subscribe, we keep your email address, the state of your subscription (waiting for confirmation, confirmed or unsubscribed), the dates on which you signed up and confirmed, and when we last sent you an email. We use them to send you an email when new articles are published, at most one a day, and to send the confirmation and welcome messages.</p>
         <h3>Confirming your address</h3>
-        <p>Nothing is sent until you press the link in the confirmation email. The link works for seven days. A sign-up that is not confirmed in that time is deleted.</p>
+        <p>Nothing is sent until you press the link in the confirmation email. The link works for seven days. A sign-up that is not confirmed in that time is deleted. If you ask us to add you, we add your address by hand, keep a note that it was added that way, and may send one message to tell you; it has the same unsubscribe link.</p>
         <h3>Who handles your address</h3>
         <p>The sign-up form talks to a small service that we run on Cloudflare, with its own database. The emails are sent through Resend, an email delivery company. Both act on our instructions and may not use your address for anything else.</p>
         <h3>No tracking in the emails</h3>

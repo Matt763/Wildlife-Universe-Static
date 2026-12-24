@@ -42,13 +42,19 @@ node tools/comments.mjs delete 6                # remove for good
 node tools/comments.mjs reply 1 "Thank you!"    # a reply from the team, with a Team badge
 ```
 
+The Mayobe Bros Admin app does the same from its Comments screen. Its CMS Worker calls this Worker with the same `ADMIN_TOKEN`:
+`GET /v1/admin/comments/feed?since=<id>` (what is new, as an excerpt with no name) and `GET /v1/admin/comments/inbox?view=pending|needs_reply|all` (the list; "needs reply" is a published question with no Team reply), then `POST /v1/admin/comments/:id` and `POST /v1/admin/reply` as above. The shapes are at the top of `src/comment-feed.js`. No migration is needed for them.
+The app's reactions figures come from `GET /v1/admin/post-stats?limit=<1..200>` (default 100): `{ "totals": { "comments", "like", "amazed", "sad", "angry" }, "posts": [{ "slug", "comments", "like", "amazed", "sad", "angry" }] }`. `totals` are the sums of every article; `posts` are the articles with at least one reaction or comment, most reactions first, then most comments, then by slug. Any other `limit` answers 400. It sends counters only, nothing about readers, and needs no migration.
+Admin calls are limited per caller and ten minutes: 20 wrong tokens, after which even the right token waits for the next ten minutes, and 600 calls with the right token.
+When a comment is held, the e-mail to you now starts with "Open the admin app and choose Comments to approve, hide or delete it."
+
 `"AUTO_APPROVE": "false"` in `wrangler.jsonc` (then `npx wrangler deploy`) holds every comment, for example during a spam wave.
 Fix a false alarm by adding the word to `wordlists/exclude.json`, a miss to `wordlists/extra.json`, then `node engage-worker/build-wordlist.mjs` and deploy.
 
 ## Tests and local trial
 
 ```bash
-node --no-warnings --test engage-worker/test/engage.test.mjs     # runs the real Worker against a SQLite copy of D1 (21 tests)
+node --no-warnings --test engage-worker/test/engage.test.mjs     # runs the real Worker against a SQLite copy of D1 (42 tests)
 node engage-worker/dev/server.mjs 8789                           # the Worker on this computer with a pretend database (and a pretend Resend)
 ```
 

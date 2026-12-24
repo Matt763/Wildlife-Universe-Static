@@ -1,22 +1,20 @@
 // Wildlife Universe newsletter: sign-up with email confirmation, unsubscribe, and one "new articles" email a day.
 // Cloudflare Worker (free plan) + D1. Emails go through Resend. No other backend; the site itself stays static.
-import { now, dayKey, makeToken, readToken, visitor, EMAIL_RE, corsHeaders, json } from './util.js';
+//
+//   POST /v1/subscribe      { email, website (honeypot), tt (Turnstile) }   a confirmation email; nothing else until its link is pressed
+//   POST /v1/confirm        { token }                                       the link in that email: the reader is on the list, a welcome email follows
+//   POST /v1/unsubscribe    { token } or ?t=<token>                         the link in every email, and the mail app's one-click button
+//   GET  /v1/unsubscribe?t= sends the browser to the site's /newsletter/ page
+//   /v1/admin/...           the admin app's Subscribers screen (Authorization: Bearer ADMIN_TOKEN): src/admin.js
+import { now, dayKey, makeToken, readToken, visitor, cleanEmail, corsHeaders, json, unsubLink, sentToday, countSent, dailyLimit } from './util.js';
 import { humanOk } from './turnstile.js';
 import { send, sendBatch, confirmMail, welcomeMail, digestMail } from './mail.js';
+import { adminRoute } from './admin.js';
 
 const SIGNUPS_PER_HOUR = 6;      // per visitor network
 const CONFIRM_EVERY = 86400;     // at most one confirmation email a day to one address
 const SHOWN = 6;                 // articles shown in one email; the rest are counted
 const CONFIRM_TTL = 7 * 86400;
-
-const unsubLink = async (env, id) => `${env.SITE_ORIGIN}/newsletter/#u=${await makeToken(env, 'u', id)}`;
-
-async function sentToday(env) {
-  const r = await env.DB.prepare('SELECT sent FROM daily WHERE day = ?').bind(dayKey()).first();
-  return r ? r.sent : 0;
-}
-const countSent = (env, n) => env.DB.prepare('INSERT INTO daily (day, sent) VALUES (?, ?) ON CONFLICT(day) DO UPDATE SET sent = sent + ?').bind(dayKey(), n, n).run();
-const dailyLimit = (env) => +env.DAILY_EMAIL_LIMIT || 90;
 
 async function body(request) {
   const type = request.headers.get('Content-Type') || '';
@@ -32,8 +30,8 @@ async function subscribe(env, request) {
   const b = await body(request);
   if (!b || typeof b.email !== 'string') return [400, { error: 'email' }];
   if (b.website) return [200, { ok: true }];                       // honeypot: a person never fills this field
-  const email = b.email.trim().toLowerCase();
-  if (email.length > 254 || !EMAIL_RE.test(email)) return [400, { error: 'email' }];
+  const email = cleanEmail(b.email);
+  if (!email) return [400, { error: 'email' }];
   if (!env.RESEND_API_KEY || !env.TOKEN_SECRET) return [503, { error: 'off' }];
   if (!(await humanOk(env, b.tt))) return [400, { error: 'check' }];
 
@@ -52,7 +50,10 @@ async function subscribe(env, request) {
     await env.DB.prepare('INSERT INTO subscribers (email, status, created_at, last_digest) VALUES (?, \'pending\', ?, 0)').bind(email, t).run();
     row = await env.DB.prepare('SELECT id FROM subscribers WHERE email = ?').bind(email).first();
   } else if (row.status === 'unsubscribed') {
-    await env.DB.prepare('UPDATE subscribers SET status = \'pending\' WHERE id = ?').bind(row.id).run();
+    // the sign-up is new again: its seven days start now (the daily clean-up deletes pending rows by created_at, so with the old
+    // date this row would go at the next run and the confirmation link in the email below would fail), it comes from the site's
+    // form this time, and the reader has not left any more
+    await env.DB.prepare('UPDATE subscribers SET status = \'pending\', created_at = ?, source = \'site\', unsubscribed_at = NULL WHERE id = ?').bind(t, row.id).run();
   }
   const link = `${env.SITE_ORIGIN}/newsletter/#c=${await makeToken(env, 'c', row.id, CONFIRM_TTL)}`;
   const ok = await send(env, confirmMail(env, email, link), `nl-confirm-${row.id}-${t}`);
@@ -81,7 +82,8 @@ async function unsubscribe(env, request) {
   const b = await body(request);
   const id = await readToken(env, 'u', (b && b.token) || url.searchParams.get('t'));
   if (!id) return [400, { error: 'link' }];
-  await env.DB.prepare('UPDATE subscribers SET status = \'unsubscribed\' WHERE id = ?').bind(id).run();
+  // the time of the first press is the one kept: the link pressed again, or the mail app's button after it, changes nothing
+  await env.DB.prepare('UPDATE subscribers SET status = \'unsubscribed\', unsubscribed_at = ? WHERE id = ? AND status != \'unsubscribed\'').bind(now(), id).run();
   return [200, { ok: true, state: 'unsubscribed' }];
 }
 
@@ -144,6 +146,16 @@ export async function runDigest(env) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    // The admin app's routes come first: they are called server to server with ADMIN_TOKEN, so the Origin check of the public forms
+    // does not apply to them and they get no CORS headers.
+    if (url.pathname.startsWith('/v1/admin/')) {
+      try {
+        return await adminRoute(request, env, url);
+      } catch (e) {
+        console.error('newsletter admin error', e && e.message);
+        return json({ error: 'server' }, 500);
+      }
+    }
     const cors = corsHeaders(env, request);
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     if (request.method === 'GET' && url.pathname === '/v1/unsubscribe') return Response.redirect(`${env.SITE_ORIGIN}/newsletter/#u=${encodeURIComponent(url.searchParams.get('t') || '')}`, 302);

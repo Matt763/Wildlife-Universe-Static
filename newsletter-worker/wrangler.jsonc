@@ -26,4 +26,5 @@
   // Secrets (set with `wrangler secret put`, never in this file):
   //   RESEND_API_KEY  a Resend key with "Sending access"; without it sign-ups answer "off"
   //   TOKEN_SECRET    a long random string: signs the confirm and unsubscribe links and hashes visitor networks
+  //   ADMIN_TOKEN     16+ random characters: lets the admin app (its CMS Worker) list, add, unsubscribe and remove subscribers; without it /v1/admin/ answers 401
 }
