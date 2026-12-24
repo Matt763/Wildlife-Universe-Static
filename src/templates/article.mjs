@@ -10,6 +10,7 @@ import { enhanceSources } from '../lib/sources.mjs';
 import { ID, at, graph, orgNode, teamNode, websiteNode, webPageNode, breadcrumbNode, imageNode } from '../lib/jsonld.mjs';
 import { readerArea } from './reader.mjs';
 import { adsFor } from '../lib/ads.mjs';
+import { postVideos } from '../lib/post-video.mjs';
 
 const sourceLog = existsSync(join(ROOT, 'content', 'sources.json')) ? JSON.parse(readFileSync(join(ROOT, 'content', 'sources.json'), 'utf8')) : {};
 const slugify = (s) => stripTags(s).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'section';
@@ -47,11 +48,15 @@ function coverAlt(p) {
 const isoDate = (d) => { const t = new Date(d); return Number.isNaN(+t) ? undefined : t.toISOString(); };
 
 // (the share buttons live in reader.mjs)
-export function articlePage(p) {
+// source: the article's body, for a test; the build reads it from content/posts/.
+export function articlePage(p, source) {
   const cat = catBySlug[p.category];
   const label = labelOf(p);
   const c = cover(p);
-  const raw0 = readFileSync(join(ROOT, 'content', 'posts', `${p.slug}.html`), 'utf8');
+  // a video of the site's own is checked and printed by post-video.mjs; an article without one comes back untouched
+  const vid = postVideos(source === undefined ? readFileSync(join(ROOT, 'content', 'posts', `${p.slug}.html`), 'utf8') : source);
+  if (vid.dropped) console.warn(`content/posts/${p.slug}.html: ${vid.dropped} piece${vid.dropped > 1 ? 's' : ''} of video or audio markup left out (not the shape src/lib/post-video.mjs allows)`);
+  const raw0 = vid.html;
   const { body, toc } = withIds(enhanceSources(linkArticle(raw0, p).body, p, sourceLog[p.slug]));
   const url = absolute(p.url);
   const status = hasStatus(p) ? iucnInfo(p.iucn) : null;
@@ -131,6 +136,7 @@ export function articlePage(p) {
   const trail = [{ name: 'Home', href: '/' }, { name: cat.name, href: cat.url }, ...(label ? [{ name: label.name, href: label.url }] : []), { name: slide.title, href: p.url }];
   // the reading area (src/templates/reader.mjs), coloured from this article's hero
   const ad = adsFor('post');
+  if (vid.count) ad.useVideo(body); // an advert may play before a video of the site's own (src/js/ads-video.js)
   const main = readerArea({ p, body, toc, cat, label, url, status, updated, trail, ad });
 
 const labelIndexable = label && postsIn(p.category, label.slug).length >= 3;   // label pages with fewer than 3 articles are noindex (listing.mjs)
@@ -163,7 +169,7 @@ const ld = [graph(
       ads: ad,
       title: p.metaTitle ? p.metaTitle.replace(/\s*\|\s*Wildlife Universe$/i, '') : p.title,
       description: p.description || p.excerpt, path: p.url, image: c.og || (c.local || /wikimedia/.test(c.src(1280)) ? c.src(1280) : '/img/og-default.jpg'), imageAlt: alt, imageRatio: c.og ? 0 : c.ratio, ogType: 'article', published: isoDate(p.published), modified: isoDate(p.updated || p.published), section: cat.name, tags: p.tags, current: p.category,
-      hero: hero({ slides: [slide], variant: 'article' }), main, after: raw(`<script src="__RJS__" defer></script>${site.engage && site.engage.endpoint ? '<script src="__EJS__" defer></script>' : ''}`), jsonld: ld, preloadBird: isBird ? (cut || true) : '', preloadExtra: extraPreload, preloadImg: usedCut || isPlant || !slide.photo ? null : { srcset: slide.photo.avif || slide.photo.srcset, type: slide.photo.avif ? 'image/avif' : '', sizes: fitSizes(slide.photo, isBird ? FIT_FRAME.bird : isHerp ? FIT_FRAME.mirror : FIT_FRAME.full) }, preconnect: c.local ? [] : [new URL(c.src(1280)).origin],
+      hero: hero({ slides: [slide], variant: 'article' }), main, after: raw(`${vid.count ? '<link rel="stylesheet" href="__PVCSS__"><script src="__PVJS__" defer></script>' : ''}<script src="__RJS__" defer></script>${site.engage && site.engage.endpoint ? '<script src="__EJS__" defer></script>' : ''}`), jsonld: ld, preloadBird: isBird ? (cut || true) : '', preloadExtra: extraPreload, preloadImg: usedCut || isPlant || !slide.photo ? null : { srcset: slide.photo.avif || slide.photo.srcset, type: slide.photo.avif ? 'image/avif' : '', sizes: fitSizes(slide.photo, isBird ? FIT_FRAME.bird : isHerp ? FIT_FRAME.mirror : FIT_FRAME.full) }, preconnect: c.local ? [] : [new URL(c.src(1280)).origin],
     }),
   };
 }

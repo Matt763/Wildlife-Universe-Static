@@ -10,6 +10,8 @@ export const CB = (w = 300, h = 250) => ({ network: 'adcash', format: 'banner', 
 export const POP = { network: 'adsterra', format: 'popunder', host: 'pop.example.com', path: `ab/cd/ef/${KEY}.js` };
 export const BAR = { network: 'adsterra', format: 'socialbar', host: 'bar.example.com', path: `ab/cd/ef/${KEY}.js` };
 export const TAG = { network: 'adcash', format: 'autotag', zone: 'abc1defg23' };
+// the video adverts' VAST tag (Adcash in-stream: https://youradexchange.com/video/select.php?r=<zone>)
+export const VAST = { network: 'adcash', format: 'vast', zone: '12594038' };
 
 // The owner's real tags, exactly as the two dashboards hand them out (public page tags).
 export const REAL = {
@@ -61,5 +63,6 @@ export function fullSetting() {
   d.units.pageEnd = { phone: AB(300, 250), desktop: AB(300, 250) };
   d.units.legalEnd = { phone: AB(300, 250), desktop: AB(300, 250) };
   d.auto = { socialBar: { on: true, tag: BAR }, popunder: { on: true, tag: POP }, autotag: { on: true, tag: TAG } };
+  d.video = { ...d.video, on: true, tag: VAST };
   return d;
 }

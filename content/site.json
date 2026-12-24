@@ -455,6 +455,7 @@
       "socialBar": { "on": false, "tag": null },
       "popunder": { "on": false, "tag": null },
       "autotag": { "on": false, "tag": null }
-    }
+    },
+    "video": { "on": false, "tag": null, "skipAfter": 5, "everyMinutes": 10, "perVisit": 3, "minSeconds": 60 }
   }
 }

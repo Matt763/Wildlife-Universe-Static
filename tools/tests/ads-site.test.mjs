@@ -13,7 +13,8 @@ import { articlePage } from '../../src/templates/article.mjs';
 import { staticPages, notFoundPage, newsletterPage } from '../../src/templates/static.mjs';
 import { adsDefaults, checkAds, parseTag, PAGE_KINDS } from '../../src/lib/ads-config.mjs';
 import { inTextCount, topBlocks } from '../../src/lib/ads-render.mjs';
-import { CONSENT_KEY } from '../../src/lib/ads.mjs';
+import { CONSENT_KEY, VIDEO_VISIT_KEY, VIDEO_LAST_KEY } from '../../src/lib/ads.mjs';
+import { postVideos } from '../../src/lib/post-video.mjs';
 import { fullSetting, KEY, HOST, REAL } from './fixtures/ads-setting.mjs';
 
 const COMMITTED = JSON.parse(readFileSync(join(ROOT, 'content', 'site.json'), 'utf8')).ads;
@@ -222,6 +223,7 @@ test('legal text: with ads on, no page says the site has no advertising network,
   // one network only, no automatic format: the text names that one and says nothing of new tabs
   const one = fullSetting();
   one.auto = adsDefaults().auto;
+  one.video = adsDefaults().video;
   for (const u of Object.values(one.units)) for (const d of ['phone', 'desktop']) if (u[d] && u[d].network === 'adcash') u[d] = null;
   const single = sample(one);
   assert.match(text(single.privacy), /from the advertising network Adsterra\./);
@@ -290,5 +292,158 @@ test('the stylesheet: hidden slots take no room, banners are centred, the notice
 test('the shared files are the pinned ones (the Mayobe Bros copies must be the same bytes)', () => {
   const sha = (f) => createHash('sha256').update(readFileSync(join(ROOT, f))).digest('hex');
   const pins = JSON.parse(readFileSync(join(ROOT, 'tools', 'tests', 'ads-shared.json'), 'utf8'));
-  assert.deepEqual({ 'ads-config.mjs': sha('src/lib/ads-config.mjs'), 'ads-render.mjs': sha('src/lib/ads-render.mjs'), 'ads.js': sha('src/js/ads.js') }, pins, 'a shared file changed: copy it to the other site and update both pin files');
+  assert.deepEqual({ 'ads-config.mjs': sha('src/lib/ads-config.mjs'), 'ads-render.mjs': sha('src/lib/ads-render.mjs'), 'ads.js': sha('src/js/ads.js'), 'ads-video.js': sha('src/js/ads-video.js') }, pins, 'a shared file changed: copy it to the other site and update both pin files');
+});
+
+/* ------------------------------------------------------------------ a video of the site's own in an article, and the advert before it */
+const MP4 = '/media/shorts/african-penguin.mp4', POSTER = '/media/shorts/african-penguin.webp';
+const AUTHOR = `<figure class="wu-video"><video src="${MP4}" poster="${POSTER}" controls playsinline preload="none">\n</video><figcaption>African penguins coming ashore.</figcaption></figure>`;
+const PRINTED = `<figure class="wu-video"><div class="wu-video__frame"><video controls playsinline preload="none" poster="${POSTER}" aria-label="African penguins coming ashore."><source src="${MP4}" type="video/mp4">Your browser cannot play this video. <a href="${MP4}">Download the video</a>.</video></div><figcaption>African penguins coming ashore.</figcaption></figure>`;
+const longSource = readFileSync(join(ROOT, 'content', 'posts', `${longPost.slug}.html`), 'utf8');
+const withVideo = longSource.replace('</p>', `</p>\n${AUTHOR}`);
+const postPage = (ads, source) => {
+  const before = site.ads;
+  if (ads === undefined) delete site.ads; else site.ads = ads;
+  try { return articlePage(longPost, source).html; } finally { if (before === undefined) delete site.ads; else site.ads = before; }
+};
+const videoOnly = () => { const s = adsDefaults(); s.on = true; s.pages.post = true; s.video = { ...s.video, on: true, tag: { network: 'adcash', format: 'vast', zone: '12594038' } }; return s; };
+const VIDEO_SCRIPT = '<script src="__ADSVIDEOJS__" defer data-consent-key="wu-cookie-consent" data-videos=".wu-video video" data-visit-key="wu-ad-video-visit" data-last-key="wu-ad-video-last" data-tag="adcash:vast:12594038" data-skip-after="5" data-every-minutes="10" data-per-visit="3" data-min-seconds="60"></script>';
+const PLAYER = '<link rel="stylesheet" href="__PVCSS__"><script src="__PVJS__" defer></script>';
+
+test('an article may hold a video of the site\'s own in one exact shape, and nothing else that plays', () => {
+  const ok = (html, opts) => postVideos(html, opts);
+  assert.deepEqual(ok(AUTHOR), { html: PRINTED, count: 1, dropped: 0 });
+  assert.deepEqual(ok(longSource), { html: longSource, count: 0, dropped: 0 }, 'an article without one is untouched');
+  const any = { exists: () => true };
+  // the smallest form, WebM, and captions
+  assert.equal(ok('<figure class="wu-video"><video src="/media/video/a.webm"></video></figure>', any).html, '<figure class="wu-video"><div class="wu-video__frame"><video controls playsinline preload="none"><source src="/media/video/a.webm" type="video/webm">Your browser cannot play this video. <a href="/media/video/a.webm">Download the video</a>.</video></div></figure>');
+  const tracked = ok('<figure class="wu-video"><video src="/media/video/a.mp4" preload="metadata" controls>\n<track kind="captions" src="/media/video/a.en.vtt" srclang="en" label="English" default>\n<track kind="subtitles" src="/media/video/a-sw.vtt" srclang="sw" label="Kiswahili">\n</video></figure>', any);
+  assert.deepEqual([tracked.count, tracked.dropped], [0, 1], 'a.en.vtt has a dot in its name: refused, so the whole figure goes');
+  const tracks = ok('<figure class="wu-video"><video src="/media/video/a.mp4" preload="metadata" controls>\n<track kind="captions" src="/media/video/a-en.vtt" srclang="en" label="English" default>\n<track kind="subtitles" src="/media/video/a-sw.vtt" srclang="sw" label="Kiswahili">\n</video></figure>', any);
+  assert.deepEqual([tracks.count, tracks.dropped], [1, 0]);
+  assert.match(tracks.html, /<source src="\/media\/video\/a\.mp4" type="video\/mp4"><track kind="captions" src="\/media\/video\/a-en\.vtt" srclang="en" label="English" default><track kind="subtitles" src="\/media\/video\/a-sw\.vtt" srclang="sw" label="Kiswahili">Your browser/);
+  assert.match(tracks.html, /<video controls playsinline preload="none">/, 'the page prints its own attributes, whatever the article said');
+
+  const bad = [
+    '<figure class="wu-video"><video src="https://evil.example/a.mp4"></video></figure>',
+    '<figure class="wu-video"><video src="//evil.example/media/a.mp4"></video></figure>',
+    '<figure class="wu-video"><video src="/media/../secret/a.mp4"></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4?x=1"></video></figure>',
+    '<figure class="wu-video"><video src="/img/a.mp4"></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.m3u8"></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4" autoplay></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4" autoplay muted loop></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4" onplay="x()"></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4" onerror=alert(1)></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4" src="/media/b.mp4"></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4" poster="https://evil.example/p.jpg"></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4" poster="/media/p.svg"></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4" data-no-plyr></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4" style="position:fixed"></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4"><source src="https://evil.example/a.mp4" type="video/mp4"></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4"><script>x()</script></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4">Text</video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4"><track kind="metadata" src="/media/a.vtt" srclang="en" label="English"></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4"><track kind="captions" src="https://evil.example/a.vtt" srclang="en" label="English"></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4"><track kind="captions" src="/media/a.vtt" srclang="en" label="A&quot;b"></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4"><track kind="captions" src="/media/a.vtt" srclang="en" label="English" default><track kind="captions" src="/media/b.vtt" srclang="sw" label="Kiswahili" default></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4"></video><figcaption>A <b>bold</b> caption</figcaption></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4"></video><figcaption>A "quoted" caption</figcaption></figure>',
+    '<figure class="wu-video" id="x"><video src="/media/a.mp4"></video></figure>',
+    '<figure class="wu-video hero"><video src="/media/a.mp4"></video></figure>',
+    '<figure class="wu-video"><video src="/media/a.mp4"></video><iframe src="https://evil.example/"></iframe></figure>',
+    '<video src="/media/a.mp4" controls></video>',
+    '<video autoplay muted loop><source src="https://evil.example/a.mp4"></video>',
+    '<audio src="https://evil.example/a.mp3" autoplay></audio>',
+    '<VIDEO SRC="/media/a.mp4"></VIDEO>',
+    '<p>Text</p><source src="x"><track src="y">',
+  ];
+  for (const b of bad) {
+    const r = ok(`<p>Before.</p>${b}<p>After.</p>`, any);
+    assert.equal(r.count, 0, b);
+    assert.ok(r.dropped >= 1, b);
+    assert.doesNotMatch(r.html, /<video|<audio|<source|<track|evil\.example|wu-video|<script|<iframe/i, b);
+    assert.match(r.html, /^<p>Before\.<\/p>.*<p>After\.<\/p>$/s, 'the text around it stays');
+  }
+  // a file that is not on the site is refused
+  assert.deepEqual([ok('<figure class="wu-video"><video src="/media/video/not-here.mp4"></video></figure>').count, ok(AUTHOR.replace(POSTER, '/media/shorts/not-here.webp')).count], [0, 0]);
+  // one good figure beside a bad one: the good one stays
+  const mixed = ok(`${AUTHOR}<video src="https://evil.example/x.mp4" autoplay></video>`);
+  assert.deepEqual([mixed.html, mixed.count, mixed.dropped], [PRINTED, 1, 1]);
+});
+
+test('an article with a video: the figure, its player and its stylesheet, and nothing of the ads manager while ads are off', () => {
+  const plain = postPage(undefined, longSource), page = postPage(undefined, withVideo);
+  assert.equal(postPage(undefined), plain, 'the build reads the same text from content/posts/');
+  assert.ok(page.includes(PRINTED));
+  assert.equal(page.split(PLAYER).length, 2, 'the player files, once');
+  assert.ok(page.indexOf(PLAYER) < page.indexOf('__JS__'));
+  assert.doesNotMatch(plain, /__PV|wu-video/);
+  assert.doesNotMatch(page, NO_AD);
+  assert.doesNotMatch(page, /__ADSVIDEOJS__|ads-video|youradexchange/);
+  // every switch of the ads manager off, whatever is stored: the same page
+  const masterOff = videoOnly(); masterOff.on = false;
+  const pageOff = videoOnly(); pageOff.pages.post = false;
+  const switchOff = videoOnly(); switchOff.video.on = false;
+  for (const [name, s] of Object.entries({ defaults: adsDefaults(), masterOff, switchOff })) assert.equal(postPage(s, withVideo), page, name);
+  assert.doesNotMatch(postPage(pageOff, withVideo), /__ADSVIDEOJS__|__ADSJS__/, 'articles switched off: no advert script on the article');
+  // the player script and its stylesheet
+  const pjs = readFileSync(join(ROOT, 'src', 'js', 'post-video.js'), 'utf8');
+  assert.match(pjs, /storage: \{ enabled: false \}/, 'Plyr keeps nothing in the browser');
+  assert.match(pjs, /\/vendor\/plyr\/plyr\.min\.js/);
+  assert.doesNotMatch(pjs, /https?:\/\/|localStorage|sessionStorage|innerHTML|ads:/, 'the site\'s own files only, and not Plyr\'s built-in ads');
+  assert.match(readFileSync(join(ROOT, 'src', 'post-video.css'), 'utf8'), /\.wu-video__frame \{ position: relative;/);
+});
+
+test('video adverts on: only an article with a video of its own loads the advert script, with the cookie notice beside it', () => {
+  const s = videoOnly();
+  const page = postPage(s, withVideo), off = postPage(undefined, withVideo);
+  assert.equal(page.split(VIDEO_SCRIPT).length, 2);
+  assert.match(page, SCRIPT, 'the script that shows the cookie notice');
+  assert.ok(page.indexOf('__ADSVIDEOJS__') > page.indexOf('__ADSJS__') && page.indexOf('__ADSJS__') > page.indexOf('__PVJS__'), 'the player first, the advert script last');
+  assert.ok(page.includes(LINK));
+  assert.ok(page.includes(PRINTED), 'the video\'s own markup is what it is without adverts: nothing is fetched before the press');
+  assert.deepEqual(slotsOf(page), [], 'no banner was switched on');
+  // an article without a video: no advert script (the footer's "Cookie choices" link is the only change, as for any page while ads are live)
+  const none = postPage(s, longSource);
+  assert.doesNotMatch(none, /__ADSVIDEOJS__|__ADSJS__|__PV/);
+  // no other kind of page, whatever it holds: the home page's films are YouTube and its shorts are short
+  const all = sample(fullSetting());
+  for (const k of Object.keys(all)) assert.doesNotMatch(all[k], /__ADSVIDEOJS__/, k);
+  assert.match(all.home, /youtube|data-video/i);
+  // with banners too
+  const both = postPage(fullSetting(), withVideo);
+  assert.equal(both.split('__ADSJS__').length, 2);
+  assert.equal(both.split('__ADSVIDEOJS__').length, 2);
+  assert.ok(slotsOf(both).length >= 3);
+  assert.ok(off.length < page.length);
+});
+
+test('legal text for video adverts: said only while they are on, with both stored values in the table', () => {
+  const pages = (ads) => { const x = sample(ads); return { privacy: x.privacy, cookies: x.cookies }; };
+  const on = pages(fullSetting());
+  assert.match(on.privacy, /An advertisement may also play before a video in an article, in the same player\. It is requested only when you press play, and only if you have accepted\./);
+  assert.match(on.privacy, /href="\/legal\/cookies\/#terms"/);
+  assert.match(on.cookies, new RegExp(`>${VIDEO_VISIT_KEY}</td>\\s*<td role="cell"><span[^>]*>Kind</span>Session storage</td>`));
+  assert.match(on.cookies, new RegExp(`>${VIDEO_LAST_KEY}</td>\\s*<td role="cell"><span[^>]*>Kind</span>Local storage</td>`));
+  assert.match(on.cookies, /except wu-ad-video-visit, which goes when you close the tab\./);
+  assert.match(on.cookies, /id="terms"/);
+  const noVideo = fullSetting(); noVideo.video.on = false;
+  const off = pages(noVideo);
+  assert.doesNotMatch(off.privacy + off.cookies, /before a video|wu-ad-video/);
+  assert.match(off.cookies, /All of these stay until you clear them\. The three comment values/);
+  assert.doesNotMatch(OFF.privacy + OFF.cookies, /before a video|wu-ad-video/);
+  for (const t of [on.privacy, on.cookies]) assert.doesNotMatch(t.replace(/<[^>]+>/g, ' '), /Sorry|Please/);
+  assert.deepEqual([VIDEO_VISIT_KEY, VIDEO_LAST_KEY], ['wu-ad-video-visit', 'wu-ad-video-last']);
+});
+
+test('the build writes the video files only when a page asks for them, and the advert styles sit in the ads stylesheet', () => {
+  const b = readFileSync(join(ROOT, 'build.mjs'), 'utf8');
+  assert.match(b, /if \(!f\.written\) \{ write\(f\.name, f\.text\); f\.written = true; \}/);
+  for (const m of ['__PVJS__', '__PVCSS__', '__ADSVIDEOJS__']) assert.ok(b.includes(`'${m}'`), m);
+  const css = readFileSync(join(ROOT, 'src', 'ads.css'), 'utf8');
+  assert.match(css, /\.ad-video \{ position: absolute; inset: 0; z-index: 4; pointer-events: none;/);
+  assert.match(css, /\.ad-video__skip \{[^}]*cursor: pointer/);
+  assert.match(css, /\.ad-video__wait, \.ad-video__skip \{[^}]*min-height: 44px/);
+  assert.match(css, /@media print \{ \.ad-video \{ display: none !important; \} \}/);
 });

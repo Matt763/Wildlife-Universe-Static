@@ -1,0 +1,7 @@
+/* A video of the site's own inside an article (src/lib/post-video.mjs). Only an article that holds one links this file. */
+.wu-video { margin: 2rem 0; }
+.wu-video__frame { position: relative; border-radius: 12px; overflow: hidden; background: #000; }
+.wu-video__frame video { display: block; width: 100%; height: auto; max-height: 80vh; background: #000; }
+.wu-video__frame .plyr { width: 100%; }
+.wu-video figcaption { margin-top: 0.6rem; font-size: 0.875rem; line-height: 1.5; opacity: 0.8; }
+@media print { .wu-video__frame { display: none; } }

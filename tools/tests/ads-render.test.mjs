@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { adsDefaults, PLACEMENTS, PAGE_KINDS } from '../../src/lib/ads-config.mjs';
-import { AD_LABEL, IN_TEXT_MIN_WORDS, adsPlan, adNetworks, adsAnywhere, undisclosed, unitSpec, autoSpec, topBlocks, inTextCount, inTextOffsets, placeInText } from '../../src/lib/ads-render.mjs';
+import { AD_LABEL, IN_TEXT_MIN_WORDS, adsPlan, adNetworks, adsAnywhere, undisclosed, unitSpec, autoSpec, videoSpec, hasOwnVideo, videoAdsOn, topBlocks, inTextCount, inTextOffsets, placeInText } from '../../src/lib/ads-render.mjs';
 
 import { KEY, HOST, AB, AN, CB, POP, BAR, TAG, fullSetting } from './fixtures/ads-setting.mjs';
 
@@ -271,4 +271,57 @@ test('odd markup: aligned paragraphs count, comments and raw script text are ski
   assert.equal(topBlocks('<p title="a > b">x <a href="/x?a=1&amp;b=2">y</a></p>').length, 1, 'a > inside an attribute does not end the tag');
   assert.equal(topBlocks('<svg viewBox="0 0 1 1"><path d="M0 0"/><circle r="1"/></svg>').length, 1);
   for (const v of [null, undefined, 5]) assert.deepEqual(inTextOffsets(v), []);
+});
+
+/* ------------------------------------------------------------------ video adverts */
+const OWN = '<p>Words.</p>\n<figure class="video-figure" id="video-1">\n<video controls playsinline preload="none" poster="/assets/video/a.webp"><source src="/assets/video/a.mp4" type="video/mp4">Your browser cannot play this video.</video>\n</figure>';
+const TUBE = '<figure class="video-figure video-embed" id="video-1" data-video-embed data-provider="youtube" data-embed-id="dQw4w9WgXcQ" data-title="A film"><button class="video-load" type="button">Play</button></figure>';
+
+test('video adverts: only an article with a video of the site\'s own, with the master, the article and the video switch on', () => {
+  assert.equal(hasOwnVideo(OWN), true);
+  assert.equal(hasOwnVideo(TUBE), false, 'a YouTube video is not a <video>: never an advert before it');
+  assert.equal(hasOwnVideo('<video class="hero-video" data-no-plyr muted loop></video>'), false, 'a background film');
+  assert.equal(hasOwnVideo('<p>We made a video about it.</p>'), false);
+  const plan = adsPlan(fullSetting(), 'post');
+  assert.equal(plan.videoActive, false, 'nothing until the page says what it holds');
+  assert.deepEqual([plan.videoAttrs(), plan.videoHost()], ['', '']);
+  assert.equal(plan.useVideo(TUBE), false);
+  assert.equal(plan.videoActive, false);
+  assert.equal(plan.useVideo(OWN), true);
+  assert.equal(plan.videoActive, true);
+  assert.equal(plan.videoAttrs(), ' data-tag="adcash:vast:12594038" data-skip-after="5" data-every-minutes="10" data-per-visit="3" data-min-seconds="60"');
+  assert.equal(plan.videoHost(), 'youradexchange.com');
+
+  const off = (change, kind = 'post') => { const s = fullSetting(); change(s); const p = adsPlan(s, kind); p.useVideo(OWN); return p.videoActive; };
+  assert.equal(off(() => {}), true);
+  assert.equal(off((s) => { s.on = false; }), false, 'the master switch');
+  assert.equal(off((s) => { s.pages.post = false; }), false, 'the article switch');
+  assert.equal(off((s) => { s.video.on = false; }), false, 'its own switch');
+  assert.equal(off((s) => { s.video.tag = null; }), false, 'no tag (and such a setting is not valid at all)');
+  assert.equal(off((s) => { s.video.skipAfter = 99; }), false, 'a setting that is not valid prints nothing');
+  for (const kind of ['home', 'listing', 'page', 'legal', 'search', '']) assert.equal(off(() => {}, kind), false, `never on "${kind}"`);
+
+  const s = fullSetting();
+  s.video = { on: true, tag: { network: 'adsterra', format: 'vast', host: 'www.videosprofitnetwork.com', path: 'watch.xml', key: KEY }, skipAfter: 0, everyMinutes: 0, perVisit: 1, minSeconds: 0 };
+  const p = adsPlan(s, 'post');
+  p.useVideo(OWN);
+  assert.equal(p.videoAttrs(), ` data-tag="adsterra:vast:www.videosprofitnetwork.com:watch.xml:${KEY}" data-skip-after="0" data-every-minutes="0" data-per-visit="1" data-min-seconds="0"`);
+  assert.equal(p.videoHost(), 'www.videosprofitnetwork.com');
+  assert.equal(videoSpec(null), '');
+  assert.equal(videoSpec({ network: 'adcash', format: 'banner', zone: '1' }), '');
+});
+
+test('video adverts count as a network the legal pages must name, and videoAdsOn says when the pages must speak of them', () => {
+  const only = adsDefaults();
+  only.on = true; only.pages.post = true; only.video = { ...only.video, on: true, tag: { network: 'adcash', format: 'vast', zone: '12594038' } };
+  assert.deepEqual(adNetworks(only), ['Adcash']);
+  assert.equal(adsAnywhere(only), true);
+  assert.equal(videoAdsOn(only), true);
+  only.pages.post = false;
+  assert.deepEqual(adNetworks(only), []);
+  assert.equal(videoAdsOn(only), false);
+  assert.equal(videoAdsOn(adsDefaults()), false);
+  assert.equal(videoAdsOn(null), false);
+  const noVideo = fullSetting(); noVideo.video.on = false;
+  assert.equal(videoAdsOn(noVideo), false);
 });

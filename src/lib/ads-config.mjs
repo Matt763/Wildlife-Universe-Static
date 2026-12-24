@@ -44,6 +44,22 @@ export const AUTO_SLOTS = {
 };
 
 export const ADCASH_LIB_HOST = 'acscdn.com';
+
+// Video adverts before the site's own videos (never before a YouTube video: YouTube's rules forbid it). The tag is a VAST address.
+// Adcash's in-stream tag is https://youradexchange.com/video/select.php?r=<zone>; an Adsterra one is https://HOST/PATH?key=<key>.
+export const ADCASH_VAST_HOST = 'youradexchange.com';
+export const ADCASH_VAST_PATH = 'video/select.php';
+// The numbers of "video", each a whole number within [least, most]; `first` is what a new setting starts with.
+//   skipAfter     seconds until "Skip advert" appears (an advert longer than 31 s can always be skipped by 5 s, whatever this says)
+//   everyMinutes  at least this long between two adverts for one reader; 0 = no such limit
+//   perVisit      at most this many adverts in one visit (one browser tab's session)
+//   minSeconds    no advert before a video shorter than this
+export const VIDEO_LIMITS = {
+  skipAfter: { least: 0, most: 15, first: 5 },
+  everyMinutes: { least: 0, most: 1440, first: 10 },
+  perVisit: { least: 1, most: 20, first: 3 },
+  minSeconds: { least: 0, most: 3600, first: 60 },
+};
 export const MAX_TAG_LENGTH = 2000;
 
 // The setting with everything off. A new object each time, so no caller can change another's copy.
@@ -55,6 +71,7 @@ export function adsDefaults() {
     pages: { post: false, home: false, listing: false, page: false, legal: false },
     units,
     auto: { socialBar: { on: false, tag: null }, popunder: { on: false, tag: null }, autotag: { on: false, tag: null } },
+    video: { on: false, tag: null, skipAfter: VIDEO_LIMITS.skipAfter.first, everyMinutes: VIDEO_LIMITS.everyMinutes.first, perVisit: VIDEO_LIMITS.perVisit.first, minSeconds: VIDEO_LIMITS.minSeconds.first },
   };
 }
 
@@ -166,6 +183,18 @@ export function checkAutoTag(t, slot) {
   return '';
 }
 
+// The VAST tag of the video adverts, as stored. '' when it is good, else the reason.
+export function checkVideoTag(t) {
+  if (!isObject(t)) return 'a tag must be an object or null';
+  if (t.format !== 'vast' || (t.network !== 'adcash' && t.network !== 'adsterra')) return 'the video tag must be an Adcash or an Adsterra VAST tag';
+  if (t.network === 'adcash') {
+    const bad = onlyKeys(t, ['network', 'format', 'zone']) || missingKey(t, ['zone']);
+    if (bad) return bad;
+    return typeof t.zone === 'string' && ZONE_NUM_RE.test(t.zone) ? '' : 'the zone id must be 4 to 12 digits, as text';
+  }
+  return onlyKeys(t, ['network', 'format', 'host', 'path', 'key']) || missingKey(t, ['host', 'path', 'key']) || checkHost(t.host) || checkPath(t.path) || checkKey(t.key);
+}
+
 /* ------------------------------------------------------------------ the whole setting */
 // Strict: unknown fields, wrong types and bad values are refused, each with its own reason, keyed by where it is
 // ("units.postTop.phone", "auto.popunder.tag", ...). Returns { ok, errors }.
@@ -177,8 +206,8 @@ export function checkAds(value) {
   try { json = JSON.stringify(value); } catch { json = ''; }
   if (!json) return { ok: false, errors: { ads: 'the ads setting cannot be saved as JSON' } };
   if (/[<>]/.test(json)) bad('ads', 'the ads setting must not contain < or >');
-  bad('ads', onlyKeys(value, ['on', 'pages', 'units', 'auto']));
-  for (const k of ['on', 'pages', 'units', 'auto']) if (!(k in value)) bad(k, 'missing');
+  bad('ads', onlyKeys(value, ['on', 'pages', 'units', 'auto', 'video']));
+  for (const k of ['on', 'pages', 'units', 'auto', 'video']) if (!(k in value)) bad(k, 'missing');
 
   if ('on' in value && typeof value.on !== 'boolean') bad('on', 'must be true or false');
 
@@ -223,6 +252,22 @@ export function checkAds(value) {
         if (!('tag' in a)) bad(`${at}.tag`, 'missing (use null for nothing)');
         else if (a.tag !== null) bad(`${at}.tag`, checkAutoTag(a.tag, slot));
         else if (a.on === true) bad(`${at}.tag`, 'it is switched on but has no tag');
+      }
+    }
+  }
+
+  if ('video' in value) {
+    const v = value.video;
+    if (!isObject(v)) bad('video', 'must be an object');
+    else {
+      bad('video', onlyKeys(v, ['on', 'tag', ...Object.keys(VIDEO_LIMITS)]));
+      if (typeof v.on !== 'boolean') bad('video.on', 'must be true or false');
+      if (!('tag' in v)) bad('video.tag', 'missing (use null for nothing)');
+      else if (v.tag !== null) bad('video.tag', checkVideoTag(v.tag));
+      else if (v.on === true) bad('video.tag', 'it is switched on but has no tag');
+      for (const [k, lim] of Object.entries(VIDEO_LIMITS)) {
+        if (!(k in v)) bad(`video.${k}`, 'missing');
+        else if (!Number.isInteger(v[k]) || v[k] < lim.least || v[k] > lim.most) bad(`video.${k}`, `must be a whole number from ${lim.least} to ${lim.most}`);
       }
     }
   }
@@ -325,6 +370,8 @@ function adcashCall(code) {
 //                          <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script> before it
 // The address is kept as given (host and path), so the page later asks for exactly the file the network named. A script line may also
 // carry type="text/javascript", async, data-cfasync="false" and fetchpriority="high"; these are dropped, nothing else is tolerated.
+//   Video (VAST) address   https://youradexchange.com/video/select.php?r=ZONE (Adcash) or https://HOST/PATH?key=KEY (Adsterra): the bare
+//                          address, https only, with that one parameter and nothing after it
 // Anything more (another script, an event handler, an attribute it does not know, other text) is a refusal: nothing is ignored.
 // Returns { ok: true, tag } or { ok: false, error }.
 export function parseTag(text, as = '') {
@@ -336,6 +383,21 @@ export function parseTag(text, as = '') {
   if (as && as !== 'popunder' && as !== 'socialbar') return no('the second argument must be "popunder" or "socialbar"');
 
   if (/^aclib\./.test(t)) return adcashCall(t);
+
+  // ---- a video advert's VAST address
+  if (/^[a-z][a-z0-9+.-]*:/i.test(t)) {
+    if (!/^https:\/\//.test(t)) return no('a video tag address must start with https://');
+    const m = /^https:\/\/([^/?#\s]+)\/([^?#\s]+)\?([a-z]+)=([A-Za-z0-9]+)$/.exec(t);
+    if (!m) return no('a video tag address must look like https://HOST/PATH?r=ZONE (Adcash) or https://HOST/PATH?key=KEY (Adsterra), with nothing after it');
+    const [, host, path, name, value] = m;
+    if (host === ADCASH_VAST_HOST) {
+      if (path !== ADCASH_VAST_PATH || name !== 'r') return no(`an Adcash video tag is https://${ADCASH_VAST_HOST}/${ADCASH_VAST_PATH}?r=<zone id>`);
+      return ZONE_NUM_RE.test(value) ? yes({ network: 'adcash', format: 'vast', zone: value }) : no('the zone id must be 4 to 12 digits');
+    }
+    if (name !== 'key') return no('this video tag address is not one we know: Adcash uses ?r=<zone id>, Adsterra ?key=<key>');
+    const bad = checkHost(host) || checkPath(path) || checkKey(value);
+    return bad ? no(bad) : yes({ network: 'adsterra', format: 'vast', host, path, key: value });
+  }
 
   // Adcash hands its banner code out inside one plain <div>: the div goes, the script in it stays
   let wrapped = 0;

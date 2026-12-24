@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { site, absolute, posts, categories, photoCredits, booksData, images, hasStatus, ROOT } from '../lib/data.mjs';
 import { hero, icon, crumbs, photoCreditLine, newsletterForm } from './components.mjs';
 import { page } from './layout.mjs';
-import { adsFor, adSlot, adNetworkNames, autoFormatsOn } from '../lib/ads.mjs';
+import { adsFor, adSlot, adNetworkNames, autoFormatsOn, videoAdsLive, VIDEO_VISIT_KEY, VIDEO_LAST_KEY } from '../lib/ads.mjs';
 import { ID, at, graph, orgNode, teamNode, websiteNode, webPageNode, breadcrumbNode, itemListNode } from '../lib/jsonld.mjs';
 
 const UPDATED = '24 December 2026';
@@ -71,6 +71,7 @@ export function staticPages() {
   // network is printed as it always was. Once it loads a network, those sentences would be untrue: the honest ones take their place.
   const nets = adNetworkNames();
   const adsLive = nets.length > 0;
+  const videoAds = videoAdsLive();
   const netNames = nets.join(' and ');
   const netWord = nets.length > 1 ? 'networks' : 'network';
   const NET_POLICY = { Adsterra: 'https://adsterra.com/privacy-policy/', Adcash: 'https://adcash.com/privacy-policy/' };
@@ -260,6 +261,7 @@ export function staticPages() {
         <p>Once you accept, your browser fetches the advertisements straight from the ${netWord}. Each one then receives your IP address and the details a browser sends with every request, such as its type, its language, the size of the screen and the address of the page you are reading. It may store cookies or similar data in your browser's local storage, including an identifier that does not name you but lets it recognise your browser again, on this site and on other sites that show its advertisements. It uses these to choose advertisements, to limit how often you see the same one, to count views and clicks and to detect fraud.</p>
         <p>We do not receive that data, and we send the ${netWord} nothing of our own about you: no name, no email address and no comment. What they do with what they collect is set out in ${netPolicies}.</p>
         ${autoFormatsOn() ? html`<p>Some of these advertisements are not part of the page: they can appear over a corner of it or open in a new tab when you click. They follow the same rule and never load before you accept.</p>` : ''}
+        ${videoAds ? html`<p>An advertisement may also play before a video in an article, in the same player. It is requested only when you press play, and only if you have accepted. Your browser then fetches the advertisement and its video file from the network and from the advertiser's own servers, and tells them when the advertisement started, how much of it played and whether you skipped it or followed it. To limit how often this happens, the site keeps two small values in your browser, a count for the visit and the time of the last advertisement. They are listed in the <a href="/legal/cookies/#terms">cookie policy</a> and never leave your device.</p>` : ''}
         <p>You can change your mind at any time with the ${choiceLink} link at the foot of every page. A new choice applies from the next page you open. Cookies that a network has already stored stay in your browser until you clear them, and the <a href="/legal/cookies/#manage">cookie policy</a> explains how.</p>`]] : []),
       ['others', 'Content from other services', html`
         <ul>
@@ -407,9 +409,13 @@ export function staticPages() {
           ['wu_name', 'Local storage', 'The name you last used on a comment, so that you do not have to type it again', 'When you post a comment'],
           ['wu_mine', 'Local storage', 'The secret for each comment you wrote, which lets you edit or delete it', 'When you post a comment'],
           ...(adsLive ? [['wu-cookie-consent', 'Local storage', 'Your answer to the cookie notice: accepted or rejected', 'When you press Accept or Decline']] : []),
+          ...(videoAds ? [
+            [VIDEO_VISIT_KEY, 'Session storage', 'How many advertisements have played before a video during this visit, so that there are not too many. It goes when you close the tab', 'When an advertisement plays before a video, which needs your Accept'],
+            [VIDEO_LAST_KEY, 'Local storage', 'The time the last advertisement played before a video, so that the next one waits', 'When an advertisement plays before a video, which needs your Accept'],
+          ] : []),
           ['wu-assets, wu-pages, wu-img and wu-data, each followed by a version number', 'Cache storage', 'Copies of the site\'s files, the pages you opened, their pictures and the list of articles that search uses', 'As you browse'],
         ])}
-        <p>All of these stay until you clear them. The three comment values are sent to our comment service only when you react, like, comment, edit or delete, as the <a href="/legal/privacy/#comments">privacy policy</a> describes. ${adsLive ? 'The theme, the reading speed, your answer to the cookie notice' : 'The theme, the reading speed'} and the cached copies never leave your device.</p>`],
+        <p>${videoAds ? html`All of these stay until you clear them, except ${VIDEO_VISIT_KEY}, which goes when you close the tab.` : 'All of these stay until you clear them.'} The three comment values are sent to our comment service only when you react, like, comment, edit or delete, as the <a href="/legal/privacy/#comments">privacy policy</a> describes. ${adsLive ? `The theme, the reading speed, your answer to the cookie notice${videoAds ? ', the two advertisement values' : ''}` : 'The theme, the reading speed'} and the cached copies never leave your device.</p>`],
       adsLive ? ['choice', 'The cookie notice and your choice', html`
         <p>European rules ask a site for your consent before it stores anything on your device that is not needed for a service you asked for. Each item in the table belongs to a feature you used or a choice you made: a theme you picked, a speed you set, a comment you wrote, a page you opened. Our visitor counting keeps nothing on your device at all.</p>
         <p>Advertising is different, so the site asks first. The first time you open a page that carries advertisements, a notice offers Accept and Decline. Nothing is loaded from an advertising network before you press Accept, and the site works the same if you decline. To change your answer, use the ${choiceLink} link here or at the foot of any page. The new answer applies from the next page you open.</p>`] : ['banner', 'Why there is no cookie banner', html`

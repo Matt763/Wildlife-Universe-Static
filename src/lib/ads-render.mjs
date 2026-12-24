@@ -6,7 +6,7 @@
 // adsPlan(setting, pageKind) answers, for one page: which slots it prints, where the in-text ones go, which automatic
 // formats run, and which script hosts the page's policy has to name. With ads off for that page every answer is empty,
 // so the page comes out exactly as it did before the ads manager existed.
-import { PLACEMENTS, PAGE_KINDS, AUTO_SLOTS, ADCASH_LIB_HOST, checkAds } from './ads-config.mjs';
+import { PLACEMENTS, PAGE_KINDS, AUTO_SLOTS, ADCASH_LIB_HOST, ADCASH_VAST_HOST, checkAds } from './ads-config.mjs';
 
 // The only wording Adcash allows next to its ads is "advertisements" or "sponsored links"; Google's rule for AdSense is the same.
 export const AD_LABEL = 'Advertisements';
@@ -30,6 +30,16 @@ export function autoSpec(t) {
   if (t.network === 'adcash') return `adcash:${t.format}:${t.zone}${t.format === 'inpagepush' && t.maxAds ? `:${t.maxAds}` : ''}`;
   return '';
 }
+// the VAST tag of the video adverts: "adcash:vast:ZONE" or "adsterra:vast:HOST:PATH:KEY" (js/ads-video.js builds the address from it)
+export function videoSpec(t) {
+  if (!t || t.format !== 'vast') return '';
+  if (t.network === 'adcash') return `adcash:vast:${t.zone}`;
+  if (t.network === 'adsterra') return `adsterra:vast:${t.host}:${t.path}:${t.key}`;
+  return '';
+}
+// A video of the site's own in a page's HTML: a <video> that the player takes (not a background film marked data-no-plyr).
+// A YouTube video is an embed, not a <video>, and never gets an advert.
+export const hasOwnVideo = (html) => /<video\b(?![^>]*\sdata-no-plyr\b)[^>]*>/i.test(String(html || ''));
 const SAFE = /^[a-z0-9.:/x-]+$/;
 
 /* ------------------------------------------------------------------ where the in-text ads go */
@@ -179,9 +189,21 @@ export function adsPlan(setting, pageKind) {
       if (spec && SAFE.test(spec)) auto.push({ name, spec, tag: a.tag });
     }
   }
+  // Video adverts: articles only, with the master switch, the article switch and their own switch on, and a tag.
+  const v = on && pageKind === 'post' && setting.video.on === true ? setting.video : null;
+  const vSpec = v ? videoSpec(v.tag) : '';
+  let videoInUse = false;
   return {
     on,
     slot,
+    // Tell the plan what the page's article holds: true (once) when it has a video of the site's own and video adverts are on.
+    // Only then does the page load js/ads-video.js and get the wider policy; a page without such a video stays as it is.
+    useVideo: (html) => { if (vSpec && SAFE.test(vSpec) && hasOwnVideo(html)) videoInUse = true; return videoInUse; },
+    get videoActive() { return videoInUse; },
+    // data attributes for the ads-video script tag
+    videoAttrs: () => (videoInUse ? ` data-tag="${vSpec}" data-skip-after="${v.skipAfter}" data-every-minutes="${v.everyMinutes}" data-per-visit="${v.perVisit}" data-min-seconds="${v.minSeconds}"` : ''),
+    // the host the VAST tag is fetched from (what connect-src has to name first)
+    videoHost: () => (videoInUse ? (v.tag.network === 'adcash' ? ADCASH_VAST_HOST : v.tag.host) : ''),
     // the article's HTML with the in-text slots in place (posts only)
     inText: (html) => { const s = slot('postText'); if (!s) return html; const out = placeInText(html, s); if (out === html) used.pop(); return out; },
     // true once the page holds a slot or runs an automatic format: it then needs js/ads.js, the ads stylesheet and the wider policy
@@ -217,8 +239,11 @@ export function adNetworks(setting) {
   if (PAGE_KINDS.some((k) => setting.pages[k] === true && !NO_AUTO.includes(k))) {
     for (const name of Object.keys(AUTO_SLOTS)) { const a = setting.auto[name]; if (a && a.on === true) add(a.tag); }
   }
+  if (setting.pages.post === true && setting.video.on === true) add(setting.video.tag);
   return [...found].sort().reverse(); // Adsterra, then Adcash
 }
 export const adsAnywhere = (setting) => adNetworks(setting).length > 0;
 // The networks a privacy or cookie page fails to name although the site loads them: [] when the page is honest (or ads are off).
 export const undisclosed = (setting, text) => adNetworks(setting).filter((n) => !String(text || '').toLowerCase().includes(n.toLowerCase()));
+// true when the setting plays video adverts before the site's own videos (the legal pages then have to say so)
+export const videoAdsOn = (setting) => valid(setting) && setting.on === true && setting.pages.post === true && setting.video.on === true && !!setting.video.tag;

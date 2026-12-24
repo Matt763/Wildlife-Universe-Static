@@ -49,3 +49,21 @@ main > .ad-slot { margin-block: clamp(24px, 4vw, 44px); padding-inline: 0; }
 }
 
 @media print { .ad-slot, .ads-consent { display: none !important; } }
+
+/* Video adverts before the site's own videos (src/js/ads-video.js). The advert plays in the reader's own player; these few things lie
+   over its corners while it runs, never over the middle: a label with the time left (top left), the way to the advertiser (top
+   right) and "Skip advert" (bottom right, above the player's bar). The player's own play, pause and sound controls keep working. */
+.ad-video { position: absolute; inset: 0; z-index: 4; pointer-events: none; font: 600 0.8125rem/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff; }
+.has-advert { position: relative; }
+.ad-video > * { position: absolute; pointer-events: auto; }
+.ad-video [hidden] { display: none; }
+.ad-video__label { top: 10px; left: 10px; padding: 6px 10px; border-radius: 6px; background: rgba(0, 0, 0, 0.72); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; pointer-events: none; }
+.ad-video__visit { top: 10px; right: 10px; padding: 8px 12px; border-radius: 6px; background: rgba(0, 0, 0, 0.72); color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+.ad-video__wait, .ad-video__skip { right: 10px; bottom: 64px; min-height: 44px; padding: 0 16px; border-radius: 6px; background: rgba(0, 0, 0, 0.78); color: #fff; display: inline-flex; align-items: center; }
+.ad-video__wait { pointer-events: none; font-variant-numeric: tabular-nums; }
+.ad-video__skip { border: 1.5px solid rgba(255, 255, 255, 0.85); font: inherit; cursor: pointer; }
+.ad-video__skip:hover { background: #000; border-color: #fff; }
+.ad-video__skip:focus-visible, .ad-video__visit:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ad-video__live { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 480px) { .ad-video__wait, .ad-video__skip { bottom: 56px; } .ad-video__label, .ad-video__visit { top: 8px; } }
+@media print { .ad-video { display: none !important; } }

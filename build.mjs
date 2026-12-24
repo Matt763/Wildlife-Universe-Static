@@ -87,9 +87,24 @@ if (ADS_ON) {
   adsCssName = `assets/ads.${hash(acss)}.css`;
   write(adsCssName, acss);
 }
+// Files that only some articles need are written the first time a page asks for one, so a build without such an article is what it
+// was: the player of a video of the site's own inside an article (src/lib/post-video.mjs), and the video adverts before it.
+const lazy = {};
+for (const [mark, file, name, min] of [['__PVJS__', ['src', 'js', 'post-video.js'], 'post-video', minJs], ['__PVCSS__', ['src', 'post-video.css'], 'post-video', minCss], ['__ADSVIDEOJS__', ['src', 'js', 'ads-video.js'], 'ads-video', minJs]]) {
+  const text = min(readFileSync(join(ROOT, ...file), 'utf8'));
+  lazy[mark] = { text, name: `assets/${name}.${hash(text)}.${mark.endsWith('CSS__') ? 'css' : 'js'}`, written: false };
+}
+const lazyFiles = (s) => {
+  for (const [mark, f] of Object.entries(lazy)) {
+    if (!s.includes(mark)) continue;
+    if (!f.written) { write(f.name, f.text); f.written = true; }
+    s = s.replace(mark, '/' + f.name);
+  }
+  return s;
+};
 
 // ---- pages ----
-const minHtml = (s) => s
+const minHtml = (s) => lazyFiles(s)
   .replace(/<!--[\s\S]*?-->/g, '')
   .split('\n').map((l) => l.trim()).filter(Boolean).join('\n')
   .replace(/href="http:\/\/(creativecommons\.org|commons\.wikimedia\.org|www\.flickr\.com|www\.inaturalist\.org)/g, 'href="https://$1')
