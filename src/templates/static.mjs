@@ -6,7 +6,7 @@ import { hero, icon, crumbs, photoCreditLine, newsletterForm } from './component
 import { page } from './layout.mjs';
 import { ID, at, graph, orgNode, teamNode, websiteNode, webPageNode, breadcrumbNode, itemListNode } from '../lib/jsonld.mjs';
 
-const UPDATED = '23 December 2026';
+const UPDATED = '24 December 2026';
 const HOST = site.url.replace('https://', '');
 const mail = (subject = '') => `mailto:${site.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
 const contactBox = html`<div class="callout"><b>Questions?</b>Email <a href="${mail()}">${site.email}</a>. We reply within two business days.</div>`;
@@ -199,6 +199,8 @@ export function staticPages() {
         <p>The pages are delivered by Cloudflare, the network that hosts the site. To send you a page and to block attacks, Cloudflare processes the address of the page you ask for, your IP address and the details your browser sends with every request, such as its type and language. ${ext('https://www.cloudflare.com/privacypolicy/', 'Cloudflare\'s privacy policy')} describes this. We look at totals, such as how many requests the site answered, and at reports of blocked attacks. We do not try to identify readers.</p>
         <h3>Visitor counts</h3>
         <p>We use Cloudflare Web Analytics to learn how many people visit and which pages they read. A small script on each page reports the address of the page, the page that linked to it, how long the page took to load, and the general type of browser, device and country. Cloudflare states that the service uses no cookies, stores nothing in your browser and does not fingerprint visitors or follow them from one site to another (${ext('https://www.cloudflare.com/web-analytics/', 'Cloudflare Web Analytics')}). We use the figures to decide what to write next and to find slow pages. If a content blocker stops the script, the site works as before.</p>
+        <h3>Page views</h3>
+        <p>When a page opens on your screen, it tells our comment service its own address, so that we know how often each page is read. Your network address is used for a moment, to leave out automatic programs and to stop one network from filling the figures. It is not stored. We keep only numbers: the views of each page until the day ends, and the total of each day.</p>
         <h3>Readers on the site now</h3>
         <p>To know how many people are reading, a page you are using tells our comment service its own address, after you have scrolled, touched, clicked or typed, and about every four minutes while you stay. We keep a scrambled code made from your network address and browser type that changes every day, not the address itself, and delete it after the day ends. Only the number of readers of each day is kept.</p>
         <h3>What stays on your device</h3>
@@ -275,6 +277,7 @@ export function staticPages() {
           ['A comment, with its name and codes', 'Until you delete it, we remove it, or you ask us to remove it'],
           ['Reactions and likes', 'Until you take them back or ask us to remove them'],
           ['Counters that limit how often a network can comment or react', 'They expire within about a day and are cleared daily'],
+          ['Page views', 'Numbers only: per page until the day ends, then one total for the day'],
           ['The scrambled code of a reader on the site', 'Deleted after the day ends; only the number of readers is kept'],
           ['Technical logs of requests to the newsletter and comment services', 'Kept by Cloudflare for up to seven days'],
           ['Emails you send us', 'As long as we need them to deal with your request'],
@@ -377,7 +380,7 @@ export function staticPages() {
         ${table(['Name', 'Kind', 'What it holds', 'When it appears'], [
           ['wu-theme', 'Local storage', 'Your choice of the light or the dark theme', 'When you press the theme button'],
           ['wu-listen-rate', 'Local storage', 'The reading speed you chose for Listen', 'When you change the speed'],
-          ['wu-uncounted', 'Local storage', 'That this browser is left out of the reader count', 'Only when you open a page with #stats-off at the end of its address'],
+          ['wu-uncounted', 'Local storage', 'That this browser is left out of our own counts of readers and page views', 'Only when you open a page with #stats-off at the end of its address'],
           ['wu_cid', 'Local storage', 'A random code that tells the comment service which reactions and likes are yours. It holds nothing about you', 'The first time you react, like or comment'],
           ['wu_name', 'Local storage', 'The name you last used on a comment, so that you do not have to type it again', 'When you post a comment'],
           ['wu_mine', 'Local storage', 'The secret for each comment you wrote, which lets you edit or delete it', 'When you post a comment'],

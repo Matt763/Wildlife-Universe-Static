@@ -19,7 +19,7 @@
   const lite = root.classList.contains('lite');
   const conn = navigator.connection || {};
 
-  /* ---------- "on the site now": a reader is reported only after a person has done something on the page ---------- */
+  /* ---------- page views, and "on the site now": a reader is reported only after a person has done something on the page ---------- */
   (() => {
     const api = doc.currentScript && doc.currentScript.dataset.here;
     let off = false;
@@ -31,6 +31,12 @@
     } catch (e) {}
     const ua = navigator.userAgent;
     if (!api || off || navigator.webdriver || (/bot\b|crawl|spider|headless|\+https?:/i.test(ua) && !/cubot/i.test(ua))) return;
+    const say = (to) => { try { navigator.sendBeacon(api + to, JSON.stringify({ p: location.pathname })); } catch (e) {} };
+    // one page view, once the page is really on screen (a page the browser only prepares ahead stays hidden until it is opened)
+    let shown = false;
+    const view = () => { if (!shown && doc.visibilityState === 'visible') { shown = true; say('/v1/view'); } };
+    view();
+    doc.addEventListener('visibilitychange', view);
     const opened = Date.now();
     let used = 0, sent = 0, times = 0;
     const report = () => {
@@ -38,8 +44,7 @@
       if (!used || times > 7 || doc.visibilityState !== 'visible' || t - opened < 5000 || used < sent || (times && t - sent < 240000)) return;
       sent = t;
       times++;
-      const body = JSON.stringify({ p: location.pathname });
-      try { navigator.sendBeacon(api + '/v1/here', body); } catch (e) {}
+      say('/v1/here');
     };
     const touched = (e) => { if (e.isTrusted !== false) { used = Date.now(); report(); } };
     for (const k of ['touchstart', 'pointerdown', 'keydown', 'wheel', 'mousemove']) doc.addEventListener(k, touched, { passive: true });

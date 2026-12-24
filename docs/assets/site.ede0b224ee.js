@@ -23,6 +23,11 @@ off = localStorage.getItem('wu-uncounted') === '1';
 } catch (e) {}
 const ua = navigator.userAgent;
 if (!api || off || navigator.webdriver || (/bot\b|crawl|spider|headless|\+https?:/i.test(ua) && !/cubot/i.test(ua))) return;
+const say = (to) => { try { navigator.sendBeacon(api + to, JSON.stringify({ p: location.pathname })); } catch (e) {} };
+let shown = false;
+const view = () => { if (!shown && doc.visibilityState === 'visible') { shown = true; say('/v1/view'); } };
+view();
+doc.addEventListener('visibilitychange', view);
 const opened = Date.now();
 let used = 0, sent = 0, times = 0;
 const report = () => {
@@ -30,8 +35,7 @@ const t = Date.now();
 if (!used || times > 7 || doc.visibilityState !== 'visible' || t - opened < 5000 || used < sent || (times && t - sent < 240000)) return;
 sent = t;
 times++;
-const body = JSON.stringify({ p: location.pathname });
-try { navigator.sendBeacon(api + '/v1/here', body); } catch (e) {}
+say('/v1/here');
 };
 const touched = (e) => { if (e.isTrusted !== false) { used = Date.now(); report(); } };
 for (const k of ['touchstart', 'pointerdown', 'keydown', 'wheel', 'mousemove']) doc.addEventListener(k, touched, { passive: true });

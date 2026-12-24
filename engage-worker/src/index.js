@@ -17,7 +17,7 @@
 //                                           { rows, latest, more, counts: { pending, needsReply } } (no `since` = a baseline with no rows)
 //   GET  /v1/admin/comments/inbox?view=pending|needs_reply|all&before=<id>&limit=<n>   the admin app's list, newest first:
 //                                           { view, rows, next, counts } (both in src/comment-feed.js)
-//   POST /v1/here, GET /v1/admin/live       who is reading now and the readers of each day (src/presence.js)
+//   POST /v1/here, POST /v1/view, GET /v1/admin/live   who is reading now, the readers of each day and the page views (src/presence.js)
 //   GET  /v1/admin/post-stats?limit=<1..200>   the figures of the articles, for the admin app (default 100; another limit is a 400):
 //                                           { totals: { comments, like, amazed, sad, angry }, posts: [{ slug, comments, like, amazed, sad, angry }] }
 //                                           totals are of every article; posts are those with a reaction or a comment, most reactions first
@@ -32,7 +32,7 @@ import { screen, looksLikeTeam } from './moderation.js';
 import { SLUG_RE, TOKEN_RE, CID_RE, now, reply, fail, sha, ipHash, same, newToken, readJson, hit, hitCount, siteOrigin } from './util.js';
 import { humanOk } from './turnstile.js';
 import { commentFeed, commentInbox } from './comment-feed.js';
-import { hereRoute, liveNow, rollPresence } from './presence.js';
+import { hereRoute, viewRoute, liveNow, rollPresence } from './presence.js';
 
 export const REACTIONS = ['like', 'amazed', 'sad', 'angry'];
 const COL = { like: 'r_like', amazed: 'r_amazed', sad: 'r_sad', angry: 'r_angry' };
@@ -197,6 +197,7 @@ async function handle(request, env, ctx) {
   }
 
   if (method === 'POST' && path === '/v1/here') return hereRoute(request, env, cors);
+  if (method === 'POST' && path === '/v1/view') return viewRoute(request, env, cors);
 
   let m;
   if (method === 'GET' && path === '/v1/stats') {

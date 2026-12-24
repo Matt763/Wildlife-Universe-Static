@@ -21,6 +21,13 @@ async function here(env, { ip = '41.59.1.2', ua = PHONE, p = PAGE, origin = ORIG
   if (cf) Object.defineProperty(request, 'cf', { value: cf });
   return (await worker.fetch(request, env, ctx)).status;
 }
+async function view(env, { ip = '41.59.1.2', ua = PHONE, p = PAGE, origin = ORIGIN, cf } = {}) {
+  const headers = { 'CF-Connecting-IP': ip, 'User-Agent': ua, 'Content-Type': 'text/plain;charset=UTF-8' };
+  if (origin) headers.Origin = origin;
+  const request = new Request('https://api.test/v1/view', { method: 'POST', headers, body: JSON.stringify({ p }) });
+  if (cf) Object.defineProperty(request, 'cf', { value: cf });
+  return (await worker.fetch(request, env, ctx)).status;
+}
 async function live(env, token = ADMIN) {
   const res = await worker.fetch(new Request('https://api.test/v1/admin/live', { headers: { 'CF-Connecting-IP': '10.9.9.9', Authorization: `Bearer ${token}` } }), env, ctx);
   return { status: res.status, json: await res.json() };
@@ -35,7 +42,7 @@ test('a reader is counted once, and the page they are on follows them', async ()
   assert.equal(await here(env, { p: '/birds/ostrich/' }), 204);
   const { status, json } = await live(env);
   assert.equal(status, 200);
-  assert.deepEqual(json, { now: 1, last30: 1, today: 1, pages: [{ path: '/birds/ostrich/', readers: 1 }], days: [] });
+  assert.deepEqual(json, { now: 1, last30: 1, today: 1, pages: [{ path: '/birds/ostrich/', readers: 1 }], days: [], views: { today: 0, pages: [], days: [] } });
 });
 
 test('another network or another browser is another reader, and the pages are ranked', async () => {
@@ -119,6 +126,49 @@ test('one network cannot fill the figures', async () => {
   assert.equal((await rows(env)).length, 40);
   await here(env, { ua: `${PHONE} v1`, p: '/birds/' }); // one already counted still moves
   assert.equal((await live(env)).json.pages.find((x) => x.path === '/birds/').readers, 1);
+});
+
+test('page views: every page a browser shows is one view, and only numbers are kept', async () => {
+  const env = makeEnv();
+  assert.equal(await view(env), 204);
+  assert.equal(await view(env), 204); // the same person again is a second view
+  assert.equal(await view(env, { ip: '197.250.9.9', p: '/' }), 204);
+  const { json } = await live(env);
+  assert.deepEqual(json.views, { today: 3, pages: [{ path: PAGE, views: 2 }, { path: '/', views: 1 }], days: [] });
+  assert.equal(json.today, 0, 'a view alone is not a reader');
+  assert.deepEqual(Object.keys((await rows(env, 'views'))[0]).sort(), ['day', 'n', 'path'], 'nothing about the visitor is stored');
+});
+
+test('page views: programs, other websites and odd paths are not counted', async () => {
+  const env = makeEnv();
+  await view(env, { ua: 'ShapBot/0.1.0' });
+  await view(env, { cf: { asn: 132203 } });
+  await view(env, { cf: { verifiedBotCategory: 'AI Search' } });
+  await view(env, { p: '//evil.test/' });
+  await view(env, { p: 42 });
+  assert.equal(await view(env, { origin: 'https://elsewhere.test' }), 403);
+  assert.equal((await live(env)).json.views.today, 0);
+});
+
+test('page views: one network cannot fill the figures', async () => {
+  const env = makeEnv();
+  for (let i = 0; i < 75; i++) assert.equal(await view(env, { ip: '102.1.2.3' }), 204);
+  await view(env, { ip: '102.9.9.9' });
+  assert.equal((await live(env)).json.views.today, 61);
+});
+
+test('page views: a finished day keeps its number, its pages go, and the unfinished first day is not listed', async () => {
+  const env = { ...makeEnv(), VIEWS_FROM: '2020-01-01' };
+  await view(env, { ip: '102.4.4.4' });
+  await view(env, { ip: '102.5.5.5', p: '/' });
+  await env.DB.prepare('UPDATE views SET day = ?').bind(yesterday()).run();
+  await env.DB.prepare('UPDATE view_days SET day = ?').bind(yesterday()).run();
+  const waits = [];
+  await worker.scheduled({}, env, { waitUntil: (p) => waits.push(p) });
+  await Promise.all(waits);
+  assert.deepEqual(await rows(env, 'views'), []);
+  assert.deepEqual((await live(env)).json.views, { today: 0, pages: [], days: [{ day: yesterday(), views: 2 }] });
+  assert.deepEqual((await live({ ...env, VIEWS_FROM: '2999-01-01' })).json.views.days, []);
 });
 
 test('the figures are for the admin token only', async () => {
