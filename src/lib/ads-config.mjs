@@ -8,21 +8,26 @@
 // and the page later runs the network's own tag again from them (js/ads.js). AdSense is a separate, older setting ("adsense").
 
 /* ------------------------------------------------------------------ the closed lists */
-// Adsterra's fixed banner sizes (its help page lists only these six; none is responsive). Adcash banner zones use the same list here.
-export const AD_SIZES = ['160x300', '160x600', '300x250', '320x50', '468x60', '728x90'];
+// The fixed banner sizes of each network (none is responsive). Adsterra's help page lists these six; Adcash's are the display
+// sizes its panel offers (it has no 320x50: its phone strip is 300x100).
+export const AD_SIZES = {
+  adsterra: ['160x300', '160x600', '300x250', '320x50', '468x60', '728x90'],
+  adcash: ['120x600', '160x600', '250x250', '300x100', '300x250', '336x280', '468x60', '728x90'],
+};
 
 // The kinds of page that can carry ads, each with its own switch in "pages". Search, 404, status, maintenance and app pages have none.
 export const PAGE_KINDS = ['post', 'home', 'listing', 'page', 'legal'];
 
 // Every place an ad can stand. `page` is the switch that governs it; `phone` and `desktop` are the banner sizes that fit there
-// (an empty list: nothing may be set for that screen); `native` says whether an Adsterra native banner may stand there.
-const TOP = { phone: ['320x50'], desktop: ['728x90', '468x60'], native: false };
-const END = { phone: ['300x250', '320x50'], desktop: ['300x250', '728x90', '468x60'], native: true };
+// (an empty list: nothing may be set for that screen; a unit must also be one of its own network's sizes); `native` says whether
+// an Adsterra native banner may stand there. Nothing wider than 300 px goes on a phone, except the 320x50 strip.
+const TOP = { phone: ['320x50', '300x100'], desktop: ['728x90', '468x60'], native: false };
+const END = { phone: ['300x250', '250x250', '320x50', '300x100'], desktop: ['300x250', '336x280', '250x250', '728x90', '468x60'], native: true };
 export const PLACEMENTS = {
   postTop: { page: 'post', ...TOP },
-  postText: { page: 'post', phone: ['300x250', '320x50'], desktop: ['300x250', '468x60'], native: false },
+  postText: { page: 'post', phone: ['300x250', '250x250', '320x50', '300x100'], desktop: ['300x250', '336x280', '250x250', '468x60'], native: false },
   postEnd: { page: 'post', ...END },
-  postSide: { page: 'post', phone: [], desktop: ['160x600', '300x250', '160x300'], native: false },
+  postSide: { page: 'post', phone: [], desktop: ['160x600', '120x600', '160x300', '300x250'], native: false },
   homeTop: { page: 'home', ...TOP },
   homeMid: { page: 'home', ...END },
   listTop: { page: 'listing', ...TOP },
@@ -56,7 +61,11 @@ export function adsDefaults() {
 /* ------------------------------------------------------------------ single values */
 const KEY_RE = /^[a-f0-9]{32}$/;
 const HOST_RE = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
-const POP_PATH_RE = /^[a-z0-9]{1,16}\/[a-z0-9]{1,16}\/[a-z0-9]{1,16}\/[a-f0-9]{32}\.js$/;
+// A script path as the network gave it: one to five parts of lower-case letters, digits, dot and dash, each starting with a letter or digit.
+const PATH_RE = /^[a-z0-9][a-z0-9.-]{0,63}(?:\/[a-z0-9][a-z0-9.-]{0,63}){0,4}$/;
+export const MAX_PATH_LENGTH = 120;
+// the last part of a Popunder or Social Bar address: the unit's key, with or without ".js"
+const AUTO_LAST_RE = /^[a-f0-9]{32}(?:\.js)?$/;
 const ZONE_NUM_RE = /^[0-9]{4,12}$/;
 const ZONE_AUTO_RE = /^[a-z0-9]{10}$/;
 
@@ -77,6 +86,18 @@ export function checkHost(host) {
   return '';
 }
 
+// '' when `path` is a script path we are willing to request (what follows the host: "22/<key>", "<key>/invoke.js", "ab/cd/ef/<key>.js"),
+// else the reason. No query, no fragment, no "..", no upper case, nothing that needs escaping.
+export function checkPath(path) {
+  if (typeof path !== 'string') return 'the path must be text';
+  if (!path || path.length > MAX_PATH_LENGTH) return `the path must be 1 to ${MAX_PATH_LENGTH} characters`;
+  if (path.includes('..')) return 'the path must not contain ".."';
+  return PATH_RE.test(path) ? '' : 'the path may only hold lower-case letters, digits, dot and dash, in at most five parts divided by /';
+}
+// the unit's key must be one whole part of its script path ("22/<key>" or "<key>/invoke.js")
+const keyInPath = (key, path) => (path.split('/').includes(key) ? '' : 'the script path must contain the same key as the unit');
+const autoPath = (path) => checkPath(path) || (AUTO_LAST_RE.test(path.split('/').pop()) ? '' : 'the path must end in the unit\'s 32-character key (with or without .js)');
+
 const sizeOf = (u) => `${u.width}x${u.height}`;
 const onlyKeys = (obj, keys) => { const extra = Object.keys(obj).filter((k) => !keys.includes(k)); return extra.length ? `unknown field "${extra[0]}"` : ''; };
 const missingKey = (obj, keys) => { const m = keys.find((k) => !(k in obj)); return m ? `"${m}" is missing` : ''; };
@@ -88,19 +109,23 @@ export function checkUnit(u, placement = '', device = '') {
   if (placement && !where) return `unknown placement "${placement}"`;
   if (device && device !== 'phone' && device !== 'desktop') return `unknown screen "${device}"`;
   const fits = (size) => {
-    if (!AD_SIZES.includes(size)) return `the size must be one of ${AD_SIZES.join(', ')}`;
-    if (where && device && !where[device].includes(size)) return where[device].length ? `${size} does not fit here; use ${where[device].join(' or ')}` : `nothing can be shown here on a ${device}`;
+    const own = AD_SIZES[u.network];
+    if (!own.includes(size)) return `the size must be one of ${own.join(', ')}`;
+    if (where && device && !where[device].includes(size)) {
+      const can = where[device].filter((x) => own.includes(x));
+      return can.length ? `${size} does not fit here; use ${can.join(' or ')}` : `nothing of this network can be shown here on a ${device}`;
+    }
     return '';
   };
   const whole = (n) => Number.isInteger(n) && n > 0;
   if (u.network === 'adsterra' && u.format === 'banner') {
-    const bad = onlyKeys(u, ['network', 'format', 'key', 'host', 'width', 'height']) || missingKey(u, ['key', 'host', 'width', 'height']) || checkKey(u.key) || checkHost(u.host);
+    const bad = onlyKeys(u, ['network', 'format', 'key', 'host', 'path', 'width', 'height']) || missingKey(u, ['key', 'host', 'path', 'width', 'height']) || checkKey(u.key) || checkHost(u.host) || checkPath(u.path) || keyInPath(u.key, u.path);
     if (bad) return bad;
     if (!whole(u.width) || !whole(u.height)) return 'width and height must be whole numbers';
     return fits(sizeOf(u));
   }
   if (u.network === 'adsterra' && u.format === 'native') {
-    const bad = onlyKeys(u, ['network', 'format', 'key', 'host']) || missingKey(u, ['key', 'host']) || checkKey(u.key) || checkHost(u.host);
+    const bad = onlyKeys(u, ['network', 'format', 'key', 'host', 'path']) || missingKey(u, ['key', 'host', 'path']) || checkKey(u.key) || checkHost(u.host) || checkPath(u.path) || keyInPath(u.key, u.path);
     if (bad) return bad;
     if (where && !where.native) return 'a native banner does not fit here';
     if (where && device && !where[device].length) return `nothing can be shown here on a ${device}`;
@@ -126,7 +151,7 @@ export function checkAutoTag(t, slot) {
   if (t.network === 'adsterra') {
     const bad = onlyKeys(t, ['network', 'format', 'host', 'path']) || missingKey(t, ['host', 'path']) || checkHost(t.host);
     if (bad) return bad;
-    return typeof t.path === 'string' && POP_PATH_RE.test(t.path) ? '' : 'the path must look like ab/cd/ef/<32 hex characters>.js';
+    return autoPath(t.path);
   }
   if (t.format === 'autotag') {
     const bad = onlyKeys(t, ['network', 'format', 'zone']) || missingKey(t, ['zone']);
@@ -229,8 +254,15 @@ function elementsOf(text) {
   return out;
 }
 
-const attrsWithin = (el, allowed) => Object.keys(el.attrs).every((k) => allowed.includes(k));
-const jsType = (el) => !('type' in el.attrs) || el.attrs.type === 'text/javascript';
+// The attributes a network's script line may carry besides its address: a closed list, each with the only values we accept.
+// None of them changes what is loaded. `allowed` adds the ones that belong to that line ('src', and 'id' for the Adcash library).
+const HARMLESS = {
+  type: (v) => v === 'text/javascript',
+  async: (v) => v === '' || v === 'async',
+  'data-cfasync': (v) => v === 'false',
+  fetchpriority: (v) => v === 'high',
+};
+const attrsWithin = (el, allowed) => Object.keys(el.attrs).every((k) => allowed.includes(k) || (k in HARMLESS && HARMLESS[k](el.attrs[k])));
 
 // "//host/path" or "https://host/path" -> { host, path }, or the reason it is refused.
 function srcParts(src) {
@@ -238,7 +270,7 @@ function srcParts(src) {
   if (/^http:/i.test(src)) return { error: 'the script address must be https, not http' };
   const m = /^(?:https:)?\/\/([^/?#\s]+)\/([^?#\s]+)$/.exec(src);
   if (!m) return { error: 'the script address must look like //host/path (no query, no fragment)' };
-  const bad = checkHost(m[1]);
+  const bad = checkHost(m[1]) || checkPath(m[2]);
   return bad ? { error: bad } : { host: m[1], path: m[2] };
 }
 
@@ -283,12 +315,16 @@ function adcashCall(code) {
 }
 
 // Turns a pasted network tag into fields, or says why not. Only the exact shapes the two networks hand out are accepted:
-//   Adsterra banner        <script>atOptions = { 'key', 'format': 'iframe', 'height', 'width', 'params': {} };</script><script src="//HOST/KEY/invoke.js"></script>
-//   Adsterra native        <script async="async" data-cfasync="false" src="//HOST/KEY/invoke.js"></script><div id="container-KEY"></div>
-//   Adsterra Popunder and  <script type='text/javascript' src='//HOST/a/b/c/KEY.js'></script>   (the two look the same, so the caller says
-//   Social Bar             which one it is: parseTag(text, 'popunder') or parseTag(text, 'socialbar'))
-//   Adcash                 aclib.runBanner / runAutoTag / runPop / runInPagePush({ zoneId: '...' }), bare or in a <script>, with or without
-//                          the library line <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script> before it
+//   Adsterra banner        <script>atOptions = { 'key', 'format': 'iframe', 'height', 'width', 'params': {} };</script>
+//                          <script data-cfasync="false" src="https://HOST/22/KEY"></script>      (older: src="//HOST/KEY/invoke.js")
+//   Adsterra native        <script async fetchpriority="high" data-cfasync="false" src="https://HOST/21/KEY"></script><div id="container-KEY"></div>
+//   Adsterra Popunder and  <script data-cfasync="false" src="https://HOST/14/KEY"></script>      (older: src='//HOST/a/b/c/KEY.js')
+//   Social Bar             the two look the same, so the caller says which one it is: parseTag(text, 'popunder') or parseTag(text, 'socialbar')
+//   Adcash                 aclib.runBanner / runAutoTag / runPop / runInPagePush({ zoneId: '...' }), bare or in a <script> (a banner's
+//                          script may stand in one plain <div>), with or without the library line
+//                          <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script> before it
+// The address is kept as given (host and path), so the page later asks for exactly the file the network named. A script line may also
+// carry type="text/javascript", async, data-cfasync="false" and fetchpriority="high"; these are dropped, nothing else is tolerated.
 // Anything more (another script, an event handler, an attribute it does not know, other text) is a refusal: nothing is ignored.
 // Returns { ok: true, tag } or { ok: false, error }.
 export function parseTag(text, as = '') {
@@ -301,9 +337,10 @@ export function parseTag(text, as = '') {
 
   if (/^aclib\./.test(t)) return adcashCall(t);
 
-  // Adcash hands its banner code out inside one plain <div>
-  const wrapped = /^<div>\s*(<script[\s\S]*<\/script>)\s*<\/div>$/.exec(t);
-  if (wrapped) t = wrapped[1];
+  // Adcash hands its banner code out inside one plain <div>: the div goes, the script in it stays
+  let wrapped = 0;
+  t = t.replace(/<div>\s*(<script\b[^<>]*>[^<]*<\/script\s*>)\s*<\/div>/g, (_, inner) => { wrapped += 1; return inner; });
+  if (wrapped > 1) return no('paste one Adcash zone at a time');
 
   const els = elementsOf(t);
   if (!els || !els.length) return no('this is not a tag we know: only the script and div lines the network gives, with nothing added');
@@ -321,12 +358,12 @@ export function parseTag(text, as = '') {
     if (lib.length) {
       const l = lib[0];
       const s = srcParts(l.attrs.src);
-      if (!attrsWithin(l, ['id', 'type', 'src']) || !jsType(l) || l.body || s.error || s.host !== ADCASH_LIB_HOST || s.path !== 'script/aclib.js') return no('the Adcash library line must be exactly <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>');
+      if (!attrsWithin(l, ['id', 'src']) || l.body || s.error || s.host !== ADCASH_LIB_HOST || s.path !== 'script/aclib.js') return no('the Adcash library line must be exactly <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>');
     }
     if (!calls.length) return no('this is only the Adcash library line; paste the zone code that comes with it');
     if (calls.length > 1) return no('paste one Adcash zone at a time');
     const c = calls[0];
-    if (!attrsWithin(c, ['type']) || !jsType(c)) return no('the Adcash script line has an attribute we do not know');
+    if (!attrsWithin(c, [])) return no('the Adcash script line has an attribute we do not know');
     const r = adcashCall(c.body);
     if (r.ok && wrapped && r.tag.format !== 'banner') return no('only an Adcash banner comes inside a div');
     return r;
@@ -336,7 +373,7 @@ export function parseTag(text, as = '') {
   // ---- Adsterra banner: options, then invoke.js
   if (els.length === 2 && scripts.length === 2 && /^atOptions\b/.test(scripts[0].body)) {
     const [opt, inv] = scripts;
-    if (!attrsWithin(opt, ['type']) || !jsType(opt) || !attrsWithin(inv, ['type', 'src']) || !jsType(inv)) return no('the banner tag has an attribute we do not know');
+    if (!attrsWithin(opt, []) || !attrsWithin(inv, ['src'])) return no('the banner tag has an attribute we do not know');
     if (inv.body) return no('the second script line must be empty');
     const m = /^atOptions\s*=\s*\{([\s\S]*)\}\s*;?$/.exec(opt.body);
     const p = m && pairsOf(m[1], true);
@@ -347,34 +384,33 @@ export function parseTag(text, as = '') {
     if (typeof p.params !== 'object') return no('"params" must be {}');
     if (typeof p.key !== 'string' || checkKey(p.key)) return no(checkKey(p.key) || 'the key must be text');
     if (!Number.isInteger(p.width) || !Number.isInteger(p.height)) return no('width and height must be whole numbers');
-    if (!AD_SIZES.includes(`${p.width}x${p.height}`)) return no(`${p.width}x${p.height} is not an Adsterra banner size (${AD_SIZES.join(', ')})`);
+    if (!AD_SIZES.adsterra.includes(`${p.width}x${p.height}`)) return no(`${p.width}x${p.height} is not an Adsterra banner size (${AD_SIZES.adsterra.join(', ')})`);
     const s = srcParts(inv.attrs.src);
     if (s.error) return no(s.error);
-    if (s.path !== `${p.key}/invoke.js`) return no('the script address must be //HOST/<the same key>/invoke.js');
-    return yes({ network: 'adsterra', format: 'banner', key: p.key, host: s.host, width: p.width, height: p.height });
+    if (keyInPath(p.key, s.path)) return no('the script address must contain the same key as atOptions');
+    return yes({ network: 'adsterra', format: 'banner', key: p.key, host: s.host, path: s.path, width: p.width, height: p.height });
   }
 
   // ---- Adsterra native: invoke.js, then its container
   if (els.length === 2 && scripts.length === 1 && divs.length === 1 && els[0] === scripts[0]) {
     const [inv] = scripts, [box] = divs;
-    if (!attrsWithin(inv, ['async', 'data-cfasync', 'src', 'type']) || !jsType(inv) || inv.body) return no('the native banner tag has an attribute we do not know');
-    if (!('async' in inv.attrs) || !['', 'async'].includes(inv.attrs.async) || inv.attrs['data-cfasync'] !== 'false') return no('the native banner script must carry async="async" and data-cfasync="false"');
+    if (!attrsWithin(inv, ['src']) || inv.body) return no('the native banner tag has an attribute we do not know');
     const s = srcParts(inv.attrs.src);
     if (s.error) return no(s.error);
-    const m = /^([a-f0-9]{32})\/invoke\.js$/.exec(s.path);
-    if (!m) return no('the script address must be //HOST/<32 hex characters>/invoke.js');
-    if (!attrsWithin(box, ['id']) || box.body || box.attrs.id !== `container-${m[1]}`) return no('the div must be exactly <div id="container-<the same key>"></div>');
-    return yes({ network: 'adsterra', format: 'native', key: m[1], host: s.host });
+    const id = /^container-([a-f0-9]{32})$/.exec(box.attrs.id || '');
+    if (Object.keys(box.attrs).join() !== 'id' || box.body || !id) return no('the div must be exactly <div id="container-<32 hex characters>"></div>');
+    if (keyInPath(id[1], s.path)) return no('the script address must contain the same key as the container');
+    return yes({ network: 'adsterra', format: 'native', key: id[1], host: s.host, path: s.path });
   }
 
   // ---- Adsterra Popunder or Social Bar: one script line
   if (els.length === 1 && scripts.length === 1) {
     const [one] = scripts;
-    if (!attrsWithin(one, ['type', 'src']) || !jsType(one)) return no('the tag has an attribute we do not know');
+    if (!attrsWithin(one, ['src'])) return no('the tag has an attribute we do not know');
     if (one.body) return no('a script with code inside is not a tag we know');
     const s = srcParts(one.attrs.src);
     if (s.error) return no(s.error);
-    if (!POP_PATH_RE.test(s.path)) return no('the script address must look like //HOST/ab/cd/ef/<32 hex characters>.js');
+    if (autoPath(s.path)) return no('the script address must end in the unit\'s 32-character key, such as https://HOST/14/<key> or //HOST/ab/cd/ef/<key>.js');
     if (!as) return no('a Popunder and a Social Bar tag look the same: say which one this is');
     return yes({ network: 'adsterra', format: as, host: s.host, path: s.path });
   }

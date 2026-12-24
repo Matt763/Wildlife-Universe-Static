@@ -3,12 +3,47 @@ import { adsDefaults, PAGE_KINDS } from '../../../src/lib/ads-config.mjs';
 
 export const KEY = '0123456789abcdef0123456789abcdef';
 export const HOST = 'www.highperformanceformat.com';
-export const AB = (w = 300, h = 250, host = HOST) => ({ network: 'adsterra', format: 'banner', key: KEY, host, width: w, height: h });
-export const AN = { network: 'adsterra', format: 'native', key: KEY, host: 'native.example.com' };
+// the older documented address (//HOST/KEY/invoke.js); `path` can also be the newer "22/KEY"
+export const AB = (w = 300, h = 250, host = HOST, path = `${KEY}/invoke.js`) => ({ network: 'adsterra', format: 'banner', key: KEY, host, path, width: w, height: h });
+export const AN = { network: 'adsterra', format: 'native', key: KEY, host: 'native.example.com', path: `${KEY}/invoke.js` };
 export const CB = (w = 300, h = 250) => ({ network: 'adcash', format: 'banner', zone: '1234567', width: w, height: h });
 export const POP = { network: 'adsterra', format: 'popunder', host: 'pop.example.com', path: `ab/cd/ef/${KEY}.js` };
 export const BAR = { network: 'adsterra', format: 'socialbar', host: 'bar.example.com', path: `ab/cd/ef/${KEY}.js` };
 export const TAG = { network: 'adcash', format: 'autotag', zone: 'abc1defg23' };
+
+// The owner's real tags, exactly as the two dashboards hand them out (public page tags).
+export const REAL = {
+  banner: `<script>
+  atOptions = {
+    'key' : '47d45d18625ad46ec8c6be073f68eeb2',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/47d45d18625ad46ec8c6be073f68eeb2"></script>`,
+  bannerOf: (key, w, h) => `<script>\n  atOptions = {\n    'key' : '${key}',\n    'format' : 'iframe',\n    'height' : ${h},\n    'width' : ${w},\n    'params' : {}\n  };\n</script>\n<script data-cfasync="false" src="https://bauval.org/22/${key}"></script>`,
+  others: [['d4eff03597eb2e4279de5f2886ee53be', 728, 90], ['74cc6eb38da2e302f655d61ae1b2ce10', 300, 250], ['271d3414ae1f5debc2d8acc348c22534', 160, 600]],
+  native: `<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/08f27b7926eb9d15b3bbf7f10b8051c3"></script>
+<div id="container-08f27b7926eb9d15b3bbf7f10b8051c3"></div>`,
+  socialBar: '<script data-cfasync="false" src="https://bauval.org/14/ece6a49dfc1438335764d75a9b67c3e1"></script>',
+  popunder: '<script data-cfasync="false" src="https://abscloud.org/1/43145ed464cbf26e18acc56c40cd5238"></script>',
+  popunderOther: '<script data-cfasync="false" src="https://abscloud.org/1/2d649846ebbdf63c0097c69ef85a805b"></script>',
+  adcashBanner: `<div>
+    <script type="text/javascript">
+        aclib.runBanner({
+            zoneId: '12594038',
+        });
+    </script>
+</div>`,
+  adcashAutoTag: `<script type="text/javascript">
+    aclib.runAutoTag({
+        zoneId: 'a0wqptuneg',
+    });
+</script>`,
+  adcashLib: '<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>',
+};
 
 // every switch on and something in every place
 export function fullSetting() {

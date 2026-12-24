@@ -15,8 +15,9 @@ const SRC = fs.readFileSync(FILE, 'utf8');
 
 const K1 = '0123456789abcdef0123456789abcdef', K2 = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', K3 = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';
 const HOST = 'www.highperformanceformat.com';
-const AB = (key, size, host = HOST) => `adsterra:banner:${host}:${key}:${size}`;
-const AN = (key) => `adsterra:native:native.example.com:${key}`;
+// the older documented address is //HOST/KEY/invoke.js; what the dashboard hands out now is https://HOST/22/KEY
+const AB = (key, size, host = HOST, path = `${key}/invoke.js`) => `adsterra:banner:${host}:${path}:${key}:${size}`;
+const AN = (key, path = `${key}/invoke.js`) => `adsterra:native:native.example.com:${path}:${key}`;
 const CB = (zone, size) => `adcash:banner:${zone}:${size}`;
 const CONSENT_KEY = 'site-cookie-consent';
 
@@ -104,7 +105,7 @@ function browser({ stored = {}, wide = false, screen = 390, prerendering = false
   const come = (...els) => ioCallback(els.map((target) => ({ target, isIntersecting: true })));
   // what a network script does when it arrives: Adsterra's invoke.js reads atOptions, deletes it, and puts a frame beside itself
   const arrive = (script, { fill = true } = {}) => {
-    if (/invoke\.js$/.test(script.src) && !script.attrs.async) { script.saw = { ...window.atOptions }; delete window.atOptions; }
+    if (script.parentNode !== head && script.parentNode !== body && script.attrs.id !== 'aclib' && !script.attrs.async) { script.saw = { ...window.atOptions }; delete window.atOptions; }
     if (fill && script.parentNode && script.parentNode !== head && script.parentNode !== body) {
       const container = script.parentNode.children.find((c) => /^container-/.test(c.id));
       (container || script.parentNode).appendChild(new El(container ? 'a' : 'iframe'));
@@ -136,12 +137,12 @@ test('accepted: the first slot starts at once with the network\'s own tag; the o
   const s2 = b.slot('postText', { phone: AB(K2, '300x250') });
   const s3 = b.slot('postEnd', { phone: AB(K3, '300x250') });
   b.run();
-  assert.deepEqual(srcs(b), [`//${HOST}/${K1}/invoke.js`]);
+  assert.deepEqual(srcs(b), [`https://${HOST}/${K1}/invoke.js`]);
   assert.deepEqual(JSON.parse(JSON.stringify(b.window.atOptions)), { key: K1, format: 'iframe', height: 50, width: 320, params: {} });
   const sc = b.scripts[0];
   assert.equal(sc.parentNode, s1.box, 'the script stands inside the slot, where the tag would be pasted');
-  assert.equal(sc.type, 'text/javascript');
-  assert.deepEqual(sc.attrs, {}, 'no attribute the tag does not have');
+  assert.equal(sc.type, undefined, 'the tag has no type');
+  assert.deepEqual(sc.attrs, { 'data-cfasync': 'false' }, 'the one attribute the tag has');
   assert.equal(s1.hidden, false);
   assert.deepEqual([s1.box.style.width, s1.box.style.minHeight], ['320px', '50px'], 'the banner\'s own size is reserved, so the page moves once');
   assert.equal(s1.classList.contains('is-filled'), false, 'the label waits for the ad');
@@ -222,7 +223,7 @@ test('phone or desktop, never both: the screen decides which unit a slot runs', 
     b.run();
     b.arrive(b.scripts[0]); b.tick(100);
     for (const s of b.scripts.slice(1)) { b.arrive(s); b.tick(100); }
-    assert.deepEqual(srcs(b), wide ? [`//${HOST}/${K2}/invoke.js`, `//${HOST}/${K3}/invoke.js`] : [`//${HOST}/${K1}/invoke.js`]);
+    assert.deepEqual(srcs(b), wide ? [`https://${HOST}/${K2}/invoke.js`, `https://${HOST}/${K3}/invoke.js`] : [`https://${HOST}/${K1}/invoke.js`]);
     assert.equal(both.box.style.width, wide ? '728px' : '320px');
     assert.equal(side.inPage, wide, 'a sidebar slot has nothing for phones: it is removed there');
     assert.equal(b.scripts.filter((s) => s.parentNode === both.box).length, 1);
@@ -244,7 +245,7 @@ test('a fixed banner never overflows: 320 px fits a 320 px screen through the gu
   const narrowCol = tablet.slot('postText', { phone: AB(K1, '300x250'), desktop: AB(K2, '468x60'), room: 400 });
   const noPhone = tablet.slot('postSide', { desktop: AB(K3, '300x250'), room: 200 });
   tablet.run();
-  assert.deepEqual(srcs(tablet), [`//${HOST}/${K1}/invoke.js`]);
+  assert.deepEqual(srcs(tablet), [`https://${HOST}/${K1}/invoke.js`]);
   assert.equal(narrowCol.box.style.width, '300px');
   assert.equal(noPhone.inPage, false);
 });
@@ -254,8 +255,8 @@ test('Adsterra native banner: its script with async and data-cfasync, then its c
   const n1 = b.slot('postEnd', { phone: AN(K1) }), n2 = b.slot('pageEnd', { phone: AN(K1) });
   b.run();
   const sc = b.scripts[0];
-  assert.equal(sc.src, `//native.example.com/${K1}/invoke.js`);
-  assert.deepEqual(sc.attrs, { async: 'async', 'data-cfasync': 'false' });
+  assert.equal(sc.src, `https://native.example.com/${K1}/invoke.js`);
+  assert.deepEqual(sc.attrs, { async: 'async', fetchpriority: 'high', 'data-cfasync': 'false' });
   assert.deepEqual(n1.box.children.map((c) => [c.tagName, c.id]), [['SCRIPT', ''], ['DIV', `container-${K1}`]]);
   assert.equal(b.window.atOptions, undefined, 'a native banner has no atOptions');
   assert.equal(n1.box.style.width, undefined, 'it takes the width of its column');
@@ -269,13 +270,13 @@ test('Adsterra native banner: its script with async and data-cfasync, then its c
 
 test('Adcash banner: the library once, in the head, then aclib.runBanner with the zone and this slot', () => {
   const b = browser({ stored: { [CONSENT_KEY]: 'accepted' }, observer: false });
-  const c1 = b.slot('postText', { phone: CB('1234567', '300x250') }), c2 = b.slot('postEnd', { phone: CB('7654321', '320x50') });
+  const c1 = b.slot('postText', { phone: CB('1234567', '300x250') }), c2 = b.slot('postEnd', { phone: CB('7654321', '300x100') });
   b.run();
   assert.deepEqual(srcs(b), ['//acscdn.com/script/aclib.js']);
   const lib = b.scripts[0];
   assert.equal(lib.parentNode, b.head);
   assert.equal(lib.id, 'aclib');
-  assert.equal(lib.type, 'text/javascript');
+  assert.deepEqual(lib.attrs, { id: 'aclib', type: 'text/javascript' }, 'the library line as Adcash gives it');
   const calls = [];
   b.window.aclib = { runBanner: (o) => { calls.push({ ...o }); b.document.getElementById(o.renderIn.slice(1)).appendChild(new b.El('iframe')); } };
   lib.onload();
@@ -303,12 +304,12 @@ test('automatic formats: Popunder in the head, Social Bar at the end of the body
   b.store[CONSENT_KEY] = 'accepted';
   b.fire('mb:consent', { detail: 'accepted' });
   const pop = b.scripts.find((s) => /pop\.example/.test(s.src)), bar = b.scripts.find((s) => /bar\.example/.test(s.src)), lib = b.scripts.find((s) => s.id === 'aclib');
-  assert.equal(pop.src, `//pop.example.com/ab/cd/ef/${K1}.js`);
+  assert.equal(pop.src, `https://pop.example.com/ab/cd/ef/${K1}.js`);
   assert.equal(pop.parentNode, b.head);
-  assert.equal(bar.src, `//bar.example.com/12/34/56/${K2}.js`);
+  assert.equal(bar.src, `https://bar.example.com/12/34/56/${K2}.js`);
   assert.equal(bar.parentNode, b.body);
   assert.equal(b.body.lastElementChild, bar);
-  for (const s of [pop, bar]) { assert.equal(s.type, 'text/javascript'); assert.deepEqual(s.attrs, {}); }
+  for (const s of [pop, bar]) { assert.equal(s.type, undefined); assert.deepEqual(s.attrs, { 'data-cfasync': 'false' }); }
   const calls = [];
   b.window.aclib = { runAutoTag: (o) => calls.push(['autotag', { ...o }]) };
   lib.onload();
@@ -325,10 +326,13 @@ test('automatic formats: Popunder in the head, Social Bar at the end of the body
 });
 
 test('what the page carries is checked again: a value that is not exactly a unit loads nothing', () => {
+  const P = `${K1}/invoke.js`;
   const bad = [
-    'adsterra:banner:evil.example/x:' + K1 + ':300x250', `adsterra:banner:EVIL.example:${K1}:300x250`, `adsterra:banner:127.0.0.1:${K1}:300x250`, `adsterra:banner:${HOST}:${K1.toUpperCase()}:300x250`,
-    `adsterra:banner:${HOST}:${K1}:301x250`, `adsterra:banner:${HOST}:${K1}:300x250:extra`, `adsterra:banner:${HOST}:${K1}`, `adsense:banner:${HOST}:${K1}:300x250`, 'javascript:alert(1)',
-    `adsterra:native:${HOST}:${K1}:300x250`, 'adcash:banner:abc:300x250', 'adcash:banner:1234567:9x9', `adsterra:popunder:${HOST}:ab/cd/ef/${K1}.js`, '', ':::::',
+    `adsterra:banner:evil.example/x:${P}:${K1}:300x250`, `adsterra:banner:EVIL.example:${P}:${K1}:300x250`, `adsterra:banner:127.0.0.1:${P}:${K1}:300x250`, `adsterra:banner:${HOST}:${P}:${K1.toUpperCase()}:300x250`,
+    `adsterra:banner:${HOST}:${P}:${K1}:301x250`, `adsterra:banner:${HOST}:${P}:${K1}:300x100`, `adsterra:banner:${HOST}:${P}:${K1}:300x250:extra`, `adsterra:banner:${HOST}:${K1}:300x250`, `adsense:banner:${HOST}:${P}:${K1}:300x250`, 'javascript:alert(1)',
+    `adsterra:banner:${HOST}:22/${K2}:${K1}:300x250`, `adsterra:banner:${HOST}:../${K1}:${K1}:300x250`, `adsterra:banner:${HOST}:22/${K1}?x=1:${K1}:300x250`, `adsterra:banner:${HOST}:22//${K1}:${K1}:300x250`, `adsterra:banner:${HOST}:a..b/${K1}:${K1}:300x250`,
+    `adsterra:banner:${HOST}:22/${K1}/a/b/c/d:${K1}:300x250`, `adsterra:banner:${HOST}:Ab/${K1}:${K1}:300x250`, `adsterra:banner:${HOST}:${'a'.repeat(60)}/${'b'.repeat(60)}/${K1}:${K1}:300x250`,
+    `adsterra:native:${HOST}:${P}:${K1}:300x250`, `adsterra:native:${HOST}:21/${K2}:${K1}`, 'adcash:banner:abc:300x250', 'adcash:banner:1234567:9x9', 'adcash:banner:1234567:320x50', `adsterra:popunder:${HOST}:ab/cd/ef/${K1}.js`, '', ':::::',
   ];
   for (const spec of bad) {
     const b = browser({ stored: { [CONSENT_KEY]: 'accepted' }, observer: false });
@@ -342,7 +346,7 @@ test('what the page carries is checked again: a value that is not exactly a unit
   const autos = [
     ['data-auto-popunder', `adsterra:socialbar:pop.example.com:ab/cd/ef/${K1}.js`], ['data-auto-popunder', `adsterra:popunder:pop.example.com:../cd/ef/${K1}.js`], ['data-auto-popunder', `adsterra:popunder:pop.example.com:8080:ab/cd/ef/${K1}.js`],
     ['data-auto-socialbar', `adsterra:popunder:pop.example.com:ab/cd/ef/${K1}.js`], ['data-auto-autotag', 'adcash:autotag:ABC1DEFG23'], ['data-auto-autotag', 'adcash:pop:7654321'], ['data-auto-popunder', 'adcash:autotag:abc1defg23'],
-    ['data-auto-socialbar', 'adcash:inpagepush:7654321:x'], ['data-auto-popunder', 'https://evil.example/x.js'],
+    ['data-auto-socialbar', 'adcash:inpagepush:7654321:x'], ['data-auto-popunder', 'https://evil.example/x.js'], ['data-auto-popunder', `adsterra:popunder:pop.example.com:1/${K1}/x`], ['data-auto-socialbar', `adsterra:socialbar:bar.example.com:14/${K1}?a`], ['data-auto-socialbar', `adsterra:socialbar:bar.example.com:14/nokey`],
   ];
   for (const [k, v] of autos) {
     const b = browser({ stored: { [CONSENT_KEY]: 'accepted' }, attrs: { [k]: v } });
@@ -420,6 +424,61 @@ test('after part of the page was swapped in place, new slots are picked up; befo
   off.slot('listTop', { phone: AB(K1, '320x50') });
   off.fire('mb:content', {});
   assert.deepEqual(off.scripts, []);
+});
+
+test('the real tags: each unit is requested at exactly the address its dashboard gave, with the attributes the dashboard gives', () => {
+  const R = { banner: '47d45d18625ad46ec8c6be073f68eeb2', native: '08f27b7926eb9d15b3bbf7f10b8051c3', bar: 'ece6a49dfc1438335764d75a9b67c3e1', pop: '43145ed464cbf26e18acc56c40cd5238' };
+  const b = browser({ stored: { [CONSENT_KEY]: 'accepted' }, observer: false, attrs: { 'data-auto-popunder': `adsterra:popunder:abscloud.org:1/${R.pop}`, 'data-auto-socialbar': `adsterra:socialbar:bauval.org:14/${R.bar}`, 'data-auto-autotag': 'adcash:autotag:a0wqptuneg' } });
+  const top = b.slot('postTop', { phone: AB(R.banner, '320x50', 'bauval.org', `22/${R.banner}`) });
+  const end = b.slot('postEnd', { phone: `adsterra:native:bauval.org:21/${R.native}:${R.native}` });
+  const cash = b.slot('postText', { phone: CB('12594038', '300x100') });
+  b.run();
+  const by = (re) => b.scripts.find((s) => re.test(s.src));
+  const banner = by(/\/22\//);
+  assert.equal(banner.src, `https://bauval.org/22/${R.banner}`);
+  assert.deepEqual(banner.attrs, { 'data-cfasync': 'false' });
+  assert.equal(banner.parentNode, top.box);
+  assert.deepEqual(JSON.parse(JSON.stringify(b.window.atOptions)), { key: R.banner, format: 'iframe', height: 50, width: 320, params: {} });
+  assert.deepEqual(Object.keys(b.window.atOptions), ['key', 'format', 'height', 'width', 'params'], 'exactly the five fields, in the tag\'s order');
+  assert.equal(by(/\/1\//).src, `https://abscloud.org/1/${R.pop}`);
+  assert.equal(by(/\/1\//).parentNode, b.head);
+  assert.equal(by(/\/14\//).src, `https://bauval.org/14/${R.bar}`);
+  assert.equal(by(/\/14\//).parentNode, b.body);
+  for (const s of [by(/\/1\//), by(/\/14\//)]) assert.deepEqual(s.attrs, { 'data-cfasync': 'false' });
+  b.arrive(banner);
+  b.tick(100);
+  const native = by(/\/21\//);
+  assert.equal(native.src, `https://bauval.org/21/${R.native}`);
+  assert.deepEqual(native.attrs, { async: 'async', fetchpriority: 'high', 'data-cfasync': 'false' });
+  assert.deepEqual(end.box.children.map((c) => [c.tagName, c.id]), [['SCRIPT', ''], ['DIV', `container-${R.native}`]]);
+  b.arrive(native);
+  b.tick(100);
+  const calls = [];
+  b.window.aclib = { runBanner: (o) => calls.push({ ...o }), runAutoTag: (o) => calls.push({ ...o }) };
+  b.scripts.find((s) => s.id === 'aclib').onload();
+  b.tick(100);
+  assert.deepEqual(calls.map((c) => c.zoneId).sort(), ['12594038', 'a0wqptuneg']);
+  assert.deepEqual([cash.box.style.width, cash.box.style.minHeight], ['300px', '100px'], 'Adcash\'s phone strip is 300x100');
+});
+
+test('the same Adsterra unit in several slots (one unit per size is all the network gives): each slot gets its own options and script, in turn', () => {
+  const b = browser({ stored: { [CONSENT_KEY]: 'accepted' }, observer: false });
+  const unit = AB(K1, '300x250', 'bauval.org', `22/${K1}`);
+  const slots = [b.slot('postText', { phone: unit }), b.slot('postText', { phone: unit }), b.slot('postText', { phone: unit }), b.slot('postEnd', { phone: unit })];
+  b.run();
+  for (let i = 0; i < slots.length; i++) {
+    assert.equal(b.scripts.length, i + 1, `slot ${i + 1} starts only after slot ${i} answered`);
+    const sc = b.scripts[i];
+    assert.equal(sc.src, `https://bauval.org/22/${K1}`);
+    assert.equal(sc.parentNode, slots[i].box, 'in its own slot');
+    assert.equal(b.window.atOptions.key, K1, 'the options are set again for each one');
+    b.arrive(sc);
+    assert.equal(b.window.atOptions, undefined, 'the script took them');
+    b.tick(60);
+  }
+  b.tick(20000);
+  for (const sl of slots) assert.ok(sl.inPage && sl.classList.contains('is-filled') && sl.box.children.filter((c) => c.tagName === 'IFRAME').length === 1);
+  assert.equal(b.scripts.length, 4);
 });
 
 /* ------------------------------------------------------------------ the notice this script shows on a site that has none */
@@ -505,7 +564,8 @@ test('own notice: with storage blocked the choice still holds for the page that 
 test('the script itself: no HTML strings, no document.write, no eval, no frame of ours, one global flag', () => {
   const code = SRC.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
   assert.doesNotMatch(code, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function|createElement\('iframe'\)|srcdoc/);
-  assert.doesNotMatch(code, /https?:\/\//, 'every address is the tag\'s own //host/path');
+  assert.doesNotMatch(code, /http:\/\//);
+  assert.deepEqual(code.match(/'(?:https:)?\/\/[^']*'/g), ["'//acscdn.com/script/aclib.js'", "'https://'", "'https://'", "'https://'"], 'the only addresses: Adcash\'s library, and https://HOST/PATH built from the checked fields');
   assert.doesNotMatch(code, /\/\*/, 'no slash-star outside the comments (the Wildlife build strips comments by line)');
   const b = browser({ stored: { [CONSENT_KEY]: 'accepted' } });
   b.slot('postTop', { phone: AB(K1, '320x50') });

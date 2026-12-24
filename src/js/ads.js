@@ -8,7 +8,7 @@
    - A slot runs the network's own tag, built from the checked fields the page carries: the same script address, the same options,
      never inside a frame of ours and never rewritten (both networks forbid that).
    - One screen gets one unit: the phone unit or the desktop unit, never both.
-   - Adsterra's invoke.js reads window.atOptions and then deletes it, so slots are filled strictly one after another; a slot that
+   - Adsterra's banner script reads window.atOptions and then deletes it, so slots are filled strictly one after another; a slot that
      does not answer in time never holds up the rest.
    - A slot that stayed empty (no fill, an ad blocker, a network error) is removed, so no gap and no lonely label stay behind.
 
@@ -49,8 +49,18 @@
   /* ------------------------------------------------------------ reading a unit back from its attribute */
   var HOST = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
   var HEX = /^[a-f0-9]{32}$/;
-  var SIZE = /^(160x300|160x600|300x250|320x50|468x60|728x90)$/;
-  var POP = /^[a-z0-9]{1,16}\/[a-z0-9]{1,16}\/[a-z0-9]{1,16}\/[a-f0-9]{32}\.js$/;
+  var SIZE = /^(160x300|160x600|300x250|320x50|468x60|728x90)$/;                     // Adsterra
+  var CASH_SIZE = /^(120x600|160x600|250x250|300x100|300x250|336x280|468x60|728x90)$/; // Adcash
+  var PATH = /^[a-z0-9][a-z0-9.-]{0,63}(?:\/[a-z0-9][a-z0-9.-]{0,63}){0,4}$/;
+  var LAST = /^[a-f0-9]{32}(?:\.js)?$/;
+  // the script path as the network gave it ("22/KEY", "KEY/invoke.js"); with a key, the key must be one whole part of it
+  function pathOk(path, key) {
+    if (path.length > 120 || path.indexOf('..') >= 0 || !PATH.test(path)) return false;
+    var parts = path.split('/');
+    if (key === undefined) return LAST.test(parts[parts.length - 1]);
+    for (var i = 0; i < parts.length; i++) if (parts[i] === key) return true;
+    return false;
+  }
   function sized(u, size) {
     var p = size.split('x');
     u.w = Number(p[0]); u.h = Number(p[1]);
@@ -58,14 +68,14 @@
   }
   function unitOf(spec) {
     var p = String(spec || '').split(':');
-    if (p[0] === 'adsterra' && p[1] === 'banner' && p.length === 5 && HOST.test(p[2]) && HEX.test(p[3]) && SIZE.test(p[4])) return sized({ kind: 'adsterra-banner', host: p[2], key: p[3] }, p[4]);
-    if (p[0] === 'adsterra' && p[1] === 'native' && p.length === 4 && HOST.test(p[2]) && HEX.test(p[3])) return { kind: 'adsterra-native', host: p[2], key: p[3], w: 0, h: 0 };
-    if (p[0] === 'adcash' && p[1] === 'banner' && p.length === 4 && /^[0-9]{4,12}$/.test(p[2]) && SIZE.test(p[3])) return sized({ kind: 'adcash-banner', zone: p[2] }, p[3]);
+    if (p[0] === 'adsterra' && p[1] === 'banner' && p.length === 6 && HOST.test(p[2]) && HEX.test(p[4]) && pathOk(p[3], p[4]) && SIZE.test(p[5])) return sized({ kind: 'adsterra-banner', host: p[2], path: p[3], key: p[4] }, p[5]);
+    if (p[0] === 'adsterra' && p[1] === 'native' && p.length === 5 && HOST.test(p[2]) && HEX.test(p[4]) && pathOk(p[3], p[4])) return { kind: 'adsterra-native', host: p[2], path: p[3], key: p[4], w: 0, h: 0 };
+    if (p[0] === 'adcash' && p[1] === 'banner' && p.length === 4 && /^[0-9]{4,12}$/.test(p[2]) && CASH_SIZE.test(p[3])) return sized({ kind: 'adcash-banner', zone: p[2] }, p[3]);
     return null;
   }
   function autoOf(name, spec) {
     var p = String(spec || '').split(':');
-    if (p[0] === 'adsterra' && p.length === 4 && HOST.test(p[2]) && POP.test(p[3]) && ((name === 'popunder' && p[1] === 'popunder') || (name === 'socialbar' && p[1] === 'socialbar'))) return { net: 'adsterra', format: p[1], host: p[2], path: p[3] };
+    if (p[0] === 'adsterra' && p.length === 4 && HOST.test(p[2]) && pathOk(p[3]) && ((name === 'popunder' && p[1] === 'popunder') || (name === 'socialbar' && p[1] === 'socialbar'))) return { net: 'adsterra', format: p[1], host: p[2], path: p[3] };
     if (p[0] !== 'adcash') return null;
     if (name === 'autotag' && p[1] === 'autotag' && p.length === 3 && /^[a-z0-9]{10}$/.test(p[2])) return { net: 'adcash', format: 'autotag', zone: p[2] };
     if (name === 'popunder' && p[1] === 'pop' && p.length === 3 && /^[0-9]{4,12}$/.test(p[2])) return { net: 'adcash', format: 'pop', zone: p[2] };
@@ -74,9 +84,12 @@
   }
 
   /* ------------------------------------------------------------ the networks' own tags */
+  // Adsterra's own lines carry data-cfasync="false" (it tells Cloudflare's Rocket Loader to leave the script alone) and no type;
+  // its native banner also carries async and fetchpriority="high". The address is https://HOST/PATH, exactly as the tag names it.
+  var STERRA = { 'data-cfasync': 'false' };
+  var STERRA_NATIVE = { async: 'async', fetchpriority: 'high', 'data-cfasync': 'false' };
   function addScript(parent, src, attrs, onload, onerror) {
     var s = doc.createElement('script');
-    s.type = 'text/javascript';
     for (var k in attrs) if (Object.prototype.hasOwnProperty.call(attrs, k)) s.setAttribute(k, attrs[k]);
     s.onload = onload || null;
     s.onerror = onerror || null;
@@ -97,7 +110,7 @@
       var list = aclibWaiting; aclibWaiting = [];
       for (var i = 0; i < list.length; i++) list[i](aclibState === 2);
     };
-    addScript(doc.head, '//acscdn.com/script/aclib.js', { id: 'aclib' }, function () { settle(true); }, function () { settle(false); });
+    addScript(doc.head, '//acscdn.com/script/aclib.js', { id: 'aclib', type: 'text/javascript' }, function () { settle(true); }, function () { settle(false); });
     setTimeout(function () { settle(false); }, EMPTY_MS);
   }
 
@@ -162,13 +175,14 @@
     var shown = function () { setTimeout(finish, 50); };
     if (unit.kind === 'adsterra-banner') {
       // <script>atOptions = { 'key' : KEY, 'format' : 'iframe', 'height' : H, 'width' : W, 'params' : {} };</script>
-      // <script src="//HOST/KEY/invoke.js"></script>
+      // <script data-cfasync="false" src="https://HOST/PATH"></script>
+      // The same unit may stand in several slots of a page (Adsterra gives one unit per size): each gets its own options and its own script.
       win.atOptions = { 'key': unit.key, 'format': 'iframe', 'height': unit.h, 'width': unit.w, 'params': {} };
-      addScript(box, '//' + unit.host + '/' + unit.key + '/invoke.js', {}, shown, fail);
+      addScript(box, 'https://' + unit.host + '/' + unit.path, STERRA, shown, fail);
     } else if (unit.kind === 'adsterra-native') {
-      // <script async="async" data-cfasync="false" src="//HOST/KEY/invoke.js"></script><div id="container-KEY"></div>
+      // <script async fetchpriority="high" data-cfasync="false" src="https://HOST/PATH"></script><div id="container-KEY"></div>
       if (doc.getElementById('container-' + unit.key)) { fail(); return; } // the same native unit is already on this page
-      addScript(box, '//' + unit.host + '/' + unit.key + '/invoke.js', { async: 'async', 'data-cfasync': 'false' }, shown, fail);
+      addScript(box, 'https://' + unit.host + '/' + unit.path, STERRA_NATIVE, shown, fail);
       var holder = doc.createElement('div');
       holder.id = 'container-' + unit.key;
       box.appendChild(holder);
@@ -228,8 +242,8 @@
         var a = autoOf(name, me.getAttribute('data-auto-' + name));
         if (!a) return;
         if (a.net === 'adsterra') {
-          // <script type='text/javascript' src='//HOST/a/b/c/KEY.js'></script>: the Popunder in the head, the Social Bar at the end of the body
-          addScript(a.format === 'popunder' ? doc.head : doc.body, '//' + a.host + '/' + a.path, {});
+          // <script data-cfasync="false" src="https://HOST/PATH"></script>: the Popunder in the head, the Social Bar at the end of the body
+          addScript(a.format === 'popunder' ? doc.head : doc.body, 'https://' + a.host + '/' + a.path, STERRA);
           return;
         }
         withAclib(function (ok) {

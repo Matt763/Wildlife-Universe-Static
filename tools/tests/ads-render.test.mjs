@@ -31,12 +31,12 @@ test('off: no setting, the defaults, master off, a page switch off, an invalid s
 
 test('a slot: empty, hidden, labelled, carrying the phone and the desktop unit as plain attribute values', () => {
   const plan = adsPlan(fullSetting(), 'post');
-  assert.equal(plan.slot('postTop'), `<div class="ad-slot ad-slot--postTop" data-ads-slot="postTop" data-phone="adsterra:banner:${HOST}:${KEY}:320x50" data-desktop="adsterra:banner:${HOST}:${KEY}:728x90" data-no-listen hidden><span class="ad-slot__label">Advertisements</span><div class="ad-slot__box"></div></div>`);
+  assert.equal(plan.slot('postTop'), `<div class="ad-slot ad-slot--postTop" data-ads-slot="postTop" data-phone="adsterra:banner:${HOST}:${KEY}/invoke.js:${KEY}:320x50" data-desktop="adsterra:banner:${HOST}:${KEY}/invoke.js:${KEY}:728x90" data-no-listen hidden><span class="ad-slot__label">Advertisements</span><div class="ad-slot__box"></div></div>`);
   assert.equal(AD_LABEL, 'Advertisements', 'the only wording both networks allow next to an ad');
   const side = plan.slot('postSide');
   assert.doesNotMatch(side, /data-phone/, 'nothing for phones in the sidebar');
   assert.match(side, /data-desktop="adsterra:banner:[^"]+:160x600"/);
-  assert.match(plan.slot('postEnd'), /data-phone="adsterra:native:native\.example\.com:[a-f0-9]{32}"/);
+  assert.match(plan.slot('postEnd'), /data-phone="adsterra:native:native\.example\.com:[a-f0-9]{32}\/invoke\.js:[a-f0-9]{32}"/);
   for (const s of [plan.slot('postTop'), side, plan.slot('postEnd')]) {
     assert.doesNotMatch(s, /<script|<iframe|src=|href=|style=|\son[a-z]+=/i, 'a slot holds no script, frame, address or handler');
     assert.match(s, / hidden>/);

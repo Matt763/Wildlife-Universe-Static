@@ -2,10 +2,12 @@
 //   node --no-warnings --test tools/tests/ads-config.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AD_SIZES, PLACEMENTS, PAGE_KINDS, AUTO_SLOTS, MAX_TAG_LENGTH, adsDefaults, checkAds, checkUnit, checkAutoTag, checkHost, checkKey, parseTag } from '../../src/lib/ads-config.mjs';
+import { AD_SIZES, PLACEMENTS, PAGE_KINDS, AUTO_SLOTS, MAX_TAG_LENGTH, adsDefaults, checkAds, checkUnit, checkAutoTag, checkHost, checkKey, checkPath, parseTag } from '../../src/lib/ads-config.mjs';
+import { REAL } from './fixtures/ads-setting.mjs';
 
 const KEY = '0123456789abcdef0123456789abcdef';
 const HOST = 'www.highperformanceformat.com';
+const P = `${KEY}/invoke.js`; // the older documented script path; the dashboard now gives "22/<key>"
 const banner = (w = 300, h = 250, key = KEY, host = HOST) => `<script type="text/javascript">
 	atOptions = {
 		'key' : '${key}',
@@ -23,18 +25,19 @@ const LIB = '<script id="aclib" type="text/javascript" src="//acscdn.com/script/
 const good = (r, tag) => { assert.equal(r.ok, true, r.error); assert.deepEqual(r.tag, tag); };
 const refused = (text, as) => { const r = parseTag(text, as); assert.equal(r.ok, false, `accepted: ${String(text).slice(0, 90)}`); assert.equal(typeof r.error, 'string'); assert.ok(r.error.length > 5); assert.equal('tag' in r, false); return r.error; };
 
-test('the closed lists: six banner sizes, ten placements, five page kinds, three automatic formats', () => {
-  assert.deepEqual(AD_SIZES, ['160x300', '160x600', '300x250', '320x50', '468x60', '728x90']);
+test('the closed lists: each network\'s banner sizes, ten placements, five page kinds, three automatic formats', () => {
+  assert.deepEqual(AD_SIZES, { adsterra: ['160x300', '160x600', '300x250', '320x50', '468x60', '728x90'], adcash: ['120x600', '160x600', '250x250', '300x100', '300x250', '336x280', '468x60', '728x90'] });
+  const ALL = [...AD_SIZES.adsterra, ...AD_SIZES.adcash];
   assert.deepEqual(Object.keys(PLACEMENTS), ['postTop', 'postText', 'postEnd', 'postSide', 'homeTop', 'homeMid', 'listTop', 'listEnd', 'pageEnd', 'legalEnd']);
   assert.deepEqual(PAGE_KINDS, ['post', 'home', 'listing', 'page', 'legal']);
   assert.deepEqual(Object.keys(AUTO_SLOTS), ['socialBar', 'popunder', 'autotag']);
   for (const [name, p] of Object.entries(PLACEMENTS)) {
     assert.ok(PAGE_KINDS.includes(p.page), name);
-    for (const s of [...p.phone, ...p.desktop]) assert.ok(AD_SIZES.includes(s), `${name} ${s}`);
-    for (const s of p.phone) assert.ok(Number(s.split('x')[0]) <= 320, `${name}: a phone banner is at most 320 px wide`);
+    for (const s of [...p.phone, ...p.desktop]) assert.ok(ALL.includes(s), `${name} ${s}`);
+    for (const s of p.phone) assert.ok(Number(s.split('x')[0]) <= 300 || s === '320x50', `${name}: nothing wider than 300 px on a phone, except 320x50`);
   }
   assert.deepEqual(PLACEMENTS.postSide.phone, [], 'no sidebar ad on a phone');
-  assert.deepEqual(PLACEMENTS.postTop.phone, ['320x50']);
+  assert.deepEqual(PLACEMENTS.postTop.phone, ['320x50', '300x100'], 'the phone strip: Adsterra 320x50 or Adcash 300x100');
   assert.ok(PLACEMENTS.postTop.desktop.includes('728x90'));
   assert.ok(PLACEMENTS.postText.phone.includes('300x250') && PLACEMENTS.postText.desktop.includes('300x250'));
 });
@@ -55,20 +58,25 @@ test('the defaults: everything off, every placement listed, valid, no < or >, a 
 
 /* ------------------------------------------------------------------ parseTag: the shapes the networks hand out */
 test('Adsterra banner: every size, with or without type attributes, // or https://', () => {
-  for (const s of AD_SIZES) {
+  for (const s of AD_SIZES.adsterra) {
     const [w, h] = s.split('x').map(Number);
-    good(parseTag(banner(w, h)), { network: 'adsterra', format: 'banner', key: KEY, host: HOST, width: w, height: h });
+    good(parseTag(banner(w, h)), { network: 'adsterra', format: 'banner', key: KEY, host: HOST, path: P, width: w, height: h });
   }
-  good(parseTag(`<script>atOptions = { 'key' : '${KEY}', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script><script src="//${HOST}/${KEY}/invoke.js"></script>`), { network: 'adsterra', format: 'banner', key: KEY, host: HOST, width: 300, height: 250 });
-  good(parseTag(banner().replace(`"//${HOST}`, `"https://${HOST}`)), { network: 'adsterra', format: 'banner', key: KEY, host: HOST, width: 300, height: 250 });
-  good(parseTag(`\n\n  ${banner(728, 90)}  \n`), { network: 'adsterra', format: 'banner', key: KEY, host: HOST, width: 728, height: 90 });
+  good(parseTag(`<script>atOptions = { 'key' : '${KEY}', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} };</script><script src="//${HOST}/${KEY}/invoke.js"></script>`), { network: 'adsterra', format: 'banner', key: KEY, host: HOST, path: P, width: 300, height: 250 });
+  good(parseTag(banner().replace(`"//${HOST}`, `"https://${HOST}`)), { network: 'adsterra', format: 'banner', key: KEY, host: HOST, path: P, width: 300, height: 250 });
+  good(parseTag(`\n\n  ${banner(728, 90)}  \n`), { network: 'adsterra', format: 'banner', key: KEY, host: HOST, path: P, width: 728, height: 90 });
 });
 
 test('Adsterra native banner', () => {
-  good(parseTag(native()), { network: 'adsterra', format: 'native', key: KEY, host: 'pl123.effectivegatecpm.com' });
-  refused(native().replace(`container-${KEY}`, `container-${'f'.repeat(32)}`));
-  refused(native().replace(' data-cfasync="false"', ''));
-  refused(native().replace('async="async" ', ''));
+  good(parseTag(native()), { network: 'adsterra', format: 'native', key: KEY, host: 'pl123.effectivegatecpm.com', path: P });
+  assert.match(refused(native().replace(`container-${KEY}`, `container-${'f'.repeat(32)}`)), /same key as the container/);
+  // the harmless attributes may be there or not; their values may not be anything else
+  good(parseTag(native().replace(' data-cfasync="false"', '')), { network: 'adsterra', format: 'native', key: KEY, host: 'pl123.effectivegatecpm.com', path: P });
+  good(parseTag(native().replace('async="async" ', 'async ')), { network: 'adsterra', format: 'native', key: KEY, host: 'pl123.effectivegatecpm.com', path: P });
+  refused(native().replace('data-cfasync="false"', 'data-cfasync="true"'));
+  refused(native().replace('async="async"', 'async="defer"'));
+  refused(native().replace('async="async"', 'fetchpriority="low"'));
+  refused(native().replace('async="async"', 'async="async" async'));
   refused(native().replace('<div id=', '<div onclick="x()" id='));
   refused(native().replace('></div>', '>hello</div>'));
 });
@@ -78,7 +86,12 @@ test('Adsterra Popunder and Social Bar look the same: the caller says which', ()
   good(parseTag(pop(), 'socialbar'), { network: 'adsterra', format: 'socialbar', host: 'pl123.effectivegatecpm.com', path: `ab/cd/ef/${KEY}.js` });
   assert.match(refused(pop()), /which one/);
   refused(pop(), 'banner');
-  refused(`<script type='text/javascript' src='//pl123.effectivegatecpm.com/${KEY}.js'></script>`, 'popunder');
+  refused(`<script type='text/javascript' src='//pl123.effectivegatecpm.com/${KEY}.css'></script>`, 'popunder');
+  refused(`<script type='text/javascript' src='//pl123.effectivegatecpm.com/ab/cd/ef/notakey.js'></script>`, 'popunder');
+  refused(`<script type='text/javascript' src='//pl123.effectivegatecpm.com/1/${KEY}/more'></script>`, 'popunder');
+  refused(`<script type='text/javascript' src='//pl123.effectivegatecpm.com/a/b/c/d/e/${KEY}'></script>`, 'popunder');
+  refused(`<script type='text/javascript' src='//pl123.effectivegatecpm.com/AB/${KEY}'></script>`, 'popunder');
+  refused(`<script type='text/javascript' src='//pl123.effectivegatecpm.com/a%2f/${KEY}'></script>`, 'popunder');
   refused(`<script type='text/javascript' src='//pl123.effectivegatecpm.com/ab/cd/ef/${KEY}.js?x=1'></script>`, 'popunder');
   refused(`<script type='text/javascript' src='//pl123.effectivegatecpm.com/ab/../ef/${KEY}.js'></script>`, 'popunder');
 });
@@ -153,13 +166,14 @@ test('keys: exactly 32 lower-case hex characters, the same in the options and in
   refused(banner(300, 250, KEY.toUpperCase()));
   refused(banner(300, 250, `${KEY.slice(0, 31)}g`));
   refused(banner().replace(`${HOST}/${KEY}`, `${HOST}/${'a'.repeat(32)}`));
-  refused(banner().replace('invoke.js', 'other.js'));
+  assert.match(refused(banner().replace(`${HOST}/${KEY}`, `${HOST}/22/${'a'.repeat(32)}`)), /same key as atOptions/);
+  refused(banner().replace(`${KEY}/invoke.js`, `x${KEY}/invoke.js`));
   assert.equal(checkKey(KEY), '');
   for (const k of ['', KEY.slice(1), `${KEY}a`, KEY.toUpperCase(), 123, null, `${KEY}\n`]) assert.ok(checkKey(k), String(k));
 });
 
-test('sizes: only the six the network offers', () => {
-  for (const [w, h] of [[300, 251], [970, 250], [0, 0], [320, 100], [250, 300], [1, 1]]) refused(banner(w, h));
+test('sizes: only the six Adsterra offers (Adcash\'s own sizes are not Adsterra sizes)', () => {
+  for (const [w, h] of [[300, 251], [970, 250], [0, 0], [320, 100], [250, 300], [1, 1], [300, 100], [336, 280], [250, 250], [120, 600]]) refused(banner(w, h));
   refused(banner().replace("'width' : 300", "'width' : '300'"));
   refused(banner().replace("'width' : 300", "'width' : 3e2"));
   refused(banner().replace("'width' : 300", "'width' : -300"));
@@ -216,8 +230,8 @@ test('what parseTag returns can be stored as it is (a banner needs nothing more;
 });
 
 /* ------------------------------------------------------------------ checkAds */
-const AB = (w = 300, h = 250) => ({ network: 'adsterra', format: 'banner', key: KEY, host: HOST, width: w, height: h });
-const AN = { network: 'adsterra', format: 'native', key: KEY, host: HOST };
+const AB = (w = 300, h = 250) => ({ network: 'adsterra', format: 'banner', key: KEY, host: HOST, path: P, width: w, height: h });
+const AN = { network: 'adsterra', format: 'native', key: KEY, host: HOST, path: P };
 const CB = (w = 300, h = 250) => ({ network: 'adcash', format: 'banner', zone: '1234567', width: w, height: h });
 const errorsOf = (change) => { const d = adsDefaults(); change(d); const r = checkAds(d); assert.equal(r.ok, Object.keys(r.errors).length === 0); return r.errors; };
 
@@ -266,7 +280,24 @@ test('checkAds: a unit must be one of the three kinds, complete, with nothing ad
   assert.match(at({ ...AB(), host: `https://${HOST}` }), /domain name/);
   assert.match(at({ ...AB(), width: '300' }), /whole numbers/);
   assert.match(at({ ...AB(), width: 301 }), /size must be one of/);
-  assert.match(at({ network: 'adsterra', format: 'banner', key: KEY, host: HOST }), /"width" is missing/);
+  assert.match(at({ network: 'adsterra', format: 'banner', key: KEY, host: HOST, path: P }), /"width" is missing/);
+  assert.match(at({ network: 'adsterra', format: 'banner', key: KEY, host: HOST, width: 300, height: 250 }), /"path" is missing/);
+  assert.match(at({ network: 'adsterra', format: 'native', key: KEY, host: HOST }, 'postEnd'), /"path" is missing/);
+  assert.equal(at({ ...AB(), path: `22/${KEY}` }), undefined, 'the address the dashboard gives now');
+  assert.match(at({ ...AB(), path: `22/${'a'.repeat(32)}` }), /same key as the unit/);
+  assert.match(at({ ...AN, path: `21/${'a'.repeat(32)}` }, 'postEnd'), /same key as the unit/);
+  assert.match(at({ ...AB(), path: `../${KEY}` }), /must not contain "\.\."/);
+  assert.match(at({ ...AB(), path: `22/${KEY}?x=1` }), /lower-case letters, digits, dot and dash/);
+  assert.match(at({ ...AB(), path: `/22/${KEY}` }), /lower-case letters/);
+  assert.match(at({ ...AB(), path: `22//${KEY}` }), /lower-case letters/);
+  assert.match(at({ ...AB(), path: `22/${KEY}/` }), /lower-case letters/);
+  assert.match(at({ ...AB(), path: `a/b/c/d/e/${KEY}` }), /at most five parts/);
+  assert.match(at({ ...AB(), path: `${'a'.repeat(60)}/${'b'.repeat(40)}/${KEY}` }), /1 to 120 characters/);
+  assert.match(at({ ...AB(), path: 22 }), /must be text/);
+  assert.match(at({ ...AB(), path: `22/${KEY}"onload="x` }), /lower-case letters/);
+  assert.match(at({ ...AB(), path: `22/${KEY}#x` }), /lower-case letters/);
+  assert.match(at({ ...AB(), path: `22/${KEY}\n` }), /lower-case letters/);
+  assert.match(at({ ...AB(), path: `//evil.example/${KEY}` }), /lower-case letters/);
   assert.match(at({ ...AN, width: 300 }, 'postEnd'), /unknown field "width"/);
   assert.match(at({ ...CB(), zone: 1234567 }), /as text/);
   assert.match(at({ ...CB(), zone: 'abc' }), /4 to 12 digits/);
@@ -281,17 +312,28 @@ test('checkAds: every placement takes only the sizes that fit it on that screen'
   const at = (unit, place, device) => errorsOf((d) => { d.units[place][device] = unit; })[`units.${place}.${device}`];
   for (const [place, p] of Object.entries(PLACEMENTS)) {
     for (const device of ['phone', 'desktop']) {
-      for (const s of AD_SIZES) {
-        const [w, h] = s.split('x').map(Number);
-        const ok = p[device].includes(s);
-        assert.equal(at(AB(w, h), place, device) === undefined, ok, `${place} ${device} ${s} adsterra`);
-        assert.equal(at(CB(w, h), place, device) === undefined, ok, `${place} ${device} ${s} adcash`);
+      for (const net of ['adsterra', 'adcash']) {
+        // every size of both networks is tried for both: a size fits when the network has it and the placement takes it on that screen
+        for (const s of new Set([...AD_SIZES.adsterra, ...AD_SIZES.adcash])) {
+          const [w, h] = s.split('x').map(Number);
+          const ok = p[device].includes(s) && AD_SIZES[net].includes(s);
+          assert.equal(at(net === 'adsterra' ? AB(w, h) : CB(w, h), place, device) === undefined, ok, `${place} ${device} ${s} ${net}`);
+        }
       }
       assert.equal(at(AN, place, device) === undefined, p.native && p[device].length > 0, `${place} ${device} native`);
     }
   }
-  assert.match(at(AB(300, 250), 'postSide', 'phone'), /nothing can be shown here on a phone/);
-  assert.match(at(AB(728, 90), 'postTop', 'phone'), /does not fit here; use 320x50/);
+  assert.match(at(AB(300, 250), 'postSide', 'phone'), /nothing of this network can be shown here on a phone/);
+  // the owner's choices: a phone top strip is 320x50 from Adsterra or 300x100 from Adcash; in the text 336x280 only on a desktop
+  assert.equal(at(CB(300, 100), 'postTop', 'phone'), undefined);
+  assert.match(at(CB(320, 50), 'postTop', 'phone'), /size must be one of 120x600/);
+  assert.match(at(CB(728, 90), 'postTop', 'phone'), /does not fit here; use 300x100$/);
+  assert.match(at(AB(300, 100), 'postTop', 'phone'), /size must be one of 160x300/);
+  assert.equal(at(CB(336, 280), 'postText', 'desktop'), undefined);
+  assert.match(at(CB(336, 280), 'postText', 'phone'), /does not fit here/);
+  assert.equal(at(CB(120, 600), 'postSide', 'desktop'), undefined);
+  assert.equal(at(CB(250, 250), 'postText', 'phone'), undefined);
+  assert.match(at(AB(728, 90), 'postTop', 'phone'), /does not fit here; use 320x50$/);
   assert.match(at(AN, 'postTop', 'desktop'), /native banner does not fit/);
   assert.equal(checkUnit(AB(728, 90)), '', 'without a placement only the unit itself is checked');
   assert.match(checkUnit(AB(), 'nowhere', 'phone'), /unknown placement/);
@@ -313,8 +355,11 @@ test('checkAds: each automatic format takes only its own kinds of tag', () => {
   assert.match(at('autotag', P), /this place takes/);
   assert.match(at('popunder', T), /this place takes/);
   assert.match(at('popunder', AB()), /this place takes/);
-  assert.match(at('popunder', { ...P, path: `../cd/ef/${KEY}.js` }), /path must look like/);
-  assert.match(at('popunder', { ...P, path: `ab/cd/ef/${KEY}.js?x` }), /path must look like/);
+  assert.match(at('popunder', { ...P, path: `../cd/ef/${KEY}.js` }), /must not contain/);
+  assert.match(at('popunder', { ...P, path: `ab/cd/ef/${KEY}.js?x` }), /lower-case letters/);
+  assert.match(at('popunder', { ...P, path: 'ab/cd/ef/nokey.js' }), /must end in the unit's 32-character key/);
+  assert.equal(at('popunder', { ...P, path: `1/${KEY}` }), undefined, 'the address the dashboard gives now');
+  assert.equal(at('socialBar', { ...S, path: `14/${KEY}` }), undefined);
   assert.match(at('popunder', { ...P, host: 'evil.example:1' }), /domain name/);
   assert.match(at('popunder', { ...P, extra: 1 }), /unknown field "extra"/);
   assert.match(at('autotag', { ...T, zone: 'ABC1DEFG23' }), /10 lower-case/);
@@ -323,4 +368,85 @@ test('checkAds: each automatic format takes only its own kinds of tag', () => {
   assert.match(at('popunder', { network: 'adcash', format: 'pop', zone: '7654321', maxAds: 2 }), /unknown field "maxAds"/);
   assert.match(at('popunder', 'x'), /object or null/);
   assert.match(checkAutoTag(P, 'sticky'), /unknown automatic format/);
+});
+
+/* ------------------------------------------------------------------ the owner's real tags, as the dashboards give them */
+test('real Adsterra banner tags: read as given, with the address kept exactly', () => {
+  good(parseTag(REAL.banner), { network: 'adsterra', format: 'banner', key: '47d45d18625ad46ec8c6be073f68eeb2', host: 'bauval.org', path: '22/47d45d18625ad46ec8c6be073f68eeb2', width: 320, height: 50 });
+  for (const [key, w, h] of REAL.others) good(parseTag(REAL.bannerOf(key, w, h)), { network: 'adsterra', format: 'banner', key, host: 'bauval.org', path: `22/${key}`, width: w, height: h });
+  good(parseTag(REAL.banner.replace(/\n/g, '\r\n')), parseTag(REAL.banner).tag);
+  // the key in the options and the key in the address must be the same unit
+  assert.match(refused(REAL.banner.replace('/22/47d45d18625ad46ec8c6be073f68eeb2', '/22/d4eff03597eb2e4279de5f2886ee53be')), /same key as atOptions/);
+  refused(REAL.banner.replace('https://', 'http://'));
+  refused(REAL.banner.replace('data-cfasync="false"', 'data-cfasync="false" onload="x()"'));
+  refused(REAL.banner.replace('data-cfasync="false"', 'data-cfasync="false" integrity="sha256-x"'));
+  refused(REAL.banner.replace('data-cfasync="false"', 'data-x="1"'));
+  refused(REAL.banner.replace('data-cfasync="false"', 'defer'));
+  refused(REAL.banner.replace("'params' : {}", "'params' : { 'x': 1 }"));
+  refused(REAL.banner.replace("'params' : {}", "'params' : {},\n    'extra' : 1"));
+  refused(REAL.banner.replace('/22/', '/22/../'));
+  refused(REAL.banner.replace('bauval.org/22', 'bauval.org:8443/22'));
+  refused(REAL.banner.replace('bauval.org/22', 'user@bauval.org/22'));
+  refused(`${REAL.banner}\n<script>alert(1)</script>`);
+  refused(`${REAL.banner}\n${REAL.socialBar}`);
+});
+
+test('real Adsterra native, Social Bar and Popunder tags', () => {
+  good(parseTag(REAL.native), { network: 'adsterra', format: 'native', key: '08f27b7926eb9d15b3bbf7f10b8051c3', host: 'bauval.org', path: '21/08f27b7926eb9d15b3bbf7f10b8051c3' });
+  assert.match(refused(REAL.native.replace('container-08f2', 'container-18f2')), /same key as the container/);
+  refused(REAL.native.replace('fetchpriority="high"', 'fetchpriority="high" crossorigin'));
+  good(parseTag(REAL.socialBar, 'socialbar'), { network: 'adsterra', format: 'socialbar', host: 'bauval.org', path: '14/ece6a49dfc1438335764d75a9b67c3e1' });
+  good(parseTag(REAL.popunder, 'popunder'), { network: 'adsterra', format: 'popunder', host: 'abscloud.org', path: '1/43145ed464cbf26e18acc56c40cd5238' });
+  good(parseTag(REAL.popunderOther, 'popunder'), { network: 'adsterra', format: 'popunder', host: 'abscloud.org', path: '1/2d649846ebbdf63c0097c69ef85a805b' });
+  assert.match(refused(REAL.socialBar), /which one/);
+  refused(REAL.socialBar.replace('></script>', '>x()</script>'), 'socialbar');
+  refused(REAL.popunder.replace('/1/', '/1/X/'), 'popunder');
+  refused(REAL.popunder.replace('5238"', '5238/x"'), 'popunder');
+  refused(REAL.popunder.replace('5238"', '5238?z=1"'), 'popunder');
+});
+
+test('real Adcash tags: the banner in its div, the AutoTag, each alone or pasted together with the library line', () => {
+  const banner = { network: 'adcash', format: 'banner', zone: '12594038' }, auto = { network: 'adcash', format: 'autotag', zone: 'a0wqptuneg' };
+  good(parseTag(REAL.adcashBanner), banner);
+  good(parseTag(REAL.adcashAutoTag), auto);
+  good(parseTag(`${REAL.adcashLib}\n${REAL.adcashBanner}`), banner);
+  good(parseTag(`${REAL.adcashLib}\n${REAL.adcashAutoTag}`), auto);
+  good(parseTag(`${REAL.adcashLib}\r\n\r\n${REAL.adcashBanner.replace(/\n/g, '\r\n')}`), banner);
+  assert.match(refused(`${REAL.adcashLib}\n${REAL.adcashBanner}\n${REAL.adcashAutoTag}`), /one Adcash zone at a time/);
+  assert.match(refused(`${REAL.adcashBanner}\n${REAL.adcashBanner}`), /one Adcash zone at a time/);
+  assert.match(refused(REAL.adcashLib), /only the Adcash library line/);
+  refused(`${REAL.adcashBanner}\n${REAL.adcashLib}`);
+  refused(REAL.adcashAutoTag.replace('<script type="text/javascript">', '<div>\n<script type="text/javascript">').replace('</script>', '</script>\n</div>'));
+  refused(REAL.adcashBanner.replace('<div>', '<div onclick="x()">'));
+  refused(REAL.adcashBanner.replace("zoneId: '12594038',", "zoneId: '12594038', onLoad: x,"));
+  refused(REAL.adcashLib.replace('acscdn.com', 'acscdn.com.evil.example') + REAL.adcashAutoTag);
+});
+
+test('the real tags can be stored as parsed, and the same Adsterra unit may stand in several placements', () => {
+  const d = adsDefaults();
+  d.on = true;
+  const b320 = parseTag(REAL.banner).tag, b300 = parseTag(REAL.bannerOf(...REAL.others[1])).tag, b728 = parseTag(REAL.bannerOf(...REAL.others[0])).tag, b160 = parseTag(REAL.bannerOf(...REAL.others[2])).tag;
+  const nat = parseTag(REAL.native).tag;
+  // Adsterra gives one unit per size and site: the same key serves every place that size fits
+  d.units.postTop = { phone: b320, desktop: b728 };
+  d.units.homeTop = { phone: b320, desktop: b728 };
+  d.units.listTop = { phone: { ...b320 }, desktop: { ...b728 } };
+  d.units.postText = { phone: b300, desktop: b300 };
+  d.units.postEnd = { phone: b300, desktop: nat };
+  d.units.homeMid = { phone: b300, desktop: b300 };
+  d.units.listEnd = { phone: nat, desktop: nat };
+  d.units.pageEnd = { phone: b300, desktop: b728 };
+  d.units.postSide = { phone: null, desktop: b160 };
+  d.units.legalEnd = { phone: { ...parseTag(REAL.adcashBanner).tag, width: 300, height: 100 }, desktop: { ...parseTag(REAL.adcashBanner).tag, width: 336, height: 280 } };
+  d.auto.socialBar = { on: true, tag: parseTag(REAL.socialBar, 'socialbar').tag };
+  d.auto.popunder = { on: true, tag: parseTag(REAL.popunder, 'popunder').tag };
+  d.auto.autotag = { on: true, tag: parseTag(REAL.adcashAutoTag).tag };
+  assert.deepEqual(checkAds(d), { ok: true, errors: {} });
+  assert.doesNotMatch(JSON.stringify(d), /[<>]/);
+  assert.equal(checkAds(JSON.parse(JSON.stringify(d))).ok, true, 'and again after a trip through JSON');
+});
+
+test('checkPath: what a script path may be', () => {
+  for (const ok of ['22/47d45d18625ad46ec8c6be073f68eeb2', `${KEY}/invoke.js`, `ab/cd/ef/${KEY}.js`, 'a', 'a-b.c/d']) assert.equal(checkPath(ok), '', ok);
+  for (const bad of ['', '/', '/a', 'a/', 'a//b', '..', 'a/../b', 'a..b', './a', '.a', '-a', 'A/b', 'a b', 'a?b', 'a#b', 'a%2fb', 'a\\b', 'a:b', 'a/b/c/d/e/f', 'a'.repeat(65), `${'a'.repeat(60)}/${'b'.repeat(60)}`, 'a"b', "a'b", 'a<b', 'a\nb', null, 5, ['a']]) assert.ok(checkPath(bad), JSON.stringify(bad));
 });

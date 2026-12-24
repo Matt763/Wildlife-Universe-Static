@@ -11,10 +11,10 @@ import { homePage } from '../../src/templates/home.mjs';
 import { categoryPages, labelPages, latestPages, redListPages, searchPage } from '../../src/templates/listing.mjs';
 import { articlePage } from '../../src/templates/article.mjs';
 import { staticPages, notFoundPage, newsletterPage } from '../../src/templates/static.mjs';
-import { adsDefaults, checkAds, PAGE_KINDS } from '../../src/lib/ads-config.mjs';
+import { adsDefaults, checkAds, parseTag, PAGE_KINDS } from '../../src/lib/ads-config.mjs';
 import { inTextCount, topBlocks } from '../../src/lib/ads-render.mjs';
 import { CONSENT_KEY } from '../../src/lib/ads.mjs';
-import { fullSetting, KEY, HOST } from './fixtures/ads-setting.mjs';
+import { fullSetting, KEY, HOST, REAL } from './fixtures/ads-setting.mjs';
 
 const COMMITTED = JSON.parse(readFileSync(join(ROOT, 'content', 'site.json'), 'utf8')).ads;
 const cat = categories.find((c) => c.count > 30);
@@ -87,7 +87,7 @@ test('on: each kind of page carries its own slots and nothing else changes on it
     assert.equal(ON[k].split(LINK).length, 2, `${k}: the stylesheet once`);
     assert.equal(ON[k].match(new RegExp(SCRIPT.source, 'g')).length, 1, `${k}: the script once`);
     assert.ok(ON[k].indexOf('__ADSJS__') > ON[k].indexOf('src="__JS__"'), `${k}: after the site's own script`);
-    assert.doesNotMatch(ON[k].replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''), /<script(?![^>]*\bsrc=)[^>]*>[^<]*(?:atOptions|aclib|invoke\.js)/, `${k}: no network code is printed into the page`);
+    assert.doesNotMatch(ON[k].replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''), /<script(?![^>]*\bsrc=)[^>]*>[^<]*(?:atOptions|aclib)/, `${k}: no network code is printed into the page`);
   }
 });
 
@@ -116,7 +116,7 @@ test('each page switch works alone, and the master switch rules them all', () =>
 
 test('the phone unit and the desktop unit both travel with the slot; a placement with nothing set prints nothing', () => {
   const top = /<div class="ad-slot ad-slot--postTop" data-ads-slot="postTop" data-phone="([^"]+)" data-desktop="([^"]+)" data-no-listen hidden>/.exec(ON.post);
-  assert.deepEqual([top[1], top[2]], [`adsterra:banner:${HOST}:${KEY}:320x50`, `adsterra:banner:${HOST}:${KEY}:728x90`]);
+  assert.deepEqual([top[1], top[2]], [`adsterra:banner:${HOST}:${KEY}/invoke.js:${KEY}:320x50`, `adsterra:banner:${HOST}:${KEY}/invoke.js:${KEY}:728x90`]);
   const s = fullSetting();
   s.units.postTop = { phone: null, desktop: null };
   s.units.postEnd.desktop = null;
@@ -237,6 +237,26 @@ test('nothing printed for an ad can break out of its attribute: the page carries
     for (const m of h.matchAll(/data-(?:phone|desktop|auto-[a-z]+)="([^"]*)"/g)) assert.match(m[1], /^[a-z0-9:.\/x-]+$/, `${k}: ${m[1]}`);
     assert.doesNotMatch(h, /<script[^>]+src="(?:https?:)?\/\/(?!static\.cloudflareinsights\.com)/, `${k}: no network script tag is printed, ads.js adds them after Accept`);
   }
+});
+
+test('the owner\'s real units: stored as parsed, printed as fields, and the same unit may repeat down an article', () => {
+  const s = adsDefaults();
+  s.on = true; s.pages.post = true;
+  const b300 = parseTag(REAL.bannerOf(...REAL.others[1])).tag;
+  s.units.postTop = { phone: parseTag(REAL.banner).tag, desktop: parseTag(REAL.bannerOf(...REAL.others[0])).tag };
+  s.units.postText = { phone: b300, desktop: b300 };
+  s.units.postEnd = { phone: parseTag(REAL.native).tag, desktop: { ...parseTag(REAL.adcashBanner).tag, width: 336, height: 280 } };
+  s.auto.popunder = { on: true, tag: parseTag(REAL.popunder, 'popunder').tag };
+  s.auto.socialBar = { on: true, tag: parseTag(REAL.socialBar, 'socialbar').tag };
+  s.auto.autotag = { on: true, tag: parseTag(REAL.adcashAutoTag).tag };
+  assert.deepEqual(checkAds(s), { ok: true, errors: {} });
+  const h = sample(s).post;
+  assert.match(h, /data-ads-slot="postTop" data-phone="adsterra:banner:bauval\.org:22\/47d45d18625ad46ec8c6be073f68eeb2:47d45d18625ad46ec8c6be073f68eeb2:320x50" data-desktop="adsterra:banner:bauval\.org:22\/d4eff03597eb2e4279de5f2886ee53be:d4eff03597eb2e4279de5f2886ee53be:728x90"/);
+  const inText = h.match(/data-ads-slot="postText" data-phone="adsterra:banner:bauval\.org:22\/74cc6eb38da2e302f655d61ae1b2ce10:74cc6eb38da2e302f655d61ae1b2ce10:300x250"/g);
+  assert.ok(inText.length >= 5, 'the one 300x250 unit repeats in the text');
+  assert.match(h, /data-ads-slot="postEnd" data-phone="adsterra:native:bauval\.org:21\/08f27b7926eb9d15b3bbf7f10b8051c3:08f27b7926eb9d15b3bbf7f10b8051c3" data-desktop="adcash:banner:12594038:336x280"/);
+  assert.match(h, /data-auto-socialbar="adsterra:socialbar:bauval\.org:14\/ece6a49dfc1438335764d75a9b67c3e1" data-auto-popunder="adsterra:popunder:abscloud\.org:1\/43145ed464cbf26e18acc56c40cd5238" data-auto-autotag="adcash:autotag:a0wqptuneg"/);
+  assert.doesNotMatch(h, /<script[^>]+src="[^"]*(?:bauval|abscloud|acscdn)/, 'no network script is printed: ads.js adds them after Accept');
 });
 
 test('the service worker: the page cache is named after the ads setting, so a change of it drops the saved pages', () => {

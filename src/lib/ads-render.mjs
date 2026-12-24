@@ -19,8 +19,8 @@ export const HOME_MID_MAX = 2;
 // Only characters from the checked fields (a-z 0-9 . - / x :), so the value needs no escaping in HTML. js/ads.js reads it back.
 export function unitSpec(u) {
   if (!u) return '';
-  if (u.network === 'adsterra' && u.format === 'banner') return `adsterra:banner:${u.host}:${u.key}:${u.width}x${u.height}`;
-  if (u.network === 'adsterra' && u.format === 'native') return `adsterra:native:${u.host}:${u.key}`;
+  if (u.network === 'adsterra' && u.format === 'banner') return `adsterra:banner:${u.host}:${u.path}:${u.key}:${u.width}x${u.height}`;
+  if (u.network === 'adsterra' && u.format === 'native') return `adsterra:native:${u.host}:${u.path}:${u.key}`;
   if (u.network === 'adcash' && u.format === 'banner') return `adcash:banner:${u.zone}:${u.width}x${u.height}`;
   return '';
 }
