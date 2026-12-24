@@ -14,7 +14,7 @@ const FILE = [path.resolve(HERE, '..', '..', 'js', 'ads-video.js'), path.resolve
 const SRC = fs.readFileSync(FILE, 'utf8');
 
 const CONSENT = 'site-cookie-consent', VISIT = 'site-ad-video-visit', LAST = 'site-ad-video-last';
-const TAG = 'https://youradexchange.com/video/select.php?r=12594038';
+const TAG = 'https://youradexchange.com/video/select.php?r=12594734';
 const NOW = Date.UTC(2026, 11, 24, 10, 0, 0);
 
 /* ------------------------------------------------------------------ a very small XML reader, standing in for DOMParser */
@@ -128,7 +128,7 @@ function browser({ stored = { [CONSENT]: 'accepted' }, session = {}, attrs = {},
     part(cls) { return this.ui ? this.ui.children.find((c) => c.className === cls) : null; }
   }
   const me = new El('script');
-  me.attrs = { 'data-consent-key': CONSENT, 'data-videos': selector, 'data-tag': 'adcash:vast:12594038', 'data-visit-key': VISIT, 'data-last-key': LAST, 'data-skip-after': '5', 'data-every-minutes': '10', 'data-per-visit': '3', 'data-min-seconds': '60', ...attrs };
+  me.attrs = { 'data-consent-key': CONSENT, 'data-videos': selector, 'data-tag': 'adcash:vast:12594734', 'data-visit-key': VISIT, 'data-last-key': LAST, 'data-skip-after': '5', 'data-every-minutes': '10', 'data-per-visit': '3', 'data-min-seconds': '60', ...attrs };
   for (const k of Object.keys(me.attrs)) if (me.attrs[k] === null) delete me.attrs[k];
   const document = {
     currentScript: me,
@@ -656,15 +656,24 @@ test('Visit advertiser: a labelled link to the ClickThrough in a new tab; a pres
   }
 });
 
-test('an Adsterra tag is asked for at exactly its stored address', async () => {
-  const key = '0123456789abcdef0123456789abcdef', url = `https://www.videosprofitnetwork.com/watch.xml?key=${key}`;
-  const b = browser({ attrs: { 'data-tag': `adsterra:vast:www.videosprofitnetwork.com:watch.xml:${key}` }, answers: { [url]: inline() } });
-  const v = new b.Video();
-  b.run();
-  b.press(v); v.meta();
-  await b.flush();
-  assert.deepEqual(b.fetches, [{ url, credentials: 'include' }]);
-  assert.equal(v.attrs.src, AD_FILE);
+test('only Adcash\'s tag is built: an Adsterra spec (Adsterra has no VAST adverts) or any other loads nothing', async () => {
+  const key = '0123456789abcdef0123456789abcdef';
+  for (const spec of [`adsterra:vast:www.videosprofitnetwork.com:watch.xml:${key}`, 'adcash:vast:12594734:x', 'adcash:video:12594734', 'vast:12594734', '']) {
+    const b = browser({ attrs: { 'data-tag': spec }, answers: { [TAG]: inline(), [`https://www.videosprofitnetwork.com/watch.xml?key=${key}`]: inline() } });
+    const v = new b.Video();
+    b.run();
+    b.press(v); v.meta();
+    await b.flush();
+    assert.deepEqual(b.fetches, [], spec);
+    assert.deepEqual(v.log, ['play'], 'the video simply plays');
+  }
+  const ok = browser({ attrs: { 'data-tag': 'adcash:vast:12594738' }, answers: { 'https://youradexchange.com/video/select.php?r=12594738': inline() } });
+  const v = new ok.Video();
+  ok.run();
+  ok.press(v); v.meta();
+  await ok.flush();
+  assert.deepEqual(ok.fetches, [{ url: 'https://youradexchange.com/video/select.php?r=12594738', credentials: 'include' }]);
+  assert.doesNotMatch(SRC, /adsterra:vast|\?key=/);
 });
 
 test('the script itself: one element, no markup strings, no scripts added, and calm wording', () => {

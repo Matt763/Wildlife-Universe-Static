@@ -46,7 +46,8 @@ export const AUTO_SLOTS = {
 export const ADCASH_LIB_HOST = 'acscdn.com';
 
 // Video adverts before the site's own videos (never before a YouTube video: YouTube's rules forbid it). The tag is a VAST address.
-// Adcash's in-stream tag is https://youradexchange.com/video/select.php?r=<zone>; an Adsterra one is https://HOST/PATH?key=<key>.
+// Adcash's in-stream tag is https://youradexchange.com/video/select.php?r=<zone>. Adsterra has no VAST adverts (its support, in
+// writing: "We currently do not support VAST ads"), so an Adcash tag is the only one accepted.
 export const ADCASH_VAST_HOST = 'youradexchange.com';
 export const ADCASH_VAST_PATH = 'video/select.php';
 // The numbers of "video", each a whole number within [least, most]; `first` is what a new setting starts with.
@@ -186,13 +187,10 @@ export function checkAutoTag(t, slot) {
 // The VAST tag of the video adverts, as stored. '' when it is good, else the reason.
 export function checkVideoTag(t) {
   if (!isObject(t)) return 'a tag must be an object or null';
-  if (t.format !== 'vast' || (t.network !== 'adcash' && t.network !== 'adsterra')) return 'the video tag must be an Adcash or an Adsterra VAST tag';
-  if (t.network === 'adcash') {
-    const bad = onlyKeys(t, ['network', 'format', 'zone']) || missingKey(t, ['zone']);
-    if (bad) return bad;
-    return typeof t.zone === 'string' && ZONE_NUM_RE.test(t.zone) ? '' : 'the zone id must be 4 to 12 digits, as text';
-  }
-  return onlyKeys(t, ['network', 'format', 'host', 'path', 'key']) || missingKey(t, ['host', 'path', 'key']) || checkHost(t.host) || checkPath(t.path) || checkKey(t.key);
+  if (t.format !== 'vast' || t.network !== 'adcash') return 'the video tag must be an Adcash VAST tag';
+  const bad = onlyKeys(t, ['network', 'format', 'zone']) || missingKey(t, ['zone']);
+  if (bad) return bad;
+  return typeof t.zone === 'string' && ZONE_NUM_RE.test(t.zone) ? '' : 'the zone id must be 4 to 12 digits, as text';
 }
 
 /* ------------------------------------------------------------------ the whole setting */
@@ -370,8 +368,8 @@ function adcashCall(code) {
 //                          <script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script> before it
 // The address is kept as given (host and path), so the page later asks for exactly the file the network named. A script line may also
 // carry type="text/javascript", async, data-cfasync="false" and fetchpriority="high"; these are dropped, nothing else is tolerated.
-//   Video (VAST) address   https://youradexchange.com/video/select.php?r=ZONE (Adcash) or https://HOST/PATH?key=KEY (Adsterra): the bare
-//                          address, https only, with that one parameter and nothing after it
+//   Video (VAST) address   https://youradexchange.com/video/select.php?r=ZONE (Adcash): the bare address, https only, with that one
+//                          parameter and nothing after it. No other video address is accepted (Adsterra has no VAST adverts).
 // Anything more (another script, an event handler, an attribute it does not know, other text) is a refusal: nothing is ignored.
 // Returns { ok: true, tag } or { ok: false, error }.
 export function parseTag(text, as = '') {
@@ -384,19 +382,13 @@ export function parseTag(text, as = '') {
 
   if (/^aclib\./.test(t)) return adcashCall(t);
 
-  // ---- a video advert's VAST address
+  // ---- a video advert's VAST address (Adcash only)
   if (/^[a-z][a-z0-9+.-]*:/i.test(t)) {
+    const shape = `a video tag is Adcash's address https://${ADCASH_VAST_HOST}/${ADCASH_VAST_PATH}?r=<zone id>`;
     if (!/^https:\/\//.test(t)) return no('a video tag address must start with https://');
-    const m = /^https:\/\/([^/?#\s]+)\/([^?#\s]+)\?([a-z]+)=([A-Za-z0-9]+)$/.exec(t);
-    if (!m) return no('a video tag address must look like https://HOST/PATH?r=ZONE (Adcash) or https://HOST/PATH?key=KEY (Adsterra), with nothing after it');
-    const [, host, path, name, value] = m;
-    if (host === ADCASH_VAST_HOST) {
-      if (path !== ADCASH_VAST_PATH || name !== 'r') return no(`an Adcash video tag is https://${ADCASH_VAST_HOST}/${ADCASH_VAST_PATH}?r=<zone id>`);
-      return ZONE_NUM_RE.test(value) ? yes({ network: 'adcash', format: 'vast', zone: value }) : no('the zone id must be 4 to 12 digits');
-    }
-    if (name !== 'key') return no('this video tag address is not one we know: Adcash uses ?r=<zone id>, Adsterra ?key=<key>');
-    const bad = checkHost(host) || checkPath(path) || checkKey(value);
-    return bad ? no(bad) : yes({ network: 'adsterra', format: 'vast', host, path, key: value });
+    const m = /^https:\/\/([^/?#\s]+)\/([^?#\s]+)\?r=([A-Za-z0-9]+)$/.exec(t);
+    if (!m || m[1] !== ADCASH_VAST_HOST || m[2] !== ADCASH_VAST_PATH) return no(`${shape}, with nothing after it (Adsterra has no video adverts)`);
+    return ZONE_NUM_RE.test(m[3]) ? yes({ network: 'adcash', format: 'vast', zone: m[3] }) : no('the zone id must be 4 to 12 digits');
   }
 
   // Adcash hands its banner code out inside one plain <div>: the div goes, the script in it stays

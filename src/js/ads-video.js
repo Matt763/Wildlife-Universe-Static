@@ -20,7 +20,7 @@
    The script tag carries the settings:
      data-consent-key     the localStorage key that holds "accepted" or "rejected"
      data-videos          the CSS selector of the videos that may get an advert
-     data-tag             "adcash:vast:ZONE" or "adsterra:vast:HOST:PATH:KEY"
+     data-tag             "adcash:vast:ZONE" (Adcash's in-stream tag; Adsterra has no VAST adverts)
      data-visit-key       sessionStorage: how many adverts this visit has shown
      data-last-key        localStorage: when the last advert was shown (milliseconds)
      data-skip-after, data-every-minutes, data-per-visit, data-min-seconds   whole numbers */
@@ -40,8 +40,6 @@
   var MAX_HEIGHT = 1080;
   var MAX_PIXELS = 30;   // trackers of one kind
 
-  var HOST = /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/;
-  var PATH = /^[a-z0-9][a-z0-9.-]{0,63}(?:\/[a-z0-9][a-z0-9.-]{0,63}){0,4}$/;
   var NAME = /^[a-z0-9-]{3,48}$/;
 
   function attr(name) { return me.getAttribute(name) || ''; }
@@ -55,7 +53,6 @@
   function tagUrl(spec) {
     var p = String(spec || '').split(':');
     if (p[0] === 'adcash' && p[1] === 'vast' && p.length === 3 && /^[0-9]{4,12}$/.test(p[2])) return 'https://youradexchange.com/video/select.php?r=' + p[2];
-    if (p[0] === 'adsterra' && p[1] === 'vast' && p.length === 5 && HOST.test(p[2]) && p[3].length <= 120 && p[3].indexOf('..') < 0 && PATH.test(p[3]) && /^[a-f0-9]{32}$/.test(p[4])) return 'https://' + p[2] + '/' + p[3] + '?key=' + p[4];
     return '';
   }
 

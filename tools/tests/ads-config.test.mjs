@@ -452,36 +452,38 @@ test('checkPath: what a script path may be', () => {
 });
 
 /* ------------------------------------------------------------------ video adverts (a VAST tag address) */
-const VAST_CASH = 'https://youradexchange.com/video/select.php?r=12594038';
+// the owner's real Adcash video addresses (Mayobe Bros, Wildlife Universe)
+const VAST_CASH = 'https://youradexchange.com/video/select.php?r=12594734';
+const VAST_CASH_2 = 'https://youradexchange.com/video/select.php?r=12594738';
+// the shape once guessed for Adsterra; Adsterra's support, in writing: "We currently do not support VAST ads."
 const VAST_STERRA = `https://www.videosprofitnetwork.com/watch.xml?key=${KEY}`;
 
-test('video tag: the two addresses we know, https only, with their one parameter and nothing else', () => {
-  good(parseTag(VAST_CASH), { network: 'adcash', format: 'vast', zone: '12594038' });
-  good(parseTag(`  ${VAST_CASH}\n`), { network: 'adcash', format: 'vast', zone: '12594038' });
-  good(parseTag(VAST_STERRA), { network: 'adsterra', format: 'vast', host: 'www.videosprofitnetwork.com', path: 'watch.xml', key: KEY });
+test('video tag: only Adcash\'s address, https only, with its one parameter and nothing else', () => {
+  good(parseTag(VAST_CASH), { network: 'adcash', format: 'vast', zone: '12594734' });
+  good(parseTag(VAST_CASH_2), { network: 'adcash', format: 'vast', zone: '12594738' });
+  good(parseTag(`  ${VAST_CASH}\n`), { network: 'adcash', format: 'vast', zone: '12594734' });
   assert.match(refused(VAST_CASH.replace('https:', 'http:')), /must start with https/);
+  assert.match(refused(VAST_STERRA), /Adsterra has no video adverts/);
   for (const bad of [
-    VAST_CASH.replace('?r=', '?zone='), VAST_CASH.replace('select.php', 'other.php'), `${VAST_CASH}&x=1`, `${VAST_CASH}#x`, VAST_CASH.replace('12594038', 'abc'), VAST_CASH.replace('12594038', '1'),
+    VAST_CASH.replace('?r=', '?zone='), VAST_CASH.replace('select.php', 'other.php'), `${VAST_CASH}&x=1`, `${VAST_CASH}#x`, VAST_CASH.replace('12594734', 'abc'), VAST_CASH.replace('12594734', '1'),
     VAST_CASH.replace('youradexchange.com', 'youradexchange.com:8443'), VAST_CASH.replace('youradexchange.com', 'user@youradexchange.com'), VAST_CASH.replace('youradexchange.com', 'youradexchange.com.evil.example'),
-    VAST_CASH.replace('youradexchange.com', 'YOURADEXCHANGE.com'), VAST_CASH.replace('https://', '//'), VAST_CASH.replace('https://', 'javascript://'), VAST_CASH.replace('https://', 'data:text/xml,'),
-    VAST_STERRA.replace(KEY, KEY.toUpperCase()), VAST_STERRA.replace(KEY, KEY.slice(1)), VAST_STERRA.replace('watch.xml', '../watch.xml'), VAST_STERRA.replace('watch.xml', 'watch.xml/'), VAST_STERRA.replace('?key=', '?k='),
-    VAST_STERRA.replace('www.videosprofitnetwork.com', '10.0.0.1'), `${VAST_STERRA}&cb=[CACHEBUSTING]`, `${VAST_STERRA} ${VAST_STERRA}`, `<script src="${VAST_STERRA}"></script>`, `${VAST_CASH}\n<script>x()</script>`,
-    'https://youradexchange.com/', 'https://', 'ftp://youradexchange.com/video/select.php?r=12594038', `https://youradexchange.com/video/select.php?r=12594038"onload="x`,
+    VAST_CASH.replace('youradexchange.com', 'YOURADEXCHANGE.com'), VAST_CASH.replace('youradexchange.com', 'www.youradexchange.com'), VAST_CASH.replace('https://', '//'), VAST_CASH.replace('https://', 'javascript://'), VAST_CASH.replace('https://', 'data:text/xml,'),
+    VAST_STERRA, VAST_STERRA.replace('?key=', '?r='), `https://bauval.org/22/${KEY}`, `https://evil.example/video/select.php?r=12594734`, `${VAST_CASH} ${VAST_CASH}`, `<script src="${VAST_CASH}"></script>`, `${VAST_CASH}\n<script>x()</script>`,
+    'https://youradexchange.com/', 'https://', 'ftp://youradexchange.com/video/select.php?r=12594734', `https://youradexchange.com/video/select.php?r=12594734"onload="x`,
   ]) refused(bad);
 });
 
-test('checkAds: the video part is complete, its numbers are whole and within their limits, and "on" needs a tag', () => {
+test('checkAds: the video part is complete, its numbers are whole and within their limits, "on" needs a tag, and the tag is Adcash\'s', () => {
   assert.deepEqual(adsDefaults().video, { on: false, tag: null, skipAfter: 5, everyMinutes: 10, perVisit: 3, minSeconds: 60 });
   assert.deepEqual(VIDEO_LIMITS, { skipAfter: { least: 0, most: 15, first: 5 }, everyMinutes: { least: 0, most: 1440, first: 10 }, perVisit: { least: 1, most: 20, first: 3 }, minSeconds: { least: 0, most: 3600, first: 60 } });
   const at = (change, where) => errorsOf((d) => change(d.video, d))[where];
-  const cash = parseTag(VAST_CASH).tag, sterra = parseTag(VAST_STERRA).tag;
+  const cash = parseTag(VAST_CASH).tag;
   assert.deepEqual(errorsOf((d) => { d.video.on = true; d.video.tag = cash; }), {});
-  assert.deepEqual(errorsOf((d) => { d.video.tag = sterra; d.video.skipAfter = 0; d.video.everyMinutes = 0; d.video.perVisit = 20; d.video.minSeconds = 3600; }), {});
+  assert.deepEqual(errorsOf((d) => { d.video.tag = cash; d.video.skipAfter = 0; d.video.everyMinutes = 0; d.video.perVisit = 20; d.video.minSeconds = 3600; }), {});
   assert.match(at((v) => { v.on = true; }, 'video.tag'), /switched on but has no tag/);
   assert.match(at((v) => { v.on = 'yes'; }, 'video.on'), /true or false/);
   assert.match(at((v, d) => { delete d.video; }, 'video'), /missing/);
   assert.match(at((v, d) => { d.video = []; }, 'video'), /must be an object/);
-  assert.match(at((v) => { v.html = '<video>'; }, 'ads'), /must not contain/);
   assert.match(at((v) => { v.extra = 1; }, 'video'), /unknown field "extra"/);
   assert.match(at((v) => { delete v.tag; }, 'video.tag'), /missing/);
   for (const [k, lim] of Object.entries(VIDEO_LIMITS)) {
@@ -491,16 +493,16 @@ test('checkAds: the video part is complete, its numbers are whole and within the
     assert.equal(at((v) => { v[k] = lim.most; }, `video.${k}`), undefined);
   }
   const tag = (t) => at((v) => { v.tag = t; }, 'video.tag');
-  assert.match(tag({ ...cash, zone: 12594038 }), /as text/);
+  assert.match(tag({ ...cash, zone: 12594734 }), /as text/);
   assert.match(tag({ ...cash, zone: 'a0wqptuneg' }), /4 to 12 digits/);
   assert.match(tag({ ...cash, url: 'https://x.example/' }), /unknown field "url"/);
-  assert.match(tag({ ...sterra, host: 'evil.example:1' }), /domain name/);
-  assert.match(tag({ ...sterra, path: '../watch.xml' }), /must not contain/);
-  assert.match(tag({ ...sterra, key: 'k' }), /32 characters/);
-  assert.match(tag({ network: 'adsterra', format: 'vast', host: 'a.example' }), /"path" is missing/);
-  assert.match(tag({ network: 'google', format: 'vast', zone: '1234' }), /Adcash or an Adsterra VAST tag/);
-  assert.match(tag({ network: 'adcash', format: 'banner', zone: '12594038', width: 300, height: 250 }), /Adcash or an Adsterra VAST tag/);
-  assert.match(tag('https://youradexchange.com/video/select.php?r=12594038'), /object or null/);
+  assert.match(tag({ ...cash, host: 'evil.example' }), /unknown field "host"/);
+  // the Adsterra shape that was once accepted is refused, whatever it holds
+  assert.match(tag({ network: 'adsterra', format: 'vast', host: 'www.videosprofitnetwork.com', path: 'watch.xml', key: KEY }), /must be an Adcash VAST tag/);
+  assert.match(tag({ network: 'adsterra', format: 'vast', zone: '12594734' }), /must be an Adcash VAST tag/);
+  assert.match(tag({ network: 'google', format: 'vast', zone: '1234' }), /must be an Adcash VAST tag/);
+  assert.match(tag({ network: 'adcash', format: 'banner', zone: '12594734', width: 300, height: 250 }), /must be an Adcash VAST tag/);
+  assert.match(tag('https://youradexchange.com/video/select.php?r=12594734'), /object or null/);
   assert.equal(checkVideoTag(cash), '');
   // a VAST tag is not a unit, and not an automatic format
   assert.match(errorsOf((d) => { d.units.postEnd.phone = cash; })['units.postEnd.phone'], /must be an Adsterra banner/);

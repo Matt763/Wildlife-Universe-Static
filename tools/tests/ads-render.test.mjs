@@ -289,7 +289,7 @@ test('video adverts: only an article with a video of the site\'s own, with the m
   assert.equal(plan.videoActive, false);
   assert.equal(plan.useVideo(OWN), true);
   assert.equal(plan.videoActive, true);
-  assert.equal(plan.videoAttrs(), ' data-tag="adcash:vast:12594038" data-skip-after="5" data-every-minutes="10" data-per-visit="3" data-min-seconds="60"');
+  assert.equal(plan.videoAttrs(), ' data-tag="adcash:vast:12594734" data-skip-after="5" data-every-minutes="10" data-per-visit="3" data-min-seconds="60"');
   assert.equal(plan.videoHost(), 'youradexchange.com');
 
   const off = (change, kind = 'post') => { const s = fullSetting(); change(s); const p = adsPlan(s, kind); p.useVideo(OWN); return p.videoActive; };
@@ -302,18 +302,24 @@ test('video adverts: only an article with a video of the site\'s own, with the m
   for (const kind of ['home', 'listing', 'page', 'legal', 'search', '']) assert.equal(off(() => {}, kind), false, `never on "${kind}"`);
 
   const s = fullSetting();
-  s.video = { on: true, tag: { network: 'adsterra', format: 'vast', host: 'www.videosprofitnetwork.com', path: 'watch.xml', key: KEY }, skipAfter: 0, everyMinutes: 0, perVisit: 1, minSeconds: 0 };
+  s.video = { on: true, tag: { network: 'adcash', format: 'vast', zone: '12594738' }, skipAfter: 0, everyMinutes: 0, perVisit: 1, minSeconds: 0 };
   const p = adsPlan(s, 'post');
   p.useVideo(OWN);
-  assert.equal(p.videoAttrs(), ` data-tag="adsterra:vast:www.videosprofitnetwork.com:watch.xml:${KEY}" data-skip-after="0" data-every-minutes="0" data-per-visit="1" data-min-seconds="0"`);
-  assert.equal(p.videoHost(), 'www.videosprofitnetwork.com');
+  assert.equal(p.videoAttrs(), ' data-tag="adcash:vast:12594738" data-skip-after="0" data-every-minutes="0" data-per-visit="1" data-min-seconds="0"');
+  assert.equal(p.videoHost(), 'youradexchange.com');
+  // Adsterra has no VAST adverts: such a tag is not a valid setting, and nothing is printed for it
+  assert.equal(videoSpec({ network: 'adsterra', format: 'vast', host: 'www.videosprofitnetwork.com', path: 'watch.xml', key: KEY }), '');
+  const old = fullSetting(); old.video.tag = { network: 'adsterra', format: 'vast', host: 'www.videosprofitnetwork.com', path: 'watch.xml', key: KEY };
+  const q = adsPlan(old, 'post');
+  assert.equal(q.useVideo(OWN), false);
+  assert.equal(q.slot('postTop'), '', 'the whole setting is refused');
   assert.equal(videoSpec(null), '');
   assert.equal(videoSpec({ network: 'adcash', format: 'banner', zone: '1' }), '');
 });
 
 test('video adverts count as a network the legal pages must name, and videoAdsOn says when the pages must speak of them', () => {
   const only = adsDefaults();
-  only.on = true; only.pages.post = true; only.video = { ...only.video, on: true, tag: { network: 'adcash', format: 'vast', zone: '12594038' } };
+  only.on = true; only.pages.post = true; only.video = { ...only.video, on: true, tag: { network: 'adcash', format: 'vast', zone: '12594734' } };
   assert.deepEqual(adNetworks(only), ['Adcash']);
   assert.equal(adsAnywhere(only), true);
   assert.equal(videoAdsOn(only), true);

@@ -281,7 +281,7 @@ test('the response headers are not loosened for ads', () => {
 test('the stylesheet: hidden slots take no room, banners are centred, the notice follows the theme, print hides both', () => {
   const css = readFileSync(join(ROOT, 'src', 'ads.css'), 'utf8');
   assert.match(css, /\.ad-slot\[hidden\] \{ display: none; \}/);
-  assert.match(css, /\.ad-slot\.is-armed \{ position: absolute;/);
+  assert.doesNotMatch(css, /is-armed/, 'no slot waits for the viewport any more');
   assert.match(css, /\.ad-slot \{[^}]*align-items: center/);
   assert.match(css, /@media print \{ \.ad-slot, \.ads-consent \{ display: none !important; \} \}/);
   assert.match(css, /\.ads-consent__card \{[^}]*background: var\(--bg-card\); color: var\(--fg\)/);
@@ -306,8 +306,8 @@ const postPage = (ads, source) => {
   if (ads === undefined) delete site.ads; else site.ads = ads;
   try { return articlePage(longPost, source).html; } finally { if (before === undefined) delete site.ads; else site.ads = before; }
 };
-const videoOnly = () => { const s = adsDefaults(); s.on = true; s.pages.post = true; s.video = { ...s.video, on: true, tag: { network: 'adcash', format: 'vast', zone: '12594038' } }; return s; };
-const VIDEO_SCRIPT = '<script src="__ADSVIDEOJS__" defer data-consent-key="wu-cookie-consent" data-videos=".wu-video video" data-visit-key="wu-ad-video-visit" data-last-key="wu-ad-video-last" data-tag="adcash:vast:12594038" data-skip-after="5" data-every-minutes="10" data-per-visit="3" data-min-seconds="60"></script>';
+const videoOnly = () => { const s = adsDefaults(); s.on = true; s.pages.post = true; s.video = { ...s.video, on: true, tag: { network: 'adcash', format: 'vast', zone: '12594738' } }; return s; };
+const VIDEO_SCRIPT = '<script src="__ADSVIDEOJS__" defer data-consent-key="wu-cookie-consent" data-videos=".wu-video video" data-visit-key="wu-ad-video-visit" data-last-key="wu-ad-video-last" data-tag="adcash:vast:12594738" data-skip-after="5" data-every-minutes="10" data-per-visit="3" data-min-seconds="60"></script>';
 const PLAYER = '<link rel="stylesheet" href="__PVCSS__"><script src="__PVJS__" defer></script>';
 
 test('an article may hold a video of the site\'s own in one exact shape, and nothing else that plays', () => {

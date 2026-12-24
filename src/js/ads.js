@@ -8,6 +8,8 @@
    - A slot runs the network's own tag, built from the checked fields the page carries: the same script address, the same options,
      never inside a frame of ours and never rewritten (both networks forbid that).
    - One screen gets one unit: the phone unit or the desktop unit, never both.
+   - After the reader's Accept every slot of the page loads at once, in the order of the page, wherever it stands: nothing waits for
+     the reader to scroll to it (Adsterra asks in writing that its codes are not loaded lazily; Adcash units follow the same rule).
    - Adsterra's banner script reads window.atOptions and then deletes it, so slots are filled strictly one after another; a slot that
      does not answer in time never holds up the rest.
    - A slot that stayed empty (no fill, an ad blocker, a network error) is removed, so no gap and no lonely label stay behind.
@@ -115,10 +117,9 @@
   }
 
   /* ------------------------------------------------------------ slots */
-  var queue = [], running = false, stopped = false, started = false, firstStarted = false, boxes = 0, watcher = null;
+  var queue = [], running = false, stopped = false, started = false, boxes = 0;
 
   function drop(slot) {
-    if (watcher) { try { watcher.unobserve(slot); } catch (e) { /* not watched */ } }
     if (slot.parentNode) slot.parentNode.removeChild(slot);
   }
   function fits(unit, slot) {
@@ -158,7 +159,6 @@
     var box = slot.lastElementChild;
     if (!box || !slot.parentNode) { finish(); return; }
     slot.hidden = false;
-    slot.classList.remove('is-armed');
     slot.classList.add('is-loading');
     if (unit.w) { box.style.width = unit.w + 'px'; box.style.minHeight = unit.h + 'px'; }
     var fail = function () { drop(slot); finish(); };
@@ -200,25 +200,10 @@
     queue.push(function (finish) { fill(slot, unit, finish); });
     next();
   }
-  // The first slot of a page starts at once; the others wait, taking no room, until they are within about one screen of the window.
+  // Every slot of the page that has not been taken yet joins the queue, in the order of the page. None waits for the reader to
+  // come near it; a slot stays hidden until its own turn, so nothing is reserved for an ad that is not being loaded yet.
   function arm() {
     if (stopped) return;
-    if (watcher === null) {
-      watcher = false;
-      if (win.IntersectionObserver) {
-        try {
-          watcher = new win.IntersectionObserver(function (entries) {
-            for (var i = 0; i < entries.length; i++) {
-              var t = entries[i].target;
-              if (!entries[i].isIntersecting || !t.__adUnit) continue;
-              watcher.unobserve(t);
-              var u = t.__adUnit; t.__adUnit = null;
-              enqueue(t, u);
-            }
-          }, { rootMargin: '100% 0px' });
-        } catch (e) { watcher = false; }
-      }
-    }
     var slots = doc.querySelectorAll('[data-ads-slot]');
     for (var i = 0; i < slots.length; i++) {
       var slot = slots[i];
@@ -226,11 +211,7 @@
       slot.__adSeen = true;
       var unit = choose(slot);
       if (!unit) { drop(slot); continue; }
-      if (!firstStarted || !watcher) { firstStarted = true; enqueue(slot, unit); continue; }
-      slot.__adUnit = unit;
-      slot.hidden = false;
-      slot.classList.add('is-armed');
-      watcher.observe(slot);
+      enqueue(slot, unit);
     }
   }
 
@@ -328,7 +309,8 @@
     row.appendChild(yesBtn);
     card.appendChild(row);
     wrap.appendChild(card);
-    doc.body.appendChild(wrap);
+    // first in the page, so a keyboard reaches Decline and Accept before the page's own links (it is drawn at the foot of the window)
+    doc.body.insertBefore(wrap, doc.body.firstChild);
     if (focus) { wrap.tabIndex = -1; try { wrap.focus({ preventScroll: true }); } catch (e) { /* older browsers */ } }
   }
   if (OWN_NOTICE) {

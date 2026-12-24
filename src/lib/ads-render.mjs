@@ -30,12 +30,10 @@ export function autoSpec(t) {
   if (t.network === 'adcash') return `adcash:${t.format}:${t.zone}${t.format === 'inpagepush' && t.maxAds ? `:${t.maxAds}` : ''}`;
   return '';
 }
-// the VAST tag of the video adverts: "adcash:vast:ZONE" or "adsterra:vast:HOST:PATH:KEY" (js/ads-video.js builds the address from it)
+// the VAST tag of the video adverts: "adcash:vast:ZONE" (js/ads-video.js builds the address from it)
 export function videoSpec(t) {
   if (!t || t.format !== 'vast') return '';
-  if (t.network === 'adcash') return `adcash:vast:${t.zone}`;
-  if (t.network === 'adsterra') return `adsterra:vast:${t.host}:${t.path}:${t.key}`;
-  return '';
+  return t.network === 'adcash' ? `adcash:vast:${t.zone}` : '';
 }
 // A video of the site's own in a page's HTML: a <video> that the player takes (not a background film marked data-no-plyr).
 // A YouTube video is an embed, not a <video>, and never gets an advert.
@@ -203,7 +201,7 @@ export function adsPlan(setting, pageKind) {
     // data attributes for the ads-video script tag
     videoAttrs: () => (videoInUse ? ` data-tag="${vSpec}" data-skip-after="${v.skipAfter}" data-every-minutes="${v.everyMinutes}" data-per-visit="${v.perVisit}" data-min-seconds="${v.minSeconds}"` : ''),
     // the host the VAST tag is fetched from (what connect-src has to name first)
-    videoHost: () => (videoInUse ? (v.tag.network === 'adcash' ? ADCASH_VAST_HOST : v.tag.host) : ''),
+    videoHost: () => (videoInUse ? ADCASH_VAST_HOST : ''),
     // the article's HTML with the in-text slots in place (posts only)
     inText: (html) => { const s = slot('postText'); if (!s) return html; const out = placeInText(html, s); if (out === html) used.pop(); return out; },
     // true once the page holds a slot or runs an automatic format: it then needs js/ads.js, the ads stylesheet and the wider policy

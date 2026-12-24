@@ -11,7 +11,8 @@ export const POP = { network: 'adsterra', format: 'popunder', host: 'pop.example
 export const BAR = { network: 'adsterra', format: 'socialbar', host: 'bar.example.com', path: `ab/cd/ef/${KEY}.js` };
 export const TAG = { network: 'adcash', format: 'autotag', zone: 'abc1defg23' };
 // the video adverts' VAST tag (Adcash in-stream: https://youradexchange.com/video/select.php?r=<zone>)
-export const VAST = { network: 'adcash', format: 'vast', zone: '12594038' };
+// (the owner's real zones: 12594734 on Mayobe Bros, 12594738 on Wildlife Universe; Adsterra has no VAST adverts)
+export const VAST = { network: 'adcash', format: 'vast', zone: '12594734' };
 
 // The owner's real tags, exactly as the two dashboards hand them out (public page tags).
 export const REAL = {

@@ -8,8 +8,6 @@
    gutters, so a 320 px banner fits a 320 px screen without a sideways scroll. */
 .ad-slot { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: clamp(24px, 3vw, 36px) auto; text-align: center; clear: both; min-width: 0; }
 .ad-slot[hidden] { display: none; }
-/* waiting for the reader to come near: takes no room and leaves no gap */
-.ad-slot.is-armed { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
 .ad-slot__label { font: 600 0.6875rem/1.2 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-soft); visibility: hidden; }
 .ad-slot.is-filled .ad-slot__label { visibility: visible; }
 .ad-slot__box { flex: none; max-width: 100vw; line-height: 0; }

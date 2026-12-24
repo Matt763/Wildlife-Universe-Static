@@ -192,3 +192,15 @@ Limits: site under 1 GB, about 100 GB of traffic a month, deploys finish within 
 ## Posts from the admin app
 
 The Mayobe Bros Admin app also writes for this site. A publish there is one commit with the post's text (`content/posts/<slug>.html`) and its facts (`content/cms/<slug>.json`); `content/posts.json` is never rewritten. The build lays `content/cms/` over `posts.json` (`src/lib/cms-overlay.mjs`, tests: `node --test tools/tests/cms-overlay.test.mjs`). `.github/workflows/deploy.yml` builds and deploys after every push to `main`; it needs the repository secret `CLOUDFLARE_API_TOKEN`. Before a deploy by hand, `git pull` first: a build without the latest `content/cms/` files would take posts published from the app off the site until the next push.
+
+## Ads manager (2026-12-24)
+
+The owner's instruction of 2026-12-24: Adsterra and Adcash ads, switched on and off from the Mayobe Bros Admin app. Everything is off by default, and a page with ads off is built exactly as before.
+
+- **The setting** is the key `ads` in `content/site.json`: a master switch, one switch for each kind of page (posts, home page, categories and labels, site pages, legal pages), a phone unit and a desktop unit for each placement, three automatic formats (Adsterra Social Bar, Adsterra Popunder, Adcash Autotag) and the video adverts. It holds checked fields only (network, kind, key, host, path, zone, size), never pasted markup.
+- **One module checks it:** `src/lib/ads-config.mjs` (`checkAds`, `parseTag`), byte for byte the same file as in the Mayobe Bros site. The build checks the setting with it, the admin app's server checks it with the same file before it writes `content/site.json`, and the app's Ads screen reads a pasted tag with it. This site has no side column, so the server refuses a unit in `postSide`.
+- **Who may change it:** the Administrator alone, in the app's Ads screen, after an authenticator OTP. One save is one commit to `content/site.json`.
+- **Placements:** above a post, inside its text (none under 200 words, up to 5 at 1,000 words, up to 8 in very long posts, never inside lists, tables or quotes), after a post; top and middle of the home page; top and end of a category or label page; the end of a site page; the end of a legal page. A placement that is switched off or empty leaves nothing in the page. Automatic formats never run on legal pages.
+- **Consent:** nothing of an ad network loads before the reader accepts the cookie notice. The answer is kept in `localStorage` under `wu-cookie-consent`.
+- **Video adverts:** before the site's own video files in a post (`src/lib/post-video.mjs`), never before YouTube. The player keeps `wu-ad-video-visit` (`sessionStorage`, adverts shown this visit) and `wu-ad-video-last` (`localStorage`, when the last one was shown). The admin app's server accepts the same video block the build accepts; uploading a video from the app is not built yet.
+- **Not verified:** no real ad has been seen in a real browser or on a phone. Adsterra and Adcash have not answered whether loading after consent and near the viewport, and a custom video player, are approved.
