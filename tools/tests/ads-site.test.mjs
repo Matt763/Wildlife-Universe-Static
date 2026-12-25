@@ -52,8 +52,8 @@ const NO_AD = /Adsterra|Adcash|ad-slot|__ADS|data-ads-slot|data-cookie-choices|w
 const OFF = sample(undefined);
 const ON = sample(fullSetting());
 
-test('the committed setting is valid and has everything off', () => {
-  assert.deepEqual(COMMITTED, adsDefaults());
+// The owner changes it in the app, so only its validity is fixed here, never what it holds.
+test('the committed setting is valid', () => {
   assert.equal(checkAds(COMMITTED).ok, true);
   assert.deepEqual(checkForSite(COMMITTED, 'wildlife'), {});
 });
@@ -63,7 +63,7 @@ test('off: every page is byte for byte what it is without the ads manager, whate
   const pagesOff = fullSetting(); for (const k of PAGE_KINDS) pagesOff.pages[k] = false;
   const nothingSet = adsDefaults(); nothingSet.on = true; for (const k of PAGE_KINDS) nothingSet.pages[k] = true;
   const broken = fullSetting(); broken.units.postTop.phone.host = 'evil.example/"><script>';
-  for (const [name, setting] of Object.entries({ committed: COMMITTED, masterOff, pagesOff, nothingSet, broken, garbage: 'on', nothing: null })) {
+  for (const [name, setting] of Object.entries({ committed: { ...COMMITTED, on: false }, masterOff, pagesOff, nothingSet, broken, garbage: 'on', nothing: null })) {
     const got = sample(setting);
     for (const k of Object.keys(OFF)) assert.equal(built(got[k]), built(OFF[k]), `${name}: ${k}`);
   }
