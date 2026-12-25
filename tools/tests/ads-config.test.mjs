@@ -25,18 +25,17 @@ const LIB = '<script id="aclib" type="text/javascript" src="//acscdn.com/script/
 const good = (r, tag) => { assert.equal(r.ok, true, r.error); assert.deepEqual(r.tag, tag); };
 const refused = (text, as) => { const r = parseTag(text, as); assert.equal(r.ok, false, `accepted: ${String(text).slice(0, 90)}`); assert.equal(typeof r.error, 'string'); assert.ok(r.error.length > 5); assert.equal('tag' in r, false); return r.error; };
 
-test('the closed lists: each network\'s banner sizes, ten placements, five page kinds, three automatic formats', () => {
+test('the closed lists: each network\'s banner sizes, the places, the page kinds, the automatic formats', () => {
   assert.deepEqual(AD_SIZES, { adsterra: ['160x300', '160x600', '300x250', '320x50', '468x60', '728x90'], adcash: ['120x600', '160x600', '250x250', '300x100', '300x250', '336x280', '468x60', '728x90'] });
   const ALL = [...AD_SIZES.adsterra, ...AD_SIZES.adcash];
-  assert.deepEqual(Object.keys(PLACEMENTS), ['postTop', 'postText', 'postEnd', 'postSide', 'homeTop', 'homeMid', 'listTop', 'listEnd', 'pageEnd', 'legalEnd']);
-  assert.deepEqual(PAGE_KINDS, ['post', 'home', 'listing', 'page', 'legal']);
-  assert.deepEqual(Object.keys(AUTO_SLOTS), ['socialBar', 'popunder', 'autotag']);
+  assert.deepEqual(Object.keys(PLACEMENTS), ['postTop', 'postText', 'postEnd', 'sideTop', 'sideMiddle', 'sideLow', 'sideEnd', 'homeTop', 'homeMid', 'listTop', 'listEnd', 'pageEnd', 'papersTop', 'papersEnd', 'legalEnd']);
+  assert.deepEqual(PAGE_KINDS, ['post', 'home', 'listing', 'page', 'papers', 'legal']);
+  assert.deepEqual(Object.keys(AUTO_SLOTS), ['socialBar', 'popunder', 'autotag', 'other']);
   for (const [name, p] of Object.entries(PLACEMENTS)) {
     assert.ok(PAGE_KINDS.includes(p.page), name);
     for (const s of [...p.phone, ...p.desktop]) assert.ok(ALL.includes(s), `${name} ${s}`);
     for (const s of p.phone) assert.ok(Number(s.split('x')[0]) <= 300 || s === '320x50', `${name}: nothing wider than 300 px on a phone, except 320x50`);
   }
-  assert.deepEqual(PLACEMENTS.postSide.phone, [], 'no sidebar ad on a phone');
   assert.deepEqual(PLACEMENTS.postTop.phone, ['320x50', '300x100'], 'the phone strip: Adsterra 320x50 or Adcash 300x100');
   assert.ok(PLACEMENTS.postTop.desktop.includes('728x90'));
   assert.ok(PLACEMENTS.postText.phone.includes('300x250') && PLACEMENTS.postText.desktop.includes('300x250'));
@@ -45,10 +44,10 @@ test('the closed lists: each network\'s banner sizes, ten placements, five page 
 test('the defaults: everything off, every placement listed, valid, no < or >, a fresh object each time', () => {
   const d = adsDefaults();
   assert.equal(d.on, false);
-  assert.deepEqual(d.pages, { post: false, home: false, listing: false, page: false, legal: false });
+  assert.deepEqual(d.pages, { post: false, home: false, listing: false, page: false, papers: false, legal: false });
   assert.deepEqual(Object.keys(d.units), Object.keys(PLACEMENTS));
   for (const u of Object.values(d.units)) assert.deepEqual(u, { phone: null, desktop: null });
-  assert.deepEqual(d.auto, { socialBar: { on: false, tag: null }, popunder: { on: false, tag: null }, autotag: { on: false, tag: null } });
+  assert.deepEqual(d.auto, { socialBar: { on: false, tag: null }, popunder: { on: false, tag: null }, autotag: { on: false, tag: null }, other: { on: false, tag: null } });
   assert.deepEqual(checkAds(d), { ok: true, errors: {} });
   assert.doesNotMatch(JSON.stringify(d), /[<>]/);
   assert.notEqual(adsDefaults(), d);
@@ -323,7 +322,6 @@ test('checkAds: every placement takes only the sizes that fit it on that screen'
       assert.equal(at(AN, place, device) === undefined, p.native && p[device].length > 0, `${place} ${device} native`);
     }
   }
-  assert.match(at(AB(300, 250), 'postSide', 'phone'), /nothing of this network can be shown here on a phone/);
   // the owner's choices: a phone top strip is 320x50 from Adsterra or 300x100 from Adcash; in the text 336x280 only on a desktop
   assert.equal(at(CB(300, 100), 'postTop', 'phone'), undefined);
   assert.match(at(CB(320, 50), 'postTop', 'phone'), /size must be one of 120x600/);
@@ -331,7 +329,7 @@ test('checkAds: every placement takes only the sizes that fit it on that screen'
   assert.match(at(AB(300, 100), 'postTop', 'phone'), /size must be one of 160x300/);
   assert.equal(at(CB(336, 280), 'postText', 'desktop'), undefined);
   assert.match(at(CB(336, 280), 'postText', 'phone'), /does not fit here/);
-  assert.equal(at(CB(120, 600), 'postSide', 'desktop'), undefined);
+  assert.equal(at(CB(120, 600), 'sideTop', 'desktop'), undefined);
   assert.equal(at(CB(250, 250), 'postText', 'phone'), undefined);
   assert.match(at(AB(728, 90), 'postTop', 'phone'), /does not fit here; use 320x50$/);
   assert.match(at(AN, 'postTop', 'desktop'), /native banner does not fit/);
@@ -436,7 +434,7 @@ test('the real tags can be stored as parsed, and the same Adsterra unit may stan
   d.units.homeMid = { phone: b300, desktop: b300 };
   d.units.listEnd = { phone: nat, desktop: nat };
   d.units.pageEnd = { phone: b300, desktop: b728 };
-  d.units.postSide = { phone: null, desktop: b160 };
+  d.units.sideTop = { phone: null, desktop: b160 };
   d.units.legalEnd = { phone: { ...parseTag(REAL.adcashBanner).tag, width: 300, height: 100 }, desktop: { ...parseTag(REAL.adcashBanner).tag, width: 336, height: 280 } };
   d.auto.socialBar = { on: true, tag: parseTag(REAL.socialBar, 'socialbar').tag };
   d.auto.popunder = { on: true, tag: parseTag(REAL.popunder, 'popunder').tag };

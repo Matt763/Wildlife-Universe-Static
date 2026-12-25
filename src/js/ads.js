@@ -20,7 +20,13 @@
      data-content-event    (optional) an event on document, fired after part of the page was swapped in place (new slots may be there)
      data-notice           (optional) this script shows the cookie notice itself; data-cookie-href and data-privacy-href are its links,
                            and any element with data-cookie-choices opens it again
-     data-auto-popunder, data-auto-socialbar, data-auto-autotag   (optional) the automatic formats this page runs */
+     data-auto-popunder, data-auto-socialbar, data-auto-autotag, data-auto-other   (optional) the automatic formats this page runs
+
+   An ad beside the text (class "ad-slot--side") stands in a column marked data-ads-column="<selector of the text>" with
+   data-ads-items="<selector of the column's own boxes>". While the column is beside the text the desktop unit is used, and only when the
+   column still has room for it next to the text, so an ad never makes a short page longer. When the column lies under the text (phones and
+   tablets) the phone unit is used and the ads stand between the column's boxes, one below the other, never nearer than half a screen to the
+   ad before it (then that one is left out, before anything of it is loaded). */
 (function () {
   'use strict';
   var win = window, doc = document;
@@ -35,6 +41,7 @@
   var DESKTOP = '(min-width: 800px)';
   var STEP_MS = 4000;   // the longest one slot may hold up the next
   var EMPTY_MS = 9000;  // a slot with nothing in it after this long is removed
+  var GAP = 24;         // the space between two boxes of the side column
   var SLACK = 40;       // a fixed banner may reach this far into the page gutters (320 px banner on a 320 px screen)
 
   /* ------------------------------------------------------------ the reader's choice */
@@ -73,11 +80,37 @@
     if (p[0] === 'adsterra' && p[1] === 'banner' && p.length === 6 && HOST.test(p[2]) && HEX.test(p[4]) && pathOk(p[3], p[4]) && SIZE.test(p[5])) return sized({ kind: 'adsterra-banner', host: p[2], path: p[3], key: p[4] }, p[5]);
     if (p[0] === 'adsterra' && p[1] === 'native' && p.length === 5 && HOST.test(p[2]) && HEX.test(p[4]) && pathOk(p[3], p[4])) return { kind: 'adsterra-native', host: p[2], path: p[3], key: p[4], w: 0, h: 0 };
     if (p[0] === 'adcash' && p[1] === 'banner' && p.length === 4 && /^[0-9]{4,12}$/.test(p[2]) && CASH_SIZE.test(p[3])) return sized({ kind: 'adcash-banner', zone: p[2] }, p[3]);
+    if (p[0] === 'other' && (p[1] === 'banner' || p[1] === 'native') && p.length === 4) {
+      var parts = partsOf(p[3]);
+      if (parts && p[1] === 'native' && !p[2]) return { kind: 'other', parts: parts, w: 0, h: 0 };
+      if (parts && p[1] === 'banner' && (SIZE.test(p[2]) || CASH_SIZE.test(p[2]))) return sized({ kind: 'other', parts: parts }, p[2]);
+    }
     return null;
+  }
+  // Another platform's tag, as parts: scripts and frames by their https address, empty boxes, and values for a queue. Read back from
+  // the attribute and checked again; no text of a program is ever among them, and none is ever run.
+  var SRC = /^https:\/\/((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24})(?:\/[A-Za-z0-9._~\/-]*)?(?:\?[A-Za-z0-9._~=&%+,:@\/-]*)?$/;
+  var ATTR = /^(?:id|class|data-[a-z0-9-]+|async|defer|type|charset|crossorigin|referrerpolicy|fetchpriority|width|height|scrolling|frameborder|marginwidth|marginheight|title|name|loading)$/;
+  function partsOf(text) {
+    var list;
+    try { list = JSON.parse(win.atob(String(text).replace(/-/g, '+').replace(/_/g, '/'))); } catch (e) { return null; }
+    if (!Array.isArray(list) || !list.length || list.length > 6) return null;
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      if (!p || typeof p !== 'object') return null;
+      if (p.el === 'push') {
+        if (!/^[A-Za-z][A-Za-z0-9_]{2,39}$/.test(p.list) || !p.value || typeof p.value !== 'object') return null;
+        continue;
+      }
+      if (p.el === 'script' || p.el === 'iframe') { if (!SRC.test(p.src)) return null; } else if (p.el !== 'div' && p.el !== 'ins') return null;
+      for (var k in p.attrs) if (!ATTR.test(k) || typeof p.attrs[k] !== 'string') return null;
+    }
+    return list;
   }
   function autoOf(name, spec) {
     var p = String(spec || '').split(':');
     if (p[0] === 'adsterra' && p.length === 4 && HOST.test(p[2]) && pathOk(p[3]) && ((name === 'popunder' && p[1] === 'popunder') || (name === 'socialbar' && p[1] === 'socialbar'))) return { net: 'adsterra', format: p[1], host: p[2], path: p[3] };
+    if (p[0] === 'other' && name === 'other' && p[1] === 'page' && p.length === 4) { var parts = partsOf(p[3]); return parts ? { net: 'other', format: 'page', parts: parts } : null; }
     if (p[0] !== 'adcash') return null;
     if (name === 'autotag' && p[1] === 'autotag' && p.length === 3 && /^[a-z0-9]{10}$/.test(p[2])) return { net: 'adcash', format: 'autotag', zone: p[2] };
     if (name === 'popunder' && p[1] === 'pop' && p.length === 3 && /^[0-9]{4,12}$/.test(p[2])) return { net: 'adcash', format: 'pop', zone: p[2] };
@@ -116,6 +149,36 @@
     setTimeout(function () { settle(false); }, EMPTY_MS);
   }
 
+  // Builds the parts of another platform's tag in `box`, in their order. The boxes it made are returned, to see later whether they were filled.
+  function build(box, parts, onload, onerror) {
+    var made = [], i, k, waiting = 0;
+    // a box with an id may stand on a page only once: a second one would take the first one's ad
+    for (i = 0; i < parts.length; i++) if (parts[i].attrs && parts[i].attrs.id && doc.getElementById(parts[i].attrs.id)) return null;
+    for (i = 0; i < parts.length; i++) if (parts[i].el === 'script' || parts[i].el === 'iframe') waiting += 1;
+    var one = function () { waiting -= 1; if (waiting === 0 && onload) onload(); };
+    for (i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (p.el === 'push') {
+        // (window.LIST = window.LIST || []).push(VALUE), without ever writing over something the browser owns
+        if (win[p.list] === undefined) win[p.list] = [];
+        if (win[p.list] && typeof win[p.list].push === 'function') win[p.list].push(p.value);
+        continue;
+      }
+      var n = doc.createElement(p.el);
+      for (k in p.attrs) if (Object.prototype.hasOwnProperty.call(p.attrs, k)) n.setAttribute(k, p.attrs[k]);
+      if (p.el === 'script' || p.el === 'iframe') {
+        if (p.el === 'script' && !('async' in p.attrs)) n.async = false; // keep the platform's order
+        if (p.el === 'iframe' && !p.attrs.title) n.setAttribute('title', 'Advertisement');
+        n.onload = one;
+        n.onerror = onerror || null;
+        n.src = p.src;
+      }
+      if (p.el !== 'script') made.push(n);
+      box.appendChild(n);
+    }
+    return made;
+  }
+
   /* ------------------------------------------------------------ slots */
   var queue = [], running = false, stopped = false, started = false, boxes = 0;
 
@@ -128,13 +191,38 @@
     var screen = doc.documentElement ? doc.documentElement.clientWidth : 0;
     return (!room || unit.w <= room + SLACK) && (!screen || unit.w <= screen);
   }
-  // the phone unit or the desktop unit, by the width of the screen; a desktop unit that does not fit its column gives way to the phone unit
+  // the column an ad beside the text stands in, the text itself, and whether the two really are side by side on this screen
+  function beside(slot) {
+    if (!slot.classList.contains('ad-slot--side') || !slot.closest) return null;
+    var col = slot.closest('[data-ads-column]');
+    var text = col ? doc.querySelector(col.getAttribute('data-ads-column')) : null;
+    if (!text) return null;
+    var c = col.getBoundingClientRect(), t = text.getBoundingClientRect();
+    return { col: col, height: t.height, now: c.left >= t.right || c.right <= t.left };
+  }
+  // room for one more ad next to the text: its height, less the column's own boxes and the ads already there
+  function hasRoom(at, unit) {
+    var items = at.col.querySelectorAll(at.col.getAttribute('data-ads-items') || '[data-ads-slot]');
+    var taken = 0, seen = [], i, ads = at.col.querySelectorAll('[data-ads-slot]');
+    for (i = 0; i < items.length; i++) { seen.push(items[i]); if (items[i].offsetHeight) taken += items[i].offsetHeight + GAP; }
+    for (i = 0; i < ads.length; i++) if (seen.indexOf(ads[i]) < 0 && ads[i].offsetHeight) taken += ads[i].offsetHeight + GAP;
+    return at.height - taken >= unit.h + 2 * GAP;
+  }
+  // less than half a screen below the ad before it
+  function tooNear(slot) {
+    var all = doc.querySelectorAll('[data-ads-slot]'), before = null, i;
+    for (i = 0; i < all.length && all[i] !== slot; i++) if (!all[i].hidden) before = all[i];
+    return !!before && slot.getBoundingClientRect().top - before.getBoundingClientRect().bottom < win.innerHeight / 2;
+  }
+  // the phone unit or the desktop unit, by the width of the screen (beside the text: by where the column stands); a desktop unit that
+  // does not fit its column gives way to the phone unit
   function choose(slot) {
-    var wide = !!(win.matchMedia && win.matchMedia(DESKTOP).matches);
+    var at = beside(slot);
+    var wide = at ? at.now : !!(win.matchMedia && win.matchMedia(DESKTOP).matches);
     var first = unitOf(slot.getAttribute(wide ? 'data-desktop' : 'data-phone'));
     if (!first) return null;
     if (fits(first, slot)) return first;
-    var small = wide ? unitOf(slot.getAttribute('data-phone')) : null;
+    var small = wide && !at ? unitOf(slot.getAttribute('data-phone')) : null;
     return small && fits(small, slot) ? small : null;
   }
   function hasAd(box, unit) {
@@ -142,12 +230,19 @@
       var c = doc.getElementById('container-' + unit.key);
       return !!(c && c.children.length);
     }
-    for (var i = 0; i < box.children.length; i++) if (box.children[i].tagName !== 'SCRIPT') return true;
+    var own = unit.made || [], i;
+    for (i = 0; i < own.length; i++) if (own[i].tagName === 'IFRAME' ? unit.loaded : own[i].children.length) return true;
+    for (i = 0; i < box.children.length; i++) if (box.children[i].tagName !== 'SCRIPT' && own.indexOf(box.children[i]) < 0) return true;
     return false;
   }
+  // Adsterra's banner script reads window.atOptions when it runs, however late it arrives: until it has answered no other Adsterra
+  // banner may set them. The other networks' ads go on in the meantime.
+  var sterraBusy = false;
   function next() {
     if (running || stopped) return;
-    var job = queue.shift();
+    var n = 0;
+    while (sterraBusy && n < queue.length && queue[n].sterra) n += 1;
+    var job = queue.splice(n, 1)[0];
     if (!job) return;
     running = true;
     var done = false;
@@ -158,9 +253,12 @@
   function fill(slot, unit, finish) {
     var box = slot.lastElementChild;
     if (!box || !slot.parentNode) { finish(); return; }
+    var at = beside(slot);
+    if (at && at.now && !hasRoom(at, unit)) { drop(slot); finish(); return; }
     slot.hidden = false;
     slot.classList.add('is-loading');
     if (unit.w) { box.style.width = unit.w + 'px'; box.style.minHeight = unit.h + 'px'; }
+    if (at && !at.now && tooNear(slot)) { drop(slot); finish(); return; }
     var fail = function () { drop(slot); finish(); };
     // the label appears with the ad; a slot that is still empty after EMPTY_MS goes away
     var waited = 0;
@@ -178,7 +276,9 @@
       // <script data-cfasync="false" src="https://HOST/PATH"></script>
       // The same unit may stand in several slots of a page (Adsterra gives one unit per size): each gets its own options and its own script.
       win.atOptions = { 'key': unit.key, 'format': 'iframe', 'height': unit.h, 'width': unit.w, 'params': {} };
-      addScript(box, 'https://' + unit.host + '/' + unit.path, STERRA, shown, fail);
+      sterraBusy = true;
+      var free = function (then) { return function () { sterraBusy = false; then(); next(); }; };
+      addScript(box, 'https://' + unit.host + '/' + unit.path, STERRA, free(shown), free(fail));
     } else if (unit.kind === 'adsterra-native') {
       // <script async fetchpriority="high" data-cfasync="false" src="https://HOST/PATH"></script><div id="container-KEY"></div>
       if (doc.getElementById('container-' + unit.key)) { fail(); return; } // the same native unit is already on this page
@@ -186,6 +286,9 @@
       var holder = doc.createElement('div');
       holder.id = 'container-' + unit.key;
       box.appendChild(holder);
+    } else if (unit.kind === 'other') {
+      unit.made = build(box, unit.parts, function () { unit.loaded = true; shown(); }, fail);
+      if (!unit.made) fail();
     } else {
       // aclib.runBanner({ zoneId: 'ZONE', renderIn: '#element' })
       withAclib(function (ok) {
@@ -197,7 +300,9 @@
     }
   }
   function enqueue(slot, unit) {
-    queue.push(function (finish) { fill(slot, unit, finish); });
+    var job = function (finish) { fill(slot, unit, finish); };
+    job.sterra = unit.kind === 'adsterra-banner';
+    queue.push(job);
     next();
   }
   // Every slot of the page that has not been taken yet joins the queue, in the order of the page. None waits for the reader to
@@ -217,7 +322,7 @@
 
   /* ------------------------------------------------------------ automatic formats (one of each a page) */
   function runAuto() {
-    var names = ['popunder', 'socialbar', 'autotag'];
+    var names = ['popunder', 'socialbar', 'autotag', 'other'];
     for (var i = 0; i < names.length; i++) {
       (function (name) {
         var a = autoOf(name, me.getAttribute('data-auto-' + name));
@@ -227,6 +332,7 @@
           addScript(a.format === 'popunder' ? doc.head : doc.body, 'https://' + a.host + '/' + a.path, STERRA);
           return;
         }
+        if (a.net === 'other') { build(doc.body, a.parts); return; }
         withAclib(function (ok) {
           if (!ok || stopped) return;
           try {

@@ -3,7 +3,7 @@
 // other articles on the site. Nothing is invented. Which section a card belongs to is decided here; where it ends up on screen is decided
 // in the browser (src/js/reader.js), which gives every card a stretch of the column beside its section so that the panel is exactly
 // as tall as the article and each card stays in view while you read the part it belongs to.
-import { html, attr } from '../lib/html.mjs';
+import { html, attr, raw } from '../lib/html.mjs';
 import { site, cover, fmtDate, dayOf, posts, hasStatus, habitats, mammalHabitat, herpHabitat, IUCN_ORDER } from '../lib/data.mjs';
 import { icon, plateFor } from './components.mjs';
 
@@ -171,7 +171,35 @@ const followCard = () => html`<h2 class="rmod__title" id="rc-follow">Follow</h2>
 
 // ---------- the whole panel ----------
 // items: the article's sections [{ id, text }]; pool: other articles to suggest, best first
-export function railArea({ p, body, items, cat, label, status, updated, pool, url }) {
+// ads: the ads manager's spots in this panel, [{ spot, slot }] (src/lib/ads.mjs sideSlots), [] while there are none. On phones and tablets only
+// the rank 1 cards show, one below the other, so each ad has a rank 1 card of its own above it: no two ads ever stand together there.
+const AD_AT = { top: 0, middle: 0.45, low: 0.75, end: 1 };
+function withAds(ordered, ads, n) {
+  if (!ads.length) return ordered;
+  const core = ordered.flatMap((c, i) => (c.rank === 1 ? [i] : []));
+  const last = core.length - 1;
+  const part = (c) => c.at / Math.max(n - 1, 1);
+  const hosts = { top: 0, end: last };
+  const upTo = (f) => core.reduce((best, at, k) => (part(ordered[at]) <= f ? k : best), 0);
+  hosts.middle = Math.max(1, Math.min(last - 2, upTo(AD_AT.middle)));
+  hosts.low = Math.max(hosts.middle + 1, Math.min(last - 1, upTo(AD_AT.low)));
+  const after = new Map(); // index of the card an ad follows -> the ad (a panel with only three core cards has no "low": "end" takes the card)
+  for (const a of ads) {
+    let at = core[hosts[a.spot]];
+    // on a large display the rank 2 cards between two core cards show too: the ad moves down past those of the sections above it
+    if (a.spot !== 'top') while (at + 1 < ordered.length && ordered[at + 1].rank !== 1 && part(ordered[at + 1]) <= AD_AT[a.spot]) at++;
+    after.set(at, a);
+  }
+  const out = [];
+  ordered.forEach((c, i) => {
+    out.push(c);
+    const a = after.get(i);
+    if (a) out.push({ kind: 'ad', slot: a.slot, at: a.spot === 'top' ? -1 : Math.max(c.at, Math.round(AD_AT[a.spot] * Math.max(n - 1, 0))) });
+  });
+  return out;
+}
+
+export function railArea({ p, body, items, cat, label, status, updated, pool, url, ads = [] }) {
   const n = items.length;
   const find = (re) => items.findIndex((t) => re.test(t.text));
   const slot = (re, frac) => { const i = re ? find(re) : -1; return i >= 0 ? i : Math.round(frac * Math.max(n - 1, 0)); };
@@ -237,7 +265,9 @@ export function railArea({ p, body, items, cat, label, status, updated, pool, ur
 
   // document order = section order (the order the browser lines them up in); ties keep the order above
   const ordered = cards.map((c, i) => ({ ...c, i })).sort((a, b) => a.at - b.at || a.i - b.i);
-  return html`<aside class="reader__rail" aria-label="More from ${site.name}" data-rail>
-    <div class="rcards" data-cards>${ordered.map((c, i) => html`<section class="rmod rcard${c.cls ? ' ' + c.cls : ''}" style="--i:${i}" data-card data-kind="${c.kind}" data-rank="${c.rank}" data-pin="${c.pin}"${attr('data-anchor', c.at >= 0 ? items[Math.min(c.at, n - 1)]?.id : '')} aria-labelledby="rc-${c.kind}">${c.inner}</section>`)}</div>
+  // data-ads-column: the browser side of the ads manager (src/js/ads.js) asks whether this panel stands beside the text and still has room
+  let k = 0;
+  return html`<aside class="reader__rail" aria-label="More from ${site.name}" data-rail${ads.length ? raw(' data-ads-column=".reader__main" data-ads-items="[data-card]"') : ''}>
+    <div class="rcards" data-cards>${withAds(ordered, ads, n).map((c) => (c.slot ? html`<div class="rad" data-ad-lane${attr('data-anchor', c.at >= 0 ? items[Math.min(c.at, n - 1)]?.id : '')}><div class="rad__stick">${c.slot}</div></div>` : html`<section class="rmod rcard${c.cls ? ' ' + c.cls : ''}" style="--i:${k++}" data-card data-kind="${c.kind}" data-rank="${c.rank}" data-pin="${c.pin}"${attr('data-anchor', c.at >= 0 ? items[Math.min(c.at, n - 1)]?.id : '')} aria-labelledby="rc-${c.kind}">${c.inner}</section>`))}</div>
   </aside>`;
 }

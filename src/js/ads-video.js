@@ -34,6 +34,7 @@
   var TAG_MS = 4000;     // the tag and all its wrappers
   var META_MS = 2000;    // waiting to learn how long the reader's video is
   var FRAME_MS = 8000;   // the advert's first picture
+  var STALL_S = 8;       // seconds an advert may stand still before the reader's own video starts
   var WRAPPERS = 5;
   var LONG_AD = 31;      // seconds: a longer advert must be skippable ...
   var LONG_SKIP = 5;     // ... by this second
@@ -322,6 +323,16 @@
         skipAt = at;
         live.textContent = 'Advertisement. Your video starts after it.';
         tick();
+        watch();
+      };
+      // a connection that stalls sends no error: an advert that stands still, and was not paused, gives way to the reader's video
+      var still = 0, stood = -1;
+      var watch = function () {
+        if (phase !== 'ad') return;
+        still = !video.paused && video.currentTime === stood ? still + 1 : 0;
+        stood = video.currentTime;
+        if (still >= STALL_S) { giveUp(402); return; }
+        later(watch, 1000);
       };
       var tick = function () {
         if (phase !== 'ad' || !started) return;

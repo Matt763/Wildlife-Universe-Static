@@ -11,11 +11,11 @@ import { homePage } from '../../src/templates/home.mjs';
 import { categoryPages, labelPages, latestPages, redListPages, searchPage } from '../../src/templates/listing.mjs';
 import { articlePage } from '../../src/templates/article.mjs';
 import { staticPages, notFoundPage, newsletterPage } from '../../src/templates/static.mjs';
-import { adsDefaults, checkAds, parseTag, PAGE_KINDS } from '../../src/lib/ads-config.mjs';
-import { inTextCount, topBlocks } from '../../src/lib/ads-render.mjs';
+import { adsDefaults, checkAds, checkForSite, inTextCount, parseTag, PAGE_KINDS, SITE_PAGES } from '../../src/lib/ads-config.mjs';
+import { topBlocks } from '../../src/lib/ads-render.mjs';
 import { CONSENT_KEY, VIDEO_VISIT_KEY, VIDEO_LAST_KEY } from '../../src/lib/ads.mjs';
 import { postVideos } from '../../src/lib/post-video.mjs';
-import { fullSetting, KEY, HOST, REAL } from './fixtures/ads-setting.mjs';
+import { fullSetting, KEY, HOST, OTHER, REAL } from './fixtures/ads-setting.mjs';
 
 const COMMITTED = JSON.parse(readFileSync(join(ROOT, 'content', 'site.json'), 'utf8')).ads;
 const cat = categories.find((c) => c.count > 30);
@@ -44,6 +44,7 @@ function sample(ads) {
 const built = (h) => h.split('\n').map((l) => l.trim()).filter(Boolean).join('\n');
 const slotsOf = (h) => [...h.matchAll(/data-ads-slot="([A-Za-z]+)"/g)].map((m) => m[1]);
 const SLOT = /<div class="ad-slot[^>]*hidden><span class="ad-slot__label">Advertisements<\/span><div class="ad-slot__box"><\/div><\/div>/g;
+const AD_LANE = /<div class="rad" data-ad-lane[^>]*><div class="rad__stick">[\s\S]*?<\/div><\/div><\/div><\/div>/g;
 const LINK = '<link rel="stylesheet" href="__ADSCSS__">';
 const SCRIPT = /<script src="__ADSJS__" defer data-consent-key="wu-cookie-consent" data-notice data-cookie-href="\/legal\/cookies\/" data-privacy-href="\/legal\/privacy\/"[^>]*><\/script>/;
 const NO_AD = /Adsterra|Adcash|ad-slot|__ADS|data-ads-slot|data-cookie-choices|wu-cookie-consent|highperformanceformat|acscdn/;
@@ -54,6 +55,7 @@ const ON = sample(fullSetting());
 test('the committed setting is valid and has everything off', () => {
   assert.deepEqual(COMMITTED, adsDefaults());
   assert.equal(checkAds(COMMITTED).ok, true);
+  assert.deepEqual(checkForSite(COMMITTED, 'wildlife'), {});
 });
 
 test('off: every page is byte for byte what it is without the ads manager, whatever is stored under the switches', () => {
@@ -70,19 +72,19 @@ test('off: every page is byte for byte what it is without the ads manager, whate
 
 test('on: each kind of page carries its own slots and nothing else changes on it but one stylesheet, one script and honest text', () => {
   const want = {
-    home: ['homeTop', 'homeMid', 'homeMid'], category: ['listTop', 'listEnd'], categoryPage2: ['listTop', 'listEnd'], label: ['listTop', 'listEnd'], latest: ['listTop', 'listEnd'],
+    home: ['homeTop', 'homeMid', 'homeMid', 'homeMid'], category: ['listTop', 'listEnd'], categoryPage2: ['listTop', 'listEnd'], label: ['listTop', 'listEnd'], latest: ['listTop', 'listEnd'],
     about: ['pageEnd'], team: ['pageEnd'], credits: ['pageEnd'], privacy: ['legalEnd'], cookies: ['legalEnd'], terms: ['legalEnd'],
   };
   for (const [k, names] of Object.entries(want)) assert.deepEqual(slotsOf(ON[k]), names, k);
   const post = slotsOf(ON.post);
   assert.equal(post[0], 'postTop');
-  assert.equal(post[post.length - 1], 'postEnd');
-  const inText = post.slice(1, -1);
+  const end = post.indexOf('postEnd');
+  const inText = post.slice(1, end);
   assert.ok(inText.length >= 5 && inText.length <= 8 && inText.every((n) => n === 'postText'), `a long article carries five to eight in-text ads, got ${inText.length}`);
-  assert.equal(post.includes('postSide'), false, 'the side panel is laid out by reader.js: no slot there on this site');
-  assert.ok(slotsOf(ON.home).length <= 3, 'at most three on the home page');
+  assert.deepEqual(post.slice(end + 1), ['sideTop', 'sideEnd'], 'the side panel after the text');
+  assert.ok(slotsOf(ON.home).length <= 4, 'at most four on the home page');
   // with the slots, the stylesheet link, the script and the footer link taken away, a page without legal wording is the off page
-  const strip = (h) => built(h.replace(SLOT, '').replace(LINK, '').replace(SCRIPT, '').replace('<li><a href="/legal/cookies/#choice" data-cookie-choices>Cookie choices</a></li>', ''));
+  const strip = (h) => built(h.replace(AD_LANE, '').replace(' data-ads-column=".reader__main" data-ads-items="[data-card]"', '').replace(SLOT, '').replace(LINK, '').replace(SCRIPT, '').replace('<li><a href="/legal/cookies/#choice" data-cookie-choices>Cookie choices</a></li>', ''));
   for (const k of ['home', 'post', 'category', 'categoryPage2', 'label', 'latest', 'team', 'credits', 'terms']) assert.equal(strip(ON[k]), built(OFF[k]), k);
   for (const k of Object.keys(KIND)) {
     assert.equal(ON[k].split(LINK).length, 2, `${k}: the stylesheet once`);
@@ -133,8 +135,8 @@ test('in-text ads stand between paragraphs of the article, never inside or besid
   const blocks = topBlocks(body);
   const isAd = (b) => body.slice(b.start, b.end).startsWith('<div class="ad-slot');
   const ads = blocks.map((b, i) => (isAd(b) ? i : -1)).filter((i) => i >= 0);
-  assert.equal(ads.length, slotsOf(ON.post).length - 2);
-  assert.equal(ads.length, Math.min(8, inTextCount(blocks.filter((b) => !isAd(b)).reduce((n, b) => n + b.words, 0))), 'as many as the length of the text allows');
+  assert.equal(ads.length, slotsOf(ON.post).filter((n) => n === 'postText').length);
+  assert.equal(ads.length, inTextCount(blocks.filter((b) => !isAd(b)).reduce((n, b) => n + b.words, 0), 'more'), 'as many as the length of the text allows');
   for (const i of ads) {
     assert.equal(blocks[i - 1].kind, 'p', 'a paragraph before');
     assert.ok(blocks[i + 1], 'never the last thing in the article');
@@ -243,7 +245,7 @@ test('nothing printed for an ad can break out of its attribute: the page carries
 
 test('the owner\'s real units: stored as parsed, printed as fields, and the same unit may repeat down an article', () => {
   const s = adsDefaults();
-  s.on = true; s.pages.post = true;
+  s.on = true; s.pages.post = true; s.layout = 'manual'; s.amount = 'more';
   const b300 = parseTag(REAL.bannerOf(...REAL.others[1])).tag;
   s.units.postTop = { phone: parseTag(REAL.banner).tag, desktop: parseTag(REAL.bannerOf(...REAL.others[0])).tag };
   s.units.postText = { phone: b300, desktop: b300 };
@@ -446,4 +448,61 @@ test('the build writes the video files only when a page asks for them, and the a
   assert.match(css, /\.ad-video__skip \{[^}]*cursor: pointer/);
   assert.match(css, /\.ad-video__wait, \.ad-video__skip \{[^}]*min-height: 44px/);
   assert.match(css, /@media print \{ \.ad-video \{ display: none !important; \} \}/);
+});
+
+/* ------------------------------------------------------------------ the automatic layout and the side panel */
+const pooled = (over = {}) => { const s = { ...adsDefaults(), on: true, pool: [parseTag(REAL.banner).tag, ...REAL.others.map((o) => parseTag(REAL.bannerOf(...o)).tag), { ...parseTag(REAL.adcashBanner).tag, width: 300, height: 250 }], ...over }; for (const k of SITE_PAGES.wildlife) s.pages[k] = true; return s; };
+const panelOf = (h) => h.match(/<aside class="reader__rail"[\s\S]*?<\/aside>/)[0];
+// what a phone shows of the panel: the core cards (rank 1) and the ads, in page order
+const onPhone = (h) => [...panelOf(h).matchAll(/data-kind="([a-z0-9]+)" data-rank="1"|data-ads-slot="(side[A-Z][a-z]+)"/g)].map((m) => m[2] || m[1]);
+
+test('automatic: five ads added once are enough for every page of the site', () => {
+  const got = sample(pooled());
+  const post = slotsOf(got.post);
+  assert.equal(post[0], 'postTop');
+  assert.deepEqual(post.slice(post.indexOf('postEnd')), ['postEnd', 'sideTop', 'sideMiddle', 'sideEnd']);
+  assert.deepEqual(slotsOf(got.home), ['homeTop', 'homeMid', 'homeMid']);
+  for (const k of ['category', 'categoryPage2', 'label', 'latest']) assert.deepEqual(slotsOf(got[k]), ['listTop', 'listEnd'], k);
+  assert.deepEqual([slotsOf(got.about), slotsOf(got.privacy)], [['pageEnd'], ['legalEnd']]);
+  for (const k of NEVER) assert.deepEqual(slotsOf(got[k]), [], k);
+});
+
+test('side panel: on every article, each ad follows a core card, so no two ads stand together on a phone', () => {
+  const all = ['top', 'middle', 'low', 'end'];
+  const before = site.ads;
+  site.ads = pooled({ side: { phone: all, desktop: all } });
+  try {
+    for (const p of posts) {
+      const shown = onPhone(articlePage(p).html);
+      // four ads need four core cards; the few articles with three carry three
+      const core = shown.filter((x) => !/^side/.test(x)).length;
+      assert.deepEqual(shown.filter((x) => /^side/.test(x)), core > 3 ? ['sideTop', 'sideMiddle', 'sideLow', 'sideEnd'] : ['sideTop', 'sideMiddle', 'sideEnd'], p.slug);
+      shown.forEach((x, i) => { if (/^side/.test(x)) assert.ok(i > 0 && !/^side/.test(shown[i - 1]), `${p.slug}: ${shown.join(' ')}`); });
+    }
+    site.ads = pooled({ side: { phone: ['low'], desktop: [] } });
+    const one = panelOf(articlePage(longPost).html);
+    assert.equal((one.match(/data-ad-lane/g) || []).length, 1);
+    assert.match(one, /data-ads-column="\.reader__main" data-ads-items="\[data-card\]"/);
+    site.ads = pooled({ side: { phone: [], desktop: [] } });
+    assert.doesNotMatch(panelOf(articlePage(longPost).html), /data-ad-lane|data-ads-column/);
+  } finally { site.ads = before; }
+});
+
+test('reader.js never moves an ad: only cards are put back, and the panel is laid out again when an ad appears', () => {
+  const src = readFileSync(join(ROOT, 'src', 'js', 'reader.js'), 'utf8');
+  assert.match(src, /if \(!ads\.includes\(order\[i\]\)\) stack\.insertBefore\(order\[i\], next\)/);
+  assert.match(src, /if \(!u\.ad\) \{\s*u\.cards\.forEach\(\(it\) => holder\.append\(it\.c\)\);/);
+  assert.match(src, /\$\$\('\[data-ads-slot\]', stack\)\.forEach\(\(s\) => seen\.observe\(s\)\)/);
+});
+
+test('another platform: named in the legal text without a link the site does not have, and its site check line on every page', () => {
+  const got = sample(pooled({ pool: [...pooled().pool, OTHER(320, 50, 'A-ADS')], verify: [{ name: 'monetag', content: 'a1b2c3d4e5' }] }));
+  const text = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  assert.match(text(got.privacy), /Adsterra, Adcash and A-ADS/);
+  assert.match(text(got.privacy), /the privacy policy on A-ADS's own website/);
+  assert.doesNotMatch(got.privacy, /href="(?:undefined|null)?"/);
+  for (const [k, h] of Object.entries(sample({ ...adsDefaults(), verify: [{ name: 'monetag', content: 'a1b2c3d4e5' }] }))) {
+    assert.equal(h.split('<meta name="monetag" content="a1b2c3d4e5">').length, 2, k);
+    assert.equal(built(h.replace(/\n?<meta name="monetag"[^>]*>/, '')), built(OFF[k]), k);
+  }
 });

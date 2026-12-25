@@ -693,3 +693,26 @@ test('the script itself: one element, no markup strings, no scripts added, and c
   none.run();
   assert.equal(none.window.__adsVideo, undefined);
 });
+
+test('an advert that stands still for eight seconds gives way to the video; one the reader paused does not', async () => {
+  const b = browser({ answers: { [TAG]: inline() } });
+  const v = new b.Video();
+  b.run();
+  await toAdvert(b, v);
+  v.at(2);
+  b.tick(5000);
+  v.at(3);
+  b.tick(7000);
+  assert.equal(v.attrs.src, AD_FILE, 'a short wait is no stall');
+  b.tick(3000);
+  assert.ok(b.pixels.some((p) => /error\?c=402/.test(p)));
+  playsContent(v);
+  const c = browser({ answers: { [TAG]: inline() } });
+  const w = new c.Video();
+  c.run();
+  await toAdvert(c, w);
+  w.at(2);
+  w.pause();
+  c.tick(60000);
+  assert.equal(w.attrs.src, AD_FILE);
+});

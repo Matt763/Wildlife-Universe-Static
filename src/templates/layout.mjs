@@ -1,7 +1,7 @@
 import { html, raw, esc, attr } from '../lib/html.mjs';
 import { site, absolute, images } from '../lib/data.mjs';
 import { sideRail, header, menu, footer, cutFor, cutSrcset, BIRD_SIZES } from './components.mjs';
-import { adsHead, adsScript } from '../lib/ads.mjs';
+import { adsHead, adsScript, adsVerify } from '../lib/ads.mjs';
 
 export const assetPaths = { css: '/assets/site.css', js: '/assets/site.js' };
 
@@ -118,7 +118,7 @@ ${preloadImg ? html`<link rel="preload" as="image"${preloadImg.type ? raw(` type
 ${preloadExtra}
 <script>document.documentElement.className="js";try{var t=localStorage.getItem("wu-theme");document.documentElement.dataset.theme=t==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}try{var n=navigator.connection;if(n&&(n.saveData||/(^|-)2g$/.test(n.effectiveType||"")))document.documentElement.classList.add("lite")}catch(e){}</script>
 ${preconnect.map((h) => html`<link rel="preconnect" href="${h}">`)}
-<link rel="stylesheet" href="__CSS__">${adsHead(ads, path)}
+<link rel="stylesheet" href="__CSS__">${adsHead(ads, path)}${adsVerify()}
 ${rail || home ? raw('<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style><script>addEventListener("pagereveal",function(e){if(e.viewTransition)document.documentElement.classList.add("vt-in")})</script>') : ''}
 ${jsonld.map(ldJson)}
 </head>

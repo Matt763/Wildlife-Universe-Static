@@ -304,7 +304,7 @@ export function homePage() {
   ${railSection({ id: 'animals', eyebrow: 'Animal kingdom', title: 'Explore latest animals', items: mixed(postsIn('animals'), 14), link: { href: '/animals/', label: 'All animals' } })}
   ${popular()}
   ${spotlight()}
-  ${adSlot(ad, 'homeMid')}
+  ${adSlot(ad, 'homeMid', 0)}
   ${insectPosts.length ? railSection({ id: 'insects', eyebrow: 'Insect world', title: 'Explore latest insects', items: mixed(insectPosts, 14), link: { href: '/insects/', label: 'All insects' } }) : ''}
   <section class="section" id="plants"><div class="wrap">
     ${sectionHead({ eyebrow: 'Flora', title: 'Latest plants', link: { href: '/plants/', label: 'All plants' } })}
@@ -316,11 +316,12 @@ export function homePage() {
     ${sectionHead({ eyebrow: 'Browse', title: 'Explore our categories' })}
     <div class="cat-grid">${categories.map((c) => html`<a class="cat-card" href="${c.url}" style="--accent-c:${noGold(c.info.accent)}"><picture><img src="/img/${c.info.image}-card-800.webp" srcset="/img/${c.info.image}-card-480.webp 480w, /img/${c.info.image}-card-800.webp 800w" sizes="(min-width: 1000px) 33vw, 94vw" alt="" width="800" height="500" loading="lazy" decoding="async"></picture><span class="cat-card__body"><span class="cat-card__name">${c.name}</span><span class="cat-card__text">${c.info.cardText}</span><span class="cat-card__count">${c.count} articles</span></span></a>`)}</div>
   </div></section>
-  ${adSlot(ad, 'homeMid')}
+  ${adSlot(ad, 'homeMid', 1)}
   ${howWhy.length >= 3 ? cardSection({ id: 'insights', eyebrow: 'Insights', title: 'Why & how', items: latest(howWhy, 4), alt: true, link: { href: '/posts/why-questions/', label: 'All questions' } }) : ''}
   ${railSection({ id: 'invertebrates', eyebrow: 'Invertebrate realm', title: 'Explore latest invertebrates', items: mixed(invertebratePosts, 14), link: { href: '/invertebrates/', label: 'All invertebrates' }, alt: true })}
   ${shortsSection()}
   ${pagedSection({ id: 'tourism', eyebrow: 'Travel', title: 'Latest tourism', list: postsIn('posts', 'tourism'), link: { href: '/posts/tourism/', label: 'All travel guides' }, alt: true, label: 'Travel guides' })}
+  ${adSlot(ad, 'homeMid', 2)}
   ${docSection()}
   ${booksSection()}
   ${pagedSection({ id: 'conservation', eyebrow: 'Protecting wildlife', title: 'Latest conservation', list: postsIn('posts', 'conservation'), link: { href: '/posts/conservation/', label: 'All conservation stories' }, label: 'Stories' })}

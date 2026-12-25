@@ -1,4 +1,4 @@
-// The ads manager on this site: the "ads" key of content/site.json (Adsterra and Adcash; written by the admin app).
+// The ads manager on this site: the "ads" key of content/site.json (Adsterra, Adcash and any other platform the owner adds; written by the admin app).
 // The rules and the checks are the shared files ads-config.mjs and ads-render.mjs, the browser side is src/js/ads.js; all three
 // are byte-identical copies of the Mayobe Bros site's files (tools/tests/ads-shared.json pins them).
 //
@@ -6,7 +6,8 @@
 // The setting is read when a page is made, not when this file loads, so a test can change site.ads between two pages.
 import { site } from './data.mjs';
 import { raw } from './html.mjs';
-import { adsPlan, adNetworks, videoAdsOn } from './ads-render.mjs';
+import { adsPlan, adNetworks, videoAdsOn, verifyMeta, NO_AUTO } from './ads-render.mjs';
+import { SIDE_SPOTS, SIDE_PLACES } from './ads-config.mjs';
 
 // The reader's answer to the cookie notice: 'accepted' or 'rejected', in local storage.
 export const CONSENT_KEY = 'wu-cookie-consent';
@@ -25,12 +26,17 @@ const NOTICE_PAGES = [COOKIE_PAGE, PRIVACY_PAGE];
 export const adNetworkNames = () => adNetworks(site.ads);
 export const adsLive = () => adNetworkNames().length > 0;
 export const videoAdsLive = () => videoAdsOn(site.ads);
-export const autoFormatsOn = () => adsLive() && Object.values(site.ads.auto).some((a) => a && a.on === true && a.tag);
+export const autoFormatsOn = () => adsLive() && Object.values(site.ads.auto).some((a) => a && a.on === true && a.tag) && Object.entries(site.ads.pages).some(([k, on]) => on && !NO_AUTO.includes(k));
+
+// The lines a platform asks for in the head of every page to see that the site is ours ("site check"), also while ads are off.
+export const adsVerify = () => raw(verifyMeta(site.ads));
 
 // One page's plan. kind is 'post', 'home', 'listing', 'page' or 'legal'; anything else (search, 404, the newsletter page) gets no ads.
 export const adsFor = (kind) => adsPlan(site.ads, kind);
-// The empty, hidden slot of one placement, or nothing.
-export const adSlot = (plan, name) => raw(plan ? plan.slot(name) : '');
+// The empty, hidden slot of one placement, or nothing; `i` is which one of a place that repeats (0, 1, 2 down the home page).
+export const adSlot = (plan, name, i = 0) => raw(plan ? plan.slot(name, i) : '');
+// The spots beside an article that have something to show: [{ spot: 'top' | 'middle' | 'low' | 'end', slot }].
+export const sideSlots = (plan) => (plan ? SIDE_SPOTS.map((spot) => ({ spot, slot: plan.slot(SIDE_PLACES[spot]) })).filter((x) => x.slot).map((x) => ({ ...x, slot: raw(x.slot) })) : []);
 
 // A page with a video advert needs the banner script too: it is the one that shows the cookie notice.
 const wanted = (plan, path) => (plan && (plan.active || plan.videoActive)) || (NOTICE_PAGES.includes(path) && adsLive());

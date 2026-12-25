@@ -9,6 +9,13 @@ export const AN = { network: 'adsterra', format: 'native', key: KEY, host: 'nati
 export const CB = (w = 300, h = 250) => ({ network: 'adcash', format: 'banner', zone: '1234567', width: w, height: h });
 export const POP = { network: 'adsterra', format: 'popunder', host: 'pop.example.com', path: `ab/cd/ef/${KEY}.js` };
 export const BAR = { network: 'adsterra', format: 'socialbar', host: 'bar.example.com', path: `ab/cd/ef/${KEY}.js` };
+// another platform's ad and its page-wide tag (made-up addresses)
+export const OTHER = (w = 300, h = 250, name = 'ExoClick') => ({ network: 'other', format: 'banner', name, width: w, height: h, parts: [
+  { el: 'script', src: 'https://a.example.net/ad-provider.js', attrs: { async: '' } },
+  { el: 'ins', attrs: { class: 'eas6a97888e2', 'data-zoneid': '5000000' } },
+  { el: 'push', list: 'AdProvider', value: { serve: {} } },
+] });
+export const OTHER_PAGE = { network: 'other', format: 'page', name: 'Monetag', parts: [{ el: 'script', src: 'https://b.example.net/tag.min.js', attrs: { 'data-zone': '9999999' } }] };
 export const TAG = { network: 'adcash', format: 'autotag', zone: 'abc1defg23' };
 // the video adverts' VAST tag (Adcash in-stream: https://youradexchange.com/video/select.php?r=<zone>)
 // (the owner's real zones: 12594734 on Mayobe Bros, 12594738 on Wildlife Universe; Adsterra has no VAST adverts)
@@ -48,22 +55,28 @@ export const REAL = {
   adcashLib: '<script id="aclib" type="text/javascript" src="//acscdn.com/script/aclib.js"></script>',
 };
 
-// every switch on and something in every place
+// every switch on and something in every place, each chosen by hand, and as many in the text as there can be
 export function fullSetting() {
   const d = adsDefaults();
   d.on = true;
+  d.layout = 'manual';
+  d.amount = 'more';
+  d.side = { phone: [], desktop: ['top', 'end'] };
   for (const k of PAGE_KINDS) d.pages[k] = true;
   d.units.postTop = { phone: AB(320, 50), desktop: AB(728, 90) };
   d.units.postText = { phone: AB(300, 250), desktop: CB(300, 250) };
   d.units.postEnd = { phone: AN, desktop: AN };
-  d.units.postSide = { phone: null, desktop: AB(160, 600) };
+  d.units.sideTop = { phone: null, desktop: AB(160, 600) };
+  d.units.sideEnd = { phone: null, desktop: AB(300, 250) };
   d.units.homeTop = { phone: AB(320, 50), desktop: AB(728, 90) };
   d.units.homeMid = { phone: AB(300, 250), desktop: AB(728, 90) };
   d.units.listTop = { phone: AB(320, 50), desktop: AB(728, 90) };
   d.units.listEnd = { phone: CB(300, 250), desktop: AB(728, 90) };
   d.units.pageEnd = { phone: AB(300, 250), desktop: AB(300, 250) };
+  d.units.papersTop = { phone: AB(320, 50), desktop: AB(728, 90) };
+  d.units.papersEnd = { phone: AB(300, 250), desktop: AB(300, 250) };
   d.units.legalEnd = { phone: AB(300, 250), desktop: AB(300, 250) };
-  d.auto = { socialBar: { on: true, tag: BAR }, popunder: { on: true, tag: POP }, autotag: { on: true, tag: TAG } };
+  d.auto = { socialBar: { on: true, tag: BAR }, popunder: { on: true, tag: POP }, autotag: { on: true, tag: TAG }, other: { on: false, tag: null } };
   d.video = { ...d.video, on: true, tag: VAST };
   return d;
 }

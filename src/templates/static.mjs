@@ -72,10 +72,10 @@ export function staticPages() {
   const nets = adNetworkNames();
   const adsLive = nets.length > 0;
   const videoAds = videoAdsLive();
-  const netNames = nets.join(' and ');
+  const netNames = nets.length > 1 ? `${nets.slice(0, -1).join(', ')} and ${nets[nets.length - 1]}` : nets.join('');
   const netWord = nets.length > 1 ? 'networks' : 'network';
   const NET_POLICY = { Adsterra: 'https://adsterra.com/privacy-policy/', Adcash: 'https://adcash.com/privacy-policy/' };
-  const netPolicies = listed(nets.map((n) => ext(NET_POLICY[n], `${n}'s privacy policy`)));
+  const netPolicies = listed(nets.map((n) => (NET_POLICY[n] ? ext(NET_POLICY[n], `${n}'s privacy policy`) : html`the privacy policy on ${n}'s own website`)));
   const choiceLink = html`<a href="/legal/cookies/#choice" data-cookie-choices>Cookie choices</a>`;
 
   out.push(staticPage({

@@ -138,69 +138,86 @@
   // exactly the height of the article, so the panel is as tall as the post however long it is. A pinned card stays in view while its lane is
   // on screen, then the next card takes over. A card taller than the room under the contents bar is pinned higher, beside the bar, where the column is
   // empty; one taller than the screen under the header is not pinned at all, because its foot would stay below the screen. Cards that cannot fit are left out (the core ones always come first in a short article).
+  // An ad of the ads manager ([data-ad-lane]) IS its own lane and is never moved: taking a frame out of the page and putting it back loads it
+  // again. The cards are put back around it. While its slot is empty it takes no room; once the ad is there the panel is laid out again.
   const stack = $('[data-cards]');
   const main = $('.reader__main');
   if (stack && main) {
     const wide = matchMedia('(min-width: 1180px)');
     const tall = matchMedia('(min-height: 640px)');
     const cards = $$('[data-card]', stack);
+    const order = $$('[data-card], [data-ad-lane]', stack);   // cards and ads as the page has them
+    const ads = order.filter((c) => c.hasAttribute('data-ad-lane'));
+    const adHeight = (l) => { const s = l.querySelector('[data-ads-slot]'); return s ? s.getBoundingClientRect().height : 0; };
     const GAP = 24;
-    let io = null, lanes = [], lastH = 0, timer = 0;
+    let io = null, lanes = [], lastH = 0, lastAds = '', timer = 0;
     const flat = () => {
       if (io) { io.disconnect(); io = null; }
-      cards.forEach((c) => { c.hidden = false; c.classList.remove('is-in'); c.removeAttribute('data-reveal'); c.style.transitionDelay = ''; stack.append(c); });
+      cards.forEach((c) => { c.hidden = false; c.classList.remove('is-in'); c.removeAttribute('data-reveal'); c.style.transitionDelay = ''; });
+      let next = null;   // from the last to the first, so every card lands in front of the one after it and no ad has to move
+      for (let i = order.length - 1; i >= 0; i--) { if (!ads.includes(order[i])) stack.insertBefore(order[i], next); next = order[i]; }
+      ads.forEach((l) => { l.className = 'rad'; l.removeAttribute('style'); l.firstElementChild.className = 'rad__stick'; l.firstElementChild.removeAttribute('style'); });
       lanes.forEach((l) => l.remove());
       lanes = [];
       stack.classList.remove('is-laned');
     };
     const lay = () => {
       flat();
+      lastAds = ads.map(adHeight).join();
       if (!wide.matches) return;
       const box = main.getBoundingClientRect();
       const H = box.height;
       lastH = H;
       // all the reads first
-      const info = cards.map((c) => {
+      const info = order.map((c) => {
         const a = c.dataset.anchor && doc.getElementById(c.dataset.anchor);
-        return { c, h: c.getBoundingClientRect().height, y: a ? Math.max(0, a.getBoundingClientRect().top - box.top - 12) : 0 };
-      });
+        const ad = ads.includes(c);
+        return { c, ad, h: ad ? adHeight(c) : c.getBoundingClientRect().height, y: a ? Math.max(0, a.getBoundingClientRect().top - box.top - 12) : 0 };
+      }).filter((it) => !it.ad || it.h > 0);
       // two neighbouring pinned cards share a lane when they fit on screen together, so the column is fuller and the lanes more even
       const avail = innerHeight - (HH + 88) - GAP;
       const room = innerHeight - (HH + 16) - GAP;
       const units = [];
       for (const it of info) {
         const last = units[units.length - 1];
-        const pinned = it.c.dataset.pin === '1';
-        if (last && pinned && last.pin && last.cards.length < 2 && tall.matches && it.y - last.y < innerHeight * 1.2 && last.h + GAP + it.h <= avail) { last.cards.push(it); last.h += GAP + it.h; }
-        else units.push({ cards: [it], y: it.y, h: it.h, pin: pinned });
+        const pinned = it.ad || it.c.dataset.pin === '1';
+        if (last && pinned && last.pin && !it.ad && !last.ad && last.cards.length < 2 && tall.matches && it.y - last.y < innerHeight * 1.2 && last.h + GAP + it.h <= avail) { last.cards.push(it); last.h += GAP + it.h; }
+        else units.push({ cards: [it], y: it.y, h: it.h, pin: pinned, ad: it.ad });
       }
+      // an ad on the page is always shown: the cards leave it its room
+      const adRoom = (i) => units.slice(i + 1).reduce((t, u) => t + (u.ad ? u.h + GAP : 0), 0);
       const placed = [];
       let end = 0;
-      for (const u of units) {
-        const t = Math.max(u.y, end);
-        if (t + u.h > H) { u.cards.forEach((it) => { it.c.hidden = true; }); continue; }
+      for (const [i, u] of units.entries()) {
+        const left = H - u.h - adRoom(i);
+        const t = u.ad ? Math.max(end, Math.min(u.y, left)) : Math.max(u.y, end);
+        if (!u.ad && t > left) { u.cards.forEach((it) => { it.c.hidden = true; }); continue; }
         placed.push({ ...u, t });
         end = t + u.h + GAP;
       }
       // then the writes
       stack.classList.add('is-laned');
-      const frag = doc.createDocumentFragment();
-      placed.forEach((u, i) => {
+      let before = null;
+      for (let i = placed.length - 1; i >= 0; i--) {
+        const u = placed[i];
         const nextT = placed[i + 1] ? placed[i + 1].t : H;
-        const lane = doc.createElement('div');
-        lane.className = i === placed.length - 1 ? 'rlane is-last' : 'rlane';
+        const lane = u.ad ? u.cards[0].c : doc.createElement('div');
+        lane.className = `${u.ad ? 'rad ' : ''}rlane${i === placed.length - 1 ? ' is-last' : ''}`;
         lane.style.height = `${Math.max(nextT - (i === 0 ? 0 : u.t), u.h)}px`;
         if (i === 0 && u.t > 0) lane.style.paddingTop = `${u.t}px`;
-        const holder = doc.createElement('div');
-        const pinned = u.pin && tall.matches && u.h <= room && nextT - u.t > u.h + 2 * GAP;
+        const holder = u.ad ? lane.firstElementChild : doc.createElement('div');
+        const stays = !u.ad || !!lane.querySelector('[data-ads-slot="sideEnd"]'); // of the ads only the last spot stays in view
+        const pinned = stays && u.pin && tall.matches && u.h <= room && nextT - u.t > u.h + 2 * GAP;
         holder.className = pinned ? 'rstick is-pinned' : 'rstick';
         if (pinned && u.h > avail) holder.style.top = `${innerHeight - u.h - GAP}px`;
-        u.cards.forEach((it) => holder.append(it.c));
-        lane.append(holder);
-        frag.append(lane);
-        lanes.push(lane);
-      });
-      stack.append(frag);
+        if (!u.ad) {
+          u.cards.forEach((it) => holder.append(it.c));
+          lane.append(holder);
+          stack.insertBefore(lane, before);
+          lanes.unshift(lane);
+        }
+        before = lane;
+      }
       // reveal: cards fade in as their lane comes into view (those already in view just show)
       const show = (lane) => lane.querySelectorAll('.rcard').forEach((c, k) => { c.style.transitionDelay = `${k * 0.12}s`; c.classList.add('is-in'); });
       if ('IntersectionObserver' in window) {
@@ -223,6 +240,11 @@
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(later);
     // images and opened questions change the height of the article
     if ('ResizeObserver' in window) new ResizeObserver(() => { if (wide.matches && Math.abs(main.getBoundingClientRect().height - lastH) > 2) later(); }).observe(main);
+    // an ad that appears or gives up its place (src/js/ads.js)
+    if (ads.length && 'ResizeObserver' in window) {
+      const seen = new ResizeObserver(() => { if (wide.matches && ads.map(adHeight).join() !== lastAds) later(); });
+      $$('[data-ads-slot]', stack).forEach((s) => seen.observe(s));
+    }
   }
 
   /* ---------- listen to this article ---------- */

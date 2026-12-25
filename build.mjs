@@ -11,7 +11,7 @@ import { categoryPages, labelPages, latestPages, redListPages, searchPage } from
 import { articlePage } from './src/templates/article.mjs';
 import { staticPages, notFoundPage } from './src/templates/static.mjs';
 import { esc } from './src/lib/html.mjs';
-import { checkAds } from './src/lib/ads-config.mjs';
+import { checkAds, checkForSite } from './src/lib/ads-config.mjs';
 import { adsLive } from './src/lib/ads.mjs';
 
 const t0 = Date.now();
@@ -19,7 +19,8 @@ const t0 = Date.now();
 // nothing from it may reach a page unchecked.
 if (site.ads !== undefined) {
   const adsCheck = checkAds(site.ads);
-  if (!adsCheck.ok) {
+  if (adsCheck.ok) adsCheck.errors = checkForSite(site.ads, 'wildlife');
+  if (Object.keys(adsCheck.errors).length) {
     console.error('content/site.json: the "ads" setting is not valid, nothing was built.');
     for (const [where, why] of Object.entries(adsCheck.errors)) console.error(`  ads.${where}: ${why}`);
     process.exit(1);

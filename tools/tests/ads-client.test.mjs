@@ -42,6 +42,9 @@ function browser({ stored = {}, wide = false, screen = 390, prerendering = false
     click() { for (const f of this.listeners.click || []) f({ target: this, preventDefault() {} }); }
     closest(sel) { const a = /^\[([a-z-]+)\]$/.exec(sel)[1]; for (let n = this; n; n = n.parentNode) if (n.hasAttribute && n.hasAttribute(a)) return n; return null; }
     focus() { this.focused = true; }
+    get offsetHeight() { return this.hidden ? 0 : (this.tall || 0); }
+    getBoundingClientRect() { return this.rect || { left: 0, right: 0, height: 0 }; }
+    querySelectorAll(sel) { const a = /^\[([a-z-]+)\]$/.exec(sel)[1]; const out = []; walk(this, (n) => { if (n.hasAttribute(a)) out.push(n); }); return out; }
     get inPage() { for (let n = this; n; n = n.parentNode) if (n === body || n === head) return true; return false; }
   }
   const scripts = [];
@@ -59,6 +62,7 @@ function browser({ stored = {}, wide = false, screen = 390, prerendering = false
     createTextNode: (text) => ({ nodeType: 3, text }),
     getElementById: (id) => { let hit = null; for (const r of [head, body]) walk(r, (n) => { if (!hit && n.id === id) hit = n; }); return hit; },
     querySelectorAll: (sel) => { assert.equal(sel, '[data-ads-slot]'); const out = []; walk(body, (n) => { if (n.hasAttribute('data-ads-slot')) out.push(n); }); return out; },
+    querySelector: (sel) => { let hit = null; walk(body, (n) => { if (!hit && `#${n.id}` === sel) hit = n; }); return hit; },
     addEventListener: (t, f) => { (docListeners[t] = docListeners[t] || []).push(f); },
     removeEventListener: (t, f) => { docListeners[t] = (docListeners[t] || []).filter((x) => x !== f); },
   };
@@ -76,6 +80,7 @@ function browser({ stored = {}, wide = false, screen = 390, prerendering = false
     matchMedia: (q) => { assert.equal(q, '(min-width: 800px)'); return { matches: wide }; },
   };
   window.IntersectionObserver = IO;
+  window.atob = atob;
   const setTimeoutFake = (fn, ms) => { timers.push({ at: now + (ms || 0), fn }); };
   const tick = (ms) => {
     const end = now + ms;
@@ -191,22 +196,30 @@ test('banners load strictly one after another: the next atOptions is set only af
   for (const s of [s1, s2, s3]) assert.ok(s.inPage && s.classList.contains('is-filled'));
 });
 
-test('one slow or failing banner never blocks the rest', () => {
+test('a slow Adsterra banner keeps its own options: other networks go on, the next Adsterra banner waits for its answer', () => {
   const b = browser({ stored: { [CONSENT_KEY]: 'accepted' } });
-  const s1 = b.slot('postTop', { phone: AB(K1, '320x50') }), s2 = b.slot('postText', { phone: AB(K2, '300x250') }), s3 = b.slot('postEnd', { phone: AB(K3, '300x250') });
+  const s1 = b.slot('postTop', { phone: AB(K1, '320x50') }), s2 = b.slot('postText', { phone: AB(K2, '300x250') }), s3 = b.slot('postText', { phone: CB('1234567', '300x250') }), s4 = b.slot('postEnd', { phone: AB(K3, '300x250') });
   b.run();
   assert.equal(b.scripts.length, 1);
-  b.tick(3900);
-  assert.equal(b.scripts.length, 1, 'still within its time');
-  b.tick(200);
-  assert.equal(b.scripts.length, 2, 'the silent one is passed after four seconds');
-  b.scripts[1].onerror();
-  assert.equal(s2.inPage, false, 'a script the browser could not load (an ad blocker): the slot goes at once');
-  assert.equal(b.scripts.length, 3, 'and the next starts');
-  b.arrive(b.scripts[2]);
+  b.tick(4100);
+  assert.equal(b.scripts.length, 2, 'the silent one is passed after four seconds ...');
+  assert.equal(b.scripts[1].attrs.id, 'aclib', '... by the other network');
+  assert.equal(b.window.atOptions.key, K1, 'its options are untouched');
   b.tick(20000);
   assert.equal(s1.inPage, false, 'nothing came for the first: removed, no gap and no lonely label');
-  assert.ok(s3.inPage && s3.classList.contains('is-filled'));
+  assert.equal(b.window.atOptions.key, K1, 'and its script may still arrive');
+  b.arrive(b.scripts[0], { fill: false });
+  assert.equal(b.scripts[0].saw.key, K1);
+  b.tick(60);
+  assert.equal(b.window.atOptions.key, K2);
+  b.scripts[2].onerror();
+  assert.equal(s2.inPage, false, 'a script the browser could not load (an ad blocker): the slot goes at once');
+  assert.equal(b.scripts.length, 4, 'and the next starts');
+  b.arrive(b.scripts[3]);
+  assert.equal(b.scripts[3].saw.key, K3);
+  b.tick(20000);
+  assert.equal(s3.inPage, false);
+  assert.ok(s4.inPage && s4.classList.contains('is-filled'));
 });
 
 test('a slot that stays empty is removed; one that was filled late is kept', () => {
@@ -583,4 +596,150 @@ test('the script itself: no HTML strings, no document.write, no eval, no frame o
   none.document.currentScript = null;
   none.run();
   assert.equal(none.window.__adsManager, undefined);
+});
+
+/* ------------------------------------------------------------------ another platform's tag */
+const pack = (parts) => Buffer.from(JSON.stringify(parts)).toString('base64url');
+const OTHER = (parts, size = '300x250') => `other:${size ? 'banner' : 'native'}:${size}:${pack(parts)}`;
+const PROVIDER = [{ el: 'script', src: 'https://a.example.net/ad-provider.js', attrs: { async: '' } }, { el: 'ins', attrs: { class: 'eas6a', 'data-zoneid': '5000000' } }, { el: 'push', list: 'AdProvider', value: { serve: {} } }];
+const YES = { [CONSENT_KEY]: 'accepted' };
+
+test('another platform: nothing before Accept; then its script, its box and its queue line, in its own order', () => {
+  const before = browser();
+  before.slot('postEnd', { phone: OTHER(PROVIDER) });
+  before.run(); before.tick(20000);
+  assert.equal(before.scripts.length, 0);
+  assert.equal(before.window.AdProvider, undefined);
+
+  const b = browser({ stored: YES });
+  const s = b.slot('postEnd', { phone: OTHER(PROVIDER) });
+  b.run();
+  assert.deepEqual(srcs(b), ['https://a.example.net/ad-provider.js']);
+  assert.deepEqual(s.box.children.map((c) => c.tagName), ['SCRIPT', 'INS']);
+  assert.equal(s.box.children[1].getAttribute('data-zoneid'), '5000000');
+  assert.equal(JSON.stringify(b.window.AdProvider), '[{"serve":{}}]');
+  b.scripts[0].onload();
+  b.tick(1000);
+  assert.equal(s.classList.contains('is-filled'), false, 'its own empty box is not an ad');
+  s.box.children[1].appendChild(new b.El('iframe'));
+  b.tick(1000);
+  assert.equal(s.classList.contains('is-filled'), true);
+});
+
+test('another platform: an unfilled box goes away, a frame counts once it has loaded, a failed script removes the slot', () => {
+  const b = browser({ stored: YES });
+  const s = b.slot('postEnd', { phone: OTHER(PROVIDER) });
+  b.run(); b.scripts[0].onload(); b.tick(12000);
+  assert.equal(s.parentNode, null);
+
+  const f = browser({ stored: YES });
+  const fs1 = f.slot('postEnd', { phone: OTHER([{ el: 'iframe', src: 'https://ads.example.net/1?size=300x250', attrs: {} }]) });
+  f.run();
+  const frame = fs1.box.children[0];
+  assert.deepEqual([frame.tagName, frame.src, frame.getAttribute('title')], ['IFRAME', 'https://ads.example.net/1?size=300x250', 'Advertisement']);
+  frame.onload(); f.tick(1000);
+  assert.equal(fs1.classList.contains('is-filled'), true);
+
+  const e = browser({ stored: YES });
+  const s2 = e.slot('postEnd', { phone: OTHER(PROVIDER) });
+  e.run(); e.scripts[0].onerror();
+  assert.equal(s2.parentNode, null);
+});
+
+test('another platform: a list the browser already owns is never written over, and a box with an id stands once', () => {
+  const b = browser({ stored: YES });
+  b.window.history = { length: 1 };
+  b.slot('postEnd', { phone: OTHER([PROVIDER[0], { el: 'push', list: 'history', value: { a: 1 } }]) });
+  b.run();
+  assert.deepEqual(b.window.history, { length: 1 });
+
+  const c = browser({ stored: YES });
+  const boxed = OTHER([{ el: 'div', attrs: { id: 'zone-1' } }, { el: 'script', src: 'https://a.example.net/z.js', attrs: {} }]);
+  const one = c.slot('postText', { phone: boxed }), two = c.slot('postText', { phone: boxed });
+  c.run(); c.scripts[0].onload(); one.box.children[0].appendChild(new c.El('a')); c.tick(5000);
+  assert.notEqual(one.parentNode, null);
+  assert.equal(two.parentNode, null);
+  assert.equal(c.scripts.length, 1);
+});
+
+test('another platform: a value that was tampered with loads nothing', () => {
+  const S = PROVIDER[0];
+  for (const spec of ['other:banner:300x250:%%%', 'other:banner:300x250:', `other:banner:301x250:${pack(PROVIDER)}`, `other:native:300x250:${pack(PROVIDER)}`, OTHER([]), OTHER({ el: 'script' }), OTHER([null]),
+    OTHER([{ ...S, src: 'http://a.example.net/x.js' }]), OTHER([{ ...S, src: 'javascript:alert(1)' }]), OTHER([{ ...S, src: 'https://127.0.0.1/x.js' }]), OTHER([{ ...S, attrs: { onload: 'x' } }]), OTHER([{ ...S, attrs: { style: 'x' } }]),
+    OTHER([{ el: 'iframe', src: 'https://a.example.net/', attrs: { srcdoc: 'x' } }]), OTHER([{ el: 'object', attrs: {} }]), OTHER([S, { el: 'push', list: '__proto__', value: {} }]), OTHER(Array(7).fill(S))]) {
+    const b = browser({ stored: YES });
+    const s = b.slot('postEnd', { phone: spec });
+    b.run(); b.tick(20000);
+    assert.equal(b.scripts.length, 0, spec.slice(0, 40));
+    assert.equal(s.parentNode, null, spec.slice(0, 40));
+  }
+});
+
+test('another platform: its page-wide tag runs once, at the end of the page', () => {
+  const b = browser({ stored: YES, attrs: { 'data-auto-other': `other:page::${pack([{ el: 'script', src: 'https://b.example.net/tag.min.js', attrs: { 'data-zone': '9999999' } }])}` } });
+  b.run();
+  assert.deepEqual(srcs(b), ['https://b.example.net/tag.min.js']);
+  assert.equal(b.scripts[0].parentNode, b.body);
+  assert.equal(b.scripts[0].getAttribute('data-zone'), '9999999');
+});
+
+/* ------------------------------------------------------------------ beside the text */
+// a page with the text and a side column; `side` says whether the column stands beside it (large displays) or under it (phones)
+function withColumn({ side, textHeight, modules, wide = side }) {
+  const b = browser({ stored: YES, wide, screen: side ? 1440 : 390 });
+  const text = new b.El('div'); text.id = 'text'; text.rect = { left: 0, right: side ? 700 : 390, height: textHeight }; b.body.appendChild(text);
+  const col = new b.El('aside'); col.setAttribute('data-ads-column', '#text'); col.setAttribute('data-ads-items', '[data-mod]');
+  col.rect = { left: side ? 740 : 0, right: side ? 1060 : 390, height: 0 }; b.body.appendChild(col);
+  for (const h of modules) { const m = new b.El('section'); m.setAttribute('data-mod', ''); m.tall = h; col.appendChild(m); }
+  const slot = (name, o) => { const s = b.slot(name, { ...o, room: side ? 320 : 358, parent: col }); s.classList.add('ad-slot--side'); s.tall = 290; return s; };
+  return { b, slot };
+}
+
+test('beside the text on a large display: the desktop unit, only while the column has room next to the text', () => {
+  const long = withColumn({ side: true, textHeight: 4000, modules: [300, 400, 500] });
+  const s = long.slot('sideTop', { phone: AB(K1, '320x50'), desktop: AB(K2, '300x250') });
+  long.b.run();
+  assert.equal(s.hidden, false);
+  assert.match(srcs(long.b)[0], new RegExp(K2));
+
+  const short = withColumn({ side: true, textHeight: 1400, modules: [300, 400, 500] });
+  const gone = short.slot('sideTop', { desktop: AB(K2, '300x250') });
+  short.b.run(); short.b.tick(20000);
+  assert.equal(short.b.scripts.length, 0, 'a short article gets no ad beside it');
+  assert.equal(gone.parentNode, null);
+
+  // room for one, not for two: the ad that is already there is counted
+  const one = withColumn({ side: true, textHeight: 1750, modules: [300, 400, 500] });
+  const a = one.slot('sideTop', { desktop: AB(K2, '300x250') }), z = one.slot('sideEnd', { desktop: AB(K3, '300x250') });
+  one.b.run(); one.b.arrive(one.b.scripts[0]); one.b.tick(20000);
+  assert.notEqual(a.parentNode, null);
+  assert.equal(z.parentNode, null);
+  assert.equal(one.b.scripts.length, 1);
+});
+
+test('the column under the text (phones, tablets): the phone unit, whatever the width of the screen says and however long the text is', () => {
+  for (const wide of [false, true]) {
+    const p = withColumn({ side: false, wide, textHeight: 500, modules: [300, 400] });
+    const s = p.slot('sideMiddle', { phone: AB(K1, '300x250'), desktop: AB(K2, '160x600') });
+    const none = p.slot('sideTop', { desktop: AB(K3, '300x250') });
+    p.b.run();
+    assert.equal(s.hidden, false);
+    assert.match(srcs(p.b)[0], new RegExp(K1));
+    assert.equal(none.parentNode, null, 'a spot that is only on for large displays');
+  }
+});
+
+test('the column under the text: an ad less than half a screen below the one before it is left out, and nothing of it is loaded', () => {
+  for (const [top, stays] of [[560, false], [900, true]]) {
+    const p = withColumn({ side: false, textHeight: 500, modules: [300, 400] });
+    p.b.window.innerHeight = 800;
+    const a = p.slot('sideTop', { phone: AB(K1, '300x250') }), z = p.slot('sideMiddle', { phone: AB(K2, '300x250') });
+    a.rect = { left: 0, right: 390, height: 290, top: 0, bottom: 290 }; z.rect = { left: 0, right: 390, height: 290, top, bottom: top + 290 };
+    p.b.run(); p.b.arrive(p.b.scripts[0]); p.b.tick(1000);
+    if (stays) p.b.arrive(p.b.scripts[1]);
+    p.b.tick(20000);
+    assert.notEqual(a.parentNode, null);
+    assert.equal(z.parentNode !== null, stays, `${top - 290} px below`);
+    assert.equal(p.b.scripts.length, stays ? 2 : 1);
+  }
 });

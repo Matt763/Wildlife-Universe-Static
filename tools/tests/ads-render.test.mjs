@@ -2,10 +2,10 @@
 //   node --no-warnings --test tools/tests/ads-render.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { adsDefaults, PLACEMENTS, PAGE_KINDS } from '../../src/lib/ads-config.mjs';
-import { AD_LABEL, IN_TEXT_MIN_WORDS, adsPlan, adNetworks, adsAnywhere, undisclosed, unitSpec, autoSpec, videoSpec, hasOwnVideo, videoAdsOn, topBlocks, inTextCount, inTextOffsets, placeInText } from '../../src/lib/ads-render.mjs';
+import { AMOUNTS, adsDefaults, inTextCount, PLACEMENTS, PAGE_KINDS } from '../../src/lib/ads-config.mjs';
+import { AD_LABEL, adsPlan, adNetworks, adsAnywhere, undisclosed, unitSpec, autoSpec, videoSpec, hasOwnVideo, videoAdsOn, topBlocks, inTextOffsets, placeInText, verifyMeta } from '../../src/lib/ads-render.mjs';
 
-import { KEY, HOST, AB, AN, CB, POP, BAR, TAG, fullSetting } from './fixtures/ads-setting.mjs';
+import { KEY, HOST, AB, AN, CB, OTHER, OTHER_PAGE, POP, BAR, TAG, fullSetting } from './fixtures/ads-setting.mjs';
 
 /* ------------------------------------------------------------------ the plan of one page */
 test('off: no setting, the defaults, master off, a page switch off, an invalid setting, or a page kind without ads print nothing', () => {
@@ -33,20 +33,26 @@ test('a slot: empty, hidden, labelled, carrying the phone and the desktop unit a
   const plan = adsPlan(fullSetting(), 'post');
   assert.equal(plan.slot('postTop'), `<div class="ad-slot ad-slot--postTop" data-ads-slot="postTop" data-phone="adsterra:banner:${HOST}:${KEY}/invoke.js:${KEY}:320x50" data-desktop="adsterra:banner:${HOST}:${KEY}/invoke.js:${KEY}:728x90" data-no-listen hidden><span class="ad-slot__label">Advertisements</span><div class="ad-slot__box"></div></div>`);
   assert.equal(AD_LABEL, 'Advertisements', 'the only wording both networks allow next to an ad');
-  const side = plan.slot('postSide');
-  assert.doesNotMatch(side, /data-phone/, 'nothing for phones in the sidebar');
+  const side = plan.slot('sideTop');
+  assert.match(side, /class="ad-slot ad-slot--sideTop ad-slot--side"/);
+  assert.doesNotMatch(side, /data-phone/, 'the phone list of the sidebar is empty in this setting');
+  assert.equal(plan.slot('sideMiddle'), '', 'a spot that is not on');
   assert.match(side, /data-desktop="adsterra:banner:[^"]+:160x600"/);
-  assert.match(plan.slot('postEnd'), /data-phone="adsterra:native:native\.example\.com:[a-f0-9]{32}\/invoke\.js:[a-f0-9]{32}"/);
-  for (const s of [plan.slot('postTop'), side, plan.slot('postEnd')]) {
+  const last = plan.slot('postEnd');
+  assert.match(last, /data-phone="adsterra:native:native\.example\.com:[a-f0-9]{32}\/invoke\.js:[a-f0-9]{32}"/);
+  for (const s of [plan.slot('postTop'), side, last]) {
     assert.doesNotMatch(s, /<script|<iframe|src=|href=|style=|\son[a-z]+=/i, 'a slot holds no script, frame, address or handler');
     assert.match(s, / hidden>/);
   }
-  assert.deepEqual(plan.used, ['postTop', 'postSide', 'postEnd', 'postTop', 'postEnd'], 'every printed slot is counted');
+  assert.deepEqual(plan.used, ['postTop', 'sideTop', 'postEnd', 'postTop'], 'every printed slot is counted');
   assert.equal(plan.active, true);
+  assert.equal(plan.slot('postEnd'), '', 'a native banner stands on a page once');
 });
 
 test('a placement belongs to one page kind: another kind\'s placement prints nothing', () => {
   const s = fullSetting();
+  s.side.desktop = ['top', 'middle', 'low', 'end'];
+  for (const n of ['sideMiddle', 'sideLow']) s.units[n] = { phone: null, desktop: AB(300, 250) };
   const kindOf = (name) => PLACEMENTS[name].page;
   for (const kind of PAGE_KINDS) {
     const plan = adsPlan(s, kind);
@@ -71,17 +77,17 @@ test('a placement with no unit prints nothing; a unit for one screen only prints
   const s = fullSetting();
   s.units.postTop = { phone: null, desktop: null };
   s.units.postEnd = { phone: AB(300, 250), desktop: null };
-  delete s.units.postSide;
+  delete s.units.sideTop;
   const plan = adsPlan(s, 'post');
   assert.equal(plan.slot('postTop'), '');
-  assert.equal(plan.slot('postSide'), '');
+  assert.equal(plan.slot('sideTop'), '');
   const end = plan.slot('postEnd');
   assert.match(end, /data-phone=/);
   assert.doesNotMatch(end, /data-desktop=/);
   assert.deepEqual(plan.used, ['postEnd']);
 });
 
-test('automatic formats: only with the master, the page and their own switch; never on legal pages', () => {
+test('automatic formats: only with the master, the page and their own switch; never on legal or past papers pages', () => {
   const s = fullSetting();
   const post = adsPlan(s, 'post');
   assert.deepEqual(post.auto.map((a) => a.name), ['socialBar', 'popunder', 'autotag']);
@@ -89,6 +95,7 @@ test('automatic formats: only with the master, the page and their own switch; ne
   assert.equal(post.active, true, 'a page with an automatic format is an ad page even before a slot is printed');
   assert.equal(post.loadsUnknownScripts, true);
   for (const kind of ['home', 'listing', 'page']) assert.equal(adsPlan(s, kind).auto.length, 3, kind);
+  assert.deepEqual(adsPlan(s, 'papers').auto, []);
   const legal = adsPlan(s, 'legal');
   assert.deepEqual(legal.auto, []);
   assert.equal(legal.autoAttrs(), '');
@@ -129,7 +136,7 @@ test('the short forms hold only safe characters', () => {
   assert.equal(unitSpec(CB(320, 50)), 'adcash:banner:1234567:320x50');
   assert.equal(autoSpec({ network: 'adcash', format: 'inpagepush', zone: '7654321', maxAds: 3 }), 'adcash:inpagepush:7654321:3');
   assert.equal(autoSpec({ network: 'adcash', format: 'pop', zone: '7654321' }), 'adcash:pop:7654321');
-  for (const v of [unitSpec(AB()), unitSpec(AN), unitSpec(CB()), autoSpec(POP), autoSpec(BAR), autoSpec(TAG)]) assert.match(v, /^[a-z0-9.:/x-]+$/);
+  for (const v of [unitSpec(AB()), unitSpec(AN), unitSpec(CB()), autoSpec(POP), autoSpec(BAR), autoSpec(TAG), unitSpec(OTHER()), autoSpec(OTHER_PAGE)]) assert.match(v, /^[A-Za-z0-9._:/-]+$/);
 });
 
 test('which networks the site loads, and whether a policy page names them', () => {
@@ -139,7 +146,7 @@ test('which networks the site loads, and whether a policy page names them', () =
   const s = fullSetting(); s.on = false;
   assert.deepEqual(adNetworks(s), []);
   const onlyLegal = adsDefaults();
-  onlyLegal.on = true; onlyLegal.pages.legal = true;
+  onlyLegal.on = true; onlyLegal.pages.legal = true; onlyLegal.layout = 'manual';
   onlyLegal.auto.autotag = { on: true, tag: TAG };
   assert.deepEqual(adNetworks(onlyLegal), [], 'an automatic format never runs on a legal page, so nothing loads');
   onlyLegal.units.legalEnd.phone = AB();
@@ -157,10 +164,12 @@ test('which networks the site loads, and whether a policy page names them', () =
 /* ------------------------------------------------------------------ in-text placement */
 const P = (n, end = '.') => `<p>${Array.from({ length: n }, (_, i) => `word${i}`).join(' ')}${end}</p>`;
 const AD = '<div class="ad-slot" hidden></div>';
-const count = (html) => inTextOffsets(html).length;
+// these rules are the same for every amount; "more" asks for the most places, so it tries them hardest
+const count = (html, amount = 'more') => inTextOffsets(html, amount).length;
+const put = (html, slot = AD, amount = 'more') => placeInText(html, () => slot, amount);
 // what stands right before and right after each inserted ad
 const around = (html) => {
-  const out = placeInText(html, AD);
+  const out = put(html);
   const tags = [...out.matchAll(/<(\/?)([a-z0-9]+)[^>]*>/g)].map((m) => ({ close: m[1] === '/', tag: m[2], cls: /class="ad-slot"/.test(m[0]) }));
   const pairs = [];
   tags.forEach((t, i) => { if (t.cls) pairs.push([tags[i - 1].tag, tags[i + 2] ? tags[i + 2].tag : null]); });
@@ -168,8 +177,8 @@ const around = (html) => {
 };
 
 test('how many: by the length of the article', () => {
-  for (const [w, n] of [[0, 0], [1, 0], [199, 0], [200, 1], [399, 1], [400, 2], [599, 2], [600, 3], [799, 3], [800, 4], [999, 4], [1000, 5], [1499, 5], [1500, 6], [2000, 7], [2499, 7], [2500, 8], [9000, 8], [100000, 8]]) assert.equal(inTextCount(w), n, `${w} words`);
-  for (const bad of [NaN, undefined, null, -5, 'many']) assert.equal(inTextCount(bad), 0);
+  for (const [w, n] of [[0, 0], [1, 0], [199, 0], [200, 1], [399, 1], [400, 2], [599, 2], [600, 3], [799, 3], [800, 4], [999, 4], [1000, 5], [1499, 5], [1500, 6], [2000, 7], [2499, 7], [2500, 8], [9000, 8], [100000, 8]]) assert.equal(inTextCount(w, 'more'), n, `${w} words`);
+  for (const bad of [NaN, undefined, null, -5, 'many']) assert.equal(inTextCount(bad, 'more'), 0);
 });
 
 test('short articles get none; the count follows the words when the paragraphs allow it', () => {
@@ -186,24 +195,24 @@ test('short articles get none; the count follows the words when the paragraphs a
 
 test('the first one stands after the 2nd paragraph; the stored text is not changed, only added to', () => {
   const html = `${P(60)}\n${P(60)}\n${P(60)}\n${P(60)}\n${P(60)}`;
-  const out = placeInText(html, AD);
+  const out = put(html);
   assert.equal(out.replaceAll(`\n${AD}`, ''), html);
   assert.equal(out.indexOf(AD), (P(60) + '\n' + P(60)).length + 1);
   assert.equal(out.split(AD).length - 1, 1);
-  assert.equal(placeInText(html, ''), html, 'no slot, nothing inserted');
-  assert.equal(placeInText(P(30), AD), P(30));
+  assert.equal(put(html, ''), html, 'no slot, nothing inserted');
+  assert.equal(put(P(30)), P(30));
 });
 
 test('ads are at least two paragraphs and a sensible number of words apart, and spread over the article', () => {
   for (const [words, paras] of [[30, 40], [60, 20], [15, 100], [200, 12], [90, 30], [45, 70]]) {
     const html = Array.from({ length: paras }, () => P(words)).join('\n');
-    const out = placeInText(html, AD);
+    const out = put(html);
     const parts = out.split(AD);
     assert.ok(parts.length - 1 >= 2, `${words} x ${paras}: several ads`);
-    assert.ok(parts.length - 1 <= inTextCount(words * paras));
+    assert.ok(parts.length - 1 <= inTextCount(words * paras, 'more'));
     parts.slice(1, -1).forEach((between) => {
       assert.ok((between.match(/<p>/g) || []).length >= 2, `${words} x ${paras}: two paragraphs between ads`);
-      assert.ok(between.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length >= IN_TEXT_MIN_WORDS, `${words} x ${paras}: words between ads`);
+      assert.ok(between.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length >= AMOUNTS.more.text.apart, `${words} x ${paras}: words between ads`);
     });
     assert.ok((parts[0].match(/<p>/g) || []).length >= 2, 'never before the 2nd paragraph');
     assert.ok((parts[parts.length - 1].match(/<p>/g) || []).length >= 1, 'never after the last paragraph');
@@ -229,19 +238,19 @@ test('never inside, directly before or directly after a list, table, quote, code
       assert.equal(before, 'p', `directly after a paragraph, not after ${o.slice(0, 30)}`);
       assert.ok(after === 'p' || /^h[2-6]$/.test(after), `directly before a paragraph or heading, not before ${o.slice(0, 30)} (${after})`);
     }
-    const out = placeInText(html, AD);
+    const out = put(html);
     assert.ok(out.includes(o), 'the block itself is untouched');
     assert.equal(out.replaceAll(`\n${AD}`, ''), html);
   }
   // the 2nd paragraph is followed by a list: the first ad waits for the next good place
   const html = [P(70), P(70), '<ul><li>x</li></ul>', P(70), P(70), P(70)].join('\n');
   assert.deepEqual(around(html), [['p', 'p']]);
-  assert.ok(placeInText(html, AD).indexOf(AD) > html.indexOf('</ul>'));
+  assert.ok(put(html).indexOf(AD) > html.indexOf('</ul>'));
 });
 
 test('never directly after a heading, after a paragraph that ends with a colon, or after the last paragraph', () => {
   const html = [P(80), P(80), '<h2 id="a">Section</h2>', P(80), '<h3 id="b">Sub</h3>', P(80), P(80, ':'), P(80), P(80), '<h2 id="c">Sources</h2>', '<ul><li>a source</li></ul>'].join('\n');
-  const out = placeInText(html, AD);
+  const out = put(html);
   assert.doesNotMatch(out, /<\/h[1-6]>\s*<div class="ad-slot"/);
   assert.doesNotMatch(out, /:<\/p>\s*<div class="ad-slot"/);
   assert.ok(out.lastIndexOf(AD) < out.lastIndexOf('<p>'), 'a paragraph follows the last ad');
@@ -267,7 +276,7 @@ test('odd markup: aligned paragraphs count, comments and raw script text are ski
   assert.equal(topBlocks('</p>'), null);
   const broken = `${P(100)}${P(100)}${P(100)}<div><p>unclosed`;
   assert.deepEqual(inTextOffsets(broken), []);
-  assert.equal(placeInText(broken, AD), broken);
+  assert.equal(put(broken), broken);
   assert.equal(topBlocks('<p title="a > b">x <a href="/x?a=1&amp;b=2">y</a></p>').length, 1, 'a > inside an attribute does not end the tag');
   assert.equal(topBlocks('<svg viewBox="0 0 1 1"><path d="M0 0"/><circle r="1"/></svg>').length, 1);
   for (const v of [null, undefined, 5]) assert.deepEqual(inTextOffsets(v), []);
@@ -330,4 +339,104 @@ test('video adverts count as a network the legal pages must name, and videoAdsOn
   assert.equal(videoAdsOn(null), false);
   const noVideo = fullSetting(); noVideo.video.on = false;
   assert.equal(videoAdsOn(noVideo), false);
+});
+
+/* ------------------------------------------------------------------ the automatic layout on a page */
+const auto = (change = {}) => { const s = { ...adsDefaults(), on: true, pool: [AB(300, 250), CB(300, 250), AB(320, 50), AB(728, 90)], ...change }; for (const k of PAGE_KINDS) s.pages[k] = true; return s; };
+
+test('automatic: every page kind gets its places from the list of ads, and the two networks share an article', () => {
+  const s = auto();
+  for (const kind of PAGE_KINDS) {
+    const plan = adsPlan(s, kind);
+    assert.equal(plan.on, true, kind);
+    const names = Object.keys(PLACEMENTS).filter((n) => PLACEMENTS[n].page === kind && !PLACEMENTS[n].side && n !== 'postText');
+    for (const n of names) assert.notEqual(plan.slot(n), '', n);
+  }
+  const post = adsPlan(s, 'post');
+  const out = post.inText(P(50).repeat(30)); // 1,500 words
+  const nets = [...out.matchAll(/data-phone="(\w+):/g)].map((m) => m[1]);
+  assert.equal(nets.length, inTextCount(1500, 'balanced'));
+  assert.deepEqual([...new Set(nets)].sort(), ['adcash', 'adsterra']);
+  assert.equal(out.replace(/\n<div class="ad-slot[^\n]*?<\/span><div class="ad-slot__box"><\/div><\/div>/g, ''), P(50).repeat(30), 'the article itself is unchanged');
+});
+
+test('amounts: fewer or more ads in the same article, always at least the amount\'s words apart', () => {
+  const html = Array.from({ length: 60 }, () => P(40)).join('\n'); // 2,400 words
+  const n = Object.fromEntries(Object.keys(AMOUNTS).map((a) => [a, count(html, a)]));
+  assert.deepEqual(n, { light: 2, balanced: 5, more: 7 });
+  for (const [amount, a] of Object.entries(AMOUNTS)) {
+    for (const between of put(html, AD, amount).split(AD).slice(1, -1)) assert.ok(between.replace(/<[^>]*>/g, ' ').trim().split(/\s+/).length >= a.text.apart, amount);
+  }
+});
+
+test('home: as many places between the sections as the amount says', () => {
+  const mids = (amount) => { const p = adsPlan(auto({ amount }), 'home'); return [0, 1, 2, 3].filter((i) => p.slot('homeMid', i)).length; };
+  assert.deepEqual([mids('light'), mids('balanced'), mids('more')], [1, 2, 3]);
+});
+
+test('beside a post: the spots of each screen, in one slot when a spot is on for both', () => {
+  const plan = adsPlan(auto({ side: { phone: ['middle', 'end'], desktop: ['top', 'end'] } }), 'post');
+  const has = (n) => { const h = plan.slot(n); return [/data-phone=/.test(h), /data-desktop=/.test(h)]; };
+  assert.deepEqual([has('sideTop'), has('sideMiddle'), has('sideLow'), has('sideEnd')], [[false, true], [true, false], [false, false], [true, true]]);
+});
+
+test('another platform: its scripts\' hosts are named, the wider script rule is asked for, and its name reaches the legal pages', () => {
+  const s = auto({ pool: [OTHER()] });
+  const plan = adsPlan(s, 'page');
+  const html = plan.slot('pageEnd');
+  const spec = /data-phone="other:banner:300x250:([A-Za-z0-9_-]+)"/.exec(html)[1];
+  assert.deepEqual(JSON.parse(Buffer.from(spec, 'base64url').toString()), OTHER().parts);
+  assert.deepEqual(plan.scriptHosts(), ['a.example.net']);
+  assert.equal(plan.loadsUnknownScripts, true);
+  assert.deepEqual(adNetworks(s), ['ExoClick']);
+  const frame = auto({ pool: [{ ...OTHER(), name: 'A-ADS', parts: [{ el: 'iframe', src: 'https://ads.example.net/1?size=300x250', attrs: {} }] }] });
+  const p2 = adsPlan(frame, 'page'); p2.slot('pageEnd');
+  assert.deepEqual([p2.scriptHosts(), p2.loadsUnknownScripts], [[], false], 'a frame needs no script from anywhere');
+  s.auto.other = { on: true, tag: OTHER_PAGE };
+  assert.match(adsPlan(s, 'page').autoAttrs(), /^ data-auto-other="other:page::[A-Za-z0-9_-]+"$/);
+  assert.deepEqual(adNetworks({ ...s, pool: [OTHER(), AB(300, 250), CB(300, 250)] }), ['Adsterra', 'Adcash', 'ExoClick', 'Monetag']);
+});
+
+test('site check lines stand in the head as soon as they are saved, ads on or off; an invalid setting prints none', () => {
+  const s = adsDefaults();
+  assert.equal(verifyMeta(s), '');
+  const with1 = { ...adsDefaults(), verify: [{ name: 'monetag', content: 'a1b2c3d4' }] };
+  assert.equal(verifyMeta(with1), '<meta name="monetag" content="a1b2c3d4">');
+  assert.equal(verifyMeta({ ...adsDefaults(), verify: [{ name: 'robots', content: 'noindex1' }] }), '');
+  assert.equal(verifyMeta(undefined), '');
+});
+
+test('in the text: the first ad stands as far down as two ads are apart, and a text without such a place has none', () => {
+  const words = (at, html) => html.slice(0, at).replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  const long = Array.from({ length: 30 }, () => P(50)).join('\n');
+  for (const [amount, least] of [['light', 300], ['balanced', 200], ['more', 120]]) {
+    const at = inTextOffsets(long, amount);
+    assert.ok(words(at[0], long) >= least && words(at[0], long) < least + 60, `${amount}: ${words(at[0], long)}`);
+    for (let i = 1; i < at.length; i++) assert.ok(words(at[i], long) - words(at[i - 1], long) >= least, amount);
+  }
+  const short = [P(40), P(40), P(180)].join('\n');
+  assert.equal(inTextOffsets(short, 'balanced').length, 0, 'eighty words is too soon after the ad above the text');
+});
+
+test('an ad whose box has an id stands on a page once: the next places take the other ads of the list', () => {
+  const boxed = { ...OTHER(300, 250), parts: [{ el: 'script', src: 'https://a.example.net/x.js', attrs: {} }, { el: 'div', attrs: { id: 'one-box' } }] };
+  const s = { ...adsDefaults(), on: true, amount: 'more', pool: [boxed, CB(300, 250)] };
+  s.pages = Object.fromEntries(PAGE_KINDS.map((k) => [k, true]));
+  const plan = adsPlan(s, 'post');
+  const html = plan.inText(Array.from({ length: 30 }, () => P(50)).join('\n')) + plan.slot('postEnd') + plan.slot('sideTop') + plan.slot('sideEnd');
+  for (const d of ['phone', 'desktop']) {
+    const specs = [...html.matchAll(new RegExp(`data-${d}="([^"]+)"`, 'g'))].map((m) => m[1]);
+    assert.ok(specs.length > 4, d);
+    assert.equal(specs.filter((x) => x.startsWith('other:')).length, 1, `${d}: once`);
+    assert.ok(specs.filter((x) => x.startsWith('adcash:')).length >= 4, `${d}: the others are filled`);
+  }
+  assert.deepEqual(adNetworks(s), ['Adcash', 'ExoClick']);
+});
+
+test('a page may be built without automatic formats: its slots stay', () => {
+  const s = fullSetting();
+  assert.ok(adsPlan(s, 'listing').auto.length > 0);
+  const quiet = adsPlan(s, 'listing', { auto: false });
+  assert.equal(quiet.auto.length, 0);
+  assert.notEqual(quiet.slot('listTop'), '');
 });

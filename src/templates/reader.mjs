@@ -9,7 +9,7 @@ import { site, postsIn, bySlug, fmtDate, ROOT } from '../lib/data.mjs';
 import { icon, postCard, sectionHead } from './components.mjs';
 import { readerTheme } from '../lib/palette.mjs';
 import { railArea, thumb, NBSP, LIST } from './reader-rail.mjs';
-import { adSlot } from '../lib/ads.mjs';
+import { adSlot, sideSlots } from '../lib/ads.mjs';
 
 // ---------- share ----------
 function shareBar(url, title, { label = 'Share', end = false } = {}) {
@@ -167,7 +167,7 @@ export function readerArea({ p, body, toc, cat, label, url, status, updated, tra
           ${commentsBlock(p)}
         </div>
       </div>
-      ${railArea({ p, body, items, cat, label, status, updated, pool, url })}
+      ${railArea({ p, body, items, cat, label, status, updated, pool, url, ads: sideSlots(ad) })}
     </div>
     ${keep.length ? html`<section class="section reader__more"><div class="wrap">${sectionHead({ eyebrow: 'Keep reading', title: label ? `More in ${label.name}` : `More in ${cat.name}`, link: { href: (label || cat).url, label: `All ${(label || cat).name.toLowerCase()}` } })}<div class="grid grid--3">${keep.map((x) => postCard(x))}</div></div></section>` : ''}
     <div class="progress" data-progress aria-hidden="true"></div>
